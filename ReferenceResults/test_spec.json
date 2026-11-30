@@ -509,7 +509,10 @@
         "dy_easeIn",
         "dy_easeOut",
         "dy_easeInOut"
-      ]
+      ],
+      "comparison": {
+        "description": "values checked against easings.net's published formulas (I083)"
+      }
     },
     {
       "model": "TRANSFORM.Math.Easing.Examples.Expo",
@@ -520,7 +523,11 @@
         "dy_easeIn",
         "dy_easeOut",
         "dy_easeInOut"
-      ]
+      ],
+      "comparison": {
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "tolerance": 1e-05
+      }
     },
     {
       "model": "TRANSFORM.Math.Easing.Examples.Elastic",
@@ -531,7 +538,11 @@
         "dy_easeIn",
         "dy_easeOut",
         "dy_easeInOut"
-      ]
+      ],
+      "comparison": {
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "tolerance": 1e-05
+      }
     },
     {
       "model": "TRANSFORM.Math.Easing.Examples.Quad",
@@ -542,7 +553,10 @@
         "dy_easeIn",
         "dy_easeOut",
         "dy_easeInOut"
-      ]
+      ],
+      "comparison": {
+        "description": "values checked against easings.net's published formulas (I083)"
+      }
     }
   ]
 }
