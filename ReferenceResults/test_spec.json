@@ -499,6 +499,50 @@
         "wall.materials[1].T",
         "wall.materials[10].T"
       ]
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Quart",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Expo",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Elastic",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Quad",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ]
     }
   ]
 }
