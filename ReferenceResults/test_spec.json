@@ -499,6 +499,64 @@
         "wall.materials[1].T",
         "wall.materials[10].T"
       ]
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Quart",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "values checked against easings.net's published formulas (I083)"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Expo",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "tolerance": 1e-05
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Elastic",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "tolerance": 1e-05
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Quad",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "values checked against easings.net's published formulas (I083)"
+      }
     }
   ]
 }
