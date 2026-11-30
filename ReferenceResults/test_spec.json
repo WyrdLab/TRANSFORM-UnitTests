@@ -255,7 +255,10 @@
       "variables": [
         "pressurizer.drum2Phase.p",
         "pressurizer.drum2Phase.h_liquid"
-      ]
+      ],
+      "simulation": {
+        "tolerance": 1e-06
+      }
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat",
