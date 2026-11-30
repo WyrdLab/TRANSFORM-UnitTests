@@ -561,6 +561,23 @@
       "comparison": {
         "description": "values checked against easings.net's published formulas (I083)"
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.Examples.MoistureSeparator_Test",
+      "variables": [
+        "separator.medium.p",
+        "separator.x_abs",
+        "separator.m_cond",
+        "separator.port_b.h_outflow",
+        "resistance1.m_flow"
+      ],
+      "simulation": {
+        "stop_time": 10,
+        "tolerance": 1e-06
+      },
+      "comparison": {
+        "description": "steady state at 10 s agrees with a closed form (CoolProp 8.1 steam tables) within 3e-5 on pressure, quality, flows and steam enthalpy; the start-up transient is a regression lock, not verified"
+      }
     }
   ]
 }
