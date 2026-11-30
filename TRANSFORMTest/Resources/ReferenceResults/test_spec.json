@@ -513,6 +513,67 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.IntegralDrum_UnequalHeights",
+      "description": "x[1..4] are the interface and wetted-wall areas of both copies of the class, compared with their baselines; x[5..8] are their gaps to the sphere geometry and x[9..10] the cap-volume gaps of both copies, which must be below 1e-6 (the area gaps reached 6.8 and -9.5 m2 before the fix).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[7]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[8]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[9]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[10]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
     }
   ]
 }
