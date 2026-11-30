@@ -574,6 +574,9 @@
       "simulation": {
         "stop_time": 10,
         "tolerance": 1e-06
+      },
+      "comparison": {
+        "description": "steady state at 10 s agrees with a closed form (CoolProp 8.1 steam tables) within 3e-5 on pressure, quality, flows and steam enthalpy; the start-up transient is a regression lock, not verified"
       }
     }
   ]
