@@ -578,6 +578,194 @@
       "comparison": {
         "description": "steady state at 10 s agrees with a closed form (CoolProp 8.1 steam tables) within 3e-5 on pressure, quality, flows and steam enthalpy; the start-up transient is a regression lock, not verified"
       }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Examples.Cylinder_1D_z",
+      "variables": [
+        "geometry.V_total",
+        "geometry.crossAreas_1[1]",
+        "geometry.surfaceAreas_2b[1]"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Examples.Cylinder_3D_Test",
+      "variables": [
+        "geometry.V_total",
+        "geometry.Vs[1,1,1]",
+        "geometry.Vs[4,1,1]",
+        "geometry.crossAreas_1[1,1,1]"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Examples.Plane_3D_Test",
+      "variables": [
+        "geometry.V_total",
+        "geometry.Vs[1,1,1]",
+        "geometry.crossAreas_2[1,1,1]",
+        "geometry.cs_1[3,1,1]"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Examples.Sphere_1D_r",
+      "variables": [
+        "geometry.V_total",
+        "geometry.Vs[1]",
+        "geometry.crossAreas_1[3]",
+        "geometry.surfaceAreas_2a[2]"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.Examples.TwoPhase.CHF.Biasi_quality",
+      "variables": [
+        "x_CHF",
+        "h_lv"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.FuelTest",
+      "variables": [
+        "Fuel.solutionMethod.Ts[1,25]",
+        "Gap.solutionMethod.Ts[1,25]",
+        "Cladding.solutionMethod.Ts[2,25]",
+        "convection_FD.port_a[25].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.Winding",
+      "variables": [
+        "Winding.solutionMethod.Ts[10,1]",
+        "Winding.solutionMethod.Ts[1,20]",
+        "convection_inner.port_a[2].Q_flow",
+        "convection_top.port_a[9].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.Winding_VariableSpacing",
+      "variables": [
+        "Winding.solutionMethod.Ts[30,1]",
+        "Winding.solutionMethod.Ts[1,40]",
+        "convection_inner.port_a[37].Q_flow",
+        "convection_top.port_a[8].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 240
+        }
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.variableArea_Test3",
+      "variables": [
+        "Winding.solutionMethod.Ts[1,1]",
+        "Winding.solutionMethod.Ts[30,2]",
+        "convection_var[1].solid.Q_flow",
+        "convection_top.port_a[29].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Interfaces.Examples.ScalePower_Test",
+      "variables": [
+        "heatCapacitor_Right.T",
+        "heatCapacitor_Left.T",
+        "heatCapacitor_Right.port.Q_flow",
+        "heatCapacitor_Left.port.Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Figure_1_8_UniformThermalEnergyGeneration_Plane",
+      "variables": [
+        "wall.port_a1.Q_flow",
+        "wall1.unitCell[1].T",
+        "wall1.unitCell[5].T",
+        "wall1.port_b1.Q_flow",
+        "wall2.unitCell[5].T"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Winding_123D",
+      "variables": [
+        "winding.unitCell[6,3,1].T",
+        "winding.unitCell[1,1,5].T",
+        "convection_inner[3,1].Q_flow",
+        "convection_top[6,3].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 240
+        }
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Winding_12D",
+      "variables": [
+        "winding.unitCell[5,1].T",
+        "winding.unitCell[1,10].T",
+        "convection_inner[1].Q_flow",
+        "convection_top[5].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.Examples.ThermalProperties",
+      "variables": [
+        "Water.cp",
+        "Water.lambda",
+        "Water.mu",
+        "Air.cp",
+        "Air.lambda",
+        "Air.mu"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.FinEfficiency.Examples.RectangleAnnular_Test",
+      "variables": [
+        "rectangleAnnular.eta",
+        "rectangleAnnular.eta_overall"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
     }
   ]
 }
