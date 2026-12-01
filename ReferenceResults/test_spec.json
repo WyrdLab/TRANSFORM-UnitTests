@@ -766,6 +766,238 @@
       "comparison": {
         "description": "regression lock, not verified"
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.InjectAndDrawOff_Test",
+      "variables": [
+        "pipe.mediums[1].h",
+        "pipe.mediums[2].h",
+        "pipe.mediums[5].h",
+        "pipe.ports_V[2].m_flow",
+        "pipe.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[1].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[2].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[5].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.ports_V[2].m_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.m_flows[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.InjectAndDrawOff_nParallel_Test",
+      "variables": [
+        "pipe_1.mediums[2].h",
+        "pipe_n.mediums[2].h",
+        "pipe_1.m_flows[6]",
+        "pipe_n.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe_1.mediums[2].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_n.mediums[2].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_1.m_flows[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_n.m_flows[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.ReverseFlow_Test",
+      "variables": [
+        "pipe.mediums[3].h",
+        "pipe.mediums[5].h",
+        "pipe.ports_V[1].m_flow",
+        "pipe.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[3].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[5].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.ports_V[1].m_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.m_flows[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.WithWall_Test",
+      "variables": [
+        "pipe.pipe.mediums[1].h",
+        "pipe.pipe.mediums[2].h",
+        "pipe.pipe.mediums[5].h",
+        "pipe.pipe.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.pipe.mediums[1].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.pipe.mediums[2].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.pipe.mediums[5].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.pipe.m_flows[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.SpeciesAndTrace_Test",
+      "variables": [
+        "pipe.mediums[2].h",
+        "pipe.mediums[2].Xi[1]",
+        "pipe.Cs[2,1]",
+        "pipe.m_flows[6]",
+        "pipe.Cs[5,2]",
+        "pipe.mediums[5].Xi[1]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[2].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[2].Xi[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.Cs[2,1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.m_flows[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.Cs[5,2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[5].Xi[1]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.HydrostaticDrawOff_Test",
+      "variables": [
+        "pipe.ports_V[1].m_flow",
+        "pipe.ports_V[2].m_flow",
+        "pipe.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.ports_V[1].m_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.ports_V[2].m_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.m_flows[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.InjectAndDrawOffSameVolume_Test",
+      "variables": [
+        "pipe.mediums[3].h",
+        "h_drawOff",
+        "pipe.mediums[5].h",
+        "pipe.ports_V[2].m_flow",
+        "pipe.m_flows[6]"
+      ],
+      "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[3].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "h_drawOff"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[5].h"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.ports_V[2].m_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.m_flows[6]"
+          }
+        ]
+      }
     }
   ]
 }
