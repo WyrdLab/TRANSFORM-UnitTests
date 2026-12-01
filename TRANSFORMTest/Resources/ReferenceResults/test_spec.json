@@ -637,6 +637,30 @@
         "unitTests.x[4]",
         "unitTests.x[5]"
       ]
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.SideFluidPorts_DrawOffMomentum",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "backends": {
+        "OpenModelica": {
+          "timeout": 240
+        }
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.SideFluidPorts_Wrappers",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ]
     }
   ]
 }
