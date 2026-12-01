@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_2D3D",
   "status": "active",
   "date_added": "2026-12-01T04:52:18.984472+00:00",
-  "last_updated": "2026-12-01T05:24:44.893494+00:00",
+  "last_updated": "2026-12-01T15:46:29.789745+00:00",
   "simulation": {
     "stop_time": 20000000.0,
     "tolerance": 1e-08,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-01T05:24:31+00:00"
+    "run_started": "2026-12-01T15:46:12+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.013,
+      "cpu_time_integration": 0.0142,
       "result_points": 502,
       "accepted_steps": 351,
       "f_evaluations": 701,
@@ -40,21 +40,21 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 8190,
-      "scalar_equations": 8190,
+      "scalar_unknowns": 7504,
+      "scalar_equations": 7504,
       "original_components": 884,
-      "original_variables": 2855,
-      "original_unknowns_scalars": 8190,
+      "original_variables": 2800,
+      "original_unknowns_scalars": 7504,
       "differentiated_variables": 142,
-      "original_equations": 1143,
-      "nontrivial_equations": 864,
-      "constants": 4452,
+      "original_equations": 1410,
+      "nontrivial_equations": 1131,
+      "constants": 4849,
       "free_parameters": 65,
-      "parameter_depending": 2088,
+      "parameter_depending": 2134,
       "outputs": 2,
       "continuous_time_states": 71,
       "time_varying_variables": 471,
-      "alias_variables": 3431,
+      "alias_variables": 1957,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -174,18 +174,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 4.82,
+      "translation_wall": 4.93,
       "sim_wall": 0.08,
-      "other_wall": 0.03,
-      "total_wall": 4.93
+      "other_wall": 0.04,
+      "total_wall": 5.05
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.01602100022137165,
-      "min": 0.0030509999487549067,
-      "max": 0.01602100022137165
+      "final": 0.017052000388503075,
+      "min": 0.002812999999150634,
+      "max": 0.017052000388503075
     },
     {
       "name": "EventCounter",
