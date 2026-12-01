@@ -621,6 +621,14 @@
       ]
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Axis",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]"
+      ]
+    },
+    {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFluxMass_Shell",
       "variables": [
         "unitTests.x[1]",
