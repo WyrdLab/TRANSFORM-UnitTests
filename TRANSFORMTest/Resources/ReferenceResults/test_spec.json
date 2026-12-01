@@ -576,6 +576,69 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Shells",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[5]",
+        "unitTests.x[8]",
+        "unitTests.x[10]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Heated",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_PowerStep",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_2D3D",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_MovingWall",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Axis",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFluxMass_Shell",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ]
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Pipes.SideFluidPorts_DrawOffMomentum",
       "variables": [
         "unitTests.x[1]",
