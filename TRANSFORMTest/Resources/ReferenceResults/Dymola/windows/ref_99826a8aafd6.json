@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_PowerStep",
   "status": "active",
   "date_added": "2026-12-01T04:54:42.921547+00:00",
-  "last_updated": "2026-12-01T05:25:19.507394+00:00",
+  "last_updated": "2026-12-01T16:16:27.959928+00:00",
   "simulation": {
     "stop_time": 300.0,
     "tolerance": 0.0001,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-01T05:24:59+00:00"
+    "run_started": "2026-12-01T16:16:06+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.009,
+      "cpu_time_integration": 0.007,
       "result_points": 504,
       "accepted_steps": 48,
       "f_evaluations": 70,
@@ -40,21 +40,21 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 3279,
-      "scalar_equations": 3279,
+      "scalar_unknowns": 3274,
+      "scalar_equations": 3274,
       "original_components": 344,
-      "original_variables": 994,
-      "original_unknowns_scalars": 3279,
+      "original_variables": 990,
+      "original_unknowns_scalars": 3274,
       "differentiated_variables": 126,
-      "original_equations": 659,
-      "nontrivial_equations": 431,
-      "constants": 2426,
-      "free_parameters": 20,
-      "parameter_depending": 94,
+      "original_equations": 656,
+      "nontrivial_equations": 428,
+      "constants": 2429,
+      "free_parameters": 19,
+      "parameter_depending": 95,
       "outputs": 2,
       "continuous_time_states": 63,
       "time_varying_variables": 325,
-      "alias_variables": 690,
+      "alias_variables": 674,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -146,18 +146,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.67,
-      "sim_wall": 0.11,
-      "other_wall": 0.08,
-      "total_wall": 2.86
+      "translation_wall": 2.61,
+      "sim_wall": 0.12,
+      "other_wall": 0.05,
+      "total_wall": 2.78
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.01899999938905239,
-      "min": 0.009999999776482582,
-      "max": 0.01899999938905239
+      "final": 0.014999999664723873,
+      "min": 0.00800000037997961,
+      "max": 0.014999999664723873
     },
     {
       "name": "EventCounter",
