@@ -661,6 +661,96 @@
         "unitTests.x[3]",
         "unitTests.x[4]"
       ]
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.FluidConduction_Wrappers",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.FluidConduction_UserFormula",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.FluidConduction_OwnState",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }

@@ -998,6 +998,162 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.FluidConduction.SteadyConduction_Test",
+      "variables": [
+        "pipe_3.fluidConduction.Q_flows[1]",
+        "pipe_3.fluidConduction.Q_flows[2]",
+        "pipe_3.mediums[2].T",
+        "pipe_5.fluidConduction.Q_flows[1]",
+        "pipe_5.fluidConduction.Q_flows[4]",
+        "pipe_5.mediums[3].T"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe_3.fluidConduction.Q_flows[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_3.fluidConduction.Q_flows[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_3.mediums[2].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_5.fluidConduction.Q_flows[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_5.fluidConduction.Q_flows[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_5.mediums[3].T"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.FluidConduction.ClosedPipe_Test",
+      "variables": [
+        "amplitude_1",
+        "amplitude_2volumes",
+        "pipe_10.mediums[1].T",
+        "pipe_10.mediums[5].T",
+        "pipe_10.fluidConduction.Q_flows[5]"
+      ],
+      "description": "The change of the internal energy (unitTests.x[5]) is solver noise and is not scored; the modes, the temperatures and the heat flow are.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "amplitude_1"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "amplitude_2volumes"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_10.mediums[1].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_10.mediums[5].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_10.fluidConduction.Q_flows[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.FluidConduction.FlowAgainstConduction_Test",
+      "variables": [
+        "pipe_ab.mediums[1].T",
+        "pipe_ab.mediums[4].T",
+        "pipe_ab.mediums[6].T",
+        "pipe_ba.mediums[6].T",
+        "pipe_ba.mediums[3].T",
+        "pipe_ba.mediums[1].T"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ab.mediums[1].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ab.mediums[4].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ab.mediums[6].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ba.mediums[6].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ba.mediums[3].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_ba.mediums[1].T"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.FluidConduction.nParallel_Test",
+      "variables": [
+        "hold_cold_1.port_b.Q_flow",
+        "hold_cold_n.port_b.Q_flow",
+        "pipe_1.fluidConduction.Q_flows[5]",
+        "pipe_n.fluidConduction.Q_flows[5]",
+        "pipe_1.mediums[4].T",
+        "pipe_n.mediums[4].T"
+      ],
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "hold_cold_1.port_b.Q_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "hold_cold_n.port_b.Q_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_1.fluidConduction.Q_flows[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_n.fluidConduction.Q_flows[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_1.mediums[4].T"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe_n.mediums[4].T"
+          }
+        ]
+      }
     }
   ]
 }
