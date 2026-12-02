@@ -759,6 +759,34 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Density",
       "description": "Both turbo pumps at design speed and design volume flow with helium at about 0.70 of the nominal density; efficiency eta_actual and shaft torque of each pump (unitTests.x[1..4]) are compared with the baseline: eta_actual is the design efficiency 0.8 and the torque is 0.70 of the nominal torque in both. Points away from the design point are not checked."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_Controlled_NoNominal",
+      "description": "A Pump_Controlled with absolute head and power curves and no m_flow_nominal (so m_flow_small = 0) feeds a fixed resistance into a sink whose pressure ramps up; the flow stays above about 0.28 kg/s. The pump's flow and enthalpy rise (unitTests.x[1..2]) are compared with the baseline: without regularization the pump keeps the exact energy balance, the same equations as before regularization was added. Zero flow is not reached."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Trip",
+      "description": "Both turbo pumps (Suter and homologous curves, default Radial data, no volume) in their own loops through a motor trip: coast-down, flow reversal at about 15.6 s, zero speed at about 38.4 s, reverse rotation as a turbine. Flow, shaft speed and enthalpy rise dh of each pump (unitTests.x[1..6]) are compared with the baseline; flow and speed do not depend on dh, and dh stays finite (below about 7.4 kJ/kg at the output points) where W/m_flow would grow without bound. Does not translate on TRANSFORM main before the zero-flow fix (the parameter V is new). Not checked: the outlet temperature near zero flow, W_lost, the efficiency."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.TurboPump_TripVolume",
+      "description": "TurboPump_Trip with a fluid volume V = 1 L in each pump: the held water has mass and energy balances, nothing is regularized and W_lost is 0. Flow and enthalpy h_V of the held water of each pump (unitTests.x[1..4]) are compared with the baseline; h_V rises from 113.3 to 114.5 kJ/kg just after zero flow and falls as the reverse flow flushes it. Does not translate on TRANSFORM main before the zero-flow fix (the parameter V is new). Not checked: the speeds (TurboPump_Trip checks them), fixed or steady initial dynamics."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_DeadHead",
+      "description": "Three TurboPumps at design speed started against a closed valve (imposed zero flow for 10 s, then a ramp to design flow): water without a volume, water with V = 1 L, helium with V = 1 L (an ideal gas with states p and T). Compared with the baseline: W_lost of the water pump without a volume (all of the shaft power while the flow is zero, unitTests.x[1]), h_V of the water pump with a volume (unitTests.x[2]), and h_V and held mass m of the helium pump (unitTests.x[3..4]: the gas heats and expands, so m falls while h_V rises). Does not translate on TRANSFORM main before the zero-flow fix (the parameter V is new; without it the pump stops at t = 0 at exactly zero flow). Not checked: the outlet temperature of the pump without a volume, reverse flow."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_Controlled_ZeroFlow",
+      "description": "A Pump_Controlled at design speed with a power curve and no volume, its flow imposed from the design flow through zero (at about 76.7 s) to -0.5 times the design flow. Enthalpy rise dh, power W and pressure rise dp (unitTests.x[1..3]) are compared with the baseline; dh peaks at about 3.6e4 J/kg (2*W/m_flow_small) at zero flow. On TRANSFORM main before the zero-flow fix it runs, but dh spikes at the output points near zero flow (7e5 J/kg in Dymola, 3e14 J/kg in OpenModelica), so it fails against this baseline. Not checked: the outlet temperature near zero flow, the efficiency characteristic, a pump with a volume."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_Controlled_Storage",
+      "description": "Two parallel Pump_Controlled (nParallel = 2) at design speed with a constant efficiency 0.7 and a fluid volume V = 1 L, the held water starting at T_b_start = 350 K (energyDynamics = FixedInitial) above the 300 K inlet; the flow is imposed from 2*m_flow_nominal through zero (at 60 s) to -2*m_flow_nominal. Shaft power W of one pump, enthalpy rise dh over the inlet and temperature of the held water medium.T (unitTests.x[1..3]) are compared with the baseline: W = |m_flow|*dh_ideal/eta_is stays at or above 0 in both flow directions (0 at zero flow), dh starts at about 209 kJ/kg (the held water at 350 K) and medium.T starts at 350 K. Does not translate on TRANSFORM main before the zero-flow fix (the parameter V is new). Not checked: a power characteristic with a volume, steady initial balances."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.TurboPump_LockedRotor",
+      "description": "Both turbo pumps (Suter and homologous curves, default Radial data, no volume) with the shaft held at zero speed and the flow imposed from 0.2*m_flow_nominal through zero (at about 6.4 s) to -0.5*m_flow_nominal. Pressure change dp and shaft torque tau of each pump (unitTests.x[1..4]) are compared with the baseline; the two pump models agree. On TRANSFORM main before the zero-flow fix it does not translate in either tool (structurally singular: the efficiencies eta_actual and eta_curve were defined by equations that vanish at zero speed). Not checked: the efficiencies (0 at zero speed), the outlet temperature."
     }
   ]
 }
