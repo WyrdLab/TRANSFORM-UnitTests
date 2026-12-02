@@ -7,7 +7,7 @@ model ShellConduction_2D
   import Modelica.Constants.pi;
   // On a thin shell of radius r, a pattern T0 + dT*cos(phi) (or sin(phi)*cos(theta)) fades as
   // exp(-2*lambda/(rho*cp*r^2)*t). The amplitudes a_* are the volume-weighted projections of the
-  // shell temperatures onto that pattern; a_exact is the closed form for comparison.
+  // shell temperatures onto that pattern; rate is the exact decay rate for comparison.
   parameter Integer nPhi=30 "Volumes from pole to pole in phi_shell";
   parameter Integer nTheta=8 "Volumes around the ring in thetaPhi_shell";
   parameter Integer nPhi2=8 "Volumes from pole to pole in thetaPhi_shell";
