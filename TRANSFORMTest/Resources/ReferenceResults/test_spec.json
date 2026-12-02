@@ -759,6 +759,10 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Density",
       "description": "Both turbo pumps at design speed and design volume flow with helium at about 0.70 of the nominal density; efficiency eta_actual and shaft torque of each pump (unitTests.x[1..4]) are compared with the baseline: eta_actual is the design efficiency 0.8 and the torque is 0.70 of the nominal torque in both. Points away from the design point are not checked."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_Controlled_NoNominal",
+      "description": "A Pump_Controlled with absolute head and power curves and no m_flow_nominal (so m_flow_small = 0) feeds a fixed resistance into a sink whose pressure ramps up; the flow stays above about 0.28 kg/s. The pump's flow and enthalpy rise (unitTests.x[1..2]) are compared with the baseline: without regularization the pump keeps the exact energy balance, the same equations as before regularization was added. Zero flow is not reached."
     }
   ]
 }
