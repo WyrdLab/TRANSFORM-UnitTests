@@ -1191,6 +1191,30 @@
       "simulation": {
         "tolerance": 1e-06
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.Pump_Controlled_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "pump.m_flow",
+        "pump.W",
+        "pump.dh"
+      ],
+      "comparison": {
+        "description": "Two parallel pumps at fixed speed with a constant efficiency (0.7) feed a valve that opens from nearly closed while the outlet pressure ramps up; the valve inlet pressure (unitTests.x[1]), the flow, shaft power and enthalpy rise of one pump are compared with the baseline. The power characteristic is not used."
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.Pump_Mechanical_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "pump.m_flow",
+        "pump.W",
+        "pump.dh"
+      ],
+      "comparison": {
+        "description": "A pump driven at a fixed shaft speed with a constant efficiency (0.7) feeds a valve that opens from nearly closed while the outlet pressure ramps up; the valve inlet pressure (unitTests.x[1]), the pump's flow, shaft power and enthalpy rise are compared with the baseline. The power characteristic is not used."
+      }
     }
   ]
 }
