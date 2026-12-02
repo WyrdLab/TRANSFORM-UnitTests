@@ -754,21 +754,11 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Octants",
-      "description": "Five cells, each with both turbo pumps from the same Radial data, speed and flow imposed along alpha^2 + v^2 = 1 with the angle atan2(v, alpha) ramped within one quadrant; cells 1, 2, 4 and 5 cross a diagonal where the homologous pump switches tables. The homologous pump's head ratio h and torque ratio beta in each cell (unitTests.x[1..10]) are compared with the baseline; the two pumps should agree at the table grid points and be close between them. Not checked: zero speed, zero flow, the two bands of zero Radial torque (about 69.5-73.6 and 208.6-212.7 deg), efficiency, outlet temperature, other data sets.",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate on main: TurboPump differentiates an unused angle (der(a_tan)); removed by the fix"
-        }
-      }
+      "description": "Five cells, each with both turbo pumps from the same Radial data, speed and flow imposed along alpha^2 + v^2 = 1 with the angle atan2(v, alpha) ramped within one quadrant; cells 1, 2, 4 and 5 cross a diagonal where the homologous pump switches tables. The homologous pump's head ratio h and torque ratio beta in each cell (unitTests.x[1..10]) are compared with the baseline; the two pumps agree at the table grid points (every 360/88 deg) and differ by at most 0.017 between them. Not checked: zero speed, zero flow, the two bands of zero Radial torque (about 69.5-73.6 and 208.6-212.7 deg), efficiency, outlet temperature, other data sets."
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Density",
-      "description": "Both turbo pumps at design speed and design volume flow with helium at about 0.70 of the nominal density; efficiency eta_actual and shaft torque of each pump (unitTests.x[1..4]) are compared with the baseline. Points away from the design point are not checked.",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate on main: TurboPump differentiates an unused angle (der(a_tan)); removed by the fix"
-        }
-      }
+      "description": "Both turbo pumps at design speed and design volume flow with helium at about 0.70 of the nominal density; efficiency eta_actual and shaft torque of each pump (unitTests.x[1..4]) are compared with the baseline: eta_actual is the design efficiency 0.8 and the torque is 0.70 of the nominal torque in both. Points away from the design point are not checked."
     }
   ]
 }

@@ -11,8 +11,8 @@ model TurboPump_Octants
   // exactly 1 and v is the imposed flow. Cells 1, 2, 4 and 5 cross a diagonal |v| = |alpha|,
   // where the homologous pump switches between its alpha and v tables.
   //   unitTests.x: head ratio h and torque ratio beta of the homologous pump in each cell,
-  //   compared with the baseline. Both pumps should agree at the grid points of both tables and
-  //   be close between them; the baseline records the current values.
+  //   compared with the baseline. Both pumps agree at the grid points of both tables (every
+  //   360/88 deg of the angle) and are close between them.
   // Not checked: zero speed (90, 270 deg), zero flow (0, 180 deg) and the two bands where the
   // Radial torque is zero (about 69.5-73.6 and 208.6-212.7 deg), where the pumps' energy
   // balance is singular; efficiency, the outlet temperature, other pump data sets.

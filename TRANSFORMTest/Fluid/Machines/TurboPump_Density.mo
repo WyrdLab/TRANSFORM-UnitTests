@@ -8,8 +8,8 @@ model TurboPump_Density
   // is at 573.15 K and the same pressure, so the density ratio gamma = d_a/d_nominal is about
   // 400/573.15 = 0.70. At a similar operating point the efficiency is the design efficiency
   // (0.8) and the torque, like the pressure rise d_a*g*head, scales with gamma.
-  //   unitTests.x: eta_actual and the shaft torque tau of each pump, compared with the baseline;
-  //   the baseline records the current values.
+  //   unitTests.x: eta_actual and the shaft torque tau of each pump, compared with the baseline:
+  //   eta_actual = 0.8 and tau = gamma*tau_nominal in both.
   // Not checked: any point away from the design point, the outlet temperature.
   package Medium = Modelica.Media.IdealGases.SingleGases.He;
   parameter SI.Pressure p_in = 4.8e6 "Inlet pressure";

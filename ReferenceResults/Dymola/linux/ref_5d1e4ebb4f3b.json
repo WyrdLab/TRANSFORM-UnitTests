@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous",
   "status": "active",
   "date_added": "2026-12-02T14:21:40.629147+00:00",
-  "last_updated": "2026-12-02T14:21:40.629147+00:00",
+  "last_updated": "2026-12-02T14:28:31.067406+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-02T14:21:09+00:00"
+    "run_started": "2026-12-02T14:27:55+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00149,
+      "cpu_time_integration": 0.000628,
       "result_points": 4,
       "accepted_steps": 25,
       "f_evaluations": 25,
@@ -40,53 +40,49 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 415,
-      "scalar_equations": 415,
+      "scalar_unknowns": 414,
+      "scalar_equations": 414,
       "original_components": 90,
-      "original_variables": 1076,
-      "original_unknowns_scalars": 415,
-      "differentiated_variables": 23,
-      "original_equations": 537,
-      "nontrivial_equations": 440,
+      "original_variables": 1075,
+      "original_unknowns_scalars": 414,
+      "differentiated_variables": 22,
+      "original_equations": 536,
+      "nontrivial_equations": 439,
       "constants": 1187,
       "free_parameters": 832,
       "parameter_depending": 912,
       "outputs": 2,
       "continuous_time_states": 12,
       "time_varying_variables": 151,
-      "alias_variables": 115,
+      "alias_variables": 114,
       "mixed_systems": 1,
       "numerical_jacobians": 0,
       "nonlinear": [
-        29,
-        11
+        11,
+        5
       ],
       "nonlinear_count": 2,
-      "nonlinear_total": 40,
-      "nonlinear_max": 29,
+      "nonlinear_total": 16,
+      "nonlinear_max": 11,
       "nonlinear_after_manipulation": [
-        12,
+        1,
         1
       ],
       "nonlinear_after_manipulation_count": 2,
-      "nonlinear_after_manipulation_total": 13,
-      "nonlinear_after_manipulation_max": 12,
+      "nonlinear_after_manipulation_total": 2,
+      "nonlinear_after_manipulation_max": 1,
       "linear": [
         3,
         2,
         2,
         3,
-        4,
-        3,
         2,
         2
       ],
-      "linear_count": 8,
-      "linear_total": 21,
-      "linear_max": 4,
+      "linear_count": 6,
+      "linear_total": 14,
+      "linear_max": 3,
       "linear_after_manipulation": [
-        0,
-        0,
         0,
         0,
         0,
@@ -94,51 +90,60 @@
         0,
         0
       ],
-      "linear_after_manipulation_count": 8,
+      "linear_after_manipulation_count": 6,
       "linear_after_manipulation_total": 0,
       "linear_after_manipulation_max": 0,
       "init_numerical_jacobians": 0,
       "init_nonlinear": [
         41,
-        40,
+        1,
+        1,
+        28,
         1,
         1
       ],
-      "init_nonlinear_count": 4,
-      "init_nonlinear_total": 83,
+      "init_nonlinear_count": 6,
+      "init_nonlinear_total": 73,
       "init_nonlinear_max": 41,
       "init_nonlinear_after_manipulation": [
-        8,
         7,
+        1,
+        1,
+        6,
         1,
         1
       ],
-      "init_nonlinear_after_manipulation_count": 4,
+      "init_nonlinear_after_manipulation_count": 6,
       "init_nonlinear_after_manipulation_total": 17,
-      "init_nonlinear_after_manipulation_max": 8,
+      "init_nonlinear_after_manipulation_max": 7,
       "state_names": [
         "speed.phi",
         "speed.w",
         "speed1.phi",
+        "speed1.w",
         "supplyVolume.medium.p",
         "supplyVolume.medium.T",
         "supplyVolume1.medium.p",
-        "supplyVolume1.medium.T"
+        "supplyVolume1.medium.T",
+        "supplyVolume2.medium.p",
+        "supplyVolume2.medium.T",
+        "supplyVolume3.medium.p",
+        "supplyVolume3.medium.T"
       ]
     },
     "timing": {
-      "translation_wall": 4.27,
+      "translation_wall": 4.67,
       "sim_wall": 0.04,
       "other_wall": 0.06,
-      "total_wall": 4.37
+      "total_wall": 4.77
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0027169999666512012,
-      "min": 0.0012260000221431255,
-      "max": 0.0027169999666512012
+      "final": 0.0017869999865069985,
+      "min": 0.001155999954789877,
+      "max": 0.0017869999865069985
     },
     {
       "name": "EventCounter",
@@ -160,10 +165,10 @@
       "name": "circulator.m_flow",
       "expression": "",
       "values": [
-        3.19997931,
-        3.19997931,
-        3.19997931,
-        3.19997931
+        3.19996595,
+        3.19996595,
+        3.19996595,
+        3.19996595
       ]
     },
     {
@@ -171,10 +176,10 @@
       "name": "circulator.tau",
       "expression": "",
       "values": [
-        72.1863556,
-        72.1863556,
-        72.1863556,
-        72.1863556
+        72.1857834,
+        72.1857834,
+        72.1857834,
+        72.1857834
       ]
     },
     {
@@ -193,10 +198,10 @@
       "name": "circulator1.tau",
       "expression": "",
       "values": [
-        72.1859741,
-        72.1859741,
-        72.1859741,
-        72.1859741
+        72.1859283,
+        72.1859283,
+        72.1859283,
+        72.1859283
       ]
     }
   ]
