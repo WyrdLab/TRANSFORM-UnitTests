@@ -620,7 +620,8 @@
         "geometry.V_total",
         "geometry.Vs[1]",
         "geometry.crossAreas_1[3]",
-        "geometry.surfaceAreas_2a[2]"
+        "geometry.surfaceAreas_2a[2]",
+        "geometry.surfaceAreas_3b[2]"
       ],
       "comparison": {
         "description": "regression lock, not verified"
@@ -1154,6 +1155,14 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORM.HeatAndMassTransfer.Examples.ExamplesFrom_NellisAndKlein.Example_1_8_1_PipeInARoof.part_b_CalculateHeatLoss",
+      "variables": [
+        "T_pipe.port.Q_flow",
+        "roof.materials[1].T",
+        "roof.materials[100].T"
+      ]
     }
   ]
 }
