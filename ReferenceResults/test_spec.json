@@ -1163,6 +1163,34 @@
         "roof.materials[1].T",
         "roof.materials[100].T"
       ]
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous",
+      "variables": [
+        "circulator.m_flow",
+        "circulator.tau",
+        "circulator1.m_flow",
+        "circulator1.tau"
+      ],
+      "comparison": {
+        "description": "Both pumps (circulator: homologous curves; circulator1: Suter curves) run helium at design speed against a resistance sized for the design flow; flow and shaft torque are compared with the baseline. Only the design point is reached, so the pump tables away from it are not checked; efficiency and outlet temperature are not checked."
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.rampHomologous",
+      "variables": [
+        "circulator1.omega",
+        "circulator1.m_flow",
+        "circulator1.tau",
+        "circulator.omega",
+        "circulator.m_flow"
+      ],
+      "comparison": {
+        "description": "A torque trapezoid (design torque, falling to zero for 5 s every 20 s from t = 10 s) slows both shafts and lets them recover; speed, flow and torque of the TurboPump (circulator1) and speed and flow of the homologous-curve pump (circulator) are compared with the baseline, simulation tolerance 1e-6. Efficiency is not tracked: it is fragile at the corners of the ramp. Only normal pumping is reached (speed and flow positive, v/alpha about 0.47 to 1), so most of each pump table is not used; the homologous-curve pump's torque is not tracked."
+      },
+      "simulation": {
+        "tolerance": 1e-06
+      }
     }
   ]
 }

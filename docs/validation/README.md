@@ -10,6 +10,7 @@ page still holds.
 | Page | Library classes | Tests |
 | --- | --- | --- |
 | [Face areas of the sphere and cylinder geometries](geometry-face-areas/README.md) | `HeatAndMassTransfer.ClosureRelations.Geometry.Models` (spheres, cylinders) | `TRANSFORMTest.HeatAndMassTransfer.Geometry.*` |
+| [Homologous pump curves (TurboPump)](turbopump-homologous/README.md) | `Fluid.Machines.TurboPump`, `TurboPump_homologouscurves`, `PumpCharacteristics.HomologousSets`, `NondimensionalCurves` | `TRANSFORMTest.Fluid.Machines.TurboPump_*`, `Fluid.Machines.Examples.PumpTests.*Homologous` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.

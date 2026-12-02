@@ -1,0 +1,73 @@
+# Homologous pump curves (TurboPump)
+
+`TRANSFORM.Fluid.Machines.TurboPump` and `TurboPump_homologouscurves` give a pump's head and the
+torque on its shaft at any speed and flow, forward or reverse, from one set of dimensionless curves.
+Both follow the homologous pump model of RELAP5 and TRACE. They differ only in how the curves are
+stored.
+
+## Ratios
+
+With the design (nominal) values marked $R$:
+
+| Ratio | Meaning |
+| --- | --- |
+| $\alpha = \omega/\omega_R$ | speed |
+| $v = \dot V/\dot V_R$ | volume flow at `port_a` |
+| $h = H/H_R$ | head |
+| $\beta = \tau/\tau_R$ | hydraulic torque |
+| $\gamma = \rho_a/\rho_R$ | density at `port_a` (the inlet in forward flow) |
+
+with $\tau_R = g\,\rho_R\,H_R\,\dot V_R/(\eta_R\,\omega_R)$.
+
+## Equations
+
+Pressure rise and torque:
+
+$$\Delta p = \rho_a\, g\, H, \qquad \tau = \gamma\, \beta_c\, \tau_R$$
+
+where $\beta_c$ is the torque ratio read from the curves. Both scale with the density at `port_a`,
+so the efficiency $\eta = \dot V \Delta p/(\tau\,\omega) = \eta_R\, v\,h/(\alpha\,\beta_c)$ does not
+depend on the density. The curves assume nearly incompressible flow through the pump; a large
+pressure ratio needs a compressor model.
+
+**Suter form** (`TurboPump`, data in `PumpCharacteristics.NondimensionalCurves`): one curve for head
+and one for torque over the whole circle of operating states,
+
+$$\frac{h}{\alpha^2+v^2} = W_H(\theta), \qquad \frac{\beta_c}{\alpha^2+v^2} = W_B(\theta), \qquad
+\theta = \pi + \operatorname{atan2}(v, \alpha).$$
+
+**Homologous form** (`TurboPump_homologouscurves`, data in `PumpCharacteristics.HomologousSets`):
+eight regions, each with a head table and a torque table, read against $v/\alpha$ where
+$|v| < |\alpha|$ and against $\alpha/v$ where $|v| \ge |\alpha|$:
+
+| Region | Signs | $\lvert v\rvert < \lvert\alpha\rvert$ | $\lvert v\rvert \ge \lvert\alpha\rvert$ |
+| --- | --- | --- | --- |
+| Normal pump | $\alpha \ge 0,\ v \ge 0$ | `HAN`, `BAN`: $h/\alpha^2$, $\beta_c/\alpha^2$ | `HVN`, `BVN`: $h/v^2$, $\beta_c/v^2$ |
+| Energy dissipation | $\alpha \ge 0,\ v < 0$ | `HAD`, `BAD` | `HVD`, `BVD` |
+| Turbine | $\alpha < 0,\ v < 0$ | `HAT`, `BAT` | `HVT`, `BVT` |
+| Reverse pump | $\alpha < 0,\ v \ge 0$ | `HAR`, `BAR` | `HVR`, `BVR` |
+
+The two forms hold the same information:
+
+$$\frac{h}{\alpha^2} = W_H(\theta)\,\bigl(1 + (v/\alpha)^2\bigr), \qquad \frac{h}{v^2} = W_H(\theta)\,\bigl(1 + (\alpha/v)^2\bigr)$$
+
+and the same for torque with $W_B$. The sets `Radial`, `Mixed` and `Axial` are converted this way from
+the Suter data of Wylie and Streeter (Fluid Transients, 1978, Fig. 6-2; specific speeds 35, 147 and
+261 in SI units), on abscissae $\tan(k\pi/44)$, $k = 0 \dots 11$, so every table point falls on a
+point of the Suter grid ($\pi/44$). The sets `Bingham`, `Westinghouse`, `LOFT` and `Semiscale` come
+from the TRACE manuals; their Suter copies agree with them by the same rule. At the design point
+($\alpha = v = 1$) every set gives $h = \beta_c = 1$.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Fluid.Machines.TurboPump_Octants` | both pump models with the `Radial` data swept through every region, design density 0.8 times the fluid's ($\gamma = 1.25$) | the two models agree at every table point; between points, where they interpolate differently, within 0.008 in $h$ and 0.021 in $\beta$; torque is 1.25 times the curve value in every region |
+| `TRANSFORMTest.Fluid.Machines.TurboPump_Density` | helium at design speed and flow with $\gamma \approx 0.70$ | efficiency 0.8 = $\eta_R$ in both models; torque $= \gamma\,\tau_R$ |
+| `TRANSFORM.Fluid.Machines.Examples.PumpTests.rampHomologous` | both models in one transient (speed and flow ramps) | the two pumps end at the same speed within 0.03 % |
+| `TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous` | the design point | flow and torque equal the design values |
+
+Not covered by a test: zero speed and zero flow (the pump models cannot pass through them), the
+`Mixed` and `Axial` data, and the sets from the TRACE manuals.
+
+![Head and torque curves of the Radial data](figure.svg)

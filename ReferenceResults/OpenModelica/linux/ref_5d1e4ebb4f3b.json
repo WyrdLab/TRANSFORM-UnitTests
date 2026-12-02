@@ -1,0 +1,101 @@
+{
+  "model_id": "TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous",
+  "status": "active",
+  "date_added": "2026-12-02T14:29:14.656991+00:00",
+  "last_updated": "2026-12-02T14:29:14.656991+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 0.0001,
+    "method": "dassl",
+    "number_of_intervals": 2,
+    "output_interval": null
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 4,
+    "stored_points": 4,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-02T14:29:06+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.21633632800000002,
+      "backend": 0.25176632200000004,
+      "simcode": 0.041518014000000006,
+      "templates": 0.300400587,
+      "compile": 0.596827283,
+      "simulation": 0.055597389000000004,
+      "total": 1.462534465,
+      "translation_wall": 1.41,
+      "sim_wall": 0.06,
+      "other_wall": 0.03,
+      "total_wall": 1.49
+    },
+    "translation": {
+      "continuous_time_states": 12
+    }
+  },
+  "n_vars": 4,
+  "time": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "circulator.m_flow",
+      "expression": "",
+      "values": [
+        3.199965897414354,
+        3.1999658974144176,
+        3.1999658974144003,
+        3.1999658974144003
+      ]
+    },
+    {
+      "index": 2,
+      "name": "circulator.tau",
+      "expression": "",
+      "values": [
+        72.18577990154571,
+        72.1857799015462,
+        72.18577990154607,
+        72.18577990154607
+      ]
+    },
+    {
+      "index": 3,
+      "name": "circulator1.m_flow",
+      "expression": "",
+      "values": [
+        3.1999683970268116,
+        3.199968397026675,
+        3.1999683970266877,
+        3.1999683970266877
+      ]
+    },
+    {
+      "index": 4,
+      "name": "circulator1.tau",
+      "expression": "",
+      "values": [
+        72.18592740660105,
+        72.18592740659786,
+        72.18592740659787,
+        72.18592740659787
+      ]
+    }
+  ]
+}

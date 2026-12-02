@@ -751,6 +751,14 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Octants",
+      "description": "Five cells, each with both turbo pumps from the same Radial data, speed and flow imposed along alpha^2 + v^2 = 1 with the angle atan2(v, alpha) ramped within one quadrant; cells 1, 2, 4 and 5 cross a diagonal where the homologous pump switches tables, so all eight tables are used. The pumps' nominal density is 0.8 of the water's, so the density ratio is 1.25 throughout and the torque's density factor is checked in every branch. The homologous pump's head ratio h and torque ratio beta in each cell (unitTests.x[1..10]) are compared with the baseline; the two pumps agree at the table grid points (every 360/88 deg; beta is 1.25 times the table value) and differ by at most 0.008 in h and 0.021 in beta between them. Not checked: zero speed, zero flow, the two bands of zero Radial torque (about 69.5-73.6 and 208.6-212.7 deg), efficiency, outlet temperature, other data sets."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.TurboPump_Density",
+      "description": "Both turbo pumps at design speed and design volume flow with helium at about 0.70 of the nominal density; efficiency eta_actual and shaft torque of each pump (unitTests.x[1..4]) are compared with the baseline: eta_actual is the design efficiency 0.8 and the torque is 0.70 of the nominal torque in both. Points away from the design point are not checked."
     }
   ]
 }
