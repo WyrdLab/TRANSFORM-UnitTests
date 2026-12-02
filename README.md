@@ -98,6 +98,13 @@ run the affected tests of both suites and the conversion guard; run both
 suites in full at milestones. `TRANSFORMTest` has no CHANGELOG: TRANSFORM's
 CHANGELOG names a new test by its path.
 
+## Validation pages
+
+`docs/validation/` holds one page per part of the library: what it computes, the equations, the
+tests that check it, and figures (some interactive, as HTML files to open from a local checkout).
+Pages describe the current method only. Each library fix or improvement adds or updates its page.
+See [docs/validation/README.md](docs/validation/README.md).
+
 ## Conversion guard
 
 `scripts/check_conversion.py` checks that the current TRANSFORM library still
