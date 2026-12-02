@@ -9,18 +9,17 @@ through zero: a pump trip, a start against a closed valve, flow reversal.
 
 The pump holds no fluid, so all of the shaft power goes into the fluid that passes:
 
-$$\Delta h = \frac{W}{\max_\epsilon\bigl(|\dot m|\bigr)}, \qquad \dot m_{out} h_{out} = \dot m_{in} h_{in} + W - W_{lost}$$
+$$\Delta h = \frac{W}{f(\dot m)}, \qquad f(\dot m) = \begin{cases} |\dot m| & |\dot m| \ge \dot m_s \\ \bigl(\dot m^2/\dot m_s + \dot m_s\bigr)/2 & |\dot m| < \dot m_s \end{cases}, \qquad \dot m_{out} h_{out} = \dot m_{in} h_{in} + W - W_{lost}$$
 
-where $\max_\epsilon$ is `TRANSFORM.Math.smoothMax_quadratic(m_flow, -m_flow, 2*m_flow_small)`: exactly
-$|\dot m|$ for $|\dot m| \ge$ `m_flow_small` (default 1 % of `m_flow_nominal`), and a smooth bound
-$(\dot m^2 + \dot m_s^2)/(2\dot m_s) \ge \dot m_s/2$ inside. So $\Delta h$ stays finite at zero flow, at
+with $\dot m_s$ = `m_flow_small` (default 1 % of `m_flow_nominal`). $f$ is exactly $|\dot m|$ outside
+the band and a smooth (C1) bound $f \ge \dot m_s/2$ inside; it is evaluated without events. So $\Delta h$ stays finite at zero flow, at
 most $2W/\dot m_s$. The shaft power not given to the fluid there is reported as
 
 $$W_{lost} = W\,n_{Parallel} - |\dot m|\,n_{Parallel}\,\Delta h,$$
 
 zero outside the band and all of $W$ at zero flow. The outlet temperature inside the band is not
-physical. With `m_flow_small = 0`, or without `m_flow_nominal`, the pump keeps the exact balance
-($W_{lost} = 0$) and cannot pass zero flow.
+physical. With `m_flow_small = 0`, or without `m_flow_nominal`, $f = |\dot m|$: the exact balance
+($W_{lost} = 0$), and the pump cannot pass exactly zero flow.
 
 ## With a volume (`V > 0`)
 
