@@ -7,12 +7,14 @@ model TurboPump_Octants
   // h/alpha^2 or h/v^2 against v/alpha or alpha/v) describe the same pump in two forms. Each
   // cell runs both with their default Radial data and the same imposed speed and flow,
   // alpha = cos(phi) and v = sin(phi), with phi = atan2(v, alpha) ramped from phi_start to
-  // phi_end, so alpha^2 + v^2 = 1. The water has a constant density, so the density ratio is
-  // exactly 1 and v is the imposed flow. Cells 1, 2, 4 and 5 cross a diagonal |v| = |alpha|,
-  // where the homologous pump switches between its alpha and v tables.
+  // phi_end, so alpha^2 + v^2 = 1. The water has a constant density d, and the pumps' nominal
+  // density is 0.8*d, so the density ratio gamma = d/d_nominal is exactly 1.25 everywhere and
+  // the flow imposed is V_flow_nominal*d*sin(phi). Cells 1, 2, 4 and 5 cross a diagonal
+  // |v| = |alpha|, where the homologous pump switches between its alpha and v tables, so the
+  // cells together use all eight homologous tables.
   //   unitTests.x: head ratio h and torque ratio beta of the homologous pump in each cell,
   //   compared with the baseline. Both pumps agree at the grid points of both tables (every
-  //   360/88 deg of the angle) and are close between them.
+  //   360/88 deg of the angle) and are close between them; beta is gamma times the table value.
   // Not checked: zero speed (90, 270 deg), zero flow (0, 180 deg) and the two bands where the
   // Radial torque is zero (about 69.5-73.6 and 208.6-212.7 deg), where the pumps' energy
   // balance is singular; efficiency, the outlet temperature, other pump data sets.
@@ -27,17 +29,19 @@ model TurboPump_Octants
     parameter SI.Pressure p_out = 20e5
       "Outlet pressure, high enough to keep the inlet pressure positive at every head";
     parameter SI.Temperature T = 293.15 "Water temperature";
+    parameter SI.Density d_nominal = 0.8*Medium.d_const
+      "Pumps' nominal density; the density ratio is d_const/d_nominal = 1.25";
     SI.Angle phi = phi_start + (phi_end - phi_start)*time/duration "Angle atan2(v, alpha)";
     TRANSFORM.Fluid.Machines.TurboPump pumpS(redeclare package Medium = Medium,
       omega_nominal=omega_nominal, m_flow_nominal=m_flow_nominal, dp_nominal=dp_nominal,
-      p_a_start=p_out - dp_nominal, p_b_start=p_out, T_a_start=T,
+      d_nominal=d_nominal, p_a_start=p_out - dp_nominal, p_b_start=p_out, T_a_start=T,
       m_flow_start=m_flow_nominal*sin(phi_start)) "Suter curves";
     TRANSFORM.Fluid.Machines.TurboPump_homologouscurves pumpH(redeclare package Medium = Medium,
       omega_nominal=omega_nominal, m_flow_nominal=m_flow_nominal, dp_nominal=dp_nominal,
-      p_a_start=p_out - dp_nominal, p_b_start=p_out, T_a_start=T,
+      d_nominal=d_nominal, p_a_start=p_out - dp_nominal, p_b_start=p_out, T_a_start=T,
       m_flow_start=m_flow_nominal*sin(phi_start)) "Homologous curves";
     Modelica.Blocks.Sources.RealExpression omega(y=omega_nominal*cos(phi)) "Imposed speed";
-    Modelica.Blocks.Sources.RealExpression m_flow(y=m_flow_nominal*sin(phi))
+    Modelica.Blocks.Sources.RealExpression m_flow(y=pumpS.V_flow_nominal*Medium.d_const*sin(phi))
       "Imposed mass flow rate";
     Modelica.Mechanics.Rotational.Sources.Speed speedS(exact=true);
     Modelica.Mechanics.Rotational.Sources.Speed speedH(exact=true);
