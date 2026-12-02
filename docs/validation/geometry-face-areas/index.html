@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sphere and cylinder face areas</title>
+<style>
+/* Validation figure for TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models (spheres, cylinders).
+   Current method only. Runs offline: no external fonts or scripts. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ebee);--mute:light-dark(#55606b,#a3adb7);--rule:light-dark(#dfe3e7,#2a3138);--panel:light-dark(#f4f6f8,#171c21);--model:light-dark(#0369a1,#38bdf8);--ring:#dc2626;--flat:#ffd84a;--sph:light-dark(#7c3aed,#a78bfa)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;max-width:24ch}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px;max-width:66ch}
+.small{font-size:14px;color:var(--mute)}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.two svg{width:100%;height:auto;display:block}
+.fig{position:relative;height:240px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+code{font-size:.9em;overflow-wrap:anywhere}
+label{display:flex;align-items:center;gap:10px;font-size:15px;margin:6px 0}
+input[type=range]{flex:1;accent-color:var(--model);height:44px;max-width:260px}
+input:focus-visible{outline:3px solid var(--flat);outline-offset:2px}
+.big{font-size:clamp(34px,5vw,48px);font-weight:700;line-height:1;margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td:first-child{white-space:nowrap}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.scroll{overflow-x:auto}
+.key span{white-space:nowrap;margin-right:14px}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.alt svg text{stroke:var(--panel)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sweep{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Face areas of the sphere and cylinder geometries</h1>
+<p>Each volume's size and face areas are exact, computed from its edges. The only approximation is the finite-volume method itself. Library classes: <code>TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models</code> (spheres and cylinders). Tests: <code>TRANSFORMTest.HeatAndMassTransfer.Geometry</code>.</p>
+</div></header>
+
+<section class="band alt"><div class="wrap two">
+<div>
+<h2>The three faces of a sphere volume</h2>
+<p>θ goes around the axis; φ is measured from the pole. A volume spans [r₁, r₂] × [θ₁, θ₂] × [φ₁, φ₂].</p>
+<div class="scroll"><table>
+<tr><th>Face</th><th>Shape</th><th>Area</th></tr>
+<tr><td style="color:var(--sph);font-weight:700">constant r</td><td>piece of a sphere</td><td>r²·Δθ·(cos φ₁ − cos φ₂)</td></tr>
+<tr><td style="font-weight:700"><span style="background:var(--flat);color:#101418;padding:0 4px;border-radius:3px">constant θ</span></td><td>flat sector</td><td>½(r₂² − r₁²)·Δφ</td></tr>
+<tr><td style="color:var(--ring);font-weight:700">constant φ</td><td>piece of a cone, round the axis</td><td>½(r₂² − r₁²)·Δθ·sin φ</td></tr>
+</table></div>
+<p style="margin-top:12px">Volume: ⅓(r₂³ − r₁³)·Δθ·(cos φ₁ − cos φ₂). The cone face uses its own angle φ. At a pole it has no area, so the model keeps a state there (<code>exposeState_a* = true</code>, the default).</p>
+</div>
+<svg id="cut" viewBox="0 0 600 460" role="img" aria-label="Sphere shell cut through its axis: the flat face of one volume in yellow, the cone face between two latitudes as a red ring around the axis, the spherical faces in purple"></svg>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Check: heat moving along a thin shell</h2>
+<p>A thin insulated shell starts warm on top and cold below (T ∝ cos φ). The exact solution fades as e<sup>−2λt/(ρc<sub>p</sub>r²)</sup>. This page runs the same finite-volume scheme as <code>Sphere_2D_r_phi</code> with the areas above.</p>
+<label for="nv">Volumes, pole to pole: <b id="nvOut">30</b></label>
+<input id="nv" type="range" min="4" max="60" step="2" value="30">
+<p class="small" style="margin:0">Decay rate, model ÷ exact</p>
+<p class="big" id="rate">99.8 %</p>
+<p class="small">Measured in Dymola and OpenModelica by <code>ShellConduction_2D</code>: 99.8 % with 30 volumes in <code>Sphere_2D_r_phi</code>, 96 % with 8 × 8 in <code>Sphere_2D_theta_phi</code>. <code>Sphere_3D_UnequalCounts</code>: 93 % with 8 × 6. The rest is the coarse mesh and shrinks as volumes are added.</p>
+</div>
+<div>
+<svg id="globe" viewBox="0 0 240 228" role="img" aria-label="Thin shell, warm on top and cold below, evening out" style="max-width:260px;margin:0 auto"></svg>
+<div class="fig"><svg id="chart" role="img" aria-label="Pattern strength over time: the model follows the exact curve"></svg></div>
+<p class="small key"><span><b style="color:var(--model)">━━</b> model</span><span>╍╍ exact</span><span style="white-space:normal">(warm−cold difference, % of start; time in units of ρc<sub>p</sub>r²/λ)</span></p>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+<div>
+<h2>The faces of a cylinder volume</h2>
+<p>A volume spans [r₁, r₂] × [θ₁, θ₂] × [z₁, z₂].</p>
+<div class="scroll"><table>
+<tr><th>Face</th><th>Shape</th><th>Area</th></tr>
+<tr><td>constant r</td><td>piece of a cylinder</td><td>r·Δθ·Δz</td></tr>
+<tr><td>constant θ</td><td>rectangle</td><td>(r₂ − r₁)·Δz</td></tr>
+<tr><td style="font-weight:700"><span style="background:var(--flat);color:#101418;padding:0 4px;border-radius:3px">constant z</span></td><td>sector of an annulus</td><td>½(r₂² − r₁²)·Δθ</td></tr>
+</table></div>
+<p style="margin-top:12px">Volume: ½(r₂² − r₁²)·Δθ·Δz. Library example: <code>PipeInARoof.part_b_CalculateHeatLoss</code>, a fin of annular sectors, loses 247.0 W against 247.2 W for the exact fin.</p>
+</div>
+<svg id="disk" viewBox="0 0 380 300" role="img" aria-label="End face of a cylinder divided into rings; one annular sector highlighted" style="max-width:380px;margin:0 auto"></svg>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Tests</h2>
+<div class="scroll"><table>
+<tr><th>Test (TRANSFORMTest.HeatAndMassTransfer.Geometry)</th><th>Checks</th><th>Result</th></tr>
+<tr><td><code>FaceAreas_Sphere</code></td><td>every volume and face of six sphere geometries (1-D, 2-D, 3-D), uneven edges, partial sphere</td><td>exact</td></tr>
+<tr><td><code>FaceAreas_Cylinder</code></td><td>the same for six cylinder geometries</td><td>exact</td></tr>
+<tr><td><code>Sphere_3D_UnequalCounts</code></td><td><code>Sphere_3D</code> with 4 × 3 × 2 volumes; a thin shell of 1 × 8 × 6</td><td>exact areas; 93 % decay rate</td></tr>
+<tr><td><code>ShellConduction_2D</code></td><td>thin shells in <code>Sphere_2D_r_phi</code> and <code>Sphere_2D_theta_phi</code></td><td>99.8 % and 96 % of the exact rate</td></tr>
+</table></div>
+<p class="small" style="margin-top:10px">All run in Dymola and OpenModelica on Linux and Windows.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TMAX=3,NF=181;
+const mix=(a,b,f)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')+')'};
+const heat=T=>T>=0?mix('#d6d3d1','#dc2626',Math.min(1,T)):mix('#d6d3d1','#2563eb',Math.min(1,-T));
+// thin shell, volumes along phi, full ring; exact cone areas
+function simulate(N){
+  const dp=Math.PI/N,pe=[],pc=[];for(let k=0;k<=N;k++)pe.push(k*dp);for(let k=0;k<N;k++)pc.push((k+.5)*dp);
+  const V=pc.map((_,k)=>2*Math.PI*(Math.cos(pe[k])-Math.cos(pe[k+1])));
+  const A=[];for(let k=0;k<N-1;k++)A.push(2*Math.PI*Math.sin(pe[k+1])/dp);
+  let T=pc.map(Math.cos);const den=V.reduce((s,v,k)=>s+v*Math.cos(pc[k])**2,0);
+  const amp=T=>V.reduce((s,v,k)=>s+v*T[k]*Math.cos(pc[k]),0)/den;
+  const dt=0.2*Math.min(...V)/Math.max(...A),frames=[],amps=[];let t=0,rate=0;
+  for(let f=0;f<NF;f++){const tf=TMAX*f/(NF-1);
+    while(t<tf){const F=A.map((a,k)=>a*(T[k+1]-T[k]));T=T.map((x,k)=>x+dt*((k<N-1?F[k]:0)-(k>0?F[k-1]:0))/V[k]);t+=dt}
+    frames.push(T.slice());const a=amp(T);amps.push(a);if(f===30)rate=-Math.log(a)/t/2}
+  return{frames,amps,pe,rate}}
+let S=simulate(30),f=0;
+const R=100,C=114;
+function globe(){
+  const T=S.frames[f],pe=S.pe;
+  let s=`<defs><clipPath id="cg"><circle cx="120" cy="${C}" r="${R}"/></clipPath><radialGradient id="lg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs><g clip-path="url(#cg)">`;
+  T.forEach((x,k)=>{const y1=C-R*Math.cos(pe[k]),y2=C-R*Math.cos(pe[k+1]);s+=`<rect x="20" y="${y1.toFixed(2)}" width="200" height="${(y2-y1+0.6).toFixed(2)}" fill="${heat(x)}"/>`});
+  $('globe').innerHTML=s+`</g><circle cx="120" cy="${C}" r="${R}" fill="url(#lg)" stroke="currentColor" stroke-opacity=".5"/>`}
+const ch=$('chart');
+function chart(){
+  const W=ch.clientWidth,H=ch.clientHeight,m={l:54,r:14,t:12,b:30},w=W-m.l-m.r,h=H-m.t-m.b;
+  const X=t=>m.l+w*t/TMAX,Y=a=>m.t+h*(1-a),ink=css('--ink'),mute=css('--mute'),rule=css('--rule');
+  const path=arr=>arr.map((a,i)=>(i?'L':'M')+X(TMAX*i/(NF-1)).toFixed(1)+' '+Y(a).toFixed(1)).join('');
+  const ex=[];for(let i=0;i<NF;i++)ex.push(Math.exp(-2*TMAX*i/(NF-1)));
+  let s='';[0,.5,1].forEach(a=>{s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(a)}" y2="${Y(a)}" stroke="${rule}"/><text x="${m.l-8}" y="${Y(a)+4}" text-anchor="end" font-size="13" fill="${mute}">${a*100} %</text>`});
+  [0,1,2,3].forEach(t=>{s+=`<text x="${X(t)}" y="${m.t+h+20}" text-anchor="middle" font-size="13" fill="${mute}">${t}</text>`});
+  s+=`<path d="${path(S.amps)}" fill="none" stroke="${css('--model')}" stroke-width="3"/><path d="${path(ex)}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  const x=X(TMAX*f/(NF-1));s+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+h}" stroke="${ink}" stroke-opacity=".35"/><circle cx="${x}" cy="${Y(S.amps[f])}" r="5" fill="${css('--model')}" stroke="${css('--bg')}" stroke-width="2"/>`;
+  ch.innerHTML=s}
+new ResizeObserver(chart).observe(ch);
+function setN(){const n=+$('nv').value;$('nvOut').textContent=n;S=simulate(n);$('rate').textContent=(100*S.rate).toFixed(1)+' %';globe();chart()}
+$('nv').addEventListener('input',setN);
+let last=0;
+function tick(ts){if(ts-last>50){f=(f+1)%NF;last=ts;globe();chart()}requestAnimationFrame(tick)}
+if(reduce){f=40}
+setN();if(!reduce)requestAnimationFrame(tick);
+
+// sphere cut through its axis
+{const cx=230,cy=240,Ro=170,Ri=136,nd=10,k=3,p1=k*Math.PI/nd,p2=(k+1)*Math.PI/nd;
+const P=(r,p,sd=1)=>[cx+sd*r*Math.sin(p),cy-r*Math.cos(p)];
+let s=`<line x1="${cx}" y1="${cy-Ro-24}" x2="${cx}" y2="${cy+Ro+16}" stroke="currentColor" stroke-dasharray="4 5" stroke-opacity=".6"/><text x="${cx+6}" y="${cy-Ro-12}" font-size="13" fill="currentColor">axis (φ = 0 at the top)</text>`;
+s+=`<circle cx="${cx}" cy="${cy}" r="${(Ro+Ri)/2}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="${Ro-Ri}"/>`;
+for(let j=0;j<=nd;j++){const p=j*Math.PI/nd;[1,-1].forEach(sd=>{const a=P(Ri,p,sd),b=P(Ro,p,sd);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-opacity=".35"/>`})}
+const a1=P(Ro,p1),a2=P(Ro,p2),b2=P(Ri,p2),b1=P(Ri,p1);
+const yo=cy-Ro*Math.cos(p2),yi=cy-Ri*Math.cos(p2),rxo=Ro*Math.sin(p2),rxi=Ri*Math.sin(p2),q=.2,red=css('--ring'),sph=css('--sph');
+s+=`<path d="M${cx-rxo} ${yo}A${rxo} ${rxo*q} 0 0 0 ${cx+rxo} ${yo}L${cx+rxi} ${yi}A${rxi} ${rxi*q} 0 0 1 ${cx-rxi} ${yi}Z" fill="${red}" fill-opacity=".55"/>`;
+s+=`<path d="M${cx-rxo} ${yo}A${rxo} ${rxo*q} 0 0 1 ${cx+rxo} ${yo}L${cx+rxi} ${yi}A${rxi} ${rxi*q} 0 0 0 ${cx-rxi} ${yi}Z" fill="${red}" fill-opacity=".22"/>`;
+s+=`<path d="M${a1[0]} ${a1[1]}A${Ro} ${Ro} 0 0 1 ${a2[0]} ${a2[1]}L${b2[0]} ${b2[1]}A${Ri} ${Ri} 0 0 0 ${b1[0]} ${b1[1]}Z" fill="#ffd84a" stroke="#101418" stroke-width="1.5"/>`;
+s+=`<path d="M${a1[0]} ${a1[1]}A${Ro} ${Ro} 0 0 1 ${a2[0]} ${a2[1]}" fill="none" stroke="${sph}" stroke-width="4"/><path d="M${b1[0]} ${b1[1]}A${Ri} ${Ri} 0 0 1 ${b2[0]} ${b2[1]}" fill="none" stroke="${sph}" stroke-width="4"/>`;
+s+=`<line x1="${b2[0]}" y1="${b2[1]}" x2="${a2[0]}" y2="${a2[1]}" stroke="${red}" stroke-width="4"/>`;
+s+=`<path id="orbit" d="M${cx+rxo} ${yo}A${rxo} ${rxo*q} 0 1 1 ${cx-rxo} ${yo}A${rxo} ${rxo*q} 0 1 1 ${cx+rxo} ${yo}" fill="none"/><circle class="sweep" r="6" fill="${red}" stroke="#fff" stroke-width="2"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>`;
+const ly=Math.min(a1[1],a2[1]);
+s+=`<text x="${a2[0]+16}" y="${ly-14}" font-size="14" font-weight="700" fill="currentColor">flat face (constant θ)</text><text x="${a2[0]+16}" y="${ly+3}" font-size="13" fill="currentColor">½(r₂² − r₁²)·Δφ</text>`;
+s+=`<text x="${a1[0]-6}" y="${a1[1]-12}" font-size="14" font-weight="700" fill="${sph}" text-anchor="end">sphere faces (constant r)</text>`;
+s+=`<text x="${cx-Ri+14}" y="${yo+rxo*q+26}" font-size="14" font-weight="700" fill="${red}">cone face (constant φ)</text><text x="${cx-Ri+14}" y="${yo+rxo*q+43}" font-size="13" fill="currentColor">½(r₂² − r₁²)·Δθ·sin φ, round the axis</text>`;
+s+=`<text x="${cx}" y="${cy+Ro+36}" text-anchor="middle" font-size="13" fill="currentColor">shell cut through its axis, drawn with ${nd} volumes</text>`;
+$('cut').innerHTML=s;if(reduce&&$('cut').pauseAnimations)$('cut').pauseAnimations()}
+
+// cylinder end face
+{const cx=30,cy=270,Rr=250,n=4,ri=.2,dr=(1-ri)/n,hi=2,th=Math.PI/2,t1=Math.PI/8,t2=Math.PI/4;let s='';
+for(let i=0;i<n;i++){const r1=Rr*(ri+i*dr),r2=Rr*(ri+(i+1)*dr);
+  s+=`<path d="M${cx+r1} ${cy}L${cx+r2} ${cy}A${r2} ${r2} 0 0 0 ${cx} ${cy-r2}L${cx} ${cy-r1}A${r1} ${r1} 0 0 1 ${cx+r1} ${cy}Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".5"/>`}
+const r1=Rr*(ri+hi*dr),r2=Rr*(ri+(hi+1)*dr),Q=(r,t)=>[cx+r*Math.cos(t),cy-r*Math.sin(t)];
+const A=Q(r1,t1),B=Q(r2,t1),C2=Q(r2,t2),D=Q(r1,t2);
+s+=`<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}A${r2} ${r2} 0 0 0 ${C2[0]} ${C2[1]}L${D[0]} ${D[1]}A${r1} ${r1} 0 0 1 ${A[0]} ${A[1]}Z" fill="#ffd84a" stroke="#101418" stroke-width="1.5"/>`;
+const L=Q(r2+8,(t1+t2)/2);
+s+=`<text x="${L[0]+4}" y="${L[1]}" font-size="14" font-weight="700" fill="currentColor">½(r₂² − r₁²)·Δθ</text>`;
+s+=`<text x="${cx}" y="${cy+22}" font-size="13" fill="currentColor">axis</text><text x="${cx+Rr}" y="${cy+22}" font-size="13" fill="currentColor" text-anchor="end">outer radius</text>`;
+$('disk').innerHTML=s}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Validation pages
+
+One page per part of TRANSFORM: what it computes, the equations it uses, and the tests that check it,
+with figures. A page describes the current method only; how a method changed, and why, is in the
+library's CHANGELOG and pull requests.
+
+Each page cites the tests that check it by name. When the code changes, those tests show whether the
+page still holds.
+
+| Page | Library classes | Tests |
+| --- | --- | --- |
+| [Face areas of the sphere and cylinder geometries](geometry-face-areas/README.md) | `HeatAndMassTransfer.ClosureRelations.Geometry.Models` (spheres, cylinders) | `TRANSFORMTest.HeatAndMassTransfer.Geometry.*` |
+
+Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
+local checkout. GitHub shows their source, not the figure.
