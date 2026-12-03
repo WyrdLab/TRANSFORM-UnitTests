@@ -19,9 +19,9 @@ model Pump_ZeroSpeed
   //   m_rel_f: pumpF (Pump_Controlled, checkValve = true, head_shutoff = 3*head_nominal, so
   //            head/head_nominal = 3*r_N^2 - 2*m_rel^2), against: sqrt(1.375) = 1.1726, 0.5, then
   //            0 once the speed term falls below the back pressure (r_N < sqrt(1/12), t = 4.42 s).
-  //            Its valve closes after pumpB's flow has reversed (t = 4.29 s): a closing at that very
-  //            instant made Dymola re-solve pumpB, which has no volume (V = 0), at exactly zero flow,
-  //            where its enthalpy is undetermined, and the run stopped.
+  //            Its valve closes after pumpB's flow has reversed (t = 4.29 s). pumpB has no volume
+  //            (V = 0); its balances are regularized below m_flow_small, so its enthalpy is
+  //            determined at exactly zero flow too.
   // With the default PerformanceCurve of either family instead, the stopped pumps' flow grows
   // without bound (Dymola 2026x, pumps A, B, C: -1.5e7, -1.4e10 and +7.5e6 times nominal).
   replaceable package Medium = Modelica.Media.Water.StandardWater;
