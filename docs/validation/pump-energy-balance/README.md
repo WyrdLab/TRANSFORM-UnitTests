@@ -2,8 +2,10 @@
 
 `TRANSFORM.Fluid.Machines.TurboPump`, `TurboPump_homologouscurves`, `Pump_Controlled` and
 `Pump_Mechanical` (all built on `BaseClasses.PartialPump_Simple`) give the enthalpy the fluid gains in
-the pump from the shaft power $W$. This page covers how they do that when the flow or the speed passes
-through zero: a pump trip, a start against a closed valve, flow reversal.
+the pump from the shaft power $W$. `Pump` and `Pump_wShaft` (built on `BaseClasses.PartialPump`) hold
+a fluid state of their own and are covered in their own section below. This page covers how they do
+that when the flow or the speed passes through zero: a pump trip, a start against a closed valve, flow
+reversal.
 
 ## Without a volume (`V = 0`, the default)
 
@@ -48,6 +50,41 @@ $W\,\eta = |\dot m|\,\Delta h_{ideal}$. Either way the shaft power is
 $|\dot m|\,\Delta h_{ideal}/\eta \ge 0$ in both flow directions. The enthalpy rise stays finite only
 where $\eta > 0$; the quadratic efficiency curves give $\eta = 0$ at zero flow by default.
 
+## Pump and Pump_wShaft (`BaseClasses.PartialPump`)
+
+These pumps hold one fluid state, `medium`, with the mass, energy, composition and trace-substance
+balances of `Fluid.Volumes`, and the fluid leaves both ports in that state. $W$ is the power of one
+pump; the fluid takes $W n_{Parallel}$. The port flows are those of all $n_{Parallel}$ pumps,
+$\dot m_a = -\dot m_b = n_{Parallel}\,\dot m$.
+
+Without a volume (`V = 0`, the default) the balances are algebraic. Each carries a term that is zero
+outside the band $|\dot m| < \dot m_s$; the energy balance reads
+
+$$0 = \dot m_a h_a + \dot m_b h_b + W n_{Parallel} + n_{Parallel}\,\delta\dot m\,(h_{up} - h), \qquad \delta\dot m = f(\dot m) - |\dot m|$$
+
+with $h_a$, $h_b$ the enthalpies carried by the port flows, $f$ the bound of the section above
+(`TRANSFORM.Math.smoothMax_quadratic`) and $h_{up}$ the upstream enthalpy picked smoothly with
+`Modelica.Fluid.Utilities.regStep` over the same band: the inflow outside it, the mean of the two
+inflows at zero flow. Outside the band $\delta\dot m = 0$, and $h = h_{in} + W/|\dot m|$, the
+balance without the term. At zero flow $h = h_{up} + 2W/\dot m_s$, finite. The mass fractions and
+trace substances have the same term without $W$, so at zero flow they take the mean of the two
+inflows. The shaft power not given to the flowing fluid is reported as
+
+$$W_{lost} = n_{Parallel}\,\delta\dot m\,(h - h_{up}),$$
+
+zero outside the band and all of $W n_{Parallel}$ at zero flow. The outlet state inside the band is
+not physical. With `m_flow_small = 0` nothing is regularized ($f = |\dot m|$, $\delta\dot m = 0$) and the
+pump cannot pass exactly zero flow without `V > 0`.
+
+With a volume (`V > 0`) $\delta\dot m = 0$: the balances are those of `Fluid.Volumes`, the held fluid
+takes all of the shaft power, and $W_{lost} = 0$.
+
+With an efficiency characteristic (`use_powerCharacteristic = false`) the power is
+$W = W_{ideal}/\eta$, $W_{ideal} = \dot m\,\Delta p/\rho_b$. With a power characteristic the efficiency
+$\eta = W_{ideal}/W$ is an output, reported as 0 where $|W| \le$ `W_small` (default
+$10^{-6}$ `W_nominal`), so a power curve that gives 0 W, as the default `PowerChar` does at zero
+flow, does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -58,9 +95,12 @@ where $\eta > 0$; the quadratic efficiency curves give $\eta = 0$ at zero flow b
 | `TRANSFORMTest.Fluid.Machines.Pump_Controlled_ZeroFlow` | `Pump_Controlled` with a power curve, flow imposed from the design flow through zero to reverse | $\Delta h$ peaks at $2W/\dot m_s \approx$ 36 kJ/kg at zero flow |
 | `TRANSFORMTest.Fluid.Machines.Pump_Controlled_NoNominal` | `Pump_Controlled` with a power curve and no `m_flow_nominal` | the exact balance, no regularization |
 | `TRANSFORMTest.Fluid.Machines.Pump_Controlled_Storage` | two `Pump_Controlled` in parallel with a constant efficiency 0.7 and `V = 1 L`, held water starting at 350 K (`FixedInitial`) above the 300 K inlet, flow imposed from twice the design flow through zero to reverse | `medium.T` starts at 350 K; $W$ stays at or above 0 in both flow directions (12.9 kW per pump in reverse flow, 0 at zero flow) |
+| `TRANSFORMTest.Fluid.Machines.Pump_ZeroFlow` | three groups of two `Pump` in parallel ($n_{Parallel} = 2$) in water with a trace substance, flow imposed from the design flow to exactly zero for 10 s, then reverse: a power curve with `V = 0`, the same with `V = 1 L`, the default power curve (0 W at zero flow) with `V = 0` | at zero flow, `V = 0`: the outlet enthalpy is $h_{up} + 2W/\dot m_s$, `W_lost` equals the shaft power of both pumps and the trace substance is the mean of the inflows (1 and 0), 0.5; `V = 1 L`: the held water takes the shaft power and heats; default power curve: $\eta = 0$ |
+| `TRANSFORMTest.Fluid.Machines.Pump_wShaft_Trip` | `Pump_wShaft`, `V = 0`, constant efficiency, behind a suction line with fluid inertia, through a motor trip | the shaft coasts down to the speed at which the shutoff head equals the back pressure, and the flow decays to zero, where the shaft keeps turning; `W_lost` is 0 outside the band |
+| `TRANSFORMTest.Fluid.Machines.Pump_SpeedToZero` | `Pump` with a power curve, `V = 0`, speed ramped to zero, flow through zero to reverse | the run passes zero flow; the outlet temperature stays finite; $W$ from the power curve passes zero in reverse flow and is 0 at zero speed |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_LockedRotor` | both turbo pumps held at zero speed, flow imposed from forward through zero to reverse | runs from the start at zero speed; the two pump models give the same pressure change and torque |
 
-Not covered by a test: `V > 0` with steady initial balances, media with several substances, and
-`Pump_Mechanical` at zero flow.
+Not covered by a test: `V > 0` with steady initial balances, media with several substances,
+`Pump_Mechanical` at zero flow, and `Pump_wShaft` below zero speed.
 
 ![Motor trip of both turbo pumps: flow and speed, the enthalpy rise without a volume, the held enthalpy with V = 1 L](figure.svg)
