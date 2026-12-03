@@ -9,6 +9,7 @@ page still holds.
 
 | Page | Library classes | Tests |
 | --- | --- | --- |
+| [Compressor energy balance](compressor-energy-balance/README.md) | `Fluid.Machines.BaseClasses.PartialCompressor` | `TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance` |
 | [Face areas of the sphere and cylinder geometries](geometry-face-areas/README.md) | `HeatAndMassTransfer.ClosureRelations.Geometry.Models` (spheres, cylinders) | `TRANSFORMTest.HeatAndMassTransfer.Geometry.*` |
 | [Homologous pump curves (TurboPump)](turbopump-homologous/README.md) | `Fluid.Machines.TurboPump`, `TurboPump_homologouscurves`, `PumpCharacteristics.HomologousSets`, `NondimensionalCurves` | `TRANSFORMTest.Fluid.Machines.TurboPump_*`, `Fluid.Machines.Examples.PumpTests.*Homologous` |
 | [Pump energy balance at zero flow and zero speed](pump-energy-balance/README.md) | `Fluid.Machines.TurboPump`, `TurboPump_homologouscurves`, `Pump_Controlled`, `Pump_Mechanical`, `BaseClasses.PartialPump_Simple`, `Pump`, `Pump_wShaft`, `BaseClasses.PartialPump` | `TRANSFORMTest.Fluid.Machines.TurboPump_Trip*`, `TurboPump_LockedRotor`, `Pump_DeadHead`, `Pump_Controlled_ZeroFlow`, `Pump_Controlled_NoNominal`, `Pump_Controlled_Storage`, `Pump_ZeroFlow`, `Pump_wShaft_Trip`, `Pump_SpeedToZero` |
