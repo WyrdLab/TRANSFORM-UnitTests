@@ -26,7 +26,7 @@ $$T_{out} = T_{in}\left(1 + \frac{(p_{out}/p_{in})^{R/c_p} - 1}{\eta_{is}}\right
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance` | a compressor that extends `PartialCompressor` with $\eta_{is} = 0.8$ and 1 kg/s imposed; air with constant $c_p$ from 1 bar and 300 K; outlet pressure ramped from 1.5 to 3 bar; shaft at a fixed speed. Tracks the outlet temperature, `dh` and `Q_mech` | the outlet temperature equals the formula above (346.0 K at a pressure ratio of 1.5, 438.2 K at 3); `Q_mech` $= \dot m\,\Delta h > 0$ |
+| `TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance` | a compressor that extends `PartialCompressor` with $\eta_{is} = 0.8$ and 2 kg/s imposed; air with constant $c_p$ from 1 bar and 300 K; outlet pressure ramped from 1.5 to 3 bar; shaft at a fixed speed. Tracks the outlet temperature, `dh` and `Q_mech` | the outlet temperature equals the formula above (346.0 K at a pressure ratio of 1.5, 438.2 K at 3); `Q_mech` $= \dot m\,\Delta h > 0$ (92.5 kW at 1.5, 277.8 kW at 3) |
 
 Not covered by a test: reverse flow, a medium whose $c_p$ varies, $\eta_{mech} \ne 1$.
 

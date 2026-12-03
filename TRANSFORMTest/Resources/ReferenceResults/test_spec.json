@@ -802,7 +802,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance",
-      "description": "A compressor that extends PartialCompressor with a constant isentropic efficiency eta_is = 0.8 and an imposed flow of 1 kg/s, air with constant cp from 1 bar and 300 K, the outlet pressure 1.5 bar until 10 s and ramped to 3 bar at 90 s, the shaft at a fixed speed. Compared with the baseline: the outlet temperature T_out (T_in*(1 + (PR^(R/cp) - 1)/eta_is): 346.0 K at PR = 1.5, 438.2 K at PR = 3), compressor.dh and the shaft power compressor.Q_mech (unitTests.x[1..3]). On TRANSFORM main before the compressor fix the outlet was colder than the inlet (270.5 K at PR = 1.5, 211.6 K at PR = 3) and Q_mech negative. Not checked: reverse flow, a medium whose cp varies, eta_mech other than 1."
+      "description": "A compressor that extends PartialCompressor with a constant isentropic efficiency eta_is = 0.8 and an imposed flow of 2 kg/s, air with constant cp from 1 bar and 300 K, the outlet pressure 1.5 bar until 10 s and ramped to 3 bar at 90 s, the shaft at a fixed speed. Compared with the baseline: the outlet temperature T_out (T_in*(1 + (PR^(R/cp) - 1)/eta_is): 346.0 K at PR = 1.5, 438.2 K at PR = 3), compressor.dh and the shaft power compressor.Q_mech = m_flow*dh (92.5 kW at PR = 1.5, 277.8 kW at PR = 3) (unitTests.x[1..3]). On TRANSFORM main before the compressor fix the outlet was colder than the inlet (270.5 K at PR = 1.5, 211.6 K at PR = 3) and Q_mech negative. Not checked: reverse flow, a medium whose cp varies, eta_mech other than 1."
     }
   ]
 }

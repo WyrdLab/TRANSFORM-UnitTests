@@ -3,13 +3,15 @@ model Compressor_EnergyBalance
   "Compressor built on PartialCompressor: air at a fixed flow, constant isentropic efficiency, outlet pressure ramped"
   extends TRANSFORM.Icons.Example;
   // A compressor that extends TRANSFORM.Fluid.Machines.BaseClasses.PartialCompressor and adds its two
-  // missing equations: a constant isentropic efficiency eta_is = 0.8 and an imposed flow of 1 kg/s.
+  // missing equations: a constant isentropic efficiency eta_is = 0.8 and an imposed flow of 2 kg/s.
   // Air with constant cp (an ideal gas, so Medium.isentropicEnthalpy is exact) enters at 1 bar and
   // 300 K; the outlet pressure is 1.5 bar until 10 s, then ramps to 3 bar at 90 s. The shaft turns at
   // a fixed speed. With eta_is = (h_is - h_in)/(h_out - h_in) the outlet temperature is
   // T_in*(1 + (PR^(R/cp) - 1)/eta_is), PR = p_out/p_in: 346.0 K at PR = 1.5, 438.2 K at PR = 3.
   //   unitTests.x: T_out, the outlet temperature; compressor.dh = h_out - h_in, positive in
-  //   compression; compressor.Q_mech, the shaft power, = m_flow*dh. Compared with the baseline.
+  //   compression; compressor.Q_mech, the shaft power, = m_flow*dh: 92.5 kW at PR = 1.5, 277.8 kW at
+  //   PR = 3 (m_flow is not 1 kg/s, so a balance without the flow rate would not match). Compared
+  //   with the baseline.
   // On TRANSFORM main before the compressor fix the outlet was colder than the inlet (270.5 K at
   // PR = 1.5, 211.6 K at PR = 3) and Q_mech was negative: dh was eta_is*(h_is - h_in), the turbine
   // form, and was subtracted from the inlet enthalpy.
@@ -38,7 +40,7 @@ model Compressor_EnergyBalance
 
   parameter SI.Pressure p_in = 1e5 "Inlet pressure";
   parameter SI.Temperature T_in = 300 "Inlet temperature";
-  parameter SI.MassFlowRate m_flow = 1 "Mass flow rate";
+  parameter SI.MassFlowRate m_flow = 2 "Mass flow rate";
 
   Compressor compressor(redeclare package Medium = Medium, eta_mech=1, m_flow_fixed=m_flow,
     p_a_start=p_in, p_b_start=1.5e5, T_a_start=T_in, m_flow_start=m_flow);
