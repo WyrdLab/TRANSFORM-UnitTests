@@ -811,6 +811,10 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.QuadraticCurve_Ends",
       "description": "TRANSFORM.Math.quadraticCurve with x ramped from -0.5 to 2.5 through x_curve = {0, 1, 1.5}, for four sets of y: y_falling {60, 50, 35} (falling, concave), y_humped {0.1, 0.8, 0.5} (concave with a maximum), y_convex {10, 4, 2.5} and y_rising {1, 2, 4} (convex). Compared with the baseline: the four results (unitTests.x[1..4]); outside the data each continues along the quadratic's tangent at the end it leaves, a convex one not below 0. On TRANSFORM main before the curve-end fix y_humped, y_convex and y_rising jumped where x left the data; y_falling is the same before and after. Not checked: x_curve not in rising order."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.PumpPower_QuadraticEnds",
+      "description": "TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.power_quadraticCurve called directly with the volume flow ramped from -0.5 to 2.5 m3/s through V_flow_curve = {0, 1, 1.5} m3/s, for two power curves: W_a {0.6, 1.25, 1.5} W (rising, concave) and W_b {0.2, 0.5, 1.2} W (rising, convex). Compared with the baseline: the two powers (unitTests.x[1..2]); outside the data each continues along the quadratic's tangent at the end it leaves (W_a 0.225 W at -0.5 m3/s and 1.95 W at 2.5 m3/s; W_b 0.417 W and 2.967 W), not below 0. On TRANSFORM main before the curve-end fix both dropped to 0 below zero flow, and past 1.5 m3/s W_a jumped from 1.5 to 2.625 W and W_b dropped from 1.2 to 0.55 W. Not checked: V_flow_curve not in rising order."
     }
   ]
 }
