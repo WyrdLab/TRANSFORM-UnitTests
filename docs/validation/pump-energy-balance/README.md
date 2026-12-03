@@ -3,8 +3,8 @@
 `TRANSFORM.Fluid.Machines.TurboPump`, `TurboPump_homologouscurves`, `Pump_Controlled` and
 `Pump_Mechanical` (all built on `BaseClasses.PartialPump_Simple`) give the enthalpy the fluid gains in
 the pump from the shaft power $W$. `Pump` and `Pump_wShaft` (built on `BaseClasses.PartialPump`) hold
-a fluid state of their own and are covered in their own section below. This page covers how they do
-that when the flow or the speed passes through zero: a pump trip, a start against a closed valve, flow
+a fluid state of their own and are covered in their own section below. This page covers how both
+families give that enthalpy when the flow or the speed passes through zero: a pump trip, a start against a closed valve, flow
 reversal.
 
 ## Without a volume (`V = 0`, the default)
@@ -54,8 +54,8 @@ where $\eta > 0$; the quadratic efficiency curves give $\eta = 0$ at zero flow b
 
 These pumps hold one fluid state, `medium`, with the mass, energy, composition and trace-substance
 balances of `Fluid.Volumes`, and the fluid leaves both ports in that state. $W$ is the power of one
-pump; the fluid takes $W n_{Parallel}$. The port flows are those of all $n_{Parallel}$ pumps,
-$\dot m_a = -\dot m_b = n_{Parallel}\,\dot m$.
+pump; the fluid takes $W n_{Parallel}$. The port flows are those of all $n_{Parallel}$ pumps; without
+a volume $\dot m_a = -\dot m_b = n_{Parallel}\,\dot m$.
 
 Without a volume (`V = 0`, the default) the balances are algebraic. Each carries a term that is zero
 outside the band $|\dot m| < \dot m_s$; the energy balance reads
@@ -66,14 +66,16 @@ with $h_a$, $h_b$ the enthalpies carried by the port flows, $f$ the bound of the
 (`TRANSFORM.Math.smoothMax_quadratic`) and $h_{up}$ the upstream enthalpy picked smoothly with
 `Modelica.Fluid.Utilities.regStep` over the same band: the inflow outside it, the mean of the two
 inflows at zero flow. Outside the band $\delta\dot m = 0$, and $h = h_{in} + W/|\dot m|$, the
-balance without the term. At zero flow $h = h_{up} + 2W/\dot m_s$, finite. The mass fractions and
+balance without the term. At zero flow $h = h_{up} + 2W/\dot m_s$, finite (without a heat port). The mass fractions and
 trace substances have the same term without $W$, so at zero flow they take the mean of the two
-inflows. The shaft power not given to the flowing fluid is reported as
+inflows. With a heat port, its heat flow enters the energy balance beside $W n_{Parallel}$. The power
+(shaft and heat port) not given to the flowing fluid is reported as
 
 $$W_{lost} = n_{Parallel}\,\delta\dot m\,(h - h_{up}),$$
 
-zero outside the band and all of $W n_{Parallel}$ at zero flow. The outlet state inside the band is
-not physical. With `m_flow_small = 0` nothing is regularized ($f = |\dot m|$, $\delta\dot m = 0$) and the
+zero outside the band and all of that power at zero flow. Inside the band the outlet state, and the
+density, volume flow and pressure rise the pump computes from it, are not physical, and the
+composition and trace substances are not conserved. With `m_flow_small = 0` nothing is regularized ($f = |\dot m|$, $\delta\dot m = 0$) and the
 pump cannot pass exactly zero flow without `V > 0`.
 
 With a volume (`V > 0`) $\delta\dot m = 0$: the balances are those of `Fluid.Volumes`, the held fluid
@@ -82,8 +84,8 @@ takes all of the shaft power, and $W_{lost} = 0$.
 With an efficiency characteristic (`use_powerCharacteristic = false`) the power is
 $W = W_{ideal}/\eta$, $W_{ideal} = \dot m\,\Delta p/\rho_b$. With a power characteristic the efficiency
 $\eta = W_{ideal}/W$ is an output, reported as 0 where $|W| \le$ `W_small` (default
-$10^{-6}$ `W_nominal`), so a power curve that gives 0 W, as the default `PowerChar` does at zero
-flow, does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
+$10^{-6}$ `W_nominal`), so a power characteristic that gives 0 W (the default `PowerChar`, `Power.Constant`, gives 0 W at
+every flow; `Power.PerformanceCurve`'s default curve gives 0 W at zero flow) does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
 
 ## Tests
 
