@@ -2,9 +2,10 @@ within TRANSFORMTest.Fluid.Machines;
 model QuadraticCurve_Ends
   "TRANSFORM.Math.quadraticCurve for four shapes of data, read from below the first to past the last point"
   extends TRANSFORM.Icons.Example;
-  // TRANSFORM.Math.quadraticCurve, the curve under the pump and turbine characteristics, for four
-  // sets of y at x_curve = {0, 1, 1.5}. x is ramped from -0.5 at 0 s to 2.5 at 30 s, so it leaves
-  // the data at both ends (x = 0 at 5 s, x = 1.5 at 20 s). Inside the data the result is the
+  // TRANSFORM.Math.quadraticCurve, used by the five quadratic efficiency characteristics (pump and
+  // turbine) and by power_quadraticCurve (no head or flow characteristic calls it), for four sets
+  // of y at x_curve = {0, 1, 1.5}. x is ramped from -0.5 at 0 s to 2.5 at 30 s, so it leaves the
+  // data at both ends (x = 0 at 5 s, x = 1.5 at 20 s). Inside the data the result is the
   // quadratic through the three points; outside it continues along the quadratic's tangent at the
   // end it leaves, and for a convex curve (slope rising) it is not less than 0.
   //   y_falling {60, 50, 35}: falling data, concave, as a head curve: 58.33 at x = -0.5, -1.67 at
