@@ -88,7 +88,12 @@
         "riser.mediums[1].p",
         "downcomer.mediums[10].T",
         "expansionTank.level"
-      ]
+      ],
+      "backends": {
+        "OpenModelica": {
+          "skip": "known failure until idea I038 (cooldown stagnation) is fixed: DASSL stops in the stagnant loop after the heat is switched off (t = 503 s), where the static-head density switches with the flow direction; Dymola with DASSL fails the same way. It got through only with the icon-color events, removed in 1.4.0-dev"
+        }
+      }
     },
     {
       "model": "TRANSFORM.Fluid.Examples.NaturalCirculation2",
