@@ -33,6 +33,11 @@
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX",
       "comparison": {
         "tolerance": 0.001
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 130
+        }
       }
     },
     {
@@ -53,6 +58,11 @@
       },
       "comparison": {
         "tolerance": 0.001
+      },
+      "backends": {
+        "OpenModelica/windows": {
+          "timeout": 420
+        }
       }
     },
     {
@@ -91,7 +101,7 @@
       ],
       "backends": {
         "OpenModelica": {
-          "skip": "known failure until idea I038 (cooldown stagnation) is fixed: DASSL stops in the stagnant loop after the heat is switched off (t = 503 s), where the static-head density switches with the flow direction; Dymola with DASSL fails the same way. It got through only with the icon-color events, removed in 1.4.0-dev"
+          "skip": "known failure until idea I038 (cooldown stagnation) is fixed: after the riser heat goes off (400-410 s) the loop stagnates, and when the downcomer heating starts its flows reverse (501-503 s); there DASSL stops, as the static-head density switches with the flow direction at near-zero flow. Dymola with DASSL fails the same way. It got through only with the icon-color events, removed in 1.4.0-dev"
         }
       }
     },
