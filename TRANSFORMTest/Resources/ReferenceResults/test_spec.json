@@ -815,6 +815,167 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpPower_QuadraticEnds",
       "description": "TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.power_quadraticCurve called directly with the volume flow ramped from -0.5 to 2.5 m3/s through V_flow_curve = {0, 1, 1.5} m3/s, for two power curves: W_a {0.6, 1.25, 1.5} W (rising, concave) and W_b {0.2, 0.5, 1.2} W (rising, convex). Compared with the baseline: the two powers (unitTests.x[1..2]); outside the data each continues along the quadratic's tangent at the end it leaves (W_a 0.225 W at -0.5 m3/s and 1.95 W at 2.5 m3/s; W_b 0.417 W and 2.967 W), not below 0. On TRANSFORM main before the curve-end fix both dropped to 0 below zero flow, and past 1.5 m3/s W_a jumped from 1.5 to 2.625 W and W_b dropped from 1.2 to 0.55 W. Not checked: V_flow_curve not in rising order."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_RatedPoint",
+      "description": "Pump_FourQuadrant without a shaft, rated point only (reference set Radial), constant-density water, each pump against a quadratic loss through the origin sized for the rated point, so every pump runs at the point similar to its rated one. Speed set point (pR) stepped 100 -> 60 % at 5 s; flow set point (pM) and discharge-pressure set point (pB) stepped to 60 % flow at 5 s, their speeds solved; suction-pressure (pA) and pressure-rise (pD) set points held at the rated point. Compared with the baseline: pR's flow, head and shaft power and the speeds of pM and pB (unitTests.x[1..5]). Each must also equal its closed form within 1e-6 (they are within 1e-10): before the step the rated point (50 kg/s, head_nominal = 30.7271 m, rated shaft power 18833.13 W, 1500 rpm = 157.0796 rad/s), after it the affinity laws at 60 % speed (30 kg/s, 0.36 x head, 0.216 x power, 94.2478 rad/s). Not checked: k_inputSignal other than 1, set points the map cannot meet.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": 49.99995,
+            "max_value": 50.00005,
+            "window": {
+              "end": 4.9
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": 29.99997,
+            "max_value": 30.00003,
+            "window": {
+              "start": 5.1
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": 30.7270852,
+            "max_value": 30.7271466,
+            "window": {
+              "end": 4.9
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": 11.0617507,
+            "max_value": 11.0617728,
+            "window": {
+              "start": 5.1
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": 18833.1106,
+            "max_value": 18833.1483,
+            "window": {
+              "end": 4.9
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": 4067.95189,
+            "max_value": 4067.96003,
+            "window": {
+              "start": 5.1
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": 157.079476,
+            "max_value": 157.07979,
+            "window": {
+              "end": 4.9
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": 94.2476854,
+            "max_value": 94.2478739,
+            "window": {
+              "start": 5.1
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": 157.079476,
+            "max_value": 157.07979,
+            "window": {
+              "end": 4.9
+            }
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": 94.2476854,
+            "max_value": 94.2478739,
+            "window": {
+              "start": 5.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_Wylie",
+      "description": "The pump power failure of Wylie & Streeter, Fluid Transients (1978), Appendix E: a 720 rpm, 10 cfs, 72 ft pump (Ns = 7600 US, NondimensionalCurves.Mixed, the book's own data; rated point only; no shaft friction, as in the book) coasts down on its inertia from t = 0 while the discharge valve closes on the book's schedule and a check-valved bypass opens; the two pipes are one rigid water column. Compared with the baseline: the shaft speed, the volume flow and the head (unitTests.x[1..3]). Against the book's printed table (Fig. E-3, 0 to 6.6 s) the relative speed is within 0.001 and the relative flow within 0.007 (they are at most 0.0007 and 0.0068; docs/validation/pump-four-quadrant). Not checked: reverse flow and reverse rotation (not in the published case)."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_ShutOff",
+      "description": "Pump_FourQuadrant at rated speed with a fluid volume of 10 L and a user curve with efficiency data from zero flow (head 2, 1, 0 and efficiency 0.8 at 0, 1, 1.5 x rated flow), between a suction line with fluid inertia and a linear valve that closes to zero from 10 to 15 s; steady start. The flow passes the shut-off band and stops; the shaft power (8.27 kW at zero flow) then heats the held water by about 9 K by 60 s. Compared with the baseline: the flow, the shaft power and the temperature of the held (delivered) water (unitTests.x[1..3]). Not checked: a closed valve with reverse flow, shaft friction."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_CurveSweep",
+      "description": "Pump_FourQuadrant at rated speed with a user curve that has a reverse-flow point: head 3.1, 2, 1, 0 and shaft power 0.4191, 0.45, 1.0, 0.9911 x rated at -0.5, 0, 1, 1.5 x rated flow (use_powerCurve), the flow swept from -1.5 to 2 x rated over 100 s: the join below the reverse point, the curve with zero flow inside it, and the join past its last point. Compared with the baseline: the head and the shaft torque (unitTests.x[1..2]); at the user's points the head and torque are the given values. Not checked: speeds other than rated."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_Efficiency",
+      "description": "Two Pump_FourQuadrant on shafts at rated speed with the same efficiency curve (head 2, 1, 0.4 and efficiency 0.8 at 0, 1, 1.5 x rated flow) and shaft friction c0 = 0.01, pOn with curveIncludesFriction = true and pOff without; the flow ramped from 0.1 to 1.4 x rated over 10 s, past the end of the shut-off band (0.5 x rated flow, at about 3.1 s). Compared with the baseline: pOn's effective efficiency (hydraulic power over shaft power) and the shaft power of pOn and pOff (unitTests.x[1..3]). Above the band the effective efficiency must be 0.8 within 1e-6 (it is within 1e-9): the curve's efficiency, friction included; pOff's power is c0 x the rated torque x the rated speed (188.3 W) above pOn's. Not checked: a falling efficiency curve, shaft-power curves with friction.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": 0.799999,
+            "max_value": 0.800001,
+            "window": {
+              "start": 3.2
+            }
+          }
+        ]
+      }
     }
   ]
 }
