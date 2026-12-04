@@ -114,8 +114,8 @@ model Pump_FourQuadrant_Wylie
   final parameter SI.Area A_s = Modelica.Constants.pi/4*D_s^2;
   final parameter Real K_s = f*L_s/(2*D_s*d_R*A_s^2);
   final parameter Real K_d = f*L_d/(2*D_d*d_R*A_d^2);
-  final parameter SI.Pressure p_S0 = p0 + d_R*Modelica.Constants.g_n*(ELS - 5.89*ft)
-    "Start value only: the book's suction head at t = 0";
+  final parameter SI.Pressure p_S0 = p0 + d_R*Modelica.Constants.g_n*ELS - (K_s + K_d)*m_R^2
+    "Start value only: the suction pressure at the rated flow (the line before the pump holds both pipes' loss)";
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT suction(redeclare package Medium = Medium,
     p=p0 + d_R*Modelica.Constants.g_n*ELS, T=T, nPorts=1) "Suction reservoir";
   LineInertia line(redeclare package Medium = Medium, LoA=L_s/A_s + L_d/A_d, K=K_s + K_d,

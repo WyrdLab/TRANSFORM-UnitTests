@@ -4,7 +4,7 @@ model Pump_FourQuadrant_CurveSweep
   extends TRANSFORM.Icons.Example;
   // One Pump_FourQuadrant at rated speed (use_shaft = false, controlType RPM, the default set
   // point) with a user curve given as head and shaft power (use_powerCurve) at -0.5, 0, 1 and 1.5
-  // times the rated flow: head 3.1, 2, 1, 0 times head_nominal, shaft power 0.4191, 0.45, 1.0,
+  // times the rated flow: head 3.1, 2, 1, 0.3 times head_nominal, shaft power 0.4191, 0.45, 1.0,
   // 0.9911 times the rated shaft power (the reference set Radial's at these flows). A mass flow
   // source draws the flow through it, ramped from -1.5 to 2 times the rated flow. On the way the
   // pump passes the join below the curve's reverse point (-1.5 to -0.5, where the curve's offset
@@ -33,7 +33,7 @@ model Pump_FourQuadrant_CurveSweep
     m_flow_nominal=m_flow_nominal, dp_nominal=dp_nominal,
     omega_nominal=Modelica.Units.Conversions.from_rpm(N_nominal), eta_nominal=eta_nominal,
     p_a_start=p_in, T_a_start=T, use_shaft=false, controlType="RPM", use_curve=true,
-    V_flow_curve=V_flow_nominal*{-0.5, 0, 1, 1.5}, head_curve=head_nominal*{3.1, 2, 1, 0},
+    V_flow_curve=V_flow_nominal*{-0.5, 0, 1, 1.5}, head_curve=head_nominal*{3.1, 2, 1, 0.3},
     use_powerCurve=true, W_curve=W_nominal*{0.4191, 0.45, 1.0, 0.9911})
     "User curve with a reverse-flow point, shaft-power data";
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T sink(redeclare package Medium = Medium,

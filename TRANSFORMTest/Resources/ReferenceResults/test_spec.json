@@ -945,7 +945,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_CurveSweep",
-      "description": "Pump_FourQuadrant at rated speed with a user curve that has a reverse-flow point: head 3.1, 2, 1, 0 and shaft power 0.4191, 0.45, 1.0, 0.9911 x rated at -0.5, 0, 1, 1.5 x rated flow (use_powerCurve), the flow swept from -1.5 to 2 x rated over 100 s: the join below the reverse point, the curve with zero flow inside it, and the join past its last point. Compared with the baseline: the head and the shaft torque (unitTests.x[1..2]); at the user's points the head and torque are the given values. Not checked: speeds other than rated."
+      "description": "Pump_FourQuadrant at rated speed with a user curve that has a reverse-flow point: head 3.1, 2, 1, 0.3 and shaft power 0.4191, 0.45, 1.0, 0.9911 x rated at -0.5, 0, 1, 1.5 x rated flow (use_powerCurve), the flow swept from -1.5 to 2 x rated over 100 s: the join below the reverse point, the curve with zero flow inside it, and the join past its last point. Compared with the baseline: the head and the shaft torque (unitTests.x[1..2]); at the user's points the head and torque are the given values. Not checked: speeds other than rated."
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_Efficiency",
