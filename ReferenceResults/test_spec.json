@@ -33,11 +33,6 @@
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX",
       "comparison": {
         "tolerance": 0.001
-      },
-      "backends": {
-        "OpenModelica": {
-          "timeout": 130
-        }
       }
     },
     {
