@@ -817,6 +817,42 @@
       "description": "TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.power_quadraticCurve called directly with the volume flow ramped from -0.5 to 2.5 m3/s through V_flow_curve = {0, 1, 1.5} m3/s, for two power curves: W_a {0.6, 1.25, 1.5} W (rising, concave) and W_b {0.2, 0.5, 1.2} W (rising, convex). Compared with the baseline: the two powers (unitTests.x[1..2]); outside the data each continues along the quadratic's tangent at the end it leaves (W_a 0.225 W at -0.5 m3/s and 1.95 W at 2.5 m3/s; W_b 0.417 W and 2.967 W), not below 0. On TRANSFORM main before the curve-end fix both dropped to 0 below zero flow, and past 1.5 m3/s W_a jumped from 1.5 to 2.625 W and W_b dropped from 1.2 to 0.55 W. Not checked: V_flow_curve not in rising order."
     },
     {
+      "model": "TRANSFORMTest.Utilities.Visualizers.IconColorMap_Sweep",
+      "description": "A fluid whose inflow temperature ramps from 283.15 to 383.15 K flows through a volume and a two-volume pipe with icon colors off (the default) and a volume with colors on, so the color index of each passes all 64 colors of systemTF's range, 293.15 to 373.15 K. Compared with the baseline: the three fluid temperatures (unitTests.x[1..3]) and the color of the volume with colors on (unitTests.x[4..6]). A color channel moves in steps of 255/16 = 15.9, so a color change that falls one output sample earlier or later scores an NRMSE of about 0.005; the color criteria allow 0.01 (a color one step off everywhere scores 0.03 to 0.04). The point is the number of events, which DSTF stores for Dymola (EventCounter, a warning when it changes) but not for OpenModelica: on TRANSFORM main before the noEvent fix OpenModelica made 190 state events here and Dymola none; with it both make none (OpenModelica counts the end of the ramp as 1). With and without these events the OpenModelica temperatures differ by an NRMSE of 2e-4 to 8e-4 at the run's tolerance (1e-4), so the OpenModelica baseline changes with the fix. Not checked here: IconColorMap_1D (its example in TRANSFORM) and the tube color of the GenericDistributed_HX heat exchangers, which call the same function, TRANSFORM.Utilities.Visualizers.Functions.scalarToColor.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]",
+            "tolerance": 0.01
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]",
+            "tolerance": 0.01
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]",
+            "tolerance": 0.01
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_RatedPoint",
       "description": "Pump_FourQuadrant without a shaft, rated point only (reference set Radial), constant-density water, each pump against a quadratic loss through the origin sized for the rated point, so every pump runs at the point similar to its rated one. Speed set point (pR) stepped 100 -> 60 % at 5 s; flow set point (pM) and discharge-pressure set point (pB) stepped to 60 % flow at 5 s, their speeds solved; suction-pressure (pA) and pressure-rise (pD) set points held at the rated point. Compared with the baseline: pR's flow, head and shaft power and the speeds of pM and pB (unitTests.x[1..5]). Each must also equal its closed form within 1e-6 (they are within 1e-10): before the step the rated point (50 kg/s, head_nominal = 30.7271 m, rated shaft power 18833.13 W, 1500 rpm = 157.0796 rad/s), after it the affinity laws at 60 % speed (30 kg/s, 0.36 x head, 0.216 x power, 94.2478 rad/s). Not checked: k_inputSignal other than 1, set points the map cannot meet.",
       "metrics": {
