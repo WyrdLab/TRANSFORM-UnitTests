@@ -1012,6 +1012,22 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_SetPoints",
+      "description": "Two Pump_FourQuadrant without a shaft, rated point only (reference set Radial), constant-density water, each against a linear resistance sized for the rated point and no static head. pD holds a pressure-rise set point given in bar through inputSignal (controlType dp, k_inputSignal = 1e5), ramped from 3 to 0.9 bar over 10 s; pA holds a suction-pressure set point (controlType pressure_a, p_input bound to a ramp) that lowers its rise from 3 to 1.5 bar. Both start at the rated point (50 kg/s, 157.08 rad/s); the flow and the speed that meet each set point are solved (pD ends at 15 kg/s and 78.4 rad/s, pA at 25 kg/s and 104.0 rad/s). Compared with the baseline: the speed and the flow of pD and of pA (unitTests.x[1..4]). Not checked: pressure_b with use_port, set points the map cannot meet. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_FallingEfficiency",
+      "description": "Pump_FourQuadrant at rated speed as a feed pump with a 100 bar rise in compressible water (IF97, 300 K, suction 50 bar), so the density at the discharge pressure is about 0.5 % above the suction's. User curve with efficiency data: head 1.3, 1.2, 1, 0.6 x rated and efficiency 0.3, 0.75, 0.8, 0.6 at 0, 0.5, 1, 1.5 x rated flow; the peak at the rated flow makes the shape-preserving efficiency slopes limited between 0.5 and 1 x rated flow. The flow is swept from 0.2 to 1.9 x rated over 10 s: the shut-off band (below 0.5), the curve and the join past its last point (head 1285 m down to 164 m). Compared with the baseline: the head, the shaft power and the reported efficiency eta_is (unitTests.x[1..3]); eta_is peaks at 0.804, above the curve's 0.8 by the ratio of the discharge density to the suction density (1.005), since it divides by the suction density. Not checked: speeds other than rated, shaft-power curves. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_TripFriction",
+      "description": "Pump_FourQuadrant on a shaft (rated point only, reference set Radial, StandardWater, J = 5 kg.m2) with shaft friction c0 = 0.02 and c2 = 0.03, between a suction line and a discharge line to a tank half the rated rise above the suction tank. The motor holds the rated shaft torque, friction included, and trips at 10 s: the pump coasts down, the flow reverses at about 15 s, the pump turns backwards from about 36 s and nears runaway by 100 s (-95.7 rad/s, -20.5 kg/s), where the hydraulic torque and the friction, now opposing the backward rotation, balance. Compared with the baseline: the shaft speed and the flow (unitTests.x[1..2]). Not checked: the friction part c1, a fluid volume in the pump. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_ReverseFlow",
+      "description": "Pump_FourQuadrant at rated speed, rated point only (reference set Radial), no fluid volume (V = 0), constant-property water, with the flow pushed backwards through it by a mass flow source, ramped from 1.2 to 0.2 x rated over 10 s (never near zero flow). The pump turns forwards against the reversed flow, so it takes shaft power (27.6 kW down to 7.0 kW) and all of it heats the reversed flow: dh = W/|m_flow| (between 304 and 701 J/kg; 459 at the start, 701 at the end). Compared with the baseline: the shaft power and the enthalpy rise dh (unitTests.x[1..2]). Not checked: reverse flow with a fluid volume, flows below m_flow_small. Regression-locked only: no outside reference."
     }
   ]
 }
