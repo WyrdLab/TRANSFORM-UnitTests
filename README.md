@@ -91,6 +91,11 @@ What earns a test, in either library:
    public class, or a model option users rely on that no test turns on.
 5. No test duplicates another's failure signal, and none exists only to raise
    the count.
+6. A test is validated only if it compares against an outside reference that
+   its description names: a published case, a textbook or analytic answer,
+   measured data, or another code's benchmark. Otherwise it is
+   regression-locked only: it shows the model runs and has not changed, not
+   that it is right. A test's description says which.
 
 A TRANSFORM change still comes as two PRs: one in TRANSFORM-Library, one here
 with any new `TRANSFORMTest` test and the baseline updates. Before merging,
