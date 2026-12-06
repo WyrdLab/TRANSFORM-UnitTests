@@ -7,7 +7,7 @@ model Pump_FourQuadrant_TripFriction
   // suction tank and a discharge line to a tank dp_static above it (it stands for a second pump
   // pushing back). The motor holds the shaft torque of the rated point, friction included; at
   // t_trip it drops to 0. The pump coasts down, the discharge tank turns the flow around (at about
-  // 15 s), and the reversed flow drives the pump backwards (from about 35 s) towards the speed where
+  // 15 s), and the reversed flow drives the pump backwards (from about 36 s) towards the speed where
   // the hydraulic torque and the friction balance (runaway). The friction opposes the rotation in
   // both directions, so after the reversal it slows the backward run.
   //   unitTests.x: the shaft speed and the flow.
