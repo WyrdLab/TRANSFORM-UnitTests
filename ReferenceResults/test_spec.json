@@ -1225,6 +1225,12 @@
       "comparison": {
         "description": "A pump driven at a fixed shaft speed with a constant efficiency (0.7) feeds a valve that opens from nearly closed while the outlet pressure ramps up; the valve inlet pressure (unitTests.x[1]), the pump's flow, shaft power and enthalpy rise are compared with the baseline. The power characteristic is not used."
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.Pump_FourQuadrant_Trip",
+      "comparison": {
+        "description": "Pump_FourQuadrant on a shaft (rated point only, reference set Radial, no friction) pumps from a suction tank to a discharge tank that stands higher; at 10 s the motor torque drops to zero, the pump coasts down, the flow reverses and the reversed flow drives the pump backwards to a steady reverse speed. The speed, flow and head of the pump (unitTests.x[1..3]) are compared with the baseline."
+      }
     }
   ]
 }
