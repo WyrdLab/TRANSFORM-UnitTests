@@ -488,6 +488,9 @@
       "backends": {
         "OpenModelica": {
           "timeout": 240
+        },
+        "OpenModelica/windows": {
+          "timeout": 360
         }
       }
     },
@@ -496,6 +499,9 @@
       "backends": {
         "OpenModelica": {
           "timeout": 240
+        },
+        "OpenModelica/windows": {
+          "timeout": 360
         }
       }
     },
@@ -504,6 +510,9 @@
       "backends": {
         "OpenModelica": {
           "timeout": 240
+        },
+        "OpenModelica/windows": {
+          "timeout": 360
         }
       }
     },
