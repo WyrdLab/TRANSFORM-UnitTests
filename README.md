@@ -86,7 +86,10 @@ What earns a test, in either library:
    it; one used only internally is covered through its caller.
 3. Track what would change if the physics broke: for each key component a
    state (temperature, pressure, level) and a flow (heat, mass flow). Not
-   inputs, constants or aliases of each other. Aim for 2–6 variables.
+   inputs, constants or aliases of each other. Aim for 2–6 variables. Remove
+   a scored variable only when it no longer exists or another tracked
+   variable covers it better, and say which in the PR; any other removal,
+   and any loosened tolerance, needs the maintainer's agreement there.
 4. A new test needs a reason: a fixed bug (regression test), an uncovered
    public class, or a model option users rely on that no test turns on.
 5. No test duplicates another's failure signal, and none exists only to raise
