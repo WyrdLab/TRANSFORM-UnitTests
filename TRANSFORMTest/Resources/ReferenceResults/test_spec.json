@@ -1028,6 +1028,23 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_ReverseFlow",
       "description": "Pump_FourQuadrant at rated speed, rated point only (reference set Radial), no fluid volume (V = 0), constant-property water, with the flow pushed backwards through it by a mass flow source, ramped from 1.2 to 0.2 x rated over 10 s (never near zero flow). The pump turns forwards against the reversed flow, so it takes shaft power (27.6 kW down to 7.0 kW) and all of it heats the reversed flow: dh = W/|m_flow| (between 304 and 701 J/kg; 459 at the start, 701 at the end). Compared with the baseline: the shaft power and the enthalpy rise dh (unitTests.x[1..2]). Not checked: reverse flow with a fluid volume, flows below m_flow_small. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_NaturalCirculation",
+      "simulation": {
+        "timeout": 240
+      },
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ],
+      "description": "TRANSFORM.Fluid.Examples.NaturalCirculation (riser and downcomer with SinglePhase_Developed_2Region_NumStable, useUpstreamScheme = false) with 40 volumes in each pipe instead of 10, DASSL at tolerance 1e-6. The loop heats up, stagnates after the riser heat goes off (400-410 s), and its flow reverses when the downcomer heating starts; with upstream properties the static head switched with the flow direction there and runs at 40 volumes stopped. Compared with the baseline: the loop mass flow, the temperatures at the top of the riser and the bottom of the downcomer, and the pressure at the bottom of the riser (unitTests.x[1..4]). Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseForced",
+      "description": "Two heated vertical pipes (2 m, 1 cm) with TwoPhase_Developed_2Region_NumStable and useUpstreamScheme = false, one with 10 volumes and one with 20. Water at 70 bar enters at 540 K from a mass flow source; the heat ramps from 0 to 15 kW (100-300 s), so the upper part boils, then the flow ramps from 0.05 to 0.02 kg/s (500-700 s) and the outlet quality rises from 0.13 to 0.43. Compared with the baseline: the inlet pressure (outlet pressure fixed; static head with the mean density plus friction with the mean properties) and the outlet volume's density, of each pipe (unitTests.x[1..4]). Not checked: dynamic momentum (from_dp = false), reversing flow. Regression-locked only: no outside reference."
     }
   ]
 }
