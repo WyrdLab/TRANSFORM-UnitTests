@@ -46,8 +46,10 @@ not change the choice.
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL` | the same two pipes with `SinglePhase_Turbulent_MSL`, mean properties and steady momentum (`from_dp = true`). Tracks the same pressures | pressure drop 20.56 kPa cold, 20.47 kPa heated, 19.43 kPa at the low flow; the 5- and 10-volume pipes differ by at most 20 Pa; Dymola and OpenModelica agree within 5e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseAlternate` | `TwoPhase_Developed_2Region_NumStable_alternate` with mean properties in the pipes of `UpstreamScheme_TwoPhaseForced` at 10 bar, entering at 440 K (13 K subcooled), where friction of the light vapour dominates the pressure drop. Tracks the inlet pressure and outlet density of each pipe | pressure drop 18.9 kPa subcooled (100 s), 111 kPa boiling (500 s), 134 kPa at the low flow (1000 s), outlet density 901, 41 and 14.8 kg/m³; the 10- and 20-volume pipes differ by at most 1.7 kPa; Dymola and OpenModelica agree within 4e-5 |
 
-All six are regression-locked: no outside reference. Not covered by a test: the mean-property
-setting of `SinglePhase_ReynoldsRelation_NumStable`, `from_dp = false` in the models other than
+All six are regression-locked: no outside reference. The mean-property setting of
+`SinglePhase_ReynoldsRelation_NumStable` is checked against Hagen-Poiseuille and Blasius flow by
+`TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_Pipe` ([Reynolds relation friction](../reynolds-relation/README.md)).
+Not covered by a test: `from_dp = false` in the models other than
 `SinglePhase_Developed_2Region_NumStable`, reversing two-phase flow.
 
 ![Loop mass flow of NaturalCirculation with mean properties, Dymola and OpenModelica](figure.svg)
