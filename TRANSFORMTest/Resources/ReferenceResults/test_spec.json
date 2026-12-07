@@ -1045,6 +1045,10 @@
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseForced",
       "description": "Two heated vertical pipes (2 m, 1 cm) with TwoPhase_Developed_2Region_NumStable and useUpstreamScheme = false, one with 10 volumes and one with 20. Water at 70 bar enters at 540 K from a mass flow source; the heat ramps from 0 to 15 kW (100-300 s), so the upper part boils, then the flow ramps from 0.05 to 0.02 kg/s (500-700 s) and the outlet quality rises from 0.13 to 0.43. Compared with the baseline: the inlet pressure (outlet pressure fixed; static head with the mean density plus friction with the mean properties) and the outlet volume's density, of each pipe (unitTests.x[1..4]). Not checked: dynamic momentum (from_dp = false), reversing flow. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_NaturalCirculation",
+      "description": "Pump_FourQuadrant on a shaft (rated point only, reference set Radial, no friction, no fluid volume, StandardWater, J = 5 kg.m2) at the bottom of a closed loop: heater (0.1 m3, kept on after the trip) -> 10 m riser -> cooler (0.1 m3, to a sink) -> 10 m downcomer -> loop loss sized so the rated head drives the rated flow -> pump, pressurized at the pump suction (3 bar) through a surge line. Riser and downcomer: GenericPipe_MultiTransferSurface with 5 volumes and SinglePhase_Developed_2Region_NumStable, useUpstreamScheme = false. The motor trips at 100 s; the pump coasts down and the flow settles by about 1000 s into natural circulation through the pump, which the flow keeps turning forwards (4.253 kg/s, 4.533 rad/s, heater outlet 358.7 K, head -0.049 m). DASSL at tolerance 1e-6; OpenModelica starts without homotopy (noHomotopyOnFirstTry in the model). Compared with the baseline: the loop flow, the shaft speed, the heater outlet temperature and the pump discharge pressure (unitTests.x[1..4]). Not checked: a pump held at zero speed, flow reversal, shaft friction. Regression-locked only: no outside reference."
     }
   ]
 }
