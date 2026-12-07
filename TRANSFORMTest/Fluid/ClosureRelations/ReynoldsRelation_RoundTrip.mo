@@ -18,7 +18,7 @@ model ReynoldsRelation_RoundTrip
   import RR =
     TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation;
   parameter Integer nSets=6 "Number of A, B, C sets";
-  parameter Real As[nSets]={0,0.5,0,1,0.2,1} "Constant part of fL/D+K";
+  parameter Real As[nSets]={0,0.5,0,1,0.2,2} "Constant part of fL/D+K";
   parameter Real Bs[nSets]={64,64,0.316,0.316,10,0} "Factor of Re^(-C) in fL/D+K";
   parameter Real Cs[nSets]={1,1,0.25,0.25,1.5,0.25} "Exponent of Re in fL/D+K";
   parameter SI.MassFlowRate m_ref=0.01 "Mass flow rate at 3 s";
