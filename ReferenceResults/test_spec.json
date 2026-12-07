@@ -92,7 +92,8 @@
       "variables": [
         "riser.mediums[1].p",
         "downcomer.mediums[10].T",
-        "expansionTank.level"
+        "expansionTank.level",
+        "riser.port_a.m_flow"
       ],
       "backends": {
         "OpenModelica": {
