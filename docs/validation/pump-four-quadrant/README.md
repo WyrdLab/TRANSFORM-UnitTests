@@ -97,12 +97,15 @@ pumping (flow, pressure rise and enthalpy rise positive) and is 0 elsewhere.
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_FallingEfficiency` | head and efficiency curves with a peak at rated flow, 100 bar rise in steam-table water, flow swept from 0.2 to 1.9 times rated, past the last curve point | head past the last point, shaft power and reported efficiency from the shape-preserving efficiency spline |
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_TripFriction` | motor trip on a shaft with friction ($c_0$, $c_2$), flow reverses and the pump turns backwards | speed and flow in reverse rotation, where friction opposes the turning direction |
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_ReverseFlow` | rated speed, no fluid volume, flow pushed backwards from 1.2 to 0.2 times rated | shaft power and the enthalpy rise of the reversed flow |
+| `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_NaturalCirculation` | closed loop with a heater below a cooler, riser and downcomer with mean properties (`useUpstreamScheme = false`); motor trip on a shaft, no friction, heater kept on | the flow settles into natural circulation through the pump, which the flow keeps turning forwards (third figure): loop flow, shaft speed, heater outlet temperature and discharge pressure, the same in Dymola and OpenModelica |
 | `TRANSFORM.Fluid.Machines.Examples.Pump_FourQuadrant_Trip` | motor trip on a shaft into a higher discharge tank | coast-down, flow reversal and reverse rotation to a steady turbine speed |
 
-Not covered by a test: natural circulation through a stopped pump, impeller diameters other than rated,
-`nParallel` above 1, own four-quadrant tables, the `Degradation` and `Monitoring` slots, set points the map
-cannot meet, and published data with reverse flow or reverse rotation.
+Not covered by a test: natural circulation through a pump held at zero speed, impeller diameters other
+than rated, `nParallel` above 1, own four-quadrant tables, the `Degradation` and `Monitoring` slots, set
+points the map cannot meet, and published data with reverse flow or reverse rotation.
 
 ![Speed and flow after the power failure: the test against Wylie and Streeter's printed values](figure.svg)
 
 ![Head and torque at rated speed: the user's points, the curve between them and the joins beyond them](data.svg)
+
+![Loop flow and pump speed after the motor trip: the flow settles into natural circulation through the freewheeling pump](natural-circulation.svg)
