@@ -14,13 +14,13 @@
     {
       "model": "TRANSFORM.HeatExchangers.Examples.OilWater_PCHX",
       "comparison": {
-        "tolerance": 0.05
+        "tolerance": 0.01
       }
     },
     {
       "model": "TRANSFORM.HeatExchangers.Examples.OilWater_PTHX",
       "comparison": {
-        "tolerance": 0.07
+        "tolerance": 0.01
       }
     },
     {
