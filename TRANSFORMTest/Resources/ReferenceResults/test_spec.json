@@ -1045,6 +1045,30 @@
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseForced",
       "description": "Two heated vertical pipes (2 m, 1 cm) with TwoPhase_Developed_2Region_NumStable and useUpstreamScheme = false, one with 10 volumes and one with 20. Water at 70 bar enters at 540 K from a mass flow source; the heat ramps from 0 to 15 kW (100-300 s), so the upper part boils, then the flow ramps from 0.05 to 0.02 kg/s (500-700 s) and the outlet quality rises from 0.13 to 0.43. Compared with the baseline: the inlet pressure (outlet pressure fixed; static head with the mean density plus friction with the mean properties) and the outlet volume's density, of each pipe (unitTests.x[1..4]). Not checked: dynamic momentum (from_dp = false), reversing flow. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_DynamicMomentum",
+      "description": "Two heated vertical pipes (2 m, 1 cm) with SinglePhase_Developed_2Region_NumStable, useUpstreamScheme = false, dynamic momentum (momentumDynamics = SteadyStateInitial) and from_dp = false, so the flow model computes the pressure difference from the flow; one pipe with 5 volumes and one with 10. Water at 5 bar enters at 300 K from a mass flow source; the heat ramps from 0 to 5 kW (10-30 s), then the flow ramps from 0.05 to 0.02 kg/s (50-70 s, corners rounded by a 2 s first-order filter so they set off no pressure waves) and the outlet reaches 360 K. Compared with the baseline: the inlet pressure (outlet pressure fixed; static head with the mean density plus friction with the mean properties, 21.06 kPa cold, 19.53 kPa at the end) and the pressure of a middle volume, of each pipe (unitTests.x[1..4]). With the static head of from_dp = false taken from the downstream volume instead of the mean, the inlet pressures score 9.5e-3 and 5.1e-3. Not checked: from_dp = false in the other flow models, reversing flow. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ],
+      "description": "UpstreamScheme_DynamicMomentum with SinglePhase_Turbulent_MSL (useUpstreamScheme = false) as the flow model of both pipes (5 and 10 volumes) and steady momentum, so the flow model computes the flow from the pressure difference (from_dp = true). The heat ramps from 0 to 5 kW (10-30 s), then the flow from 0.05 to 0.02 kg/s (50-70 s). Compared with the baseline: the inlet pressure (outlet pressure fixed; 20.56 kPa above it cold, 19.43 kPa at the end) and the pressure of a middle volume, of each pipe (unitTests.x[1..4]). With the static head taken from the upstream volume instead of the mean, the inlet pressures score 1.3e-2 and 6.9e-3. Not checked: from_dp = false, reversing flow. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseAlternate",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]"
+      ],
+      "description": "UpstreamScheme_TwoPhaseForced at 10 bar (inlet 440 K, 13 K subcooled) with TwoPhase_Developed_2Region_NumStable_alternate (useUpstreamScheme = false) as the flow model of both pipes (10 and 20 volumes); it also averages the saturation densities and viscosities and the quality of neighbouring volumes. The heat ramps from 0 to 15 kW (100-300 s), then the flow from 0.05 to 0.02 kg/s (500-700 s); the light vapour makes friction dominate the pressure drop (18.9 kPa subcooled, 111 kPa boiling, 134 kPa at the low flow; outlet quality about 0.34). 10 bar rather than 70 so that the saturation properties of neighbouring volumes differ enough to show: with the vapour saturation density taken from the upstream volume instead of the mean, the inlet pressures score 7.7e-3 and 4.0e-3 here, against 1.1e-4 and 8e-5 at 70 bar (Dymola). Compared with the baseline: the inlet pressure (outlet pressure fixed) and the outlet volume's density, of each pipe (unitTests.x[1..4]). Not checked: from_dp = false, reversing flow. Regression-locked only: no outside reference."
     }
   ]
 }
