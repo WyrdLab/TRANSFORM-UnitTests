@@ -94,12 +94,7 @@
         "downcomer.mediums[10].T",
         "expansionTank.level",
         "riser.port_a.m_flow"
-      ],
-      "backends": {
-        "OpenModelica": {
-          "skip": "known failure until idea I038 (cooldown stagnation) is fixed: after the riser heat goes off (400-410 s) the loop stagnates, and when the downcomer heating starts its flows reverse (501-503 s); there DASSL stops, as the static-head density switches with the flow direction at near-zero flow. Dymola with DASSL fails the same way. It got through only with the icon-color events, removed in 1.4.0-dev"
-        }
-      }
+      ]
     },
     {
       "model": "TRANSFORM.Fluid.Examples.NaturalCirculation2",
