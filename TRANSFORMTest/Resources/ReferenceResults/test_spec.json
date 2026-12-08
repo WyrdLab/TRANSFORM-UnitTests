@@ -1173,7 +1173,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpCurve_Options",
-      "description": "The opt-in choices of the pump curves, same inputs into both families' classes (speed 0.3 to 1.2 of nominal, flow 0 to 1.6, water 20 to 90 degC, impeller 0.9). Family A's Efficiency.QuadraticCurve with useSpeedScaling = true (unitTests.x[1], crossing the bound at 1) and Power.PerformanceCurve with useDensityScaling = true (x[2]) against the baseline; their gaps to family B's classes (x[3], x[4] over W_nominal) and the gap of B's Power.PerformanceCurve with useHomotopy = true to its default (x[5]) must be within 1e-9 (they are below 2e-15).",
+      "description": "The opt-in choices of the pump curves, same inputs into both families' classes (speed 0.3 to 1.2 of nominal, flow 0 to 1.6, water 20 to 90 degC, impeller 0.9). Family A's Efficiency.QuadraticCurve with useSpeedScaling = true (unitTests.x[1], crossing the bound at 1) and Power.PerformanceCurve with useDensityScaling = true (x[2]) against the baseline; their gaps to family B's classes (x[3], x[4] over W_nominal) and the gap of B's Power.PerformanceCurve with useHomotopy = true to its default (x[5]) must be within 1e-9 (they are below 2e-15). A's efficiency curve with its default (x[6]) against the baseline, so the option leaves it as it was.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -1202,6 +1202,10 @@
             "variable": "unitTests.x[5]",
             "min_value": -1e-09,
             "max_value": 1e-09
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }

@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_PowerCurveOptions",
   "status": "active",
   "date_added": "2026-12-08T15:46:23.051514+00:00",
-  "last_updated": "2026-12-08T15:46:23.051514+00:00",
+  "last_updated": "2026-12-08T16:20:12.319046+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-08T15:46:13+00:00"
+    "run_started": "2026-12-08T16:20:03+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.03,
+      "cpu_time_integration": 0.0279,
       "result_points": 1003,
       "accepted_steps": 38,
       "f_evaluations": 38,
@@ -43,14 +43,14 @@
       "scalar_unknowns": 399,
       "scalar_equations": 399,
       "original_components": 54,
-      "original_variables": 804,
+      "original_variables": 805,
       "original_unknowns_scalars": 399,
       "differentiated_variables": 8,
       "original_equations": 371,
       "nontrivial_equations": 250,
       "constants": 711,
       "free_parameters": 53,
-      "parameter_depending": 152,
+      "parameter_depending": 153,
       "outputs": 2,
       "time_varying_variables": 87,
       "alias_variables": 168,
@@ -134,18 +134,18 @@
       "init_homotopy_nonlinear_after_manipulation_max": 1
     },
     "timing": {
-      "translation_wall": 4.54,
+      "translation_wall": 3.84,
       "sim_wall": 0.06,
       "other_wall": 0.03,
-      "total_wall": 4.63
+      "total_wall": 3.93
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.030775999650359154,
-      "min": 0.0007660000119358301,
-      "max": 0.030775999650359154
+      "final": 0.028728000819683075,
+      "min": 0.0008140000281855464,
+      "max": 0.028728000819683075
     },
     {
       "name": "EventCounter",

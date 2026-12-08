@@ -4,7 +4,8 @@ model Pump_PowerCurveOptions
   extends TRANSFORM.Icons.Example;
   // Three pumps each carry 6 kg/s of water that warms from 20 to 80 degC over the second
   // half of the run, into 8 bar. All three take their power from Power.PerformanceCurve.
-  //   pumpA:  Pump with useDensityScaling = true, so its power falls with the density.
+  //   pumpA:  Pump with useDensityScaling = true, so its power stays below pumpA0's by the
+  //           density ratio as the water warms.
   //   pumpA0: the same Pump with the default (no density scaling).
   //   pumpB:  Pump_Controlled with useHomotopy = true (start-up form for a tool that
   //           initializes by homotopy).

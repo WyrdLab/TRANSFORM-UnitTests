@@ -12,6 +12,8 @@ model PumpCurve_Options
   //   powA: A's Power.PerformanceCurve with useDensityScaling = true.
   //   powBh: B's Power.PerformanceCurve with useHomotopy = true.
   //   gapEta, gapW, gapWh: differences from B's classes with their defaults, 0 when right.
+  //   effA0: A's Efficiency.QuadraticCurve with its default (no speed scaling), which the
+  //          option must leave as it was.
   replaceable package Medium = Modelica.Media.Water.StandardWater;
   parameter Modelica.Units.NonSI.AngularVelocity_rpm N_nominal=1500 "Nominal speed";
   parameter SI.Length diameter_nominal=0.3 "Nominal impeller diameter";
@@ -26,6 +28,10 @@ model PumpCurve_Options
     redeclare package Medium = Medium, useSpeedScaling=true, state=state, V_flow=V_flow, N=N,
     diameter=diameter, N_nominal=N_nominal, diameter_nominal=diameter_nominal,
     V_flow_nominal=V_flow_nominal, V_flow_start=V_flow_nominal) "Family A, speed scaling on";
+  TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Efficiency.QuadraticCurve effA0(
+    redeclare package Medium = Medium, state=state, V_flow=V_flow, N=N, diameter=diameter,
+    N_nominal=N_nominal, diameter_nominal=diameter_nominal, V_flow_nominal=V_flow_nominal,
+    V_flow_start=V_flow_nominal) "Family A, default";
   TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.Efficiency.QuadraticCurve effB(
     redeclare package Medium = Medium, state=state, V_flow=V_flow, N=N, diameter=diameter,
     N_nominal=N_nominal, diameter_nominal=diameter_nominal, V_flow_nominal=V_flow_nominal,
@@ -47,7 +53,7 @@ model PumpCurve_Options
   Real gapEta=effA.eta - effB.eta "Efficiency, A with speed scaling minus B";
   Real gapW=(powA.W - powB.W)/W_nominal "Power, A with density scaling minus B, over W_nominal";
   Real gapWh=(powBh.W - powB.W)/W_nominal "Power, B with the start-up form minus without";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={effA.eta, powA.W, gapEta, gapW, gapWh})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={effA.eta, powA.W, gapEta, gapW, gapWh, effA0.eta})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.001, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
