@@ -1170,6 +1170,64 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpCurve_OldPathDerivative",
       "description": "Fluid.ClosureRelations.PumpCharacteristics.Functions.PerformanceCurve, deprecated in 1.4.0 as an alias of Math.PerformanceCurve, called by its old path and differentiated in time: the flow runs from -0.1 through the data {0, 1, 1.5} to 1.7 while the speed ratio falls from 1 to 0.01, into the low-speed band. Compared with the baseline (recorded on main, where the old path was its own copy of the function): y_old (unitTests.x[1]) and z_old, the integral of der(y_old) (unitTests.x[2]), which follows y_old - y_old(0) only if the analytic derivative is used and right. With the alias alone OpenModelica 1.27 dropped the derivative annotation and the model did not build. Regression-locked only. Remove with the alias in 1.5.0."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.PumpCurve_Options",
+      "description": "The opt-in choices of the pump curves, same inputs into both families' classes (speed 0.3 to 1.2 of nominal, flow 0 to 1.6, water 20 to 90 degC, impeller 0.9). Family A's Efficiency.QuadraticCurve with useSpeedScaling = true (unitTests.x[1], crossing the bound at 1) and Power.PerformanceCurve with useDensityScaling = true (x[2]) against the baseline; their gaps to family B's classes (x[3], x[4] over W_nominal) and the gap of B's Power.PerformanceCurve with useHomotopy = true to its default (x[5]) must be within 1e-9 (they are below 2e-15).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-09,
+            "max_value": 1e-09
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-09,
+            "max_value": 1e-09
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-09,
+            "max_value": 1e-09
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_PowerCurveOptions",
+      "description": "Power.PerformanceCurve options inside pumps, water warming from 20 to 80 degC at 6 kg/s: Pump with useDensityScaling = true (pumpA.W, unitTests.x[1]) and Pump_Controlled with useHomotopy = true (pumpB.W, x[2]) against the baseline; pumpA's power over the same pump without the option, divided by its density ratio d/d_nominal, minus 1 (x[3]) must be within 1e-5 (it is below 1e-6).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          }
+        ]
+      }
     }
   ]
 }
