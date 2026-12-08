@@ -1166,6 +1166,10 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.PumpCurve_OldPathDerivative",
+      "description": "Fluid.ClosureRelations.PumpCharacteristics.Functions.PerformanceCurve, deprecated in 1.4.0 as an alias of Math.PerformanceCurve, called by its old path and differentiated in time: the flow runs from -0.1 through the data {0, 1, 1.5} to 1.7 while the speed ratio falls from 1 to 0.01, into the low-speed band. Compared with the baseline (recorded on main, where the old path was its own copy of the function): y_old (unitTests.x[1]) and z_old, the integral of der(y_old) (unitTests.x[2]), which follows y_old - y_old(0) only if the analytic derivative is used and right. With the alias alone OpenModelica 1.27 dropped the derivative annotation and the model did not build. Regression-locked only. Remove with the alias in 1.5.0."
     }
   ]
 }
