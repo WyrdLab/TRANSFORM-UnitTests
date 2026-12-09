@@ -13,20 +13,27 @@ model Pump_Options_HeatPort
   //   the time integral of heat, shaft power and enthalpy flows in; must stay below E_tol.
   //   unitTests.x[2]: the largest energy balance error of pumpC0 and pumpQ0, heat, shaft power
   //   and enthalpy flows in minus W_lost and Q_lost; must stay below P_tol.
-  //   unitTests.x[3..6]: Q_lost of pumpC0 and pumpQ0 (Q at zero flow, 0 above m_flow_small)
-  //   and the held water's temperature of pumpCV and pumpQV, compared with the baseline.
-  // Not checked: flow reversal, the heat port's temperature.
+  //   unitTests.x[4]: eta_is of pumpQV minus that of pumpQ0 in steady flow (5-10 s and after
+  //   75 s; 0 elsewhere): with the heat left out of dh the two are equal; must stay within
+  //   +-eta_tol. In transients eta_is with V > 0 also carries the change of the held energy.
+  //   unitTests.x[3], x[5..6], compared with the baseline: Q_lost of pumpC0 (Q at zero flow, 0
+  //   above m_flow_small); the held water's temperature of pumpQV; the heat port's temperature
+  //   of pumpQ0, that of the water leaving (the outlet is at T_out, so a port showing the other
+  //   side's water would read about T_out - T higher).
+  // Not checked: flow reversal.
   package Medium = Modelica.Media.Water.StandardWater;
   parameter SI.Pressure p_out = 20e5 "Outlet pressure";
   parameter SI.PressureDifference dp_nominal = 3e5 "Design pressure rise";
   parameter SI.MassFlowRate m_flow_nominal = 10 "Design mass flow rate of one pump";
   parameter Real nParallel = 2 "Number of Pump_Controlled in parallel";
   parameter Modelica.Units.NonSI.AngularVelocity_rpm N_nominal = 1500 "Design speed";
-  parameter SI.Temperature T = 300 "Water temperature at the boundaries";
+  parameter SI.Temperature T = 300 "Water temperature at the sources";
+  parameter SI.Temperature T_out = 330 "Water temperature at the outlet";
   parameter SI.Volume V = 2e-3 "Fluid volume of pumpCV and pumpQV";
   parameter SI.HeatFlowRate Q = 20e3 "Heat into each pump";
   parameter SI.Energy E_tol = 100 "Bound of unitTests.x[1]";
   parameter SI.Power P_tol = 1 "Bound of unitTests.x[2]";
+  parameter Real eta_tol = 1e-3 "Bound of unitTests.x[4]";
   TRANSFORM.Fluid.Machines.Pump_Controlled pumpCV(redeclare package Medium = Medium,
     controlType="RPM", N_nominal=N_nominal, m_flow_nominal=m_flow_nominal,
     dp_nominal=dp_nominal, nParallel=nParallel, V=V,
@@ -68,7 +75,7 @@ model Pump_Options_HeatPort
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T srcQ0(redeclare package Medium = Medium,
     use_m_flow_in=true, T=T, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet(redeclare package Medium = Medium,
-    p=p_out, T=T, nPorts=4);
+    p=p_out, T=T_out, nPorts=4);
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.HeatFlow heat[4](each Q_flow=Q)
     "Heat into pumpCV, pumpC0, pumpQV, pumpQ0";
   // Energy balances. The flow never reverses at port_a; at port_b it may for a moment, when the
@@ -91,8 +98,10 @@ model Pump_Options_HeatPort
     "Largest energy balance error with V > 0";
   SI.Power dP_0 = max(abs(P_C0 - pumpC0.W_lost - pumpC0.Q_lost), abs(P_Q0 - pumpQ0.W_lost
     - pumpQ0.Q_lost)) "Largest energy balance error with V = 0";
+  Real deta_V = noEvent(if time > 5 and time < 10 or time > 75 then pumpQV.eta_is - pumpQ0.eta_is
+     else 0) "Efficiency with V > 0 against V = 0, in steady flow";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={dE_V, dP_0, pumpC0.Q_lost,
-    pumpQ0.Q_lost, pumpCV.medium.T, pumpQV.medium.T})
+    deta_V, pumpQV.medium.T, heat[4].port.T})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 initial equation
   U_CV0 = pumpCV.U;

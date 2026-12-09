@@ -36,6 +36,15 @@ dynamic, steady or fixed-start balances as in `Fluid.Volumes`; the composition a
 follow `massDynamics` and with `FixedInitial` start at `X_start` and `C_start`. For a medium with one
 substance and no trace substances the composition and trace balances are empty.
 
+The pump's own enthalpy rise `dh`, from which the extending classes compute `eta_is`, leaves out the
+heat and what enters through the extra fluid ports, per unit of flow through the pump and with the
+bound $f(\dot m)$ of the next section:
+
+$$\Delta h = h - h_{in} - \frac{Q + \sum_q \dot m_q\,(h_q - h)}{n_{Parallel}\,f(\dot m)}$$
+
+A port's outflow leaves at $h$ and adds nothing. In steady flow $\Delta h = W/|\dot m|$; in a
+transient it also carries the change of the held energy, as without the options.
+
 ## Without a volume (`V = 0`, the default)
 
 The heat and trace substances go into the fluid leaving, in the flow direction, with the bound
@@ -61,17 +70,16 @@ fluid: with `use_FluidPorts = true` and `V = 0` the translation stops with a mes
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Machines.Pump_Options_HeatPort` | `Pump_Controlled` (two in parallel) and `Pump_FourQuadrant`, each with `V = 2 L` and `V = 0`, 20 kW into the heat port, flow from the design flow to zero for 20 s and back | with `V > 0` the held energy equals the time integral of heat, shaft power and enthalpy flows in (error below 100 J); with `V = 0` heat, shaft power and enthalpy flows in equal `W_lost` + `Q_lost` (error below 1 W); `Q_lost` is 20 kW at zero flow and 0 above `m_flow_small` (figure) |
-| `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort` | two `TurboPump`, `V = 2 L` and `V = 0`, a trace substance into the port, the same flow history | the trace substance balances close (error below 1e-3 with `V > 0`, below 1e-6 /s with `V = 0`); `mC_lost` is all of the injection at zero flow |
-| `TRANSFORMTest.Fluid.Machines.Pump_Options_FluidPorts` | `Pump_FourQuadrant`, `V = 2 L`, a leak from one extra fluid port through a resistance, speed falling by 30 % | mass and energy balances close over the three ports (errors below 1e-5 kg and 10 J); leak and main flow fall with the held pressure |
+| `TRANSFORMTest.Fluid.Machines.Pump_Options_HeatPort` | `Pump_Controlled` (two in parallel) and `Pump_FourQuadrant`, each with `V = 2 L` and `V = 0`, 20 kW into the heat port, flow from the design flow to zero for 20 s and back | with `V > 0` the held energy equals the time integral of heat, shaft power and enthalpy flows in (error below 100 J); with `V = 0` heat, shaft power and enthalpy flows in equal `W_lost` + `Q_lost` (error below 1 W); `Q_lost` is 20 kW at zero flow and 0 above `m_flow_small` (figure); in steady flow `eta_is` with `V > 0` equals that with `V = 0` (within 1e-3); `heatPort.T` with `V = 0` is the leaving water's, with the outlet 30 K warmer than the inlet |
+| `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort` | two groups of two `TurboPump` (`nParallel = 2`), `V = 2 L` and `V = 0`, a trace substance into the port, the same flow history | the trace substance balances close (error below 1e-3 with `V > 0`, below 1e-6 /s with `V = 0`); `mC_lost` is all of the injection at zero flow; with `V = 0` the rise of C equals the injection over the whole flow (within 1e-8) |
+| `TRANSFORMTest.Fluid.Machines.Pump_Options_FluidPorts` | `Pump_FourQuadrant`, `V = 2 L`, a leak from one extra fluid port through a resistance and 0.5 kg/s of water 50 K warmer injected into a second, speed falling by 30 % | mass and energy balances close over the four ports (errors below 1e-5 kg and 10 J); leak and main flow fall with the held pressure; in steady flow `eta_is` equals `dh_ideal*m_flow/W` (within 1e-3) |
 | `TRANSFORMTest.Fluid.Machines.Pump_Options_Composition` | `Pump_Controlled` with `V = 0.1 m³` in nitrogen and oxygen, inlet composition ramped, against a pump without a volume followed by a `SimpleVolume` of the same size | the held composition follows the volume's within 1e-4 (figure); the nitrogen balance closes (error below 1e-5 kg) |
 | `TRANSFORMTest.Fluid.Machines.Pump_Options_AllOn` | the five pumps, each with `V = 2 L` and every option on | each translates and runs in Dymola and OpenModelica |
 
 Every test is regression-locked only: the balances are checked against the model's own flows, and
 the composition against another class of the library, not against an outside reference.
 
-Not covered by a test: flow reversal with the options on, several extra fluid ports on one pump,
-flow into the pump through an extra fluid port, $n_{Parallel} > 1$ with the trace-substance port or
-the extra fluid ports.
+Not covered by a test: flow reversal with the options on, $n_{Parallel} > 1$ with the extra fluid
+ports.
 
 ![Heat port: Q_lost without a volume and the heat port temperature with and without one; the held composition against a SimpleVolume's](figure.svg)

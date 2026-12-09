@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_Options_Composition",
   "status": "active",
   "date_added": "2026-12-09T19:06:39.349743+00:00",
-  "last_updated": "2026-12-09T19:06:39.349743+00:00",
+  "last_updated": "2026-12-09T21:10:02.185132+00:00",
   "simulation": {
     "stop_time": 20.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-09T19:06:27+00:00"
+    "run_started": "2026-12-09T21:09:49+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.5045894,
-      "backend": 0.3893682,
-      "simcode": 0.0620622,
-      "templates": 0.1046205,
-      "compile": 1.5957052,
-      "simulation": 0.2849996,
-      "total": 2.9420185,
-      "translation_wall": 2.66,
-      "sim_wall": 0.28,
-      "other_wall": 0.36,
-      "total_wall": 3.3
+      "frontend": 0.4330019,
+      "backend": 0.3446753,
+      "simcode": 0.0583681,
+      "templates": 0.1121299,
+      "compile": 2.8094793,
+      "simulation": 0.1857922,
+      "total": 3.9440804,
+      "translation_wall": 3.76,
+      "sim_wall": 0.19,
+      "other_wall": 0.18,
+      "total_wall": 4.12
     },
     "translation": {
       "continuous_time_states": 8

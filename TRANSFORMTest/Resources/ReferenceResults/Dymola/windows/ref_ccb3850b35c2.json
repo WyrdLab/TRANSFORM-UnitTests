@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_Options_Composition",
   "status": "active",
   "date_added": "2026-12-09T20:18:37.094615+00:00",
-  "last_updated": "2026-12-09T20:18:37.094615+00:00",
+  "last_updated": "2026-12-09T22:36:31.152721+00:00",
   "simulation": {
     "stop_time": 20.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-09T20:18:10+00:00"
+    "run_started": "2026-12-09T22:36:05+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.033,
+      "cpu_time_integration": 0.04,
       "result_points": 2004,
       "accepted_steps": 145,
       "f_evaluations": 270,
@@ -40,15 +40,15 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 361,
-      "scalar_equations": 361,
+      "scalar_unknowns": 363,
+      "scalar_equations": 363,
       "original_components": 44,
-      "original_variables": 607,
-      "original_unknowns_scalars": 361,
+      "original_variables": 609,
+      "original_unknowns_scalars": 363,
       "differentiated_variables": 16,
-      "original_equations": 289,
-      "nontrivial_equations": 205,
-      "constants": 524,
+      "original_equations": 291,
+      "nontrivial_equations": 207,
+      "constants": 526,
       "free_parameters": 43,
       "parameter_depending": 96,
       "outputs": 2,
@@ -110,18 +110,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.94,
+      "translation_wall": 2.78,
       "sim_wall": 0.11,
-      "other_wall": 0.08,
-      "total_wall": 3.12
+      "other_wall": 0.09,
+      "total_wall": 2.98
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.03799999877810478,
+      "final": 0.04500000178813934,
       "min": 0.004000000189989805,
-      "max": 0.03799999877810478
+      "max": 0.04500000178813934
     },
     {
       "name": "EventCounter",

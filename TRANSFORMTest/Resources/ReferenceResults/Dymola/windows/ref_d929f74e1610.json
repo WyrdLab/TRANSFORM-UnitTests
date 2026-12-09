@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_Options_AllOn",
   "status": "active",
   "date_added": "2026-12-09T20:18:37.083591+00:00",
-  "last_updated": "2026-12-09T20:18:37.083591+00:00",
+  "last_updated": "2026-12-09T22:36:31.137196+00:00",
   "simulation": {
     "stop_time": 30.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-09T20:18:10+00:00"
+    "run_started": "2026-12-09T22:36:05+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.171,
+      "cpu_time_integration": 0.18,
       "result_points": 604,
       "accepted_steps": 191,
       "f_evaluations": 353,
@@ -40,20 +40,20 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 934,
-      "scalar_equations": 934,
+      "scalar_unknowns": 939,
+      "scalar_equations": 939,
       "original_components": 154,
-      "original_variables": 2025,
-      "original_unknowns_scalars": 944,
+      "original_variables": 2030,
+      "original_unknowns_scalars": 949,
       "differentiated_variables": 31,
-      "original_equations": 743,
-      "nontrivial_equations": 582,
+      "original_equations": 748,
+      "nontrivial_equations": 587,
       "constants": 924,
       "free_parameters": 1248,
       "parameter_depending": 1514,
       "outputs": 2,
       "continuous_time_states": 13,
-      "time_varying_variables": 105,
+      "time_varying_variables": 110,
       "alias_variables": 389,
       "mixed_systems": 5,
       "numerical_jacobians": 0,
@@ -119,18 +119,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 4.67,
+      "translation_wall": 4.5,
       "sim_wall": 0.33,
-      "other_wall": 0.03,
-      "total_wall": 5.03
+      "other_wall": 0.02,
+      "total_wall": 4.84
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.1899999976158142,
+      "final": 0.20000000298023224,
       "min": 0.01899999938905239,
-      "max": 0.1899999976158142
+      "max": 0.20000000298023224
     },
     {
       "name": "EventCounter",

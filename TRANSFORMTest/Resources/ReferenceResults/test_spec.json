@@ -1243,7 +1243,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_Options_HeatPort",
-      "description": "Pump_Controlled (two in parallel, constant efficiency 0.7) and Pump_FourQuadrant, each with a fluid volume V = 2 L and without one, each with use_HeatPort = true and 20 kW into the heat port; the flow, imposed by a source, falls from the design flow to zero (30-50 s) and returns. unitTests.x[1], the larger energy balance error of the two pumps with V > 0 (held energy against the time integral of heat, shaft power and enthalpy flows in), must stay below 100 J; unitTests.x[2], the larger energy balance error of the two without a volume (heat, shaft power and enthalpy flows in minus W_lost and Q_lost), below 1 W. Compared with the baseline: Q_lost of both pumps without a volume (20 kW at zero flow, 0 above m_flow_small) and the held water's temperature of both pumps with one (unitTests.x[3..6]). Does not translate on TRANSFORM main (the heat port is new). Not checked: flow reversal, the heat port's temperature. Regression-locked only.",
+      "description": "Pump_Controlled (two in parallel, constant efficiency 0.7) and Pump_FourQuadrant, each with a fluid volume V = 2 L and without one, each with use_HeatPort = true and 20 kW into the heat port; the flow, imposed by a source at 300 K against an outlet at 330 K, falls from the design flow to zero (30-50 s) and returns. unitTests.x[1], the larger energy balance error of the two pumps with V > 0 (held energy against the time integral of heat, shaft power and enthalpy flows in), must stay below 100 J; unitTests.x[2], the larger energy balance error of the two without a volume (heat, shaft power and enthalpy flows in minus W_lost and Q_lost), below 1 W; unitTests.x[4], eta_is of Pump_FourQuadrant with V > 0 minus that without, in steady flow (5-10 s and after 75 s), within +-1e-3: the heat port's heat is not in the pump's own enthalpy rise dh. Compared with the baseline: Q_lost of Pump_Controlled without a volume (20 kW at zero flow, 0 above m_flow_small), the held water's temperature of Pump_FourQuadrant with a volume and the heat port's temperature of Pump_FourQuadrant without one, that of the water leaving (unitTests.x[3], x[5], x[6]). Does not translate on TRANSFORM main (the heat port is new). Not checked: flow reversal. Regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -1264,8 +1264,10 @@
             "variable": "unitTests.x[3]"
           },
           {
-            "metric": "nrmse",
-            "variable": "unitTests.x[4]"
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -0.001,
+            "max_value": 0.001
           },
           {
             "metric": "nrmse",
@@ -1280,7 +1282,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort",
-      "description": "Two TurboPumps at design speed, with a fluid volume V = 2 L and without one, each with use_TraceMassPort = true and 1 mol/s of a trace substance (molar mass 1) into the port, in water carrying C = 1; the flow, imposed by a source, falls from the design flow to zero (30-50 s) and returns. unitTests.x[1], the trace substance balance error of the pump with V > 0 (held mC against the time integral of the trace flows in), must stay within +-1e-3; unitTests.x[2], that of the pump without a volume (trace flows in minus mC_lost), within +-1e-6 1/s. Compared with the baseline: mC_lost of the pump without a volume (all of the injection at zero flow, 0 above m_flow_small), the trace substance C held in the pump with one and the trace substance leaving the pump without one (unitTests.x[3..5]). Does not translate on TRANSFORM main (the trace-substance port is new). Not checked: flow reversal, the port's concentration. Regression-locked only.",
+      "description": "Two groups of two TurboPumps (nParallel = 2) at design speed, with a fluid volume V = 2 L and without one, each with use_TraceMassPort = true and 1 mol/s of a trace substance (molar mass 1) into the port, in water carrying C = 1; the flow, imposed by a source, falls from the design flow to zero (30-50 s) and returns. unitTests.x[1], the trace substance balance error of the group with V > 0 (held mC against the time integral of the trace flows in), must stay within +-1e-3; unitTests.x[2], that of the group without a volume (trace flows in minus mC_lost), within +-1e-6 1/s; unitTests.x[6], the rise of C over the group without a volume against n_flow*MM over the whole flow where the flow is not regularized, within +-1e-8 (fails if the rise misses nParallel, which x[2] cannot see). Compared with the baseline: mC_lost of the group without a volume (all of the injection at zero flow, 0 above m_flow_small), the trace substance C held in the group with one and the trace substance leaving the group without one (unitTests.x[3..5]). Does not translate on TRANSFORM main (the trace-substance port is new). Not checked: flow reversal, the port's concentration. Regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -1307,13 +1309,19 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-08,
+            "max_value": 1e-08
           }
         ]
       }
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_Options_FluidPorts",
-      "description": "A Pump_FourQuadrant with a fluid volume V = 2 L and one extra fluid port (use_FluidPorts = true) from which a leak line returns water to a sink at the inlet pressure; the pump starts steady at design speed and its speed falls by 30 % from 10 s to 20 s. Compared with the baseline: the leak flow and the flow through port_a (unitTests.x[1..2]). The mass balance error over the three ports (unitTests.x[3]) must stay within +-1e-5 kg and the energy balance error (unitTests.x[4]) within +-10 J. Does not translate on TRANSFORM main (the extra fluid ports are new). Not checked: flow into the pump through the extra port, several extra ports, nParallel > 1. Regression-locked only.",
+      "description": "A Pump_FourQuadrant with a fluid volume V = 2 L and two extra fluid ports (use_FluidPorts = true): from the first a leak line returns water to a sink at the inlet pressure, into the second a source injects 0.5 kg/s of water at 350 K (the pumped water is at 300 K); the pump starts steady at design speed and its speed falls by 30 % from 10 s to 20 s. Compared with the baseline: the leak flow and the flow through port_a (unitTests.x[1..2]). The mass balance error over the four ports (unitTests.x[3]) must stay within +-1e-5 kg and the energy balance error (unitTests.x[4]) within +-10 J; unitTests.x[5], eta_is minus dh_ideal*m_flow/W in steady flow (5-10 s and after 25 s), within +-1e-3: the injected water's enthalpy is not in the pump's own enthalpy rise dh. Does not translate on TRANSFORM main (the extra fluid ports are new). Not checked: nParallel > 1. Regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -1336,6 +1344,12 @@
             "variable": "unitTests.x[4]",
             "min_value": -10,
             "max_value": 10
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -0.001,
+            "max_value": 0.001
           }
         ]
       }
