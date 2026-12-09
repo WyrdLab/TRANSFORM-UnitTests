@@ -48,7 +48,7 @@ model FluidConduction_UserFormula "A user's formula that uses the flows between 
 equation
   connect(ramp.y, source.m_flow_in);
   connect(source.ports[1], pipe.port_a);
-  connect(side.ports[1], pipe.ports_V[1]);
+  connect(side.ports[1], pipe.fluidPorts[1]);
   connect(pipe.port_b, outlet.ports[1]);
   annotation (experiment(StopTime=400, Tolerance=1e-09), Documentation(info="<html>
 <p>A formula that extends <code>PartialFluidConduction</code> in the pipe's <code>FluidConduction</code>: heat carried up with the flow, in proportion to the height between two volumes. Fluid at the inlet temperature enters volume 2 from the side, so the flows between the volumes differ, and the gravity is not the standard one. In steady state each volume is colder than the inlet by its own heat flow over the heat capacity flow, and the last volume has the inlet temperature.</p>

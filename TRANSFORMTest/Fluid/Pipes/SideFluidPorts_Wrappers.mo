@@ -49,8 +49,8 @@ equation
   connect(pipe2.port_b, out2.ports[1]);
   connect(ramp.y, side1.m_flow_in);
   connect(ramp.y, side2.m_flow_in);
-  connect(side1.ports[1], pipe1.ports_V[1]);
-  connect(side2.ports[1], pipe2.ports_V[1]);
+  connect(side1.ports[1], pipe1.fluidPorts[1]);
+  connect(side2.ports[1], pipe2.fluidPorts[1]);
   annotation (experiment(StopTime=100, Tolerance=1e-08), Documentation(info="<html>
 <p>Side ports reach the pipe inside the two wrappers.</p>
 </html>"));

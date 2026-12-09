@@ -30,7 +30,7 @@ model SideFluidPorts_DrawOffMomentum "Half of the water leaves through a side po
     connect(pipe.port_b, out.port_a);
     connect(out.port_b, sink.ports[1]);
     connect(ramp.y, side.m_flow_in);
-    connect(side.ports[1], pipe.ports_V[1]);
+    connect(side.ports[1], pipe.fluidPorts[1]);
   end Pipe;
   Pipe dynTF(momentumDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,ea=true,eb=false);
   Pipe dynTT(momentumDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,ea=true,eb=true);

@@ -558,7 +558,7 @@
     {
       "index": 1,
       "name": "unitTests.x[1]",
-      "expression": "pipe.ports_V[1].m_flow",
+      "expression": "pipe.fluidPorts[1].m_flow",
       "values": [
         -0.3420543569663202,
         -0.34205435696267467,
@@ -1071,7 +1071,7 @@
     {
       "index": 2,
       "name": "unitTests.x[2]",
-      "expression": "pipe.ports_V[2].m_flow",
+      "expression": "pipe.fluidPorts[2].m_flow",
       "values": [
         3.2477633430971767e-07,
         3.2478290639119225e-07,
@@ -1583,7 +1583,7 @@
     },
     {
       "index": 3,
-      "name": "pipe.ports_V[1].m_flow",
+      "name": "pipe.fluidPorts[1].m_flow",
       "expression": "",
       "values": [
         -0.3420543569663202,
@@ -2096,7 +2096,7 @@
     },
     {
       "index": 4,
-      "name": "pipe.ports_V[2].m_flow",
+      "name": "pipe.fluidPorts[2].m_flow",
       "expression": "",
       "values": [
         3.2477633430971767e-07,
