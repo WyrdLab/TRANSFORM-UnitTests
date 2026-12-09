@@ -789,7 +789,7 @@
         "pipe.mediums[1].h",
         "pipe.mediums[2].h",
         "pipe.mediums[5].h",
-        "pipe.ports_V[2].m_flow",
+        "pipe.fluidPorts[2].m_flow",
         "pipe.m_flows[6]"
       ],
       "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
@@ -810,7 +810,7 @@
           },
           {
             "metric": "nrmse",
-            "variable": "pipe.ports_V[2].m_flow"
+            "variable": "pipe.fluidPorts[2].m_flow"
           },
           {
             "metric": "nrmse",
@@ -855,7 +855,7 @@
       "variables": [
         "pipe.mediums[3].h",
         "pipe.mediums[5].h",
-        "pipe.ports_V[1].m_flow",
+        "pipe.fluidPorts[1].m_flow",
         "pipe.m_flows[6]"
       ],
       "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
@@ -872,7 +872,7 @@
           },
           {
             "metric": "nrmse",
-            "variable": "pipe.ports_V[1].m_flow"
+            "variable": "pipe.fluidPorts[1].m_flow"
           },
           {
             "metric": "nrmse",
@@ -956,8 +956,8 @@
     {
       "model": "TRANSFORM.Fluid.Pipes.Examples.SideFluidPorts.HydrostaticDrawOff_Test",
       "variables": [
-        "pipe.ports_V[1].m_flow",
-        "pipe.ports_V[2].m_flow",
+        "pipe.fluidPorts[1].m_flow",
+        "pipe.fluidPorts[2].m_flow",
         "pipe.m_flows[6]"
       ],
       "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
@@ -966,11 +966,11 @@
         "children": [
           {
             "metric": "nrmse",
-            "variable": "pipe.ports_V[1].m_flow"
+            "variable": "pipe.fluidPorts[1].m_flow"
           },
           {
             "metric": "nrmse",
-            "variable": "pipe.ports_V[2].m_flow"
+            "variable": "pipe.fluidPorts[2].m_flow"
           },
           {
             "metric": "nrmse",
@@ -985,7 +985,7 @@
         "pipe.mediums[3].h",
         "h_drawOff",
         "pipe.mediums[5].h",
-        "pipe.ports_V[2].m_flow",
+        "pipe.fluidPorts[2].m_flow",
         "pipe.m_flows[6]"
       ],
       "description": "Balance errors (unitTests.x) are solver noise and are not scored; the states and flows are.",
@@ -1006,7 +1006,7 @@
           },
           {
             "metric": "nrmse",
-            "variable": "pipe.ports_V[2].m_flow"
+            "variable": "pipe.fluidPorts[2].m_flow"
           },
           {
             "metric": "nrmse",
