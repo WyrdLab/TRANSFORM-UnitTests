@@ -84,6 +84,18 @@ $$\rho = \rho\big(p_b,\ h_{in},\ X_{in}\big),$$
 for liquids. The reported efficiency `eta_is` $= \Delta h_{ideal}/\Delta h$ is given only in normal
 pumping (flow, pressure rise and enthalpy rise positive) and is 0 elsewhere.
 
+**Check valve.** With `checkValve` (default off) one variable $s$ describes both states of an ideal
+check valve inside the pump, as in `Modelica.Fluid.Machines.BaseClasses.PartialPump`:
+
+$$v = \begin{cases} s & s > 0 \\ 0 & s \le 0 \end{cases}, \qquad
+H = \big(h - \min(s, 0)\big)\, H_R\,(D/D_R)^2$$
+
+with $h$ the map's head at that flow and speed. Open ($s > 0$), $s$ is the relative flow. Closed
+($s \le 0$), the flow is 0 and $-s\,H_R\,(D/D_R)^2$ is the head the valve holds: the difference between
+the outlet pressure and the pump's head at zero flow. The valve opens and closes at events where $s$
+crosses 0; no equation changes. While it is closed the pump still takes the map's torque at zero flow,
+and with a fluid volume `V` all of that power heats the fluid it holds. Without the option $s = 0$.
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -98,9 +110,11 @@ pumping (flow, pressure rise and enthalpy rise positive) and is 0 elsewhere.
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_TripFriction` | motor trip on a shaft with friction ($c_0$, $c_2$), flow reverses and the pump turns backwards | speed and flow in reverse rotation, where friction opposes the turning direction |
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_ReverseFlow` | rated speed, no fluid volume, flow pushed backwards from 1.2 to 0.2 times rated | shaft power and the enthalpy rise of the reversed flow |
 | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_NaturalCirculation` | closed loop with a heater below a cooler, riser and downcomer with mean properties (`useUpstreamScheme = false`); motor trip on a shaft, no friction, heater kept on | the flow settles into natural circulation through the pump, which the flow keeps turning forwards (third figure): loop flow, shaft speed, heater outlet temperature and discharge pressure, the same in Dymola and OpenModelica |
+| `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_CheckValve` | `checkValve`, no shaft, no fluid volume, efficiency curve from zero flow (head at zero flow $2\alpha^2$ times rated): at rated speed the outlet pressure ramps past the head at zero flow and back; a second pump's speed ramps to standby and back against a fixed outlet pressure | the valve closes and reopens where the head at zero flow equals the outlet pressure (twice the rated rise; half the rated speed); while closed $s = 2\alpha^2 - \Delta p/\Delta p_R$, and the flow stays 0 where without the valve it reverses (figure below) |
+| `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_PumpingSystem` | `TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem` with this pump and `checkValve` in place of `Pump`, rated at its curve's middle point (0.25 m3/s, 60 m at 1200 rpm), with the 50 L fluid volume of `Modelica.Fluid.Examples.PumpingSystem`: an on-off controller starts and stops the pump that lifts water 50 m into a reservoir | at standby speed the valve holds the column; it opens and closes at each start and stop: discharge pressure, flow, shaft power and reservoir level |
 | `TRANSFORM.Fluid.Machines.Examples.Pump_FourQuadrant_Trip` | motor trip on a shaft into a higher discharge tank | coast-down, flow reversal and reverse rotation to a steady turbine speed |
 
-Not covered by a test: natural circulation through a pump held at zero speed, impeller diameters other
+Not covered by a test: `checkValve` with a shaft or with `nParallel` above 1, natural circulation through a pump held at zero speed, impeller diameters other
 than rated, `nParallel` above 1, own four-quadrant tables, the `Degradation` and `Monitoring` slots, set
 points the map cannot meet, and published data with reverse flow or reverse rotation.
 
@@ -109,3 +123,5 @@ points the map cannot meet, and published data with reverse flow or reverse rota
 ![Head and torque at rated speed: the user's points, the curve between them and the joins beyond them](data.svg)
 
 ![Loop flow and pump speed after the motor trip: the flow settles into natural circulation through the freewheeling pump](natural-circulation.svg)
+
+![Check valve: outlet pressure or speed (top) and s (bottom) of the two pumps; grey, valve closed](check-valve.svg)

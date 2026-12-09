@@ -1232,6 +1232,14 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_CheckValve",
+      "description": "Two Pump_FourQuadrant with checkValve = true, no shaft, no fluid volume, constant-density water, user curve with efficiency data from zero flow (head 2, 1, 0 and efficiency 0.8 at 0, 1, 1.5 x rated flow, so the head at zero flow is 2*alpha^2 x rated), each through a linear resistance into a tank 0.5*dp_nominal above its suction; both start at the rated point. pA at rated speed: the tank pressure rises over 10 s to 2.5*dp_nominal above the suction, past the shut-off head, and falls back; the valve closes at 2*dp_nominal, holds zero flow while it takes the difference, and reopens. pB against the fixed tank: the speed ramps to standby (0.1 % of rated) and back; the valve closes and reopens at half the rated speed. While closed, s_cv = 2*alpha^2 - dp/dp_nominal (the runs give -0.5 for pA at 2.5*dp_nominal and pB at standby). Without the valve the flow reverses in both (to about -15 and -28 kg/s). Compared with the baseline: pA's flow, pressure rise, s_cv and shaft power, and pB's flow and s_cv (unitTests.x[1..6]). Not checked: checkValve with a shaft or a fluid volume, nParallel above 1. Regression-locked only: no outside reference."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_PumpingSystem",
+      "description": "TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem (Modelica.Fluid's pumping system: a pump lifts water 50 m into a reservoir, an on-off controller on the reservoir pressure starts and stops it) with Pump_FourQuadrant and checkValve = true in place of Pump: rated at the curve's middle point (0.25 m3/s, 60 m at 1200 rpm), same head-curve points and speed input, efficiency 0.8, fluid volume 50 L as in Modelica.Fluid.Examples.PumpingSystem. At standby speed (0.001 rpm) the check valve holds the column; it opens and closes at each start and stop (five times between 200 and 2000 s). Compared with the baseline: the pump's discharge pressure, flow and shaft power, and the reservoir level (unitTests.x[1..4]). Not checked: the series TRANSFORM.Fluid.Valves.CheckValve in place of checkValve. Regression-locked only: no outside reference."
     }
   ]
 }
