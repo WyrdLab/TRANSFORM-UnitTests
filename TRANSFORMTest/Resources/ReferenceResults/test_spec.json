@@ -1239,7 +1239,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_PumpingSystem",
-      "description": "TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem (Modelica.Fluid's pumping system: a pump lifts water 50 m into a reservoir, an on-off controller on the reservoir pressure starts and stops it) with Pump_FourQuadrant and checkValve = true in place of Pump: same rated point, head-curve points and speed input, efficiency 0.8, fluid volume 10 mL. At standby speed (0.001 rpm) the check valve holds the column; it opens and closes at each start and stop (five times between 200 and 2000 s). Compared with the baseline: the pump's discharge pressure, flow and shaft power, and the reservoir level (unitTests.x[1..4]). Not checked: the series TRANSFORM.Fluid.Valves.CheckValve in place of checkValve. Regression-locked only: no outside reference."
+      "description": "TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem (Modelica.Fluid's pumping system: a pump lifts water 50 m into a reservoir, an on-off controller on the reservoir pressure starts and stops it) with Pump_FourQuadrant and checkValve = true in place of Pump: rated at the curve's middle point (0.25 m3/s, 60 m at 1200 rpm), same head-curve points and speed input, efficiency 0.8, fluid volume 50 L as in Modelica.Fluid.Examples.PumpingSystem. At standby speed (0.001 rpm) the check valve holds the column; it opens and closes at each start and stop (five times between 200 and 2000 s). Compared with the baseline: the pump's discharge pressure, flow and shaft power, and the reservoir level (unitTests.x[1..4]). Not checked: the series TRANSFORM.Fluid.Valves.CheckValve in place of checkValve. Regression-locked only: no outside reference."
     }
   ]
 }

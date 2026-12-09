@@ -27,18 +27,21 @@ model Pump_FourQuadrant_PumpingSystem
         extent={{-9,-10},{11,10}},
         rotation=90)));
   // TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem with Pump_FourQuadrant in place of Pump: the
-  // same rated point (m_flow_nominal = 1 kg/s, dp_nominal = 1e5 Pa, which lie far off the curve;
-  // N_nominal = 1200 rpm), the same head-curve points, constant efficiency 0.8, the same speed input
-  // (N_input = PT1.y), a fluid volume V = 1e-5 m3, the same energy dynamics and start values, and
-  // checkValve = true as in the original. An on-off controller starts and stops the pump to keep the
-  // reservoir level; at standby speed (0.001 rpm) the check valve holds the 50 m column, and the
-  // valve closes and reopens at every stop and start.
+  // same head-curve points, constant efficiency 0.8, speed input (N_input = PT1.y, rpm), energy
+  // dynamics and start values, and checkValve = true as in the original. The rated point is the
+  // curve's middle point (0.25 m3/s, 60 m at 1200 rpm): Pump_FourQuadrant's map is anchored there,
+  // whereas Pump's m_flow_nominal and dp_nominal are only nominal values. The fluid volume is
+  // Modelica.Fluid.Examples.PumpingSystem's 50 l: a pump turning against its closed check valve
+  // takes shaft power (Pump's constant efficiency gives none at zero flow), and all of it heats the
+  // fluid the pump holds. An on-off controller starts and stops the pump to keep the reservoir
+  // level; at standby speed (0.001 rpm) the check valve holds the 50 m column, and the valve closes
+  // and reopens at every stop and start.
   //   unitTests.x: the pump's discharge pressure, flow and shaft power, and the reservoir level.
   // Not checked: the series check valve TRANSFORM.Fluid.Valves.CheckValve in place of checkValve.
   Machines.Pump_FourQuadrant pumps(
     omega_nominal=Modelica.Units.Conversions.from_rpm(1200),
-    m_flow_nominal=1,
-    dp_nominal=1e5,
+    m_flow_nominal=0.25*pumps.d_nominal,
+    dp_nominal=60*pumps.d_nominal*Modelica.Constants.g_n,
     d_nominal=Medium.density_pTX(600000, system.T_start, Medium.X_default),
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     massDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
@@ -51,7 +54,7 @@ model Pump_FourQuadrant_PumpingSystem
     V_flow_curve={0,0.25,0.5},
     head_curve={100,60,0},
     eta_curve={0.8,0.8,0.8},
-    V(displayUnit="l") = 1e-05,
+    V(displayUnit="l") = 0.05,
     N_input=PT1.y,
     m_flow_start=0,
     p_a_start=1e5,
@@ -150,7 +153,9 @@ equation
     Documentation(info="<html>
 <p>Regression test: <code>TRANSFORM.Fluid.Machines.Pump_FourQuadrant</code> with
 <code>checkValve</code> in <code>TRANSFORM.Fluid.Examples.MSLFluid.PumpingSystem</code>, in place of
-<code>Pump</code>: the check valve holds the column while the pump is on standby.</p>
+<code>Pump</code>: the check valve holds the column while the pump is on standby. The pump is rated
+at its curve's middle point (0.25 m3/s, 60 m), and its fluid volume is that of
+<code>Modelica.Fluid.Examples.PumpingSystem</code> (50 l).</p>
 <p>
 Water is pumped from a source by a pump (fitted with check valves), through a pipe whose outlet is 50 m higher than the source, into a reservoir. The users are represented by an equivalent valve, connected to the reservoir.
 </p>
