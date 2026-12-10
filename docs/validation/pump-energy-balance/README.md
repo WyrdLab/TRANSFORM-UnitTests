@@ -34,7 +34,8 @@ The fluid leaves both ports at the held enthalpy `h_V`, and `dh` is the rise ove
 is regularized and $W_{lost} = 0$: at zero flow the shaft power heats the held fluid. `energyDynamics`
 and `massDynamics` choose dynamic, steady or fixed-start balances as in `Fluid.Volumes`; with
 `FixedInitial` the held fluid starts at `T_b_start` (`use_T_start = true`) or `h_b_start`.
-Composition and trace substances are not stored.
+The held fluid also stores its composition and trace substances; they, and the optional heat,
+trace-substance and extra fluid ports, are on the [pump options](../pump-options/README.md) page.
 
 ## Efficiency
 
