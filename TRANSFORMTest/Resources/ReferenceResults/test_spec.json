@@ -1386,6 +1386,41 @@
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_Options_AllOn",
       "description": "The five pumps of PartialPump_Simple (Pump_Controlled, Pump_Mechanical, TurboPump, TurboPump_homologouscurves, Pump_FourQuadrant), each at design speed between two pressure boundaries with a fluid volume V = 2 L and every option on: 20 kW into the heat port and 1e-3 mol/s of a trace substance into the trace-substance port, both ramped in from 5 s to 15 s, and a leak through one extra fluid port. Compared with the baseline: the held water's temperature of each pump and the trace substance held in Pump_FourQuadrant (unitTests.x[1..6]). Does not translate on TRANSFORM main (the options are new). Not checked: the balances (the other Pump_Options tests), V = 0, flow reversal. Regression-locked only."
+    },
+    {
+      "model": "TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement",
+      "description": "LimPID (also with a negative gain), LimPIDold, LimPID_Hysteresis and LimPID_HysteresisTimer with the derivative of the measurement (derMeas = true, the default), each in a loop with the plant 1/((10 s + 1)(2 s + 1)), set point step and load step, beside Modelica.Blocks.Continuous.LimPID with wd = 0. unitTests.x[6], the integral of the squared differences between the five measurements and the reference loop's, must stay below 1e-8 (about 4e-12); unitTests.x[1..5], the measurements, are compared with their baselines. Not checked: derMeas = false (Controls.Examples.LimPID_Test), PD, resets. Validated (reference: Modelica.Blocks.Continuous.LimPID).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-08,
+            "max_value": 1e-08
+          }
+        ]
+      }
     }
   ]
 }

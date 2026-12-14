@@ -1,0 +1,41 @@
+# PID controllers (LimPID)
+
+`TRANSFORM.Controls.LimPID` is a P, PI, PD or PID controller with limited output, made from
+`Modelica.Blocks.Continuous.LimPID`. `LimPIDold` is its earlier form. `LimPID_Hysteresis` and
+`LimPID_HysteresisTimer` use a `LimPID` while they are on.
+
+## Equations
+
+With the set point $u_s$, the measurement $u_m$, the factors $k_s$ and $k_m$, the weight $w_p$, the
+bias $y_b$ and the feed forward signal $u_{ff}$, the output within its limits is
+
+$$y = k\,(P + I + D) + y_b + k_{ff}\,u_{ff}$$
+
+$$P = w_p k_s u_s - k_m u_m, \qquad \frac{dI}{dt} = \frac{k_s u_s - k_m u_m}{T_i}$$
+
+At a limit the integral part gets a term that stops it from growing (anti-windup, `Ni`).
+
+The derivative part is a filtered derivative with the time constant $T_d/N_d$:
+
+$$D \approx T_d \frac{d}{dt}\left(-k_m u_m\right) \quad \text{with derMeas = true (default)}$$
+
+$$D \approx T_d \frac{d}{dt}\left(w_d k_s u_s - k_m u_m\right) \quad \text{with derMeas = false}$$
+
+Both oppose the movement of the measurement, which damps the loop. With `derMeas = true` a step of the
+set point gives no peak from the derivative part, whatever $w_d$ is. With $w_d = 0$ (the default) the
+two choices are the same, except for the start value `xd_start` of the filter: with `derMeas = true` it
+stands for $k_m u_m$, with `derMeas = false` for $-k_m u_m$.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement` | `LimPID` (with a positive gain and `wd = 1`, and with a negative gain), `LimPIDold`, `LimPID_Hysteresis` and `LimPID_HysteresisTimer`, all with `derMeas = true`, each in a loop with the plant $1/((10 s + 1)(2 s + 1))$; set point step and load step | the five measurements follow the loop with `Modelica.Blocks.Continuous.LimPID` (`wd = 0`): the integral of the squared differences over 80 s stays below 1e-8 |
+| `TRANSFORM.Controls.Examples.LimPID_Test` | `derMeas = false`, positive and negative gain, beside `Modelica.Blocks.Continuous.LimPID` | compared with its baseline |
+| `TRANSFORM.Controls.Examples.LimPID_withReset_Test` | the resets of the integral part | compared with its baseline |
+
+Not covered by a test: a `PD` controller, $k_m \ne 1$ with a derivative part, the hysteresis
+controllers switching with a derivative part or with `derMeas = false`, and with `derMeas = true` an
+active limit, a reset, `xd_start` other than 0 and an `initType` other than `InitialState`.
+
+![Left: measurement of the loop with LimPID and with the Modelica Standard Library controller. Right: the derivative part of both outputs after the load step](figure.svg)
