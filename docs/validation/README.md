@@ -9,6 +9,7 @@ page still holds.
 
 | Page | Library classes | Tests |
 | --- | --- | --- |
+| [Boiler drum trace substances](boiler-drum-trace/README.md) | mass and trace substances between the regions of `Fluid.Volumes.BoilerDrum` | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` |
 | [Compressor energy balance](compressor-energy-balance/README.md) | `Fluid.Machines.BaseClasses.PartialCompressor` | `TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance` |
 | [Face areas of the sphere and cylinder geometries](geometry-face-areas/README.md) | `HeatAndMassTransfer.ClosureRelations.Geometry.Models` (spheres, cylinders) | `TRANSFORMTest.HeatAndMassTransfer.Geometry.*` |
 | [Four-quadrant pump (Pump_FourQuadrant)](pump-four-quadrant/README.md) | `Fluid.Machines.Pump_FourQuadrant`, `BaseClasses.PumpCharacteristics.FourQuadrant` | `TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_*`, `Fluid.Machines.Examples.Pump_FourQuadrant_Trip` |
