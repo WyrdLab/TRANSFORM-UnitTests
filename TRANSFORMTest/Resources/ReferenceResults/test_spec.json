@@ -1421,6 +1421,43 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Pressurizer_Spray",
+      "description": "Four closed, insulated pressurizers at 70 bar, each with 1 kg/s of spray for 50 s: subcooled, two-phase and superheated spray into a saturated vessel, and subcooled spray into one with superheated vapor. unitTests.x[6], the energy each fluid gains beyond what its spray brings, over what it brings in all (root of the sum of the four squares), must stay below 2e-3 (about 1.2e-3). unitTests.x[5], the pressure of the first (subcooled spray, saturated vessel) minus that of Modelica.Fluid.Vessels.ClosedVolume with the same volume, start and spray, must stay within 5 Pa (below 1 Pa; the pressure falls by about 1 bar). unitTests.x[1..4], the level and pressure of the first and the pressures of the second and third, are compared with their baselines. Not checked: transfer of mass and heat at the liquid surface, spray flow reversal, a wet vapor region that condenses on the spray. Validated (reference: the energy balance of a closed vessel; for the first also Modelica.Fluid.Vessels.ClosedVolume).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -5,
+            "max_value": 5
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": 0,
+            "max_value": 0.002
+          }
+        ]
+      }
     }
   ]
 }
