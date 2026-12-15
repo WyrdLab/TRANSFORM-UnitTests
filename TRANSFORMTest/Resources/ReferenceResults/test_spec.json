@@ -1485,6 +1485,35 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_Controlled_CheckValve",
+      "description": "Three Pump_Controlled at 0.8 of design speed (so the affinity laws act) with the default spline flow curve, which reaches zero flow at twice the design head, 1.28 times it at this speed; the outlet pressure is raised from the design pressure rise to 2.5 times it between 10 and 30 s and lowered back between 50 and 70 s. pumpCurve (Flow.PerformanceCurve) and pumpTable (Flow.PerformanceCurve_table) have checkValve = true, pumpFree has none. unitTests.x[1..2], their mass flow rates, are compared with their baselines. unitTests.x[3..4], each minus max(0, pumpFree.m_flow), must stay within 1e-5 kg/s (on main they grow from 66.3 s, when the head falls below the shut-off head, to 18.6 kg/s, the whole flow, at 70 s: the valve does not open again). Not checked: a speed that changes, other diameters, a shaft turning backwards, a start with the valve closed, the power while closed. Validated (reference: a check valve passes the curve's flow while it is positive and none otherwise, as the check valve of Modelica.Fluid.Machines.BaseClasses.PartialPump).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          }
+        ]
+      }
     }
   ]
 }
