@@ -1514,6 +1514,35 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation",
+      "description": "BoilerDrum with all ports closed, water at 70 bar, the liquid 100 kJ/kg below saturation so nothing evaporates, and surface condensation (alphaM_VL = 0.05 kg/(s.m2.K)); about 55 kg of vapor condenses at the surface in 200 s. The vapor carries trace substance at 1 per kg, the liquid at 0.5. Condensing vapor takes its own concentration along, so the vapor's concentration must stay at its start (unitTests.x[1], within 1e-6) and the drum's trace substance must not change (unitTests.x[2], the change over the start amount, within 1e-4; the drum's fluid mass drifts by about 1e-5 of itself whatever the tolerance, and the trace with it; on main it reaches 5.5e-2). The liquid's concentration and the surface condensation flow (unitTests.x[3..4]) are compared with their baselines. Not checked: trace substance with flow through the ports, bulk evaporation, species (mass fractions). Validated (reference: conservation of a trace substance carried with the mass).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
