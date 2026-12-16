@@ -1543,6 +1543,84 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.nParallel_Generation",
+      "description": "Solids with nParallel above 1 must behave as that many identical solids in parallel (TRANSFORM.UsersGuide.nParallel). unitTests.x[1]: the plane wall of Nellis and Klein figure 1-8 (2e6 W/m3 per unit volume, VolumetricHeatGeneration), two walls against one, largest node temperature difference. x[2]: a copper bar heated by a current (OhmicHeatGeneration), three bars with three times the current against one. x[3], x[4]: closed Conduction_2D and Conduction_3D bodies, three in parallel, against q_ppp*t/(d*cp). x[5]: closed HMTransfer_1D, _2D and _3D bodies with VolumetricMassGeneration, three in parallel, against n_ppp*t (the largest error of the three). x[6]: UnitVolume_wTraceMass_withMedia, two in parallel fed the flow of both, against the flow of one over its volume. Each within 1e-6 (K or mol/m3); on main they reach 12.5, 11.8, 1.67, 1.67, 6.67 and 10. Not checked: the 2-D and 3-D ohmic models. Validated (reference: N identical components in parallel, the definition of nParallel; the closed-body heating and generation integrals by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.nParallel_SourcesAndWalls",
+      "description": "Pipes with nParallel = 4 must behave as four identical pipes in parallel (TRANSFORM.UsersGuide.nParallel). unitTests.x[1], x[2]: GenericPipe_MultiTransferSurface with VolumetricHeatGeneration and VolumetricTraceGeneration; outlet enthalpy rise and trace over q_ppp*V/m_flow and mC_ppp*V/m_flow of one pipe, minus 1 (on main -0.75). x[3]: outlet temperature of four GenericPipe_withWallAndInsulation losing heat to the ambient minus that of one pipe (on main 6.5 K). x[4]: temperature step across the contact resistance of GenericPipe_withWallx2, four pipes minus one (on main 5.0 K). Each within 1e-6. Not checked: the superseded GenericPipe, time-dependent cases. Validated (reference: N identical components in parallel, the definition of nParallel; the outlet rise by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
     }
   ]
 }

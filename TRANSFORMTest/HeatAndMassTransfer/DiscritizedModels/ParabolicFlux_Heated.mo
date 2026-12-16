@@ -26,7 +26,7 @@ model ParabolicFlux_Heated "Uniformly heated rod and shell; seven parallel walls
     redeclare model Geometry = Geo.Cylinder_1D_r(nR=3,r_inner=1,r_outer=4.75,length_z=1),
     redeclare model ConductionModel = TRANSFORM.HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_1.ParabolicFlux,
     nParallel=7,
-    redeclare model InternalHeatModel = TRANSFORM.HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_1.VolumetricHeatGeneration(q_ppp=3500));
+    redeclare model InternalHeatModel = TRANSFORM.HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_1.VolumetricHeatGeneration(q_ppp=q));
   TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_1D side(
     exposeState_a1=false,
     exposeState_b1=false,
@@ -38,7 +38,7 @@ model ParabolicFlux_Heated "Uniformly heated rod and shell; seven parallel walls
   BC.Adiabatic ar, as_;
   BC.Temperature br(T=300), bs(T=300), ash(T=400), bsh(T=300);
   BC.HeatFlow hf[3](Q_flow={1e6*pi*(0.05/3)^2*(i^2 - (i - 1)^2) for i in 1:3});
-  parameter Real q=3500/7 "Source per wall";
+  parameter Real q=500 "Heat generated per unit volume in each wall";
   Real Qs_exact=7*2*pi*(q/2 - (20*(300 - 400) + q*(4.75^2 - 1)/4)/log(4.75)) "Heat flow at the inner face of the shell, all walls";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(
     n=4,
