@@ -1,0 +1,49 @@
+# Trace substances in volumes, pipes, tanks and pumps
+
+A trace substance (tritium, boron, a fission product) is carried by the fluid as a concentration $C$, an
+amount per kg of fluid. This page covers how a volume that holds fluid follows it.
+
+## Equations
+
+A volume is perfectly mixed: fluid leaves with the concentration inside. The amount held is $m C$ and
+its balance is $d(mC)/dt = \dot{mC}_b$, with $\dot{mC}_b$ everything that enters less what leaves,
+sources and decay included. It is solved for the concentration:
+
+$$m \frac{dC}{dt} + C \frac{dm}{dt} = \dot{mC}_b$$
+
+A pipe does this in each of its volumes, the boiler drum in its liquid and its vapor. With
+`traceDynamics = SteadyState`, and in a pump that holds no fluid (`V = 0`), nothing is stored and
+$\dot{mC}_b = 0$. With `massDynamics = SteadyState` as much fluid leaves as enters, but $m$ still follows the
+density; the balance is the same, written for the amount $m C$.
+
+- **Start value:** `C_start` (`Cs_start` in pipes) is the start value of the concentration. With a
+  dynamic mass balance it is used also when no initial condition is fixed (`DynamicFreeInitial`, the
+  default).
+- **Accuracy:** the concentration has the nominal value `min(1, Medium.C_nominal)`, which the solver
+  multiplies by its tolerance. A medium with small concentrations should set `C_nominal` to their size.
+  `C_nominal` does not change the equations.
+
+## Tests
+
+A step of the concentration entering, through steady flow of 1 kg/s: one volume of mass $m$ and a pipe of
+$n$ equal volumes have the exact answers
+
+$$\frac{C}{C_{in}} = 1 - (1 - y_0) e^{-t/\tau}, \qquad \frac{C_n}{C_{in}} = 1 - (1 - y_0) e^{-t/\tau} \sum_{k=0}^{n-1} \frac{(t/\tau)^k}{k!}, \qquad \tau = \frac{m}{\dot m}$$
+
+with $y_0 = C_{start}/C_{in}$. A volume that only fills holds what it had and what came in:
+$m C = m_0 C_{start} + (m - m_0) C_{in}$.
+
+| Test (`TRANSFORMTest.Fluid.TraceSubstances`) | What it checks | Limit |
+| --- | --- | --- |
+| `Trace_Step` | step to 1e-6 per kg: `SimpleVolume`, `MixingVolume`, `TeeJunctionVolume`, with the default dynamics | within 1e-5 of the exact answer, over $C_{in}$ |
+| `Trace_Step_Pipe` | the same step: the last volume of a pipe of 5 | within 1e-5 of the exact answer, over $C_{in}$ |
+| `Trace_Filling` | `ExpansionTank`, `ExpansionTank_1Port` and `DumpTank` that fill with water, `SimpleVolume` and a closed pipe that fill with air | within 1e-5 of the exact answer, over $C_{in}$ |
+| `Trace_Filling_Deaerator` | a `Deaerator` that fills with steam | within 1e-5 of the exact answer, over $C_{in}$ |
+| `Trace_SteadyMass` | `SimpleVolume` and a pipe with `massDynamics = SteadyState`, while the water warms up and gets lighter | what they hold, within 1e-4 of what they held plus what came in less what left |
+| `Trace_SteadyBalance` | `SimpleVolume` and a pipe with `traceDynamics = SteadyState`, `Pump` with `V = 0`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
+
+`TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
+the drum, and `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort`
+([page](../pump-options/README.md)) a pump that holds fluid.
+
+![Left: concentration after a step, in one volume and at the end of a pipe. Right: concentration of a liquid tank and an air volume while they fill. The exact answers lie on the curves](figure.svg)
