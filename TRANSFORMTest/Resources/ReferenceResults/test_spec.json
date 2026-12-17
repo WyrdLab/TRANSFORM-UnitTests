@@ -1621,6 +1621,359 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Pipes",
+      "description": "Static head of a vertical pipe, over rho*g*dheight, minus 1, within 1e-4. unitTests.x[1..6]: GenericPipe, GenericPipe_MultiTransferSurface, GenericPipe_withWall, GenericPipe_withWallx2, GenericPipe_withWallAndInsulation, GenericPipe_wWall_wTraceMass. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: hydrostatics, density*gravity*height by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Pipes_OwnValue",
+      "description": "As Gravity_Pipes, but systemTF keeps the gravity of the earth and every pipe sets its own g_n, within 1e-4. unitTests.x[1..6]: the same six pipes. Validated (reference: hydrostatics, density*gravity*height by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_FittingsAndVolumes",
+      "description": "Error of each component against a hand calculation, within 1e-4. unitTests.x[1]: ElevationChange. x[2]: SimpleVolume, SimpleVolume_1Port and MixingVolume together. x[3], x[4]: flow of Buoyancy_specifyFriction and balance of Buoyancy_withFriction. x[5]: gravity term of PipeLoss. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: by hand, density*gravity*height, for x[3] and x[4] equal to the friction loss).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Tanks",
+      "description": "Pressure at the bottom over that at the surface, over rho*g*level, minus 1, within 1e-6. unitTests.x[1]: ExpansionTank. x[2]: ExpansionTank_1Port with dheight. x[3]: DumpTank. x[4]: both zones of Thermocline. x[5]: start pressure of the lower zone of Thermocline, with g_n_start. x[6]: Pressurizer. x[7]: middle of DumpTank. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: hydrostatics, density*gravity*height by hand). Not checked: the start attributes of the port pressures of the expansion tanks.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[7]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Tanks_OwnValue",
+      "description": "As Gravity_Tanks, but systemTF keeps the gravity of the earth and every tank sets its own g_n and g_n_start, within 1e-6. unitTests.x[1..7]: the same values. Validated (reference: hydrostatics, density*gravity*height by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[7]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Vessels",
+      "description": "Pressure at the bottom over that of the steam, over rho*g*level, minus 1, within 1e-6. unitTests.x[1]: BoilerDrum. x[2]: Deaerator. x[3]: Condenser. x[4]: downcomer port of BoilerDrum, 0.2 m above the bottom. x[5]: inlet of MoistureSeparator. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: hydrostatics, density*gravity*height by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly",
+      "description": "unitTests.x[1]: static head of TransportDelayPipe over rho*g*dheight, minus 1. x[2]: pressure at the bottom of Condenser2 over that of the steam, over rho*g*level, minus 1. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: hydrostatics, density*gravity*height by hand).",
+      "backends": {
+        "OpenModelica": {
+          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete and TransportDelayPipe passes a continuous one; it also finds no start for Condenser2"
+        }
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Gravity.Gravity_Rules",
+      "description": "systemTF has the gravity of the moon (1.62 m/s2); each value is a pressure difference over that of the expected gravity, minus 1. unitTests.x[1]: g_n set on the component wins (3.71). x[2]: a systemTF inside a subsystem hides the one at the top (9.80665). x[3]: the old name g sets g_n_start (3.71). x[4], x[5]: BoilerDrum and Deaerator that set only g_n_start keep it during the run (3.71). x[6]: the head of Pump_Controlled stays in meters at the gravity of the earth. x[7], x[8]: the same as x[4] and x[5] when systemTF.g_n differs from systemTF.g_n_start and changes (1.62). Validated (reference: density*gravity*height by hand, for x[6] the head of the pump's curve).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -0.0001,
+            "max_value": 0.0001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[6]",
+            "min_value": -0.001,
+            "max_value": 0.001
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[7]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[8]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          }
+        ]
+      }
     }
   ]
 }
