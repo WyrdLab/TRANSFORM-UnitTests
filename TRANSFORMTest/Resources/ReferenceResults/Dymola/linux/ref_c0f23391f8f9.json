@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyMass",
   "status": "active",
   "date_added": "2026-12-17T20:07:00.488451+00:00",
-  "last_updated": "2026-12-17T20:07:00.488451+00:00",
+  "last_updated": "2026-12-17T21:03:40.785185+00:00",
   "simulation": {
     "stop_time": 40.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-17T20:06:32+00:00"
+    "run_started": "2026-12-17T21:03:10+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0366,
+      "cpu_time_integration": 0.0361,
       "result_points": 204,
       "accepted_steps": 87,
       "f_evaluations": 143,
@@ -119,18 +119,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 4.64,
+      "translation_wall": 4.38,
       "sim_wall": 0.07,
-      "other_wall": 0.07,
-      "total_wall": 4.78
+      "other_wall": 0.09,
+      "total_wall": 4.54
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.03791400045156479,
-      "min": 0.001344999996945262,
-      "max": 0.03791400045156479
+      "final": 0.03723800182342529,
+      "min": 0.0011759999906644225,
+      "max": 0.03723800182342529
     },
     {
       "name": "EventCounter",

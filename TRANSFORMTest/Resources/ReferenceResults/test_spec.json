@@ -2119,6 +2119,37 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyBalance",
+      "description": "Concentration where the trace substance is not stored, while the one entering ramps up. unitTests.x[1..3]: deviation from the one entering, within 1e-6: SimpleVolume and the last volume of a pipe with traceDynamics = SteadyState, Pump without held fluid. x[4]: concentration in the pipe. Validated (reference: with no storage and constant mass, every concentration equals the one entering).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
