@@ -1,0 +1,89 @@
+{
+  "model_id": "TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.Examples.Volume_wSlipRatio_noSlip",
+  "status": "active",
+  "date_added": "2026-12-18T16:07:40.760838+00:00",
+  "last_updated": "2026-12-18T16:25:52.161223+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 0.0001,
+    "method": "dassl",
+    "number_of_intervals": 1,
+    "output_interval": null
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 3,
+    "stored_points": 3,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-18T16:09:04+00:00"
+  },
+  "comparison": {
+    "tolerance": 1e-06
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.003243,
+      "backend": 0.0024296,
+      "simcode": 0.0006563,
+      "templates": 0.0088005,
+      "compile": 1.0651562,
+      "simulation": 0.079344,
+      "total": 1.1604504,
+      "translation_wall": 1.08,
+      "sim_wall": 0.08,
+      "other_wall": 0.06,
+      "total_wall": 1.22
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 3,
+  "time": [
+    0.0,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "alphaV[2]",
+      "expression": "",
+      "values": [
+        0.9556559861488515,
+        0.9556559861488515,
+        0.9556559861488515
+      ]
+    },
+    {
+      "index": 2,
+      "name": "alphaV[3]",
+      "expression": "",
+      "values": [
+        0.980103197901969,
+        0.980103197901969,
+        0.980103197901969
+      ]
+    },
+    {
+      "index": 3,
+      "name": "alphaV[5]",
+      "expression": "",
+      "values": [
+        0.9928019301694058,
+        0.9928019301694058,
+        0.9928019301694058
+      ]
+    }
+  ]
+}

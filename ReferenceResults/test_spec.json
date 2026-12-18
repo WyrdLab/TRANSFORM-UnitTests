@@ -1236,6 +1236,1195 @@
       "comparison": {
         "description": "Pump_FourQuadrant on a shaft (rated point only, reference set Radial, no friction) pumps from a suction tank to a discharge tank that stands higher; at 10 s the motor torque drops to zero, the pump coasts down, the flow reverses and the reversed flow drives the pump backwards to a steady reverse speed. The speed, flow and head of the pump (unitTests.x[1..3]) are compared with the baseline."
       }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.DoseCalculations.Examples.AverageSoftTissueDose_C14",
+      "variables": [
+        "dose.D"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.DoseCalculations.Examples.DoseCalculations_GammaPointSource",
+      "variables": [
+        "dose.D"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.FuelModels.Examples.Regions_1_FD2DCyl_Test",
+      "variables": [
+        "fuelModel.region_1.solutionMethod.Ts[1,5]",
+        "fuelModel.region_1.solutionMethod.Ts[3,5]",
+        "fuelModel.region_1.solutionMethod.T_effective"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified; steady from the start (SteadyStateInitial), so the tracked temperatures are constant; the outer heat flow equals the generated power and is not tracked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.FuelModels.Examples.Regions_2_FD2DCyl_Test",
+      "variables": [
+        "fuelModel.region_1.solutionMethod.Ts[1,5]",
+        "fuelModel.region_2.solutionMethod.Ts[1,5]",
+        "fuelModel.region_2.solutionMethod.Ts[2,5]",
+        "fuelModel.heatPorts_b[10].Q_flow"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.FuelModels.Examples.Regions_3_FD2DCyl_Test",
+      "variables": [
+        "fuelModel.region_1.solutionMethod.Ts[1,5]",
+        "fuelModel.region_1.solutionMethod.Ts[5,5]",
+        "fuelModel.region_2.solutionMethod.Ts[2,5]",
+        "fuelModel.region_3.solutionMethod.Ts[2,5]",
+        "fuelModel.heatPorts_b[10].Q_flow"
+      ],
+      "simulation": {
+        "tolerance": 1e-06
+      },
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Nuclear.ReactorKinetics.SparseMatrix.Examples.PointKinetics_Test_specifiedFuelMass",
+      "variables": [
+        "kinetics.reactivity.mCs[2]",
+        "kinetics.reactivity.mCs[3]",
+        "kinetics.rho"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified; U-235 use and flux for this same 25 MW, 1000 kg case are scored by TRANSFORMTest.Nuclear.ReactorKinetics.Isotopes_TeIXeU_Thermal"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Back",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Cubic",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Quint",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Sine",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut",
+        "dy_easeIn",
+        "dy_easeOut",
+        "dy_easeInOut"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified"
+      }
+    },
+    {
+      "model": "TRANSFORM.Math.Easing.Examples.Circ",
+      "variables": [
+        "y_easeIn",
+        "y_easeOut",
+        "y_easeInOut"
+      ],
+      "comparison": {
+        "description": "regression lock, not verified; slopes not tracked: the circular ease has an infinite slope at one end, so the sampled peak depends on the output grid"
+      }
+    },
+    {
+      "model": "TRANSFORM.Utilities.CharacteristicNumbers.Examples.Verification",
+      "variables": [
+        "CharNumber[1]"
+      ],
+      "comparison": {
+        "description": "regression lock; the Jakob number agrees with cp*(T_sat - T)/h_lv = 4193*50/2257e3 = 0.0928888 by hand"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.Examples.BaseProperties2Phase_Test",
+      "variables": [
+        "medium2[1].d",
+        "medium2[1].mu",
+        "medium2[2].alphaV",
+        "medium2[5].d",
+        "medium2[10].d",
+        "medium2[10].lambda"
+      ],
+      "comparison": {
+        "description": "regression lock; tracked values agree within 0.2 % with CoolProp 8.1 (void fraction and two-phase density with IF97, liquid and vapour values with IAPWS-95) for water at 1 bar"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.Fluids.Examples.LinearFLiNaK_pT",
+      "variables": [
+        "mediums[3].d",
+        "d_T[1]",
+        "mediums[2].h",
+        "eta[1]",
+        "eta[3]"
+      ],
+      "comparison": {
+        "description": "regression lock; d, eta and cp agree with ORNL/TM-2006/12 (Table 4, Fig. 10, eq. 3 at 700 degC); conductivity not tracked: at 500 degC the library (0.817) is above every measurement found (0.60-0.79); extrapolated and not verified at 900 and 1350 degC"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.Fluids.Examples.LinearKFZrF4_pT",
+      "variables": [
+        "mediums[3].d",
+        "d_T[1]",
+        "mediums[2].h",
+        "eta[1]",
+        "eta[3]",
+        "lambda[1]"
+      ],
+      "comparison": {
+        "description": "regression lock; d agrees with ORNL/TM-2006/12 additive molar volumes (Table 5), eta with the curve of Fig. 10 at 700 degC, lambda with eq. 6, cp with the Dulong-Petit estimate of Table 7; not verified against measurements"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.Fluids.Examples.LinearNaFZrF4_pT",
+      "variables": [
+        "mediums[1].d",
+        "mediums[3].d",
+        "d_T[2]",
+        "eta[1]",
+        "eta[3]",
+        "lambda[1]"
+      ],
+      "comparison": {
+        "description": "regression lock; d agrees with ORNL/TM-2006/12 additive molar volumes (Table 5), eta with its 57-43 correlation (Fig. 10), lambda with eq. 6; not verified against measurements"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.Fluids.Examples.LinearSodium_pT",
+      "variables": [
+        "mediums[1].d",
+        "d_T[1]",
+        "eta[1]",
+        "lambda[1]"
+      ],
+      "comparison": {
+        "description": "regression lock; 500 degC only, where Fink and Leibowitz, ANL/RE-95/2 agree within its stated uncertainty; the example's 900 and 1350 degC points are above sodium's boiling point at 1 bar, so their liquid values are not tracked (I086)"
+      }
+    },
+    {
+      "model": "TRANSFORM.Media.IdealGases.Examples.HeXeVaryingX",
+      "variables": [
+        "mediums[1].d",
+        "cp[1]",
+        "mediums[3].h"
+      ],
+      "comparison": {
+        "description": "regression lock; d, cp and h agree with the closed form of a monatomic ideal-gas mixture (cp = 2.5 R/MM) at time 0, 0.5 and 1; MM is not tracked: at fixed p and T it is proportional to d"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.Geometry.Models.Examples.PipeLossResistance",
+      "variables": [
+        "ellipse.ks[1]",
+        "concentricAnnulus.ks[1]",
+        "concentricAnnulus.dimension",
+        "triangle.ks[1]",
+        "triangle.dimension"
+      ],
+      "comparison": {
+        "description": "regression lock; laminar factors agree with exact fully developed duct flow: ellipse and concentric annulus within 0.1 % and equilateral triangle 0.4 %. Turbulent factors, the circle sector, the rectangle and the trapezoid are not tracked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.Geometry.Models.Examples.StandardPipes",
+      "variables": [
+        "standardPipe.surfaceArea_total",
+        "standardPipe1.V_total",
+        "standardPipe1.r_inner"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with the closed form for NPS 5 schedule 5S, outside diameter 141.30 mm and wall 2.769 mm. Other sizes and more than one node are not checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Examples.TubesAndConduits.SinglePhase.LaminarTurbulent_MSLDetailed",
+      "variables": [
+        "dps_fg_c[1]",
+        "dps_fg_c[11]",
+        "dps_fg[2]",
+        "dps_fg[11]",
+        "m_flows_c[1]",
+        "m_flows[2]"
+      ],
+      "comparison": {
+        "description": "regression lock; only the single-phase nodes are tracked (subcooled water 1 and 2, superheated steam 11): pressure drops agree with Swamee-Jain and mass flows with Colebrook-White within 0.1 % with CoolProp 8.1 properties. Two-phase nodes, laminar flow and transition are not checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.Examples.TubesAndConduits.TwoPhase.LaminarTurbulent_MSLDetailed2",
+      "variables": [
+        "fRe2",
+        "fRe2_v",
+        "phi2[2]",
+        "phi2[7]",
+        "dps[7]"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with Swamee-Jain (liquid and vapour flow alone) and the homogeneous multiplier with the McAdams viscosity within 0.6 % with CoolProp 8.1 properties. Not compared with measured two-phase pressure drops"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Head.Examples.QuadraticCurve_Test",
+      "variables": [
+        "quadraticCurve.affinityLaw",
+        "quadraticCurve.head"
+      ],
+      "comparison": {
+        "description": "regression lock; head agrees with affinityLaw times the spline by hand within 2e-6 of its range. Head is scored only where the operating point lies on the default head curve (53-62 s, 73-82 s); elsewhere it is extrapolated and not scored. The curve is not pump data"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "quadraticCurve.affinityLaw"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "quadraticCurve.head",
+            "window": {
+              "start": 53,
+              "end": 62
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "quadraticCurve.head",
+            "window": {
+              "start": 73,
+              "end": 82
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.Examples.Volume_wSlipRatio_noSlip",
+      "variables": [
+        "alphaV[2]",
+        "alphaV[3]",
+        "alphaV[5]"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with the homogeneous closed form with CoolProp 8.1 saturation densities at 10 bar within 1e-5; tolerance 1e-6 because the tracked values are all near 1. Only slip ratio 1",
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.SlipRatio.Examples.SlipRatio_simpleVelocity_Test",
+      "variables": [
+        "S[2]",
+        "S[6]"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with the definition, vapour velocity over liquid velocity. The velocities are abstract"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.Efficiency.Examples.QuadraticCurve_Test",
+      "variables": [
+        "efficiencyChar.affinityLaw_flow",
+        "efficiencyChar.eta"
+      ],
+      "comparison": {
+        "description": "regression lock; eta agrees with the parabola through the default points (0, 0), (1, 1), (1.5, 0.5) by hand. Scored only where the scaled flow is 0.028 to 0.63 of nominal (31-44 s, 51-64 s, 71-84 s); between 0.75 and 1 the parabola exceeds 1 and is clipped, and from 11 to 24 s the flow is beyond the curve. The curve is not pump data"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "efficiencyChar.affinityLaw_flow"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "efficiencyChar.eta",
+            "window": {
+              "start": 31,
+              "end": 44
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "efficiencyChar.eta",
+            "window": {
+              "start": 51,
+              "end": 64
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "efficiencyChar.eta",
+            "window": {
+              "start": 71,
+              "end": 84
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.PumpImpellerSize",
+      "variables": [
+        "pump.m_flow",
+        "pump.eta_is",
+        "pump.W"
+      ],
+      "comparison": {
+        "description": "regression lock; flow, efficiency and power agree with a hand evaluation of the example's own table (377.2 gpm at 24 ft). The problem asks for 370 gpm at that head, 1.9 % less; the book's efficiency and power were not at hand. The 12.75 in impeller is not used, so no diameter scaling is checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.TurbineTypeCompare",
+      "variables": [
+        "turbine_singlePhase.Kt",
+        "turbine_singlePhase.h_out",
+        "turbine_singlePhase.Q_mech",
+        "turbine_twoPhase.Q_mech"
+      ],
+      "comparison": {
+        "description": "regression lock at the design point; flow coefficient, outlet enthalpy and power agree with the Stodola relation and the isentropic enthalpy drop with CoolProp 8.1 (IAPWS-95) within 2e-4. Flow away from the design point and wet steam are not checked; flow at the nominal point is scored by TRANSFORMTest.Fluid.Machines.StodolaTurbines_Nominal"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.DrumTypes.Examples.Integral",
+      "variables": [
+        "integral.level",
+        "integral.A_surfaceVL",
+        "integral.A_surfaceWL",
+        "integral.A_surfaceWV",
+        "integral.V_total_parameter"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas leave out the bottom cylinder and the step, as the class documents. r_1 = h_1 here; unequal heights are covered by TRANSFORMTest.Fluid.Volumes.IntegralDrum_UnequalHeights"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.DrumTypes.Examples.SimpleCylinder",
+      "variables": [
+        "traditional_topcap.level",
+        "traditional_topcap.A_surfaceWL",
+        "traditional_topcap.A_surfaceWV",
+        "traditional_topcap.V_total_parameter"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas are the side wall only. Radius and height are both 1 m, so their powers are not checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.DrumTypes.Examples.Traditional",
+      "variables": [
+        "traditional.level",
+        "traditional.A_surfaceVL",
+        "traditional.A_surfaceWL",
+        "traditional.A_surfaceWV",
+        "traditional.V_total_parameter"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas leave out the step where the radius changes, as the class documents"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.BaseClasses.BaseDrum.DrumTypes.Examples.Traditional_topcap",
+      "variables": [
+        "traditional_topcap.level",
+        "traditional_topcap.A_surfaceVL",
+        "traditional_topcap.A_surfaceWL",
+        "traditional_topcap.A_surfaceWV",
+        "traditional_topcap.V_total_parameter"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas are the curved walls only: the flat bottom and the flat step below the cap are not counted. Radius and height of the cylinder are both 1 m, so their powers are not checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.DrumTypes.Examples.Integral",
+      "variables": [
+        "integral.level",
+        "integral.surfaceArea_VL",
+        "integral.surfaceArea_WL",
+        "integral.surfaceArea_WV",
+        "integral.V_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas leave out the bottom cylinder and the step, as the class documents. r_1 = h_1 here; unequal heights are covered by TRANSFORMTest.Fluid.Volumes.IntegralDrum_UnequalHeights. The cross areas are not tracked (fixed at 1 m2)"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.DrumTypes.Examples.SimpleCylinder",
+      "variables": [
+        "traditional_topcap.level",
+        "traditional_topcap.surfaceArea_WL",
+        "traditional_topcap.surfaceArea_WV",
+        "traditional_topcap.V_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas are the side wall only. Radius and height are both 1 m, so their powers are not checked. The cross areas are not tracked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.DrumTypes.Examples.Traditional",
+      "variables": [
+        "traditional.level",
+        "traditional.surfaceArea_VL",
+        "traditional.surfaceArea_WL",
+        "traditional.surfaceArea_WV",
+        "traditional.V_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas leave out the step where the radius changes, as the class documents. The cross areas are not tracked (fixed at 1 m2)"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.DrumTypes.Examples.Traditional_topcap",
+      "variables": [
+        "traditional_topcap.level",
+        "traditional_topcap.surfaceArea_VL",
+        "traditional_topcap.surfaceArea_WL",
+        "traditional_topcap.surfaceArea_WV",
+        "traditional_topcap.V_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with volume, level and areas from a separate slice-by-slice integration of the drum shape within 1e-6 from 5 to 95 % full. Wall areas are the curved walls only: the flat bottom and the flat step below the cap are not counted. Radius and height of the cylinder are both 1 m, so their powers are not checked. The cross areas are not tracked (fixed at 1 m2)"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.Examples.Generic_Test",
+      "variables": [
+        "geometry.crossAreas[5]",
+        "geometry.perimeters[2]",
+        "geometry.dxs[2]",
+        "geometry.height_b",
+        "geometry.Volume_total",
+        "geometry.surfaceArea_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with circle areas and perimeters, length fractions and sums by hand. Computed constants, no simulation. The constants the example compares with were recomputed and agree within 1e-9"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.Examples.Plate_HX_Test",
+      "variables": [
+        "geometry.dimensions[2]",
+        "geometry.crossAreas[2]",
+        "geometry.perimeters[2]",
+        "geometry.Volume_total",
+        "geometry.surfaceArea_total"
+      ],
+      "comparison": {
+        "description": "regression lock; flow area H*W, wetted perimeter 2*(H+W), hydraulic diameter 4*area/perimeter (Incropera's definition, quoted from memory), volume and 11 heated plate faces agree by hand. Computed constants, no simulation; whether one unheated face in 12 is a real plate stack is not checked"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.Examples.ShellSide_STHX_Test",
+      "variables": [
+        "geometry.dimensions[2]",
+        "geometry.crossAreas[2]",
+        "geometry.perimeters[2]",
+        "geometry.Volume_total",
+        "geometry.surfaceArea_total",
+        "geometry.height_b"
+      ],
+      "comparison": {
+        "description": "regression lock; shell volume minus tube volume, tube outer area, all-wall wetted perimeter and 4*area/perimeter (Incropera's definition, quoted from memory) agree by hand. This is flow along the tubes: baffles and Kern's equivalent diameter are not covered. Computed constants, no simulation; isAnnulus = true is not run"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.ClosureModels.Geometry.Models.Volume.Examples.StraightPipe_Test",
+      "variables": [
+        "geometry.crossAreas[2]",
+        "geometry.perimeters[2]",
+        "geometry.dxs[2]",
+        "geometry.height_b",
+        "geometry.Volume_total",
+        "geometry.surfaceArea_total"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with the circle area and perimeter by hand. Computed constants, no simulation; a user-given flow area is not run"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.ElevationChange",
+      "variables": [
+        "from_mflow.dp"
+      ],
+      "comparison": {
+        "description": "regression lock; agrees with rho*g*dz by hand for +10 m and -10 m (ideal-gas density at the inlet, no density change along the rise). Zero flow only"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.Entrance",
+      "variables": [
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; pressure drop is K times the velocity head by hand, both flow directions. K = 0.5 is an input and is for turbulent flow; the run is laminar (Re below 1400), so K itself is not checked. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.Exit",
+      "variables": [
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; pressure drop is K times the velocity head by hand, both flow directions. K = 1 is an input and is for turbulent flow; the run is laminar (Re below 1400), so K itself is not checked. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.MiterBend",
+      "variables": [
+        "from_mflow.K",
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; K agrees with Rennels' miter formula as coded in the fluids package 1.3.1 (book not seen), and the pressure drop is K times the velocity head by hand; one angle, 90 degrees. The flow is laminar (Re below 1400) while K is for turbulent flow. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.Orifice",
+      "variables": [
+        "from_mflow.K",
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; K is the formula a Design1st sheet tabulates after Fried and Idelchik 1989, diagram 8.1 (Re above 1e5; 29.693 at open area 0.25; neither the book nor an independent table was seen). ISO 5167-2 (fluids 1.3.1) gives 29.6 to 30.2 and the form in Idelchik 1994, diagram 4-14, 30.68. The pressure drop is K times the velocity head by hand; the flow is laminar (Re below 1400) while K is for turbulent flow. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.PerforatedPlate",
+      "variables": [
+        "from_mflow.K",
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; K is the formula a Design1st sheet tabulates after Fried and Idelchik 1989, diagram 8.1 (Re above 1e5; 18.534 at open area 0.30; neither the book nor an independent table was seen). The form in Idelchik 1994, diagram 4-14, gives 19.32 and Rennels 19.36. The pressure drop is K times the velocity head by hand; the flow is laminar (Re below 1400) while K is for turbulent flow; hole count and size are not run. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.PipeLoss",
+      "variables": [
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; pressure drop agrees with 64/Re and with Swamee-Jain by hand (1.9 % above Colebrook-White). Scored only where Re is below 2300 or above 5000, both flow directions; transition, elevation and minor loss are not scored. from_dp.m_flow must return the imposed flow"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.13,
+              "end": 0.37
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.46,
+              "end": 0.54
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.63,
+              "end": 0.87
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_dp.m_flow"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.SharpEdgedAdaptor",
+      "variables": [
+        "from_mflow.K_ab",
+        "from_mflow.K_ba",
+        "from_mflow.dp"
+      ],
+      "comparison": {
+        "description": "regression lock; turbulent sudden expansion (Re above 3500) agrees with Borda-Carnot (1 - A1/A2)^2 by hand, both flow directions. Scored only there (0.05-0.2 s, 0.6-0.9 s); the low-Re and contraction tables could not be checked and are not scored, nor is the pressure-driven half"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.K_ab",
+            "window": {
+              "start": 0.05,
+              "end": 0.2
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.K_ba",
+            "window": {
+              "start": 0.6,
+              "end": 0.9
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.05,
+              "end": 0.2
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.6,
+              "end": 0.9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.SmoothAdaptor",
+      "variables": [
+        "from_mflow.K_ab",
+        "from_mflow.K_ba",
+        "from_mflow.dp"
+      ],
+      "comparison": {
+        "description": "regression lock; K agrees within 0.6 % with Rennels' conical diffuser and contraction as coded in the fluids package 1.3.1 (book not seen), 30 degree total angle, smooth wall. Scored only where Re is above 4300: expansion 0.07-0.2 s, contraction 0.3-0.39 s, reversed expansion 0.62-0.88 s. Diameter ratio below 0.5 and the pressure-driven half are not scored"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.K_ab",
+            "window": {
+              "start": 0.07,
+              "end": 0.2
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.K_ab",
+            "window": {
+              "start": 0.3,
+              "end": 0.39
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.K_ba",
+            "window": {
+              "start": 0.62,
+              "end": 0.88
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.07,
+              "end": 0.2
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.3,
+              "end": 0.39
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "from_mflow.dp",
+            "window": {
+              "start": 0.62,
+              "end": 0.88
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.SpecifiedResistance",
+      "variables": [
+        "from_mflow.dp",
+        "from_dp.m_flow"
+      ],
+      "comparison": {
+        "description": "regression lock; pressure drop is R times the mass flow by hand, both flow directions, R from 1e5 to 2e5 Pa.s/kg. from_dp.m_flow must return the imposed flow"
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.TeeJunctionVolumeLoss",
+      "variables": [
+        "tee.K_branch",
+        "tee.K_run",
+        "tee.medium.p",
+        "tee.port_3.p"
+      ],
+      "comparison": {
+        "description": "regression lock; K agrees with the Crane TP-410 dividing tee as coded in the fluids package 1.3.1 (book not seen), end pressures by hand (the run flow is set by the two flow sources, so it is not tracked). One tee (90 degrees, diameter ratio 0.5), dividing flow only; the loss is taken from port pressures without velocity heads, not checked against data"
+      },
+      "simulation": {
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.FittingsAndResistances.Examples.TeeJunctionVolume_withResistances",
+      "variables": [
+        "tee.resistance_2.m_flow",
+        "tee.resistance_2.K",
+        "tee.resistance_3.K",
+        "tee.resistance_2.dp"
+      ],
+      "comparison": {
+        "description": "regression lock; end flow split, K and pressure drop agree within 0.3 % with Rennels' bend and conical contraction as coded in the fluids package 1.3.1 (book not seen), equal pressure drops by hand. Scored at the end only: the blow-down at the start and the ramp, where the result depends on the solver tolerance, are not"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "tee.resistance_2.m_flow",
+            "points": [
+              {
+                "time": 1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tee.resistance_2.K",
+            "points": [
+              {
+                "time": 1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tee.resistance_3.K",
+            "points": [
+              {
+                "time": 1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tee.resistance_2.dp",
+            "points": [
+              {
+                "time": 1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.GenericPipe_MultiTransferSurface.WorkEnergyEquationVerification",
+      "variables": [
+        "tank.state_liquid.T",
+        "tank1.state_liquid.T",
+        "tank5.state_liquid.T",
+        "tank7.state_liquid.T",
+        "tank6.state_liquid.T",
+        "pipe6.flowModel.dps_fg[1]"
+      ],
+      "comparison": {
+        "description": "regression lock; in a closed adiabatic loop with a pump that adds no enthalpy the flow-work term must sum to zero, so the tank temperature after 1e6 s must equal the start value (it does within 0.1 mK of its own start in each loop; 1 W of error would be about 2.2 K). Friction of the 0.1 m pipe agrees with Colebrook by hand within 1e-4. Scored at the end only: the reversed start-up flow (pressure starts 0.048 bar below the tank) is not. The pump's shaft work, which would heat a real loop, is not modelled. tank6 is the only scored loop that runs the (exposeState_a, exposeState_b) = (true, true) end-cell work terms"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "tank.state_liquid.T",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tank1.state_liquid.T",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tank5.state_liquid.T",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tank7.state_liquid.T",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "tank6.state_liquid.T",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "pipe6.flowModel.dps_fg[1]",
+            "points": [
+              {
+                "time": 1000000,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.RELAPComparison.HeatedPipe_Transients",
+      "variables": [
+        "pipe.mediums[25].T",
+        "pipe.mediums[50].T",
+        "pipe.flowModel.dps_fg[25]",
+        "pipe.flowModel.dps_fg[49]"
+      ],
+      "comparison": {
+        "tolerance": 0.001,
+        "description": "regression lock; the example holds no RELAP data. Before the 10 % flow step at 2000 s the temperatures agree within 1e-6 with inlet enthalpy plus heat minus g*dz (CoolProp's IF97) and the pressure drops (static head plus Colebrook) within 1e-4 by hand; The response in between is not verified. Scored from 1500 s, tolerance 1e-3 of the window range, because the film coefficient (half Chen's correlation, whose boiling part is zero here, with a wrong flow factor) is suspect; replacing it by Dittus-Boelter moves no scored variable by more than 7e-4. Wall temperature and wall heat flow are not tracked"
+      },
+      "simulation": {
+        "tolerance": 1e-06,
+        "timeout": 240
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 900
+        }
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[25].T",
+            "window": {
+              "start": 1500,
+              "end": 2100
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.mediums[50].T",
+            "window": {
+              "start": 1500,
+              "end": 2100
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.flowModel.dps_fg[25]",
+            "window": {
+              "start": 1500,
+              "end": 2100
+            }
+          },
+          {
+            "metric": "nrmse",
+            "variable": "pipe.flowModel.dps_fg[49]",
+            "window": {
+              "start": 1500,
+              "end": 2100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.RELAPComparison.RelapComparison_LinA",
+      "variables": [
+        "y",
+        "pipe.mediums[25].h",
+        "pipe.mediums[50].T",
+        "pipe.flowModel.dps_fg[49]"
+      ],
+      "comparison": {
+        "description": "regression lock; the example holds no RELAP data. The quality of cell 45 of 50 (y), enthalpy and temperature, at the end of the run, agree within 1e-6 with inlet enthalpy plus heat minus g*dz (CoolProp's IF97), and the outlet pressure drop (superheated steam) within 1e-4 with Colebrook and static head by hand. Pressure drop in the two-phase part (single-phase friction on the mixture) and wall temperatures are not tracked. Scored at 100000 s (points); the 10 s power ramp and the start-up are not. At 1e-6 OpenModelica finishes too (about 520 s)"
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "y",
+            "points": [
+              {
+                "time": 100000,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "pipe.mediums[25].h",
+            "points": [
+              {
+                "time": 100000,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "pipe.mediums[50].T",
+            "points": [
+              {
+                "time": 100000,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "pipe.flowModel.dps_fg[49]",
+            "points": [
+              {
+                "time": 100000,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "tolerance": 1e-06,
+        "timeout": 240
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 1800
+        }
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_1",
+      "variables": [
+        "C_i[1,1]",
+        "C_i[10,1]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 1e-5 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for decay without flow (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point. The two end cells are equal unless tracer leaks in or out at zero flow"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_3",
+      "variables": [
+        "C_i[1,1]",
+        "C_i[5,1]",
+        "C_i[10,1]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 1e-4 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for decay and advection with a constant inlet (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_4",
+      "variables": [
+        "C_i[1,1]",
+        "C_i[10,1]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 1e-4 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for decay and advection with the outlet fed back to the inlet (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point. Uniform, so it also equals 1000*exp(-0.1 t) in every cell"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_7",
+      "variables": [
+        "C_i[5,1]",
+        "C_i[5,2]",
+        "C_i[5,3]",
+        "C_i[5,4]",
+        "C_i[10,1]",
+        "C_i[10,4]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 1.2e-4 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for four species decaying into one another (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_8",
+      "variables": [
+        "C_i[1,1]",
+        "C_i[5,1]",
+        "C_i[5,4]",
+        "C_i[10,1]",
+        "C_i[10,4]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 1.3e-4 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for Problem_7 plus capture (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_9",
+      "variables": [
+        "C_i[5,1]",
+        "C_i[10,1]",
+        "C_i[10,4]",
+        "C_i_loop[5,1]",
+        "C_i_loop[5,4]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: agrees within 2e-4 of the start value (1000) with an independent matrix-exponential solution of the ten-cell upwind equations for Problem_8 plus a second pipe that starts empty (constant density; the model's salt is slightly compressed at start-up); no published solution was used. 40 s, 1000 intervals and 1e-6 are from the base class's experiment annotation, which DSTF does not read. Pressure is not tracked: the salt is at 20 degC, below its melting point. The second pipe's middle cell is within 2e-3 of its own range; its first cell (1 % off at the first output, from that compression) and its last cell (depends on the solver tolerance) are not tracked"
+      },
+      "simulation": {
+        "stop_time": 40,
+        "number_of_intervals": 1000,
+        "tolerance": 1e-06
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems_old.Problem_10",
+      "variables": [
+        "C_i[1,5]",
+        "C_i[1,7]",
+        "C_i[1,8]",
+        "C_i[1,9]"
+      ],
+      "comparison": {
+        "description": "regression lock, checked: C_i[1,5], [1,7], [1,8], [1,9] (U-237, U-239, Pu-239, Np-239) agree within 1e-5 relative with an independent matrix exponential of the model's decay matrix and C_i_analytical[1,8] within 5e-8; the decay chain also agrees with the Bateman formula at 4320 s. 4.8e-6 of the C_i difference is the water density (the water starts 23 mK above the 293.15 K start value). The half-lives of those four nuclides implied by the model's constants match the IAEA LiveChart ground-state data: U-239, Np-239, Pu-239 within 5e-5, U-237 within 3e-4. The other five species change by less than 1e-8 relative and are not tracked, nor is any other closed form. Zero flow, one cell: advection is not exercised. Solver tolerance 1e-6: at the default 1e-4 the tools differ by 1.7e-4 (NRMSE)"
+      },
+      "simulation": {
+        "tolerance": 1e-06
+      }
     }
   ]
 }

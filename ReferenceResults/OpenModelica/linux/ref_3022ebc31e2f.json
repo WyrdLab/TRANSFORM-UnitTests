@@ -1,0 +1,89 @@
+{
+  "model_id": "TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.Examples.Volume_wSlipRatio_noSlip",
+  "status": "active",
+  "date_added": "2026-12-18T16:01:11.687421+00:00",
+  "last_updated": "2026-12-18T16:19:27.260232+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 0.0001,
+    "method": "dassl",
+    "number_of_intervals": 1,
+    "output_interval": null
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 3,
+    "stored_points": 3,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-18T16:09:07+00:00"
+  },
+  "comparison": {
+    "tolerance": 1e-06
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.002791441,
+      "backend": 0.0024980550000000003,
+      "simcode": 0.000699953,
+      "templates": 0.005487128,
+      "compile": 0.44246236200000005,
+      "simulation": 0.016691966000000003,
+      "total": 0.470750396,
+      "translation_wall": 0.45,
+      "sim_wall": 0.02,
+      "other_wall": 0.06,
+      "total_wall": 0.53
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 3,
+  "time": [
+    0.0,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "alphaV[2]",
+      "expression": "",
+      "values": [
+        0.9556559861488515,
+        0.9556559861488515,
+        0.9556559861488515
+      ]
+    },
+    {
+      "index": 2,
+      "name": "alphaV[3]",
+      "expression": "",
+      "values": [
+        0.980103197901969,
+        0.980103197901969,
+        0.980103197901969
+      ]
+    },
+    {
+      "index": 3,
+      "name": "alphaV[5]",
+      "expression": "",
+      "values": [
+        0.9928019301694058,
+        0.9928019301694058,
+        0.9928019301694058
+      ]
+    }
+  ]
+}
