@@ -2183,6 +2183,125 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Valves.CheckStopValve_Reversal",
+      "description": "CheckValve and StopValve with the pressure difference reversing (+/-1 bar). In series with a square-law NominalLoss: the flow through the open check valve (unitTests.x[1]), the check valve with its check function on (x[2], zero while reversed) and the open stop valve (x[3]) at t = 0.25 s (reversed) and 0.75 s match the hand values within 1e-3. Feeding a junction of two sources at 300 K and 320 K: the junction temperature at the open stop valve (x[4]) and the open check valve (x[5]) is 350 K while the flow is reversed (only the fluid coming back through the valve enters) and 310 K forward, within 0.1 K. All five are also compared with their baselines. The run stops if an open valve declares allowFlowReversal = false. Status: validated (reference: R*m_flow + dp_nominal*m_flow*|m_flow|/m_flow_nominal^2 = dp by hand, 2.70156 kg/s, and dp_nominal*(m_flow/m_flow_nominal)^2 = dp, 3.16228 kg/s; the mixing rule of the fluid ports at the junction).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": -2.70156,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 2.70156,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 2.70156,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": -3.16228,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 3.16228,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 350,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 310,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 350,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 310,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
     }
   ]
 }
