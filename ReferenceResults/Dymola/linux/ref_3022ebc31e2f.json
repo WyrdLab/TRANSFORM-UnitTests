@@ -1,0 +1,133 @@
+{
+  "model_id": "TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.Examples.Volume_wSlipRatio_noSlip",
+  "status": "active",
+  "date_added": "2026-12-18T15:55:33.742366+00:00",
+  "last_updated": "2026-12-18T16:13:53.716919+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 0.0001,
+    "method": "Dassl",
+    "number_of_intervals": 1,
+    "output_interval": null
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 3,
+    "stored_points": 3,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-18T16:09:07+00:00"
+  },
+  "comparison": {
+    "tolerance": 1e-06
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 8.3e-05,
+      "result_points": 3,
+      "accepted_steps": 10,
+      "f_evaluations": 10,
+      "jacobian_evaluations": 9,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 10,
+      "scalar_equations": 10,
+      "original_components": 1,
+      "original_variables": 5,
+      "original_unknowns_scalars": 10,
+      "original_equations": 1,
+      "nontrivial_equations": 1,
+      "constants": 23,
+      "outputs": 2,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 2.87,
+      "sim_wall": 0.03,
+      "other_wall": 0.05,
+      "total_wall": 2.96
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.00016399999731220305,
+      "min": 7.79999973019585e-05,
+      "max": 0.00016399999731220305
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 3,
+  "time": [
+    0.0,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "alphaV[2]",
+      "expression": "",
+      "values": [
+        0.955655992,
+        0.955655992,
+        0.955655992
+      ]
+    },
+    {
+      "index": 2,
+      "name": "alphaV[3]",
+      "expression": "",
+      "values": [
+        0.980103195,
+        0.980103195,
+        0.980103195
+      ]
+    },
+    {
+      "index": 3,
+      "name": "alphaV[5]",
+      "expression": "",
+      "values": [
+        0.992801905,
+        0.992801905,
+        0.992801905
+      ]
+    }
+  ]
+}
