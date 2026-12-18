@@ -2150,6 +2150,39 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.NominalLoss_Reversal",
+      "description": "NominalLoss with from_dp = false through zero flow: the drop with the flow set (unitTests.x[1]) and the flow with the pressures set (x[2]) must follow the square law with the sign of the flow, within 1e-6 of the nominal values; x[3] (that drop), x[4] (the flow with the pressures set, from_dp = true) and x[5] (the drop with the flow set, from_dp = true) are compared with their baselines. Status: validated (reference: the square law of a loss with a fixed coefficient, dp = K*m_flow*|m_flow|/(2*rho*A^2), taken through the nominal point).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": 0,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": 0,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
     }
   ]
 }
