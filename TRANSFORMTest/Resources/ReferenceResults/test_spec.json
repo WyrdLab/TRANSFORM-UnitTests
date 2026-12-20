@@ -2120,7 +2120,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyBalance",
-      "description": "Concentration where the trace substance is not stored, while the one entering ramps up. unitTests.x[1..3]: deviation from the one entering, within 1e-6: SimpleVolume and the last volume of a pipe with traceDynamics = SteadyState, Pump without held fluid. x[4]: concentration in the pipe. Validated (reference: with no storage and constant mass, every concentration equals the one entering).",
+      "description": "Concentration where the trace substance is not stored, while the one entering ramps up. unitTests.x[1..2]: deviation from the one entering, within 1e-6: SimpleVolume and the last volume of a pipe with traceDynamics = SteadyState. x[3]: concentration in the pipe. Validated (reference: with no storage and constant mass, every concentration equals the one entering).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -2137,14 +2137,27 @@
             "max_value": 1e-06
           },
           {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_PumpNoVolume",
+      "description": "Concentration of a Pump that holds no fluid (V = 0) while the one entering ramps up. unitTests.x[1]: deviation from the one entering, within 1e-6; x[2]: concentration in the pump. Validated (reference: with no storage the concentration equals the one entering).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
             "metric": "range",
-            "variable": "unitTests.x[3]",
+            "variable": "unitTests.x[1]",
             "min_value": -1e-06,
             "max_value": 1e-06
           },
           {
             "metric": "nrmse",
-            "variable": "unitTests.x[4]"
+            "variable": "unitTests.x[2]"
           }
         ]
       }
@@ -2589,6 +2602,210 @@
         "OpenModelica": {
           "timeout": 240
         }
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.MinorLoss_Law",
+      "description": "Pressure drop of the pipes' loss coefficients, 3 kg/s per pipe each way. x[1] to x[4]: four pipes (D 0.03 m) whose coefficients add up to 20 from a to b and 50 from b to a: on every segment, on one segment of 4 parallel pipes, with a two-phase flow model, and the older GenericPipe; within 0.1 % of sum(K)*m_flow^2/(2*d*A^2). x[5]: a widening pipe that fills with hot water, less the hand formula with the upstream density and area, within 5 Pa. x[6]: 1 mm channels with 1e-4 kg/s each, within 0.5 %. Status: validated (reference: that hand formula with the density from IAPWS-97).",
+      "simulation": {
+        "timeout": 240
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": -451679.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 180672.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": -451679.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 180672.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": -451679.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 180672.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": -451679.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 180672.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": -5.0,
+            "max_value": 5.0
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": -406.51,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 162.61,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.MinorLoss_SteadyStart",
+      "description": "Two horizontal water pipes (D 0.03 m, L 10 m, 10 volumes) with loss coefficients 50 and 80 on each of 11 segments between two pressures, with steady and dynamic momentum, started in steady state; at t = 20 s the pressure difference reverses. x[1], x[2] are the mass flow rates: 0.7317 kg/s from the first instant and -0.5735 kg/s at the end, within 0.3 %. x[3], x[4] are mid-pipe temperatures. Status: validated (reference: hand calculation with the Colebrook friction factor and IAPWS-97 properties).",
+      "simulation": {
+        "timeout": 240
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.73166,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.0,
+                "value": 0.73166,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": -0.57354,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.73166,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.0,
+                "value": 0.73166,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": -0.57354,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
       }
     }
   ]

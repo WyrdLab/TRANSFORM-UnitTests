@@ -40,7 +40,8 @@ $m C = m_0 C_{start} + (m - m_0) C_{in}$.
 | `Trace_Filling` | `ExpansionTank`, `ExpansionTank_1Port` and `DumpTank` that fill with water, `SimpleVolume` and a closed pipe that fill with air | within 1e-5 of the exact answer, over $C_{in}$ |
 | `Trace_Filling_Deaerator` | a `Deaerator` that fills with steam | within 1e-5 of the exact answer, over $C_{in}$ |
 | `Trace_SteadyMass` | `SimpleVolume` and a pipe with `massDynamics = SteadyState`, while the water warms up and gets lighter | what they hold, within 1e-4 of what they held plus what came in less what left |
-| `Trace_SteadyBalance` | `SimpleVolume` and a pipe with `traceDynamics = SteadyState`, `Pump` with `V = 0`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
+| `Trace_SteadyBalance` | `SimpleVolume` and a pipe with `traceDynamics = SteadyState`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
+| `Trace_PumpNoVolume` | `Pump` with `V = 0`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
 
 `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
 the drum, and `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort`
