@@ -647,10 +647,8 @@
         "unitTests.x[4]",
         "unitTests.x[5]"
       ],
-      "backends": {
-        "OpenModelica": {
-          "timeout": 240
-        }
+      "simulation": {
+        "timeout": 240
       }
     },
     {
@@ -2445,6 +2443,152 @@
             "variable": "unitTests.x[2]"
           }
         ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.MinorLoss_Heat",
+      "description": "Six adiabatic horizontal water pipes (D 0.03 m, L 10 m) with loss coefficients, 5 kg/s then 1 kg/s at 300 K: GenericPipe_MultiTransferSurface with the port states at a only, at neither port (flow from port_b to port_a), at both ports (K 20 on an inner segment only), at b only (K 20 on the port_a segment only), two volumes (K 20 on the port_b segment only), and the older GenericPipe. In steady flow (t = 35 s and 95 s) each pipe's outlet enthalpy equals its inlet enthalpy (x[1] to x[6]) within 0.1 J/kg; x[1] to x[6] are compared with their baselines. Status: validated (reference: a throttle in an adiabatic horizontal pipe in steady flow keeps the enthalpy).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 35.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 95.0,
+                "value": 0.0,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      },
+      "backends": {
+        "OpenModelica": {
+          "timeout": 240
+        }
       }
     }
   ]
