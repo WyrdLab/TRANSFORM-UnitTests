@@ -8,8 +8,7 @@ $$W_i = \dot V_i\,\big(\Delta p_i + \Delta p_{loss,i}\big) - \dot m_i\,g\,\Delta
 
 - $\Delta p_i$ is the pressure change across volume $i$ in the flow direction;
 - $\Delta p_{loss,i}$ is the pressure lost in it to friction and static head (`flowModel.dps_fg`) and to the
-  loss coefficients `Ks_ab`/`Ks_ba` of the flow model (`flowModel.firstOrder_dps_K`, the value the momentum
-  balance uses);
+  loss coefficients `Ks_ab`/`Ks_ba` of the flow model (`flowModel.dps_K`);
 - $\dot V_i$ is the volume flow rate and $\Delta z_i$ the rise in height across the volume (`dheights`).
 
 The flow models compute $\Delta p$ and the losses on flow segments, which join the centres of two

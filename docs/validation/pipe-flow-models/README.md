@@ -35,6 +35,30 @@ models the mean also applies to the saturated liquid and vapour densities and vi
 The simplified branch of the start-up homotopy is the same in both settings. `allowFlowReversal` does
 not change the choice.
 
+## Loss coefficients (`Ks_ab`, `Ks_ba`)
+
+Every flow segment $i$ can have a loss coefficient for each direction, zero by default. Its pressure drop
+(`dps_K`) adds to friction and static head in the momentum balance:
+
+$$\Delta p_{K,i} = \frac{K_{ab,i}}{4\rho_i A_i^2}\left(\dot m_i\sqrt{\dot m_i^2 + b_{ab,i}} + \dot m_i^2\right) + \frac{K_{ba,i}}{4\rho_{i+1} A_{i+1}^2}\left(\dot m_i\sqrt{\dot m_i^2 + b_{ba,i}} - \dot m_i^2\right)$$
+
+$$b_{ab,i} = \frac{\rho_i A_i^2\,\Delta p_s}{|K_{ab,i}| + 0.01}, \qquad b_{ba,i} = \frac{\rho_{i+1} A_{i+1}^2\,\Delta p_s}{|K_{ba,i}| + 0.01}, \qquad \Delta p_s = 1\ \mathrm{Pa}$$
+
+This is $K\dot m^2/(2\rho A^2)$ with the coefficient, density and area of the side the fluid comes from, made
+smooth through zero flow. The smoothing adds at most $\Delta p_s/4$ = 0.25 Pa per segment, for any fluid, pipe
+size and coefficients. With equal coefficients the loss is 41 % larger than the formula where the formula gives
+0.5 Pa, 2 % at 12.5 Pa and 0.5 % at 50 Pa. It matters only where a few Pa drive the flow, such as slow natural
+circulation of a gas.
+
+The losses act at once, so a steady-state start includes them. Coefficients left at their default of zero drop
+out of the equations.
+
+When the loss of a segment is about 1000 times its friction or more, the simulation can stall with the default
+`from_dp = true`; set `from_dp = false` in the flow model. When it stalls as the flow comes to rest, use a tighter
+tolerance (1e-5 or less).
+
+![The minor loss near zero flow, and MinorLoss_Law and MinorLoss_SteadyStart against their hand values in Dymola and OpenModelica](minor-loss.svg)
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -45,8 +69,11 @@ not change the choice.
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_DynamicMomentum` | `SinglePhase_Developed_2Region_NumStable` with mean properties, dynamic momentum and `from_dp = false` (pressure difference computed from the flow) in two heated vertical pipes (2 m, 1 cm, 5 and 10 volumes), water at 5 bar entering at 300 K; the heat ramps to 5 kW, then the flow falls from 0.05 to 0.02 kg/s. Tracks the inlet pressure and the pressure of a middle volume of each pipe | pressure drop over the pipe 21.06 kPa cold (5 s), 20.90 kPa heated (45 s), 19.53 kPa at the low flow (100 s); the 5- and 10-volume pipes differ by at most 19 Pa; Dymola and OpenModelica agree within 6e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL` | the same two pipes with `SinglePhase_Turbulent_MSL`, mean properties and steady momentum (`from_dp = true`). Tracks the same pressures | pressure drop 20.56 kPa cold, 20.47 kPa heated, 19.43 kPa at the low flow; the 5- and 10-volume pipes differ by at most 20 Pa; Dymola and OpenModelica agree within 5e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseAlternate` | `TwoPhase_Developed_2Region_NumStable_alternate` with mean properties in the pipes of `UpstreamScheme_TwoPhaseForced` at 10 bar, entering at 440 K (13 K subcooled), where friction of the light vapour dominates the pressure drop. Tracks the inlet pressure and outlet density of each pipe | pressure drop 18.9 kPa subcooled (100 s), 111 kPa boiling (500 s), 134 kPa at the low flow (1000 s), outlet density 901, 41 and 14.8 kg/m³; the 10- and 20-volume pipes differ by at most 1.7 kPa; Dymola and OpenModelica agree within 4e-5 |
+| `TRANSFORMTest.Fluid.Pipes.MinorLoss_Law` | water pipes at 3 kg/s each way: four whose coefficients add up to 20 (a to b) and 50 (b to a), on every segment, on one segment of 4 parallel pipes, with a two-phase flow model, and in `GenericPipe`; one that widens and fills with hot water after the reversal; and 1 mm channels with 1e-4 kg/s each | the minor loss is within 0.1 % of $\sum K\,\dot m^2/(2\rho A^2)$ in both directions, within 5 Pa in the widening pipe and within 1.5 Pa in the channels (the smoothing may add 1.25 Pa in both) |
+| `TRANSFORMTest.Fluid.Pipes.MinorLoss_SteadyStart` | two water pipes with coefficients 50 and 80 on each of 11 segments between two pressures, with steady and dynamic momentum, started in steady state; then the pressures swap and the flow reverses | flow at the start and after the reversal within 0.3 % of a hand calculation with the Colebrook friction factor |
+| `TRANSFORMTest.Fluid.Pipes.MinorLoss_Rest` | two wide pipes (0.3 m), one with air and one with water, with coefficients 2 and 5 on every segment; the flow goes forward, reverses and comes to rest | the solvers reach the end, where the flow is zero; the minor loss exceeds the hand formula by at most the 1.25 Pa the smoothing may add |
 
-All six are regression-locked: no outside reference. The mean-property setting of
+The three `MinorLoss` tests have a hand calculation as their reference; the other six are regression-locked: no outside reference. The mean-property setting of
 `SinglePhase_ReynoldsRelation_NumStable` is checked against Hagen-Poiseuille and Blasius flow by
 `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_Pipe` ([Reynolds relation friction](../reynolds-relation/README.md)).
 Not covered by a test: `from_dp = false` in the models other than
