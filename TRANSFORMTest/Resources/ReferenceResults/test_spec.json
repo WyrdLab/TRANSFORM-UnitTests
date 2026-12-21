@@ -3240,6 +3240,148 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyStates",
+      "description": "State choice next to a trace balance that stores nothing: a SimpleVolume with traceDynamics = SteadyState after a volume that stores the trace substances, and a Pump_Controlled holding fluid with massDynamics = SteadyState after one; water with two trace substances, inlet temperature 330 +- 20 K, concentration steps at 10 s and 30 s. x[1]: pressure of the steady-trace volume, its start value 1.05 bar at t = 0 (relative 1e-6). x[2], x[3]: its concentrations over C_in at t = 0, (2.5 kg/s / 0.5 kg/s) * 0.5 = 2.5 with the flows from the start pressures (relative 1e-6). x[4]: concentration of A in the pump at t = 0, the storing volume's 0.5 (relative 1e-6). Status: validated (reference: the start values and the steady trace balances at t = 0).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 105000.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyStates_Pipe",
+      "description": "State choice of a GenericPipe_MultiTransferSurface with steady balances (traceDynamics = SteadyState) before a SimpleVolume that stores the trace substance; inlet temperature 330 +- 20 K, concentration 1 +- 0.5 C_in (sine, 0.1 Hz). x[1]: pressure of the volume, its start value 1.1 bar at t = 0 (relative 1e-6). x[2]: its concentration over C_in, its start value 1 at t = 0 (relative 1e-6). x[3]: concentration leaving the pipe over C_in, equal to the one entering: 1 at t = 0, 1.5 at 2.5 s, 0.5 at 7.5 s (absolute 1e-6); a smooth concentration lets the tool differentiate through the pipe, which is what exposed its state choice. Status: validated (reference: the start values at t = 0; the concentration entering for x[3]).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 110000.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.5,
+                "value": 1.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.5,
+                "value": 0.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
     }
   ]
 }
