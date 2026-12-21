@@ -85,7 +85,7 @@ def main(argv=None):
     ap.add_argument("--library", default=str(REPO_ROOT.parent / "TRANSFORM-Library"),
                     help="TRANSFORM-Library checkout (holds TRANSFORM/); default ../TRANSFORM-Library")
     ap.add_argument("--omc", default="omc", help="OpenModelica compiler command (default omc)")
-    ap.add_argument("--msl", default="4.0.0",
+    ap.add_argument("--msl", default="4.1.0",
                     help="Modelica Standard Library version asked for (omc may load a compatible newer one)")
     ap.add_argument("--timeout", type=float, default=600, help="seconds (default 600)")
     args = ap.parse_args(argv)
