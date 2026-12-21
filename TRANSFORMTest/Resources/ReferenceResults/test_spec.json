@@ -2863,6 +2863,57 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyWall_States",
+      "description": "A heat-conduction wall with a steady energy balance leaves the choice of states to the dynamic fluid. Water pipe, steady wall starting at 600 K, fluid at 500 K, 100 kW into the wall, inlet stepped 500 -> 520 K at 60 s. x[1]: outlet temperature, the fluid's start value 500 K at t = 0 (within 0.05 K). x[2]: outlet enthalpy at 55 s, inlet enthalpy plus 100 kW / 1 kg/s (within 5 J/kg). x[3]: heat from the wall to the fluid, 100 kW at every time. x[4]: outer wall temperature at the outlet, regression-locked only. Status: validated (reference: the fluid start values; h_out = h_in + Q/m_flow with h_in from IAPWS-IF97 at 500 K and 5.00-5.01 MPa, 975987.4-975989.7 J/kg).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 500.0,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 55.0,
+                "value": 1075988.5,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": 99999.0,
+            "max_value": 100001.0
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
