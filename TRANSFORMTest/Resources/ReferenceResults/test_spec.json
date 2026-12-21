@@ -2914,6 +2914,332 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyTrace_Balances",
+      "description": "Steady trace-substance balances in the conduction walls and solid volumes. Plane walls of 4 volumes (1-D, 2-D with only energyDynamics steady, 3-D) between C_a = 1 -> 2 mol/m3 (ramp over 10 s) and 0; solid volumes (UnitVolume_wTraceMass, _withMedia) fed 0.5 -> 1 mol/s and drained through R = 1 s/m3 to 2 mol/m3. x[1..3]: wall concentrations at x/L = 0.375, 0.625, 0.875, C_a times 0.625, 0.375, 0.125 (within 1e-6). x[4..5]: volume concentrations, 2 + feed*R (within 1e-6). x[6]: sum of the scaled amounts nCs_scaled = C*V/C_nominal of one volume of each class (relative 1e-6). Status: validated (reference: Fick's law and the volume balance, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.625,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": 0.9375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 1.25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": 0.5625,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 0.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": 0.1875,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 0.25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": 2.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 3.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": 2.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 3.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5021093.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 5531640.625,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 6042187.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady",
+      "description": "Steady fission-product balances in Reactivity.FissionProducts (fp) and SparseMatrix Isotopes_sparseMatrix (sm, U-235 held by use_noGen), Te-135 -> I-135 -> Xe-135, power ramped 1 -> 0.5 MW over 100 s. x[1], x[3]: I-135 = 0.061*F/lambda_I; x[2], x[4]: Xe-135 = 0.064*F/(lambda_Xe + sigma_Xe*phi), F = Q/(200 MeV); fp phi = Q/(w_f*SigmaF*V), sm phi = Q/(w_f*sigmaF_U*N_U) (relative 1e-6). x[5]: fp's scaled Xe-135 amount, N_Xe/mC_nominal (relative 1e-6). Status: validated (reference: the steady iodine and xenon balances, Stacey, Nuclear Reactor Physics, chapter 6).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.525354152e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 4.894015614e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 3.262677076e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.9524113105e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.8264855404e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.6177975445e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.525354152e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 4.894015614e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 3.262677076e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.9499482449e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.8243297766e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.6161060305e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.9524113105e+25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.8264855404e+25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.6177975445e+25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
     }
   ]
 }
