@@ -9,6 +9,7 @@ page still holds.
 
 | Page | Library classes | Tests |
 | --- | --- | --- |
+| [Annulus as the shape of a lumped volume](lumped-volume-annulus/README.md) | `Fluid.ClosureRelations.Geometry.Models.LumpedVolume.Annulus` | `TRANSFORMTest.Fluid.Volumes.Annulus_Volume` |
 | [Boiler drum trace substances](boiler-drum-trace/README.md) | mass and trace substances between the regions of `Fluid.Volumes.BoilerDrum` | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` |
 | [Check valve and stop valve](check-stop-valves/README.md) | `Fluid.Valves.CheckValve`, `Fluid.Valves.StopValve` | `TRANSFORMTest.Fluid.Valves.CheckStopValve_Reversal` |
 | [Compressor energy balance](compressor-energy-balance/README.md) | `Fluid.Machines.BaseClasses.PartialCompressor` | `TRANSFORMTest.Fluid.Machines.Compressor_EnergyBalance` |
@@ -33,6 +34,7 @@ page still holds.
 | [Steady trace substance balances in solids and fission products](steady-trace-balances/README.md) | `HeatAndMassTransfer.DiscritizedModels.HMTransfer_1D/2D/3D`, `Volumes.UnitVolume_wTraceMass`, `UnitVolume_wTraceMass_withMedia`, `Nuclear.ReactorKinetics.Reactivity.FissionProducts`, `SparseMatrix...Lumped.PartialIsotopes`, `Isotopes_sparseMatrix` | `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyTrace_Balances`, `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` |
 | [Trace substances in volumes, pipes, tanks and pumps](trace-substances/README.md) | `Fluid.Volumes`, `Fluid.Pipes.GenericPipe*`, `Fluid.Machines.Pump`, `BaseClasses.PartialPump_Simple`, `Fluid.FittingsAndResistances.TeeJunctionVolume*`: the trace balance, its states and its accuracy | `TRANSFORMTest.Fluid.TraceSubstances.*` |
 | [Turbine energy balance (PartialTurbine)](turbine-energy-balance/README.md) | `Fluid.Machines.BaseClasses.PartialTurbine`, `Turbine_SinglePhase_Stodola` | `TRANSFORMTest.Fluid.Machines.Turbine_MechanicalEfficiency`, `StodolaTurbines_Nominal` |
+| [Radiation in the lumped heat transfer models](lumped-wall-radiation/README.md) | `Fluid.ClosureRelations.HeatTransfer.Models.Lumped`: `Alphas`, `Nus`, `Nus_SinglePhase_2Region` with `use_RadHT = true` | `TRANSFORMTest.Fluid.ClosureRelations.LumpedRadiation` |
 | [Reynolds relation friction](reynolds-relation/README.md) | `Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation`, `Models.DistributedPipe_1D.SinglePhase_ReynoldsRelation_NumStable` | `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_RoundTrip`, `ReynoldsRelation_Pipe` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
