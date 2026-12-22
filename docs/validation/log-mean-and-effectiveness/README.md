@@ -1,0 +1,45 @@
+# Log mean temperature difference and effectiveness-NTU relations
+
+This page covers the log mean temperature difference that `TRANSFORM.HeatExchangers` uses
+(`Utilities.Functions.logMean`, `Utilities.Functions.LMTD`, `UAdT_lm` and the exchangers `LMTD_HX_*`),
+the effectiveness of a shell and tube exchanger with several shell passes
+(`EffectivenessNTU_Relations.ShellAndTube`), and counter flow with equal heat capacity rates
+(`EffectivenessNTU_Relations.ConcentricTube`).
+
+## Equations
+
+With the temperature differences $\Delta T_x$ and $\Delta T_y$ between the two fluids at the two ends:
+
+$$\Delta T_{lm} = \frac{\Delta T_x - \Delta T_y}{\ln(\Delta T_x / \Delta T_y)}, \qquad Q = UA\, \Delta T_{lm}$$
+
+- Both differences negative give a negative log mean, so the heat flows from side 2 to side 1.
+- Equal differences give 0/0; the limit is the difference itself. `logMean` uses a series when the two
+  are within 5 % of each other, `LMTD` and `UAdT_lm` the arithmetic mean when they are within 1e-4 K.
+- When a difference is below `small_dT` (1 K), `logMean` moves toward the arithmetic mean. When the two
+  have opposite signs, it fades to zero.
+
+For $n$ shell passes in series, each with an even number of tube passes, with $C_r = C_{min}/C_{max}$:
+
+$$\varepsilon_1 = \frac{2}{1 + C_r + \sqrt{1 + C_r^2}\,\dfrac{1 + e^{-NTU_1\sqrt{1 + C_r^2}}}{1 - e^{-NTU_1\sqrt{1 + C_r^2}}}}, \qquad NTU_1 = \frac{NTU}{n}$$
+
+$$\varepsilon = \frac{F - 1}{F - C_r}, \qquad F = \left(\frac{1 - \varepsilon_1 C_r}{1 - \varepsilon_1}\right)^n$$
+
+For $C_r = 1$ this is 0/0; the limit is $\varepsilon = n\varepsilon_1/(1 + (n - 1)\varepsilon_1)$, and for
+`ConcentricTube` in counter flow $\varepsilon = NTU/(1 + NTU)$. Both use the limit from $C_r = 1 - 10^{-6}$, so
+that rates equal only up to rounding are handled too.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.HeatExchangers.LogMean_Signs` | `logMean` with two negative differences of which one passes the other, with one difference that changes sign (both signs of the other), and with one difference equal to `small_dT` | matches the exact log mean within 1e-6, and the faded value within 1e-4 |
+| `TRANSFORMTest.HeatExchangers.LogMean_Derivative` | `logMean_der`, the derivative of `logMean`, on each branch | matches the derivative of the exact log mean and finite differences within 1e-4 |
+| `TRANSFORMTest.HeatExchangers.LMTD_HX_BalancedStreams` | `LMTD_HX_Q` in counter flow with equal heat capacity rates (helium, 1 kg/s on each side), hot fluid on side 1 and on side 2 | heat flow rate and outlet temperature match $\varepsilon = NTU/(1 + NTU)$ within 1e-4 |
+| `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, and `LMTD` with unequal ones | the log mean is that difference, or the log mean by hand, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.ShellAndTube_ShellPasses` | two and three shell passes, $C_r$ 0.7 and 1 (also up to rounding), NTU 0.3 to 5, and NTU from the effectiveness | matches the temperature equations of one shell with two tube passes, solved outside Modelica, with the shells joined in counter flow, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.ConcentricTube_EqualRates` | counter flow with heat capacity rates equal up to rounding, both directions | matches $NTU/(1 + NTU)$ and its inverse within 1e-5 |
+| `HeatExchangers.Examples.IncroperaAndDeWitt.Example_11_1_*`, `TRANSFORMTest.HeatExchangers.LMTD_HX_parallelFlow` | the exchangers with unequal end differences, counter and parallel flow | match the book's answers and the exact parallel-flow solution |
+
+Not covered by a test: more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
+
+![Left: the log mean against the second difference with the first held at 20 K and at -20 K; right: effectiveness against NTU for one, two and three shell passes with the reference points](figure.svg)
