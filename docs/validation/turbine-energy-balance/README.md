@@ -1,4 +1,4 @@
-# Turbine energy balance (PartialTurbine)
+# Turbine energy balance and flow (PartialTurbine, SteamTurbine)
 
 `TRANSFORM.Fluid.Machines.BaseClasses.PartialTurbine` is the base of `Turbine_SinglePhase_Stodola`,
 `Turbine_SinglePhase` and `Turbine_SinglePhase_Mechanical`. It has the ports, the shaft and the energy
@@ -21,12 +21,25 @@ shaft would still give only $\eta_{mech}$ times what the fluid takes. For an ide
 
 $$T_{out} = T_{in}\left(1 - \eta_{is}\left(1 - (p_{out}/p_{in})^{R/c_p}\right)\right)$$
 
+Flow of `Turbine_SinglePhase_Stodola` and `SteamTurbine`, with the admission $a$ (`partialArc`):
+
+$$\dot m = K_t\, a \sqrt{p_{in}\, \rho_{in}} \sqrt{1 - (p_{out}/p_{in})^2}$$
+
+$K_t$ follows from the nominal point, so that `m_flow_nominal` flows at the nominal pressures, the
+admission `partialArc_nominal` and the nominal inlet density. That density is the one at `T_a_start`, or
+at `h_a_start` with `use_T_start = false`, unless `T_nominal` or `d_nominal` is set. With
+`use_Stodola = false` the flow is
+
+$$\dot m = \dot m_{nom} \frac{a}{a_{nom}} \frac{p_{in}}{p_{in,nom}}$$
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.Turbine_MechanicalEfficiency` | `Turbine_SinglePhase_Stodola` with $\eta_{is} = 0.8$; air with constant $c_p$ from 10 bar and 580 K; outlet pressure ramped from 5 to 2 bar while $\eta_{mech}$ ramps from 1 to 0.8; shaft at a fixed speed | the shaft power equals $\eta_{mech}$ times $\dot m\,c_p\,(T_{in} - T_{out})$ from the formula above, within rounding (389 kW from the gas, 311 kW at the shaft at the end) |
 | `TRANSFORMTest.Fluid.Machines.StodolaTurbines_Nominal` | the flow of `Turbine_SinglePhase_Stodola` at its nominal point | within 1e-9 of the nominal flow |
+| `TRANSFORMTest.Fluid.Machines.StodolaTurbines_PartialArc` | both classes with `partialArc_nominal` = 0.5 at their nominal pressures, with and without Stodola's law, the admission raised from 0.5 to 0.8; one with a given `Kt_constant` | 70 and 112 kg/s of steam, 20 and 32 kg/s of air, the nominal flow times $a/a_{nom}$, within 1e-5; with `Kt_constant` the flow of the law by hand within 5e-4 |
+| `TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart` | both classes with `use_T_start = false` at their nominal point: superheated and wet steam, air; one with its own `T_nominal` | the nominal flow within 1e-5; with its own `T_nominal`, the nominal flow times the square root of the density ratio, within 1e-3 |
 
 Not covered by a test: reverse flow, a medium whose $c_p$ varies, `Turbine_SinglePhase` and
 `Turbine_SinglePhase_Mechanical` (under construction).
