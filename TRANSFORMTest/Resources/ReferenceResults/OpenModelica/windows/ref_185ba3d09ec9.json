@@ -1,0 +1,179 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.Salts_Sources",
+  "status": "active",
+  "date_added": "2026-12-23T23:45:31.736973+00:00",
+  "last_updated": "2026-12-23T23:45:31.736973+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-23T23:45:24+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.0214977,
+      "backend": 0.0604514,
+      "simcode": 0.0030743,
+      "templates": 0.0136745,
+      "compile": 2.6059436,
+      "simulation": 0.0932526,
+      "total": 2.79837,
+      "translation_wall": 2.7,
+      "sim_wall": 0.09,
+      "other_wall": 0.28,
+      "total_wall": 3.08
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "h_Zr",
+      "values": [
+        617468.2000000001,
+        640908.2000000001,
+        664348.2000000001,
+        687788.2000000001,
+        711228.2000000001,
+        734668.2000000001,
+        758108.2000000001,
+        781548.2000000001,
+        804988.2000000001,
+        828428.2000000001,
+        851868.2000000001,
+        851868.2000000001
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "lambda_PbLi",
+      "values": [
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4,
+        16.4
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "eta_B",
+      "values": [
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138,
+        0.00138
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "lambda_B",
+      "values": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "d_Cl",
+      "values": [
+        1899.24,
+        1884.458,
+        1869.676,
+        1854.894,
+        1840.112,
+        1825.33,
+        1810.548,
+        1795.766,
+        1780.984,
+        1766.202,
+        1751.42,
+        1751.42
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "d_Cl_medium",
+      "values": [
+        1899.2400032644387,
+        1884.458002683958,
+        1869.6760021034777,
+        1854.894001522997,
+        1840.1120009425167,
+        1825.3300003620363,
+        1810.547999781556,
+        1795.7659992010758,
+        1780.9839986205952,
+        1766.2019980401149,
+        1751.4199974596343,
+        1751.4199974596343
+      ]
+    }
+  ]
+}

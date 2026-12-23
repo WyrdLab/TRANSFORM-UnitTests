@@ -1,0 +1,208 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv",
+  "status": "active",
+  "date_added": "2026-12-23T23:45:23.594634+00:00",
+  "last_updated": "2026-12-23T23:45:23.594634+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-23T23:45:05+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.0,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 27,
+      "scalar_equations": 27,
+      "original_components": 2,
+      "original_variables": 18,
+      "original_unknowns_scalars": 27,
+      "original_equations": 8,
+      "nontrivial_equations": 8,
+      "constants": 21,
+      "free_parameters": 3,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 8,
+      "alias_variables": 1,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 3.0,
+      "sim_wall": 0.09,
+      "other_wall": 0.03,
+      "total_wall": 3.12
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0010000000474974513,
+      "min": 0.0,
+      "max": 0.0010000000474974513
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "Na.T_ps(p, s_Na)",
+      "values": [
+        600.0,
+        640.0,
+        680.0,
+        720.0,
+        760.0,
+        800.0,
+        840.0,
+        880.0,
+        920.0,
+        960.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "s_Na",
+      "values": [
+        -432.653503,
+        -324.907898,
+        -229.838272,
+        -145.331924,
+        -69.720993,
+        -1.67114949,
+        59.8977585,
+        115.869492,
+        166.974121,
+        213.820023,
+        256.918243,
+        256.918243
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "Na.specificHeatCapacityCv(Na.setState_pT(p, T))",
+      "values": [
+        1093.27295,
+        1079.9613,
+        1066.64978,
+        1053.33813,
+        1040.02649,
+        1026.71484,
+        1013.40332,
+        1000.09167,
+        986.78009,
+        973.468445,
+        960.15686,
+        960.15686
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "Salt.T_ps(p, s_Salt)",
+      "values": [
+        600.0,
+        640.0,
+        680.0,
+        720.0,
+        760.0,
+        800.0,
+        840.0,
+        880.0,
+        920.0,
+        960.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "Salt.specificHeatCapacityCv(Salt.setState_pT(p, T))",
+      "values": [
+        1897.89661,
+        1890.42297,
+        1882.94946,
+        1875.47583,
+        1868.00232,
+        1860.52881,
+        1853.05518,
+        1845.58167,
+        1838.10803,
+        1830.63452,
+        1823.16089,
+        1823.16089
+      ]
+    }
+  ]
+}

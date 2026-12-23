@@ -1,0 +1,227 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.Salts_Sources",
+  "status": "active",
+  "date_added": "2026-12-23T23:45:04.427827+00:00",
+  "last_updated": "2026-12-23T23:45:04.427827+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-23T23:44:53+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.000114,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 38,
+      "scalar_equations": 38,
+      "original_components": 2,
+      "original_variables": 24,
+      "original_unknowns_scalars": 38,
+      "original_equations": 15,
+      "nontrivial_equations": 13,
+      "constants": 32,
+      "free_parameters": 2,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 6,
+      "alias_variables": 3,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 2.42,
+      "sim_wall": 0.03,
+      "other_wall": 0.03,
+      "total_wall": 2.48
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.00026699999580159783,
+      "min": 0.0001500000071246177,
+      "max": 0.00026699999580159783
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "h_Zr",
+      "values": [
+        617468.188,
+        640908.188,
+        664348.188,
+        687788.188,
+        711228.188,
+        734668.188,
+        758108.188,
+        781548.188,
+        804988.188,
+        828428.188,
+        851868.188,
+        851868.188
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "lambda_PbLi",
+      "values": [
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996,
+        16.3999996
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "eta_B",
+      "values": [
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003,
+        0.00138000003
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "lambda_B",
+      "values": [
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006,
+        0.400000006
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "d_Cl",
+      "values": [
+        1899.23999,
+        1884.45801,
+        1869.67603,
+        1854.89404,
+        1840.11206,
+        1825.32996,
+        1810.54797,
+        1795.76599,
+        1780.98401,
+        1766.20203,
+        1751.42004,
+        1751.42004
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "d_Cl_medium",
+      "values": [
+        1899.23999,
+        1884.45801,
+        1869.67603,
+        1854.89404,
+        1840.11206,
+        1825.32996,
+        1810.54797,
+        1795.76599,
+        1780.98401,
+        1766.20203,
+        1751.42004,
+        1751.42004
+      ]
+    }
+  ]
+}
