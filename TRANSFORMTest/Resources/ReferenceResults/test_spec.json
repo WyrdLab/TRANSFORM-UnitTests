@@ -6942,6 +6942,103 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.SpacerGrid_Blockage",
+      "description": "Loss coefficient of three spacer grids at a Reynolds number of 1e4 (t = 0) and 1e5 (t = 1 s) with blockage 0.2, 0.3 and 0.45 (x[1] to x[3]), and pressure drop of the third (x[4]), relative 0.002. Status: validated (reference: K = min(Cv*epsilon^2, 2) with the published fit of Cv, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.4050096,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.280091,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.9112716,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.6302047,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.417961,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 602.4565,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 42712.97,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
