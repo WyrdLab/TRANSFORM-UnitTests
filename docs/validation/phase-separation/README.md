@@ -10,7 +10,8 @@ Rise velocity of a bubble of diameter $d$ in its liquid, where buoyancy and drag
 
 $$v = \frac{g\, d^2 (\rho_l - \rho_v)}{18\, \mu_l}$$
 
-It holds for creeping flow, $\rho_l v d/\mu_l < 1$. A larger bubble rises more slowly than the law gives.
+It holds for creeping flow, $\rho_l v d/\mu_l < 1$. A larger bubble rises more slowly than the law gives; the bubble of
+the test at 70 bar, with 4.3, is a check of the equation only.
 
 Droplets, spread evenly in the volume $V$, fall at the velocity $v_{drop}$ through the height $L$. With the
 quality $x$ and the density $\rho$ of the mixture, the liquid leaves at the rate

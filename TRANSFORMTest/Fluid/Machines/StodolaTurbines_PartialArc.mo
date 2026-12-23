@@ -6,7 +6,7 @@ model StodolaTurbines_PartialArc "Stodola turbines with a nominal point at half 
   inner Modelica.Fluid.System system;
   Modelica.Blocks.Sources.Ramp arc(height=0.3, duration=10, offset=0.5) "Partial arc admission";
   TRANSFORM.Fluid.Machines.SteamTurbine steam(redeclare package Medium = Steam,
-    p_a_start=8e6, T_a_start=780, p_b_start=1e6, T_b_start=500, m_flow_start=70, partialArc_nominal=0.5) "Stodola's law";
+    p_a_start=8e6, T_a_start=780, p_b_start=1e6, T_b_start=500, m_flow_start=70, partialArc_nominal=0.5, use_T_nominal=false) "Stodola's law, sized from d_nominal";
   TRANSFORM.Fluid.Machines.SteamTurbine steamP(redeclare package Medium = Steam,
     p_a_start=8e6, T_a_start=780, p_b_start=1e6, T_b_start=500, m_flow_start=70, partialArc_nominal=0.5,
     use_Stodola=false) "Flow ~ inlet pressure";
