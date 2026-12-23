@@ -9616,6 +9616,386 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume",
+      "description": "Two absorbers in the coolant beside 5.3 m3 of fuel, the second rising from 2e24 to 5e24 atoms: reactivity (x[1], x[2]) and generation rate (x[3], x[4]) in FissionProducts, total reactivity of PointKinetics_L1_powerBased with 0.001 from outside (x[5]), at 0 and 1 s, relative 1e-5. Status: validated (reference: -sigma*N/(nu*SigmaF*V) and -sigma*N*phi with the fuel volume, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.00114676844,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.00114676844,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.000453929175,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.00113482294,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -8.69631543e+16,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -8.69631543e+16,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -3.44229152e+16,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -8.60572881e+16,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.000600697617,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.00128159138,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels",
+      "description": "Regions_1, Regions_2 and Regions_3 with 0.1 m3 of water beside 0.051, 0.040 and 0.036 m3 of fuel, no absorber in the water at the start: reactivity of the first absorber, which enters from the start (x[1..3]), and of the second, which enters from 20 s (x[4..6]), and the loss of the second by absorption (x[7..9]), at 0, 20 and 60 s, relative 1e-4, the zeros absolute. Status: validated (reference: atoms in the water at one flux with the fuel, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 2.0000000000000003e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": -0.015649623,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": -0.015649623,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 2.0000000000000003e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": -0.0198065541,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": -0.0198065541,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 2.0000000000000003e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": -0.0219463204,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": -0.0219463204,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 6.000000000000001e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 6.000000000000001e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -0.00619464245,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 8.000000000000001e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 8.000000000000001e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -0.00784009435,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 9e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 9e-07,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -0.00868708515,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 50000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 50000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -463960238000000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 60000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 60000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -587199677000000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 70000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0,
+                "tolerance": 70000000000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": -650636761000000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          }
+        ]
+      }
     }
   ]
 }
