@@ -21,11 +21,15 @@ $$n_1 = n_0 e^{-\lambda_1 t}, \qquad n_2 = n_0 \frac{\lambda_1}{\lambda_2 - \lam
 In parallel pipes, `mCs` is the amount in one pipe, while the sources given to a pipe model are those of all `nParallel` pipes:
 decay, production from parents and decay heat are all multiplied by `nParallel`.
 
+The decay heat has a near part (`w_near_decay`), which stays in the salt, and a far part (`w_far_decay`, gamma rays). In
+`MSDR_noBOP` the far part of the salt in the core and in each reflector goes into the graphite next to that salt, once; in the
+pipes, plenums and tanks it stays in the salt.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_DecayChain` | iodine-135, helium-6 and chromium in a closed volume for 20 h, with all four kinds of substance in use | iodine-135 and xenon-135 match the solution above, with half-lives of 6.6 h and 9.1 h, within 1e-5 of the starting amount; helium-6 becomes lithium-6, chromium stays, and nothing else appears |
-| `TRANSFORM.Examples.MoltenSaltReactor.MSDR_noBOP` | xenon-135, power and temperatures in a molten salt reactor with its salt loop, pump bowls and drain tank | regression-locked (Dymola; OpenModelica skips it) |
+| `TRANSFORM.Examples.MoltenSaltReactor.MSDR_noBOP` | xenon-135, power, temperatures and the gamma heat of the radial reflector in a molten salt reactor with its salt loop, pump bowls and drain tank | regression-locked (Dymola; OpenModelica skips it) |
 
 ![Iodine-135 and xenon-135 against time, with the reference points](figure.svg)
