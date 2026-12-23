@@ -7,10 +7,12 @@ model Salts_Sources "Properties of molten salts and lead-lithium against their s
   package Cl = TRANSFORM.Media.Fluids.NaClKClMgCl2.LinearNaClKClMgCl2_30_20_50_pT;
   SI.Temperature T=800 + 200*time "Temperature of NaF-ZrF4";
   SI.Temperature T_Cl=693.15 + 190*time "Temperature of NaCl-KCl-MgCl2";
+  SI.Temperature T_PbLi=743 "Temperature of lead-lithium";
+  SI.Temperature T_B=813 "Temperature of NaF-NaBF4";
   SI.SpecificEnthalpy h_Zr=Zr.specificEnthalpy(Zr.setState_pT(1e5, T));
-  SI.ThermalConductivity lambda_PbLi=PbLi.thermalConductivity(PbLi.setState_pT(1e5, 743 + time));
-  SI.DynamicViscosity eta_B=B.dynamicViscosity(B.setState_pT(1e5, 813 + time));
-  SI.ThermalConductivity lambda_B=B.thermalConductivity(B.setState_pT(1e5, 813 + time));
+  SI.ThermalConductivity lambda_PbLi=PbLi.thermalConductivity(PbLi.setState_pT(1e5, T_PbLi));
+  SI.DynamicViscosity eta_B=B.dynamicViscosity(B.setState_pT(1e5, T_B));
+  SI.ThermalConductivity lambda_B=B.thermalConductivity(B.setState_pT(1e5, T_B));
   SI.Density d_Cl=TRANSFORM.Media.Fluids.NaClKClMgCl2.Utilities_30_20_50.d_T(T_Cl) "From the relation";
   SI.Density d_Cl_medium=Cl.density(Cl.setState_pT(1e5, T_Cl)) "From the medium";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={h_Zr,lambda_PbLi,eta_B,lambda_B,d_Cl,d_Cl_medium})
