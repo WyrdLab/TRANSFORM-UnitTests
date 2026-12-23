@@ -1,0 +1,70 @@
+# Boiling, critical heat flux and liquid metal correlations
+
+This page covers functions of `TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions`:
+Chen's boiling coefficient (`TwoPhase.NucleateBoiling.alpha_Chen_TubeFlow`), the EPRI correlation for the
+critical heat flux (`TwoPhase.CHF.EPRI_flux`, `EPRI_quality`), and the Nusselt number of liquid metal in a
+tube (`SinglePhase.InternalFlow.Nu_LiquidMetal_Developed_Circular`) and along rod bundles
+(`SinglePhase.ExternalFlow.LiquidMetal.Nu_GraberRieger`). The two-phase region models of
+`Fluid.ClosureRelations.HeatTransfer.Models` and `Models.Alphas_TwoPhase_5Region` use Chen's coefficient
+where the fluid boils.
+
+## Chen: boiling in a tube
+
+The coefficient is the sum of convection and nucleate boiling. With the Reynolds number of the liquid
+$Re_l = G(1-x)D/\mu_l$:
+
+$$\alpha = 0.023\, Re_l^{0.8} Pr_l^{0.4} \frac{\lambda_l}{D}\, F + 0.00122\, \frac{\lambda_l^{0.79} c_{p,l}^{0.45} \rho_l^{0.49}}{\sigma^{0.5} \mu_l^{0.29} h_{lv}^{0.24} \rho_v^{0.24}}\, \Delta T_{sat}^{0.24}\, \Delta p_{sat}^{0.75}\, S$$
+
+$$\frac{1}{X_{tt}} = \left(\frac{x}{1-x}\right)^{0.9} \left(\frac{\rho_l}{\rho_v}\right)^{0.5} \left(\frac{\mu_v}{\mu_l}\right)^{0.1}, \qquad F = \begin{cases} 1 & 1/X_{tt} \le 0.1 \\ 2.35\,(1/X_{tt} + 0.213)^{0.736} & 1/X_{tt} > 0.1 \end{cases}, \qquad S = \frac{1}{1 + 2.53 \cdot 10^{-6} (Re_l F^{1.25})^{1.17}}$$
+
+- $\Delta T_{sat}$ is the wall temperature minus the saturation temperature, $\Delta p_{sat}$ the difference
+  of the saturation pressures at these temperatures.
+- Chen writes the second term with the factor $g_c^{0.25}$ for pounds of force and mass; in SI units it is 1.
+- The function joins the two branches of $F$ smoothly, and holds the quality in $1/X_{tt}$ at 0.98 near dry steam.
+
+## EPRI: critical heat flux in rod bundles
+
+With the reduced pressure $p_r$, the mass flux $G$ in 10^6 lb/(ft² h) and heat fluxes in 10^6 Btu/(ft² h):
+
+$$q_{crit} = \frac{A F_A - x_{in}}{C F_C F_g F_{nu} + (x - x_{in})/q}, \qquad A = P_1 p_r^{P_2} G^{P_5 + P_7 p_r}, \qquad C = P_3 p_r^{P_4} G^{P_6 + P_8 p_r}$$
+
+- Cold wall (`cwall`): $F_A = G^{0.1}$, $F_C = 1.183\, G^{0.1}$. Grid: $F_g = 1.3 - 0.3 K_g$. Nonuniform heat flux
+  (`nu`): $F_{nu} = 1 + (1 - Y)/(1 + G)$, where $Y$ is the average heat flux from the inlet to the point over the
+  local one (`q_avg/q_flux`). A factor that is off is 1.
+- `EPRI_quality` is the quality at which $q_{crit} = q$: $x_{crit} = A F_A - q\, C F_C F_g F_{nu}$.
+- Inputs and outputs are in SI units; the functions convert.
+- The correlation needs $x \ge x_{in}$. Below that the denominator can pass through zero, and the result is negative or very large.
+
+## Liquid metals
+
+With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
+
+| Case | Nusselt number |
+| --- | --- |
+| Tube, constant wall temperature (Seban and Shimazaki) | $5 + 0.025\, Pe^{0.8}$ |
+| Tube, constant heat flux (Lyon) | $7 + 0.025\, Pe^{0.8}$ |
+| Rod bundle (Graber and Rieger) | $0.25 + 6.2\, P/D + (0.032\, P/D - 0.007)\, Pe^{0.8 - 0.024 P/D}$ |
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling` | $F$, $S$ and the coefficient at steam qualities of 0 to 0.95 with fixed properties, also with reversed flow and a wall below saturation, and the coefficient of `Models.Alphas_TwoPhase_5Region` with water at 70 bar | matches the equations written out outside Modelica within 1e-4, and within 1 % for the model, whose water properties differ slightly from those of the reference (CoolProp) |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.EPRI_CriticalHeatFlux` | critical heat flux and quality with all factors off and on, 0.5 to 2 MW/m², and with all factors off down to 0.05 MW/m² | matches the correlation written out outside Modelica within 1e-5 |
+| the same | 11 measured critical powers of a bundle of 2 x 2 rods at 12 to 13 MPa | at the measured power the critical heat flux is 1.10 times the local one, average of the tests |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
+
+The bundle is calculated as one channel with average conditions, which shows that the units are right, not how
+accurate the correlation is. Not covered by a test: the sign of $1 - Y$ in $F_{nu}$ against the original EPRI
+report, and the join near dry steam.
+
+![Top: boiling coefficient against steam quality with its two parts; middle: predicted against measured critical rod power; bottom: Nusselt numbers of liquid metal against the Peclet number, with the reference points](figure.svg)
+
+## References
+
+- Chen, J. C. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow*. BNL 6672, 1962.
+- Ganesan, V., Patel, R., Hartwig, J. and Mudawar, I. *Int. J. Heat Mass Transfer* 179, 2021, 121656 (fits of $F$ and $S$).
+- Reddy, D. G. and Fighetti, C. F. *Parametric Study of CHF Data, Volume 2*. EPRI NP-2609, 1983.
+- *Critical Heat Flux Phenomena at High Pressure and Low Mass Fluxes*. OSTI 1183661, 2014 (the EPRI correlation as used here, and the measured critical powers, Table 2-4).
+- Pfrang, W. and Struwe, D. *Assessment of Correlations for Heat Transfer to the Coolant for Heavy Liquid Metal Cooled Core Designs*. FZKA 7352, 2007.
