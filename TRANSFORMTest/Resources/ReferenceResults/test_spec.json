@@ -7041,6 +7041,167 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.PhaseSeparation_BubblesAndDrops",
+      "description": "Velocity of a steam bubble of 0.05 mm in saturated water at 1 and 70 bar from the two v_Stokes functions (x[1] to x[4]), relative 0.01, and liquid that falls out of 3 m3 of steam at 5 bar with 1.5 MJ/kg (t = 0) and 2 MJ/kg (t = 10 s) from the two models, for two fall heights and two velocities (x[5] to x[8]), relative 0.002. Status: validated (reference: Stokes' law, and liquid mass times velocity over height, by hand with the steam properties of CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.00461497,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.01049435,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.00461497,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.01049435,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.892134,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 1.099037,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.7230334,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.2747592,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.7230334,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.2747592,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.892134,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 1.099037,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Machines.StodolaTurbines_PartialArc",
       "description": "Turbines with partialArc_nominal = 0.5 at their nominal pressures, admission 0.5 (t = 0) and 0.8 (t = 10 s): flow of SteamTurbine with and without Stodola's law (x[1], x[2]) and of Turbine_SinglePhase_Stodola with and without (x[3], x[4]), relative 1e-5; with a given Kt_constant (x[5]), relative 5e-4. Status: validated (reference: nominal flow times admission over nominal admission; Stodola's law for an ideal gas by hand).",
       "metrics": {
