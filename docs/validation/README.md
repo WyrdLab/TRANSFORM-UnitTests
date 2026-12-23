@@ -9,6 +9,7 @@ page still holds.
 
 | Page | Library classes | Tests |
 | --- | --- | --- |
+| [Adsorber beds with decay](adsorber-beds/README.md) | `Fluid.TraceComponents.TraceDecayAdsorberBed`, `TraceDecayAdsorberBed_sparseMatrix` | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayChain`, `AdsorberBeds_HeatBalance` |
 | [Annulus as the shape of a lumped volume](lumped-volume-annulus/README.md) | `Fluid.ClosureRelations.Geometry.Models.LumpedVolume.Annulus` | `TRANSFORMTest.Fluid.Volumes.Annulus_Volume` |
 | [Boiler drum trace substances](boiler-drum-trace/README.md) | mass and trace substances between the regions of `Fluid.Volumes.BoilerDrum` | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` |
 | [Check valve and stop valve](check-stop-valves/README.md) | `Fluid.Valves.CheckValve`, `Fluid.Valves.StopValve` | `TRANSFORMTest.Fluid.Valves.CheckStopValve_Reversal` |

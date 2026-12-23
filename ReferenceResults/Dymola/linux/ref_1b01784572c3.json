@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Fluid.TraceComponents.Examples.TraceDecayAdsorberBed_Test",
   "status": "active",
   "date_added": "2026-04-29T20:03:14.529831+00:00",
-  "last_updated": "2026-10-13T12:40:31.894848+00:00",
+  "last_updated": "2026-12-23T03:47:22.734822+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.0001,
@@ -16,9 +16,20 @@
     "stored_points": 503,
     "precision": "single"
   },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-23T03:47:15+00:00"
+  },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.326,
+      "cpu_time_integration": 0.00267,
       "result_points": 503,
       "accepted_steps": 100,
       "f_evaluations": 184,
@@ -54,36 +65,14 @@
       "nonlinear_after_manipulation_count": 0,
       "nonlinear_after_manipulation_total": 0,
       "nonlinear_after_manipulation_max": 0,
-      "linear": [
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6,
-        6
-      ],
-      "linear_count": 10,
-      "linear_total": 60,
-      "linear_max": 6,
-      "linear_after_manipulation": [
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
-      ],
-      "linear_after_manipulation_count": 10,
-      "linear_after_manipulation_total": 30,
-      "linear_after_manipulation_max": 3,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
       "state_names": [
         "adsorberBed.Ts_adsorber[1]",
         "adsorberBed.Ts_adsorber[2]",
@@ -97,21 +86,19 @@
         "adsorberBed.Ts_adsorber[10]"
       ]
     },
-    "CPUtime": 0.391952,
-    "EventCounter": 4.0,
     "timing": {
-      "translation_wall": 6.36,
-      "sim_wall": 0.94,
-      "other_wall": 0.34,
-      "total_wall": 7.65
+      "translation_wall": 2.63,
+      "sim_wall": 0.03,
+      "other_wall": 0.03,
+      "total_wall": 2.69
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.3919520080089569,
-      "min": 0.06501699984073639,
-      "max": 0.3919520080089569
+      "final": 0.0029899999499320984,
+      "min": 0.0003150000120513141,
+      "max": 0.0029899999499320984
     },
     {
       "name": "EventCounter",
