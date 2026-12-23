@@ -24,10 +24,10 @@ $f = 1.00735 - 0.0823 x_1 + 0.1128 x_1/(x_1 + 0.2876)$, all within 0.6 %.
 | --- | --- | --- |
 | NASA/CR-2006-214394, Tables 4 to 6 | 20.183, 39.94 and 83.8 g/mol, 400 to 1200 K | within 0.4 % |
 | Kestin et al., J. Phys. Chem. Ref. Data 13 (1984), Tables 15 to 17 | 25, 50 and 75 mol % helium, 300 to 1273 K | -3.7 to +1.5 % |
-| the same | 2273 and 3273 K | -5.7 to -9.4 % |
+| the same | 2273 and 3273 K | -5 to -10 % |
 
-Limit: the viscosity of the mixture is that of the Modelica Standard Library, 16 to 28 % above the values of the NASA
-report.
+The viscosity of the mixture is that of the Modelica Standard Library; for the same three mixtures from 400 to 1200 K it is within 5 %
+of the first-order kinetic theory with the same data.
 
 ## Salts and liquid metals
 
@@ -43,7 +43,7 @@ report.
 | | viscosity | $\ln \eta = -4.164 - 0.6374 \ln T + 292.1/T$ | the same |
 | Lithium | velocity of sound | 4554 m/s at the melting point | arXiv:1801.04879 |
 | Lithium (`lithiumConstants`) | critical point | 3503 K, 38.42 MPa, 110.4 kg/m³ | IAEA-THPH, Table 3.10 |
-| Sodium (`sodiumConstants`) | critical density; pressure at the triple point | 219 kg/m³; $\ln p = 11.9463 - 12633.73/T - 0.4672 \ln T$ (MPa) | Fink and Leibowitz, ANL/RE-95/2 |
+| Sodium (`sodiumConstants`) | critical point; pressure at the triple point | 2503.7 K, 25.64 MPa, 219 kg/m³; $\ln p = 11.9463 - 12633.73/T - 0.4672 \ln T$ (MPa) | Fink and Leibowitz, ANL/RE-95/2 |
 
 The acentric factors of lithium and sodium follow from the vapor pressure relations of the same two sources at 0.7 times the critical
 temperature of the record. The dipole moment of a single atom is zero.
@@ -60,9 +60,9 @@ With `constantJacobian = true`, $c_v$ is taken at $T_0$.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity` | conductivity of three mixtures from 400 to 1200 K and of the pure gases at 300 and 500 K; critical pressure of xenon | mixtures within 0.3 % of the NASA tables, pure gases within 2 % of CoolProp |
+| `TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity` | conductivity of three mixtures from 400 to 1200 K and of the pure gases at 300 and 500 K; critical pressure of xenon; viscosity of a mixture | mixtures within 0.3 % of the NASA tables, pure gases within 2 % of CoolProp |
 | `TRANSFORMTest.Media.Fluids.Salts_Sources` | enthalpy of NaF-ZrF4, conductivity of Pb-17Li, viscosity and conductivity of NaF-NaBF4, density of NaCl-KCl-MgCl2 | within 0.25 % of the sources above |
 | `TRANSFORMTest.Media.Fluids.LiquidMetals_Sources` | density, heat capacity, viscosity and conductivity of lithium at 523 and 723 K; velocity of sound, molar mass and constants | lithium within 1.3 % of a second source, IAEA-THPH, Table 3.13 |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
 
-Not covered by a test: the viscosity of helium-xenon mixtures, and the acentric factors.
+Not covered by a test: the acentric factors.

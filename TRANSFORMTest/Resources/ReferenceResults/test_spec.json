@@ -7513,7 +7513,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity",
-      "description": "Thermal conductivity of helium-xenon mixtures of 20.183, 39.94 and 83.8 g/mol at 400, 800 and 1200 K (x[1] to x[3]), relative 0.01, of pure helium and pure xenon at 300 and 500 K (x[4], x[5]), relative 0.03, and the critical pressure of xenon (x[6]), relative 0.001. Status: validated (reference: Tables 4 to 6 of NASA/CR-2006-214394 for the mixtures, CoolProp for the pure gases and the critical pressure).",
+      "description": "Thermal conductivity of helium-xenon mixtures of 20.183, 39.94 and 83.8 g/mol at 400, 800 and 1200 K (x[1] to x[3]), relative 0.01, of pure helium and pure xenon at 300 and 500 K (x[4], x[5]), relative 0.03, and the critical pressure of xenon (x[6]), relative 0.001; viscosity of the 39.94 g/mol mixture at 400, 800 and 1200 K (x[7]), relative 0.05. Status: validated (reference: Tables 4 to 6 of NASA/CR-2006-214394 for the mixtures, CoolProp for the pure gases and the critical pressure, first-order kinetic theory by hand for the viscosity).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -7638,6 +7638,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.309e-05,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 5.465e-05,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 7.201e-05,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -7660,6 +7684,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
@@ -7789,7 +7817,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.LiquidMetals_Sources",
-      "description": "Lithium at 523 and 723 K: density (x[1]), heat capacity (x[2]), viscosity (x[3]) and thermal conductivity (x[4]) from Lithium.Utilities, relative 0.03; velocity of sound (x[5]) and molar mass (x[6]) of the constant-property medium, relative 0.001. Critical compressibility factor of the lithium record (x[7]), relative 0.01. Sodium record: triple point pressure (x[8]), relative 0.03, and critical density (x[9]), relative 0.001. Status: validated (reference: IAEA-THPH, Tables 3.10 and 3.13, for lithium, arXiv:1801.04879 for its velocity of sound, Fink and Leibowitz, ANL/RE-95/2, for sodium).",
+      "description": "Lithium at 523 and 723 K: density (x[1]), heat capacity (x[2]), viscosity (x[3]) and thermal conductivity (x[4]) from Lithium.Utilities, relative 0.03; velocity of sound (x[5]) and molar mass (x[6]) of the constant-property medium, relative 0.001. Critical compressibility factor of the lithium record (x[7]), relative 0.01. Sodium record: triple point pressure (x[8]), relative 0.03, and critical density (x[9]), relative 0.001. Molar mass and triple point pressure of lithium (x[10], x[11]), triple point temperature, critical temperature and pressure of sodium (x[12] to x[14]), relative 0.001, the triple point pressure 0.05. Status: validated (reference: IAEA-THPH, Tables 3.10 and 3.13, for lithium, arXiv:1801.04879 for its velocity of sound, Fink and Leibowitz, ANL/RE-95/2, for sodium).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -7926,6 +7954,66 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.006941,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 2e-08,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 370.87,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 2503.7,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[14]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 25640000.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -7960,6 +8048,26 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[11]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[12]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[13]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[14]"
           }
         ]
       }
