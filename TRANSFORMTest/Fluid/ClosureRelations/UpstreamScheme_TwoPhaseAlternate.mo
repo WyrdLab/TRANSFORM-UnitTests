@@ -2,12 +2,10 @@ within TRANSFORMTest.Fluid.ClosureRelations;
 model UpstreamScheme_TwoPhaseAlternate
   "TwoPhase_Developed_2Region_NumStable_alternate with mean properties (useUpstreamScheme = false) in a heated vertical pipe with forced, boiling flow at 10 bar, at 10 and 20 volumes"
   // UpstreamScheme_TwoPhaseForced at 10 bar instead of 70 (inlet 440 K, 13 K below saturation)
-  // with TwoPhase_Developed_2Region_NumStable_alternate as the flow model of both pipes. With
-  // useUpstreamScheme = false it also takes the mean of the saturation densities and
-  // viscosities and of the quality of neighbouring volumes. At 10 bar the vapour is light, so
-  // friction dominates the pressure drop (19 kPa before the heat, 111 kPa boiling, 134 kPa at
-  // the low flow, outlet quality about 0.34), and the saturation properties of neighbouring
-  // volumes differ enough for their mean to show in it; at 70 bar they hardly differ.
+  // with TwoPhase_Developed_2Region_NumStable_alternate as the flow model of both pipes, which takes the
+  // viscosity of the homogeneous mixture; with useUpstreamScheme = false it uses the mean of neighbouring
+  // volumes. The pressure drop is 18.9 kPa before the heat, 16.5 kPa boiling and 7.3 kPa at the low flow,
+  // outlet quality about 0.34. At 10 bar the vapour is light, so the density changes much along the pipe.
   //   unitTests.x: the inlet pressure (the outlet pressure is fixed) and the outlet volume's
   //   density, of each pipe.
   extends UpstreamScheme_TwoPhaseForced(
