@@ -10351,6 +10351,312 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour",
+      "description": "Six groups of precursors, prompt generation time 1e-5 s, reactivity stepped at time 0 to +0.0025 (x[1], x[3]) and to -0.005 (x[2], x[4]): fission power over that before the step, PointKinetics_L1_powerBased (x[1], x[2]) and PointKinetics_L1_atomBased_external with precursors in four volumes of seven channels (x[3], x[4]), at 1 and 10 s, relative 1e-5. Status: validated (reference: the seven roots of the inhour equation with their amplitudes).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 1.9783964,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 5.6415931,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.4948112,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.28938461,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 1.9783964,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 5.6415931,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.4948112,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.28938461,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange",
+      "description": "Te-135, I-135 and Xe-135 at full power (0 s), near the xenon maximum after a fall to half power (18 000 s), at steady half power (260 000 s), near the maximum after shutdown (292 000 s) and at the end: atoms of I-135 (x[1]) and Xe-135 (x[2]) and the reactivity of Xe-135 (x[3]) in FissionProducts with its default start, Xe-135 (x[4]) and its reactivity (x[5]) in FissionProducts_externalBalance_withTritium with two volumes of unequal flux; relative 1e-5. Status: validated (reference: matrix exponential of the chain for each constant power).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.2202833e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18000.0,
+                "value": 4.3464903e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 260000.0,
+                "value": 2.611633e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 292000.0,
+                "value": 1.0276182e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 460000.0,
+                "value": 7.6442849e+19,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.9710468e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18000.0,
+                "value": 1.0384214e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 260000.0,
+                "value": 6.386453e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 292000.0,
+                "value": 1.418054e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 460000.0,
+                "value": 1.1967308e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.024205024,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18000.0,
+                "value": -0.036056298,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 260000.0,
+                "value": -0.022175184,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 292000.0,
+                "value": -0.049237985,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 460000.0,
+                "value": -0.0041553153,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.8633995e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18000.0,
+                "value": 1.0062107e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 260000.0,
+                "value": 6.2253031e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 292000.0,
+                "value": 1.4098658e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 460000.0,
+                "value": 1.1943896e+21,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.024243037,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18000.0,
+                "value": -0.036452071,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 260000.0,
+                "value": -0.022289075,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 292000.0,
+                "value": -0.055371158,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 460000.0,
+                "value": -0.0047702741,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
     }
   ]
 }

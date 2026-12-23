@@ -1,0 +1,84 @@
+# Reactor kinetics, fission products and fuel pins
+
+`TRANSFORM.Nuclear.ReactorKinetics.PointKinetics_L1_powerBased` balances the precursors itself, `PointKinetics_L1_atomBased_external` leaves
+them to the fluid volumes. `Reactivity.FissionProducts` and `Reactivity.FissionProducts_externalBalance_withTritium` give the amounts or
+sources of fission products and tritium, and their reactivity. `CoreSubchannels` puts the kinetics together with coolant channels and the pins of
+`FuelModels`.
+
+## Point kinetics
+
+With the fission power $Q$, the reactivity $\rho$, the generation time $\Lambda$ and precursor groups with the fractions $\beta_j$ and decay
+constants $\lambda_j$:
+
+$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \sum_j \lambda_j C_j, \qquad \frac{dC_j}{dt} = \frac{\beta_j}{\Lambda}\,Q - \lambda_j C_j$$
+
+After a step of $\rho$ from a steady state the power is a sum of exponentials,
+
+$$\frac{Q}{Q_0} = \sum_{k=1}^{7} A_k e^{\omega_k t}, \qquad A_k = \frac{\Lambda + \sum_j \frac{\beta_j}{\omega_k + \lambda_j}}{\Lambda + \sum_j \frac{\beta_j \lambda_j}{(\omega_k + \lambda_j)^2}}$$
+
+where the $\omega_k$ are the roots of the inhour equation. Its usual form needs $\beta = \sum_j \beta_j$. The six fractions of the TRACE default
+add up to 0.999999 $\beta$, so the reference uses the form
+
+$$\rho = \beta + \omega \Lambda - \sum_j \frac{\beta_j \lambda_j}{\omega + \lambda_j}$$
+
+| $Q/Q_0$ | 1 s | 10 s |
+| --- | --- | --- |
+| $\rho$ = +0.0025 | 1.978396 | 5.641593 |
+| $\rho$ = -0.005 | 0.494811 | 0.289385 |
+
+## Xenon
+
+With the fission rate $F = Q/w_f$ and the neutron flux $\phi = F/(\Sigma_f V)$, where $V$ is the volume of the fuel:
+
+$$\frac{dN_{\mathrm{Te}}}{dt} = \gamma_{\mathrm{Te}} F - \lambda_{\mathrm{Te}} N_{\mathrm{Te}}, \qquad
+\frac{dN_{\mathrm{I}}}{dt} = \lambda_{\mathrm{Te}} N_{\mathrm{Te}} - \lambda_{\mathrm{I}} N_{\mathrm{I}}, \qquad
+\frac{dN_{\mathrm{Xe}}}{dt} = \gamma_{\mathrm{Xe}} F + \lambda_{\mathrm{I}} N_{\mathrm{I}} - (\lambda_{\mathrm{Xe}} + \sigma_{\mathrm{Xe}} \phi)\,N_{\mathrm{Xe}}$$
+
+The reactivity of an absorber is its absorption over the neutrons from fission, $\rho_i = -\sigma_i N_i/(\bar\nu\,\Sigma_f V)$. In several volumes
+that of each volume counts with its share of the power. At constant power the chain is linear; the reference is its matrix exponential. For 800 MW
+in 3.12 m³ with $\Sigma_f$ = 10 1/m:
+
+| Time | Power | Xe-135, atoms | Reactivity |
+| --- | --- | --- | --- |
+| long operation | 100 % | 6.971e21 | -0.02421 |
+| 3.9 h after the fall to 50 %, near the maximum | 50 % | 1.0384e22 | -0.03606 |
+| 71 h after it | 50 % | 6.386e21 | -0.02218 |
+| 8.9 h after shutdown, near the maximum | 0 | 1.4181e22 | -0.04924 |
+| 56 h after shutdown | 0 | 1.197e21 | -0.00416 |
+
+The default start is the equilibrium at the start power. A product that neither decays nor absorbs neutrons has none, and starts from 0.
+
+## Absorbers beside the fuel
+
+Additional substances, such as boron in the coolant, get the same neutron flux as the fuel. The reactivity of $N$ atoms is then
+$-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N \phi$ of them are lost per second: the volume that holds them does not matter.
+
+## Tritium from lithium
+
+A contributor is lost at the rate $(\sigma_A + \sigma_T)\,\phi N$, and $\sigma_T \phi N$ of it becomes tritium. For Li-6 in FLiBe,
+$\sigma_T$ = 148.026 b and $\sigma_A$ = 0.006 b, so each lithium atom that is lost makes practically one tritium atom.
+
+## Fuel pins
+
+The heat $q'''$ is uniform over the cross-section of the pellet, and each axial volume makes the power it is given, whatever its height. The temperature rise over
+a hollow pellet without heat flow at its inner wall $r_i$ is
+
+$$T(r_i) - T(r_o) = \frac{q'''}{4k}\left(r_o^2 - r_i^2 - 2 r_i^2 \ln\frac{r_o}{r_i}\right)$$
+
+and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power per length $q'$.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
+| `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
+
+Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and the reactivity of
+fission products in the `SparseMatrix` models after a power change.
