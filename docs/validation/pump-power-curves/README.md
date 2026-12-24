@@ -29,12 +29,29 @@ with $\rho$ the density of the pump's fluid state and $\rho_{nominal}$ = `d_nomi
 With `useDensityScaling = true`, `Pump`'s curve gives the same power as `Pump_Controlled`'s for the
 same inputs, for $r_N > 0.05$.
 
+### Default curve
+
+By default the curve is a straight line that touches the hydraulic power $\dot V H$ of the family's default head curve at the
+nominal point and lies above it at every other flow. With $q = \dot V/\dot V_{nominal}$ and $W_n$ = `W_nominal`, the nominal
+hydraulic power:
+
+$$W_{Pump} = W_n\,(1.5 - 0.5\,q), \qquad W_{Pump\_Controlled} = W_n\,(4 - q)/3$$
+
+The slope is that of $q\,h(q)$ at $q = 1$, $1 + h'(1)$: the head spline of `Pump` through $h = 2, 1, 0$ at $q = 0, 1, 1.5$ has
+$h'(1) = -1.5$, the flow spline of `Pump_Controlled` through the same points $h'(1) = -4/3$. So the efficiency
+$q\,h/(W/W_n)$ is 1 at the nominal point, 0 at zero flow and at zero head, and below 1 everywhere else. With another head
+curve the line can cross the hydraulic power; with `Head.Quadratic` the efficiency reaches 1.021 at $q = 0.91$.
+
+A pump warns where its power characteristic gives an efficiency above 1.01 in normal running. A power of 0 W, the default of
+`Power.Constant`, is left out.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.PumpCurve_Options` | both curves with the same inputs: speed 0.3 to 1.2 of nominal, flow 0 to 1.6 of nominal, water 20 to 90 °C, impeller 0.9 of nominal; `Pump`'s with `useDensityScaling = true`, `Pump_Controlled`'s with and without `useHomotopy` | the three powers agree within 1e-9 of `W_nominal` |
 | `TRANSFORMTest.Fluid.Machines.Pump_PowerCurveOptions` | `Pump` with and without `useDensityScaling`, `Pump_Controlled` with `useHomotopy = true`, each at 6 kg/s with the inlet warming from 20 to 80 °C | `Pump`'s power with the option over its power without equals $\rho/\rho_{nominal}$ within 1e-5; `Pump_Controlled` starts and runs |
+| `TRANSFORMTest.Fluid.Machines.Pump_DefaultPower` | `Pump` and `Pump_Controlled` with their default head and power curves at 0.8 of nominal speed, flow from 0.1 to 1.4 of the flow similar to the nominal one | shaft power equal to the two lines; efficiency 1 at the nominal flow and below 1 at the others, equal to the values calculated outside the library |
 | `TRANSFORMTest.Fluid.Machines.Pump_SpeedAffinity` | `Pump_Controlled` at half speed and the similar flow | power ratio $r_N^3$ within 1e-3 |
 | `TRANSFORMTest.Fluid.Machines.Pump_DiameterAffinity` | `Pump` with a 1.2 times larger impeller at the similar flow | power ratio $r_D^5$ within 1e-4 |
 

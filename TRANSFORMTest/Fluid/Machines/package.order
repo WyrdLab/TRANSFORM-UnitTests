@@ -23,6 +23,8 @@ Pump_Controlled_Storage
 TurboPump_LockedRotor
 Pump_ZeroFlow
 Pump_wShaft_Trip
+Pump_StartFromRest
+Pump_DefaultPower
 Pump_SpeedToZero
 Compressor_EnergyBalance
 PumpEfficiency_CurveEnds
@@ -31,6 +33,7 @@ PumpCurve_Options
 PumpCurve_SplineExample
 Pump_PowerCurveOptions
 QuadraticCurve_Ends
+QuadraticCurve_Maximum
 PumpPower_QuadraticEnds
 Pump_FourQuadrant_RatedPoint
 Pump_FourQuadrant_Wylie

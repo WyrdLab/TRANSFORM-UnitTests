@@ -404,7 +404,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_SpeedAffinity",
-      "description": "At half speed and the similar operating point Pump_Controlled's head and power ratios follow the affinity laws (N^2, N^3): each gap must be within 1e-3 (they are 4e-5 and -7e-6, from the slightly denser water at the higher inlet pressure).",
+      "description": "At half speed and the similar operating point Pump_Controlled's head and power ratios follow the affinity laws (N^2, N^3): each gap must be within 1e-3 (they are 4e-5 and 1.1e-4, from the slightly denser water at the higher inlet pressure).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -425,7 +425,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_ImpellerTrim",
-      "description": "With impellerScaling = Trimmed, a pump trimmed to 0.9 of its nominal diameter at the similar point follows the trimming laws (head D^2, power D^3, same efficiency) in Pump (head, power and efficiency curves) and Pump_Controlled (head and power curves, and its Quadratic curve): each gap must be within 1e-4 (they are below 1e-5).",
+      "description": "With impellerScaling = Trimmed, a pump trimmed to 0.9 of its nominal diameter at the similar point follows the trimming laws (head D^2, power D^3, same efficiency) in Pump (head, power and efficiency curves) and Pump_Controlled (head and power curves, and its Quadratic curve): each gap must be within 1e-4 (they are below 3e-5).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -788,7 +788,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_ZeroFlow",
-      "description": "Three groups of two parallel Pumps (nParallel = 2) at design speed in water with a trace substance, the flow imposed from the design flow to exactly zero (40-50 s) and on to -0.5 times the design flow: pumpA with a power curve and no volume, pumpB the same with V = 1 L, pumpC with the default power curve (0 W at zero flow) and no volume. Compared with the baseline: pumpA's outlet temperature medium.T (about 8.7 K above the inlet at zero flow), pumpA.W_lost (all the shaft power of both pumps at zero flow), pumpA.C[1] (1, 0.5 at zero flow, 0 in reverse flow), pumpC.eta (0 at zero flow) and pumpB.medium.T (the held water heats by about 47 K at zero flow) (unitTests.x[1..5]). On TRANSFORM main before the zero-flow fix of Pump it does not translate (W_lost is new); without W_lost both tools stop at t = 40 s, when the flow reaches zero. Not checked: zero speed, a shaft, an efficiency characteristic, nParallel = 1."
+      "description": "Three groups of two parallel Pumps (nParallel = 2) at design speed in water with a trace substance, the flow imposed from the design flow to exactly zero (40-50 s) and on to -0.5 times the design flow: pumpA with a power curve and no volume, pumpB the same with V = 1 L, pumpC with a power curve of 0 W at zero flow and no volume. Compared with the baseline: pumpA's outlet temperature medium.T (about 8.7 K above the inlet at zero flow), pumpA.W_lost (all the shaft power of both pumps at zero flow), pumpA.C[1] (1, 0.5 at zero flow, 0 in reverse flow), pumpC.eta (0 at zero flow) and pumpB.medium.T (the held water heats by about 47 K at zero flow) (unitTests.x[1..5]). On TRANSFORM main before the zero-flow fix of Pump it does not translate (W_lost is new); without W_lost both tools stop at t = 40 s, when the flow reaches zero. Not checked: zero speed, a shaft, an efficiency characteristic, nParallel = 1."
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_wShaft_Trip",
@@ -73762,6 +73762,587 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_StartFromRest",
+      "description": "Shaft-driven pumps started from rest by 70 N.m, inertia 4 kg.m2, efficiency 0.75: speed (x[1], x[2]), flow (x[3], x[4]) and shaft torque (x[5], x[6]) of Pump_wShaft with the quadratic head curve and Pump_Mechanical with its default flow curve. Relative 1e-4. Status: validated (reference: the balances of the shaft and of the line integrated outside the library).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 49.2387824,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 92.82875053,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 98.71238154,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 49.79077298,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 96.03254931,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 101.2537498,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 8.813320595,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 26.21749457,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 28.72902393,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 8.083344994,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 26.69732026,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 29.09796401,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 15.48949584,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 62.57539719,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 69.98691709,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": 12.97012188,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 62.7408002,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30.0,
+                "value": 69.99349137,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_DefaultPower",
+      "description": "Default power and efficiency curves of the pumps at 0.8 of nominal speed, flow from 0.1 to 1.4 of the flow similar to the nominal one (nominal at 90 s): shaft power of Pump and Pump_Controlled (x[1], x[2]), their efficiency (x[3], x[4]), efficiency of the three default efficiency curves (x[5] to x[7]). Relative 1e-6. Status: validated (reference: the head splines, the power lines that touch the hydraulic power at the nominal point and the parabola with its vertex there, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 7456.914822,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 6428.374847,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 5142.699877,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 4114.159902,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6685.50984,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 5999.816523,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 5142.699877,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 4457.00656,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.1313448276,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.625,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 0.364,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.1463199276,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.6554213915,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 0.3532555825,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 0.84,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 0.84,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.75,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 90.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 130.0,
+                "value": 0.84,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.QuadraticCurve_Maximum",
+      "description": "Highest value of the parabola through three points (Math.quadraticCurveMaximum): vertex between the points and on the middle one (x[1]), beyond the last point (x[2]), parabola that opens upward (x[3]), points in falling order (x[4]). Relative 1e-6. Status: validated (reference: the vertex of the parabola, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0208333333333333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0416666666666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.8,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.8,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.8,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0208333333333333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1.0208333333333333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0208333333333333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }

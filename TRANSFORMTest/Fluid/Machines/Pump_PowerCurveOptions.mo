@@ -19,20 +19,21 @@ model Pump_PowerCurveOptions
     use_powerCharacteristic=true,
     redeclare model PowerChar =
       TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.PerformanceCurve (
-        useDensityScaling=true),
+        useDensityScaling=true, W_curve={0, 1, 2}*pumpA.W_nominal),
     p_a_start=6e5, p_b_start=p_out, T_start=T_cold, m_flow_nominal=10, dp_nominal=2e5,
     m_flow_start=m_flow) "Density scaling on";
   TRANSFORM.Fluid.Machines.Pump pumpA0(redeclare package Medium = Medium,
     use_powerCharacteristic=true,
     redeclare model PowerChar =
-      TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.PerformanceCurve,
+      TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.PerformanceCurve (
+        W_curve={0, 1, 2}*pumpA0.W_nominal),
     p_a_start=6e5, p_b_start=p_out, T_start=T_cold, m_flow_nominal=10, dp_nominal=2e5,
     m_flow_start=m_flow) "Default";
   TRANSFORM.Fluid.Machines.Pump_Controlled pumpB(redeclare package Medium = Medium,
     use_powerCharacteristic=true,
     redeclare model PowerChar =
       TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.Power.PerformanceCurve (
-        useHomotopy=true),
+        useHomotopy=true, W_curve={0, 1, 2}*pumpB.W_nominal),
     controlType="RPM", N_input=pumpB.N_nominal, p_a_start=6e5, p_b_start=p_out,
     T_a_start=T_cold, m_flow_nominal=10, dp_nominal=2e5, m_flow_start=m_flow)
     "Start-up form on";

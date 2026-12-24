@@ -13,7 +13,7 @@ model Pump_ZeroFlow
   //          m_flow_small/2).
   //   pumpB: pumpA with a volume V = 1 L: the held water takes all the shaft power and heats
   //          while the flow is zero.
-  //   pumpC: the default power curve (0 W at zero flow), V = 0: its efficiency eta = W_ideal/W is
+  //   pumpC: a power curve with 0 W at zero flow, V = 0: its efficiency eta = W_ideal/W is
   //          reported as 0 where |W| <= W_small.
   //   unitTests.x: pumpA.medium.T, the temperature of the water pumpA lets out (either
   //   direction), about 8.7 K above the inlet while the flow is zero; pumpA.W_lost, all of the
@@ -55,8 +55,9 @@ model Pump_ZeroFlow
     p_a_start=p_out - dp_nominal, p_b_start=p_out, T_start=T, C_start={C_in},
     m_flow_start=nParallel*m_flow_nominal, use_powerCharacteristic=true,
     redeclare model PowerChar =
-      TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.PerformanceCurve)
-    "Default power curve (0 W at zero flow), no volume";
+      TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Power.PerformanceCurve (
+      W_curve={0, 1, 2}*pumpC.W_nominal))
+    "Power curve with 0 W at zero flow, no volume";
   Modelica.Blocks.Sources.TimeTable r(table=[0, 1; 10, 1; 40, 0; 50, 0; 65, -0.5; 80, -0.5])
     "Fraction of the design flow: 1, exactly 0 from 40 to 50 s, then -0.5";
   Modelica.Blocks.Sources.RealExpression m_flow(y=nParallel*m_flow_nominal*r.y)
