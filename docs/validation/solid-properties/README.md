@@ -39,6 +39,8 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
 | FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
 | YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
+| Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
+| Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
 | Zirconium hydride | density | IAEA-THPH, Table 4.2 | room temperature | within 0.5 % |
 
 ## Elements
@@ -53,8 +55,9 @@ molybdenum within 0.02 %.
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
+| `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
 values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
-by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina, and helium.
+by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina.
