@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_Regions",
   "status": "active",
   "date_added": "2026-12-24T21:02:33.056241+00:00",
-  "last_updated": "2026-12-24T21:02:33.056241+00:00",
+  "last_updated": "2026-12-24T21:22:05.665446+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T21:01:58+00:00"
+    "run_started": "2026-12-24T21:21:58+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.241398,
-      "backend": 0.8452547,
-      "simcode": 0.190172,
-      "templates": 0.2285236,
-      "compile": 4.2687043,
-      "simulation": 0.1987496,
-      "total": 5.9734489,
-      "translation_wall": 5.77,
-      "sim_wall": 0.2,
-      "other_wall": 0.28,
-      "total_wall": 6.25
+      "frontend": 0.1809921,
+      "backend": 0.7119819,
+      "simcode": 0.1887037,
+      "templates": 0.156677,
+      "compile": 2.1939685,
+      "simulation": 0.1678103,
+      "total": 3.6010493,
+      "translation_wall": 3.43,
+      "sim_wall": 0.17,
+      "other_wall": 0.24,
+      "total_wall": 3.84
     },
     "translation": {
       "continuous_time_states": 0
