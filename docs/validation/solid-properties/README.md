@@ -10,7 +10,7 @@ The conduction models store energy as mass times enthalpy. The enthalpy must the
 
 $$h(T) = \int_{T_\mathrm{ref}}^{T} c_p(T')\, \mathrm{d}T'$$
 
-The tests check this for the materials listed as "enthalpy" below.
+The tests check this for the materials listed as "enthalpy" below. The integrals are calculated by hand with Simpson's rule from the published heat capacity.
 
 ## Metals and alloys
 
@@ -21,6 +21,8 @@ The tests check this for the materials listed as "enthalpy" below.
 | AlloyN, Hastelloy_N_Haynes | conductivity | Haynes International, brochure H-2052 | 200 to 700 °C | within 3 % |
 | AlloyN | heat capacity | Georgia Institute of Technology, measurements | 400 to 700 °C | within 5 % |
 | ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
+| HT9 | conductivity | Leibowitz and Blomquist 1988, Eq. 6 below 1027 K, Eq. 7 above 1050 K | 400 to 1200 K | none, same equations, joined smoothly between |
+| Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
 | Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
 | Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
@@ -31,15 +33,17 @@ The tests check this for the materials listed as "enthalpy" below.
 | Material | Property | Reference | Range | Difference |
 | --- | --- | --- | --- | --- |
 | UO2, 5 % porosity | density, heat capacity, conductivity, enthalpy | ORNL/TM-2000/351, Eqs. 4.1, 4.2 and 6.2 | 500 to 1500 K | none, same equations |
-| UC | density, heat capacity, conductivity | IAEA-THPH, Eqs. 2.80 to 2.84 | 500 to 1500 K | none, same equations |
-| UN | density at 1000 K, heat capacity, conductivity | IAEA-THPH, Eqs. 2.70 to 2.74 | 500 to 1500 K | none, same equations |
+| UC | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.80 to 2.84 | 400 to 1500 K | none, same equations |
+| UN | density at 1000 K, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.70 to 2.74 | 400 to 1500 K | none, same equations |
 | Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
+| FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
+| YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
 | Zirconium hydride | density | IAEA-THPH, Table 4.2 | room temperature | within 0.5 % |
 
 ## Elements
 
-The molar masses of 19 elements agree with *Atomic Weights and Isotopic Compositions* of NIST within 0.01 %, lithium and
+The molar masses of 20 elements agree with *Atomic Weights and Isotopic Compositions* of NIST within 0.01 %, lithium and
 molybdenum within 0.02 %.
 
 ## Tests
@@ -47,9 +51,10 @@ molybdenum within 0.02 %.
 | Test | Checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
-| `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 24 values of the second table and two custom solids | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
-values, the enthalpy of alloy N, SS304_TRACE and rhenium (compared with the integral of their own heat capacity). Not covered
-by a test: the enthalpies of beryllium, UC, UN and FOAMGLAS, the solids YSZ, helium and alumina, and the conductivity of HT9 above 1000 K.
+values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
+by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina, and helium.
