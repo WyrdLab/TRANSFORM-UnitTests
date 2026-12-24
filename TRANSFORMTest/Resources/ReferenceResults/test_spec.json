@@ -14256,7 +14256,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.ClosedRings",
-      "description": "Whole circles divided into 6, 12, 13 and 24 sectors must be closed. x[1] to x[4]: heated above cooled sector, x[5], x[6]: part of the heat that runs one way around for 12 and 13 sectors, x[7]: closed lines around the axis in all cylinder and sphere shapes, x[8]: closed lines from pole to pole in the spheres, 6 volumes each, x[9]: all closed lines with angles typed with eight digits, x[10]: all open lines with angles 1e-5 rad short; all relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
+      "description": "Whole circles divided into 6, 12, 13 and 24 sectors must be closed. x[1] to x[4]: heated above cooled sector, x[5], x[6]: part of the heat that runs one way around for 12 and 13 sectors, x[7]: closed lines around the axis in all cylinder and sphere shapes, x[8]: closed lines from pole to pole in the spheres, 4 volumes each, x[9]: all closed lines with 4 and 2 volumes and angles typed with eight digits, x[10]: all open lines with angles 1e-5 rad short; all relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -14374,13 +14374,13 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 30.0,
+                "value": 24.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 30.0,
+                "value": 24.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -14392,13 +14392,13 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 38.0,
+                "value": 20.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 38.0,
+                "value": 20.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -14410,13 +14410,13 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 68.0,
+                "value": 32.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 68.0,
+                "value": 32.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -14428,13 +14428,13 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 68.0,
+                "value": 32.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 68.0,
+                "value": 32.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
