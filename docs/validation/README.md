@@ -57,7 +57,7 @@ page still holds.
 | [Walls around pipes](pipe-wall-geometry/README.md) | `Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.Pipe_Wall`, `Pipe_Wallx2`, in `Fluid.Pipes.GenericPipe_withWall`, `GenericPipe_withWallx2` | `TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes` |
 | [Radiation in the lumped heat transfer models](lumped-wall-radiation/README.md) | `Fluid.ClosureRelations.HeatTransfer.Models.Lumped`: `Alphas`, `Nus`, `Nus_SinglePhase_2Region` with `use_RadHT = true` | `TRANSFORMTest.Fluid.ClosureRelations.LumpedRadiation` |
 | [Reynolds relation friction](reynolds-relation/README.md) | `Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation`, `Models.DistributedPipe_1D.SinglePhase_ReynoldsRelation_NumStable` | `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_RoundTrip`, `ReynoldsRelation_Pipe` |
-| [Baffled shell side by the Bell-Delaware method](baffled-shell/README.md) | `BaffledShell_BellDelaware` (heat transfer and flow model), `Nu_BellDelaware_BaffledShell`, `PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide` | `TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples`, `BaffledShell_Losses`, `BaffledShell_Volumes` |
+| [Baffled shell side by the Bell-Delaware method](baffled-shell/README.md) | `BaffledShell_BellDelaware` (heat transfer and flow model), `Nu_BellDelaware_BaffledShell`, `PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide` | `TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples`, `BaffledShell_Losses`, `BaffledShell_FlowModel`, `BaffledShell_Volumes` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.

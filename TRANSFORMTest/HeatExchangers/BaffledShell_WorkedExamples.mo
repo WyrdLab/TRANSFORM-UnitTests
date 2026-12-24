@@ -47,7 +47,7 @@ protected
 <p>Validation test for <code>Nu_BellDelaware_BaffledShell</code> and for the functions of <code>BellDelawareSTHX_ShellSide</code>, with water at 60 degC:
 two staggered bundles of 25 mm tubes, while the flow rises from 75 % to 100 % of 20 m3/h (heat transfer) and 60 m3/h (pressure loss). The dimensions
 and the targets at full flow, 3324 W/(m2.K) and 3200 Pa, are those typed in the older examples of
-<code>BellDelaware_STHX.Examples.Verification</code>; they were not confirmed from the book named there.</p>
+<code>TRANSFORM.Obsolete.HeatExchangers.BellDelaware_STHX.Examples.Verification</code>; they were not confirmed from the book named there.</p>
 <p>x[1]: heat transfer coefficient, wall at 50 degC. x[2]: pressure loss from nozzle to nozzle. x[3] to x[7]: one central cross flow, one end cross flow, one
 window, the inlet and the outlet nozzle.</p>
 <p>Status: validated (reference: own calculation of the published equations outside Modelica; both targets are met within 1 %).</p>

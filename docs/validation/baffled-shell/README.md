@@ -25,8 +25,8 @@ $$\Delta p = (n_B - 1) \Delta p_Q + \Delta p_{QE,a} + \Delta p_{QE,b} + n_B \Del
 for $n_B$ baffles, with the cross flow between two baffles $\Delta p_Q$, at the ends $\Delta p_{QE}$, in a window $\Delta p_F$ and in a
 nozzle $\Delta p_S$. The equations of the parts are on the page of
 `Fluid.ClosureRelations.PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide`. A flow segment of the model has the share of
-$\Delta p$ that it has of the length, so the sum does not depend on the number of volumes. Two factors of the method have a step at a Reynolds
-number of 100; it is joined smoothly between 80 and 120.
+$\Delta p$ that it has of the length, so the sum hardly depends on the number of volumes. The heat flow does depend on it, as in every heat exchanger divided along its length. Two factors of the method have a step at a Reynolds
+number of 100; it is joined smoothly between 80 and 120. The loss rises steadily with the flow for $\mu_w/\mu$ up to about 50, and the flow can be calculated from the loss up to about 30.
 
 ## Tests
 
@@ -35,7 +35,8 @@ The reference values are an own calculation of the published equations outside M
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples` | coefficient of a shell with 66 tubes; total loss of a shell with 258 tubes and its five parts | within 1e-6 |
-| `TRANSFORMTest.HeatExchangers.BaffledShell_Losses` | end spacings of 1.25 and 1.6 times the central one, sealing strips, two nozzle sizes; loose tube holes without a gap at the shell; in-line tubes; full reverse to full forward flow; flow from loss and loss from flow; their derivatives | within 1e-6, derivatives integrated within 0.01 Pa and 1e-5 kg/s |
+| `TRANSFORMTest.HeatExchangers.BaffledShell_Losses` | end spacings of 1.25 and 1.6 times the central one, sealing strips, two nozzle sizes; loose tube holes without a gap at the shell, with the narrowest gap to the next tube row; in-line tubes, one row of them in a window; full reverse to full forward flow; flow from loss and loss from flow; their derivatives | within 1e-6, derivatives integrated within 0.01 Pa and 1e-5 kg/s |
+| `TRANSFORMTest.HeatExchangers.BaffledShell_FlowModel` | the flow model alone with a salt that rises and cools along two segments of unequal length, wall colder than the salt, both flow directions: friction loss and static head of each segment, pressure at the end | within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.BaffledShell_Volumes` | the heat exchanger with 1, 5 and 20 volumes, both flow directions: loss, coefficient, mass of water in the shell | the same for all three, within 1e-5 |
 
 The first test also compares with the results of the two worked examples of the VDI Heat Atlas, as typed in older
