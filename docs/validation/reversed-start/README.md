@@ -1,0 +1,29 @@
+# Start with reversed flow
+
+Pipes, heat exchangers and core channels start from a pressure at `port_a` and a mass flow rate. This page
+covers the pressure they take at `port_b`, and the pressure drop that `HeatExchangers.Simple_HX` and
+`Simple_HX_A` derive from both for the whole run.
+
+## Equations
+
+With the start flow $\dot m_0$, positive from `port_a` to `port_b`, the default start pressure at `port_b` is
+
+$$p_{b,0} = p_{a,0} - \Delta p_0 \, \mathrm{sign}(\dot m_0), \qquad \Delta p_0 = 1\ \mathrm{kPa}$$
+
+(2 kPa for fluid 2 of the simple heat exchangers), so that the pressure falls in the direction of the flow. The simple
+heat exchangers have a linear flow resistance, by default
+
+$$R = \frac{p_{a,0} - p_{b,0}}{\dot m_0}$$
+
+which is positive for both directions. With a start flow of zero it is $\Delta p_0$ over 1 kg/s.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Fluid.Pipes.ReversedStart_Pipe` | `GenericPipe` with three volumes and a start flow of -0.5 kg/s | the pressures start at 200, 200.5 and 201 kPa |
+| `TRANSFORMTest.HeatExchangers.ReversedStart_Distributed` | `GenericDistributed_HX`, `GenericDistributed_HX_withMass` and `GenericDistributed_HX_Rwall`, both sides reversed | the pressure starts 1 kPa higher at the ports b, on all six sides |
+| `TRANSFORMTest.Nuclear.ReversedStart_CoreChannels` | `Nuclear.CoreSubchannels.Regions_1`, `Regions_2` and `Regions_3` with coolant from `port_b` to `port_a` | the pressure starts 1 kPa higher at `port_b` |
+| `TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart` | `Simple_HX` and `Simple_HX_A` with start flows of -0.2 and -0.5 kg/s and flows of -0.3 and -0.4 kg/s, and `Simple_HX` with start flows of zero | the pressure drops are 1500 and 1600 Pa against `port_a`, and 300 and 800 Pa with start flows of zero; the heat flows match the balance of two well-mixed volumes per fluid (26118.7 and 33372.1 W) within 1e-4 |
+
+After the start, the first three tests are only compared with their own baseline.
