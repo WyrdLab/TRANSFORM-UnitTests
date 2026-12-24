@@ -19356,7 +19356,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths",
-      "description": "Annulus, ducts, a shell side with tubes and a cylinder, one size of each growing by half: volumes, areas, hydraulic diameters and heights, relative 1e-6. Status: validated (reference: areas and perimeters of circles and rectangles, by hand).",
+      "description": "Annulus, ducts, a shell side with tubes and a cylinder, one size of each growing by half: volumes, areas, hydraulic diameters and heights, some of them added to one value, relative 1e-6. Status: validated (reference: areas and perimeters of circles and rectangles, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -19438,19 +19438,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 0.0085,
+                "value": 0.8185,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 0.0088,
+                "value": 0.8338,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 0.0091,
+                "value": 0.8491,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -19486,19 +19486,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": -0.49,
+                "value": -0.4863,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": -0.4525,
+                "value": -0.4478,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": -0.415,
+                "value": -0.4093,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -19534,19 +19534,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 4.08407045,
+                "value": 5.592034923,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 4.71238898,
+                "value": 6.597344573,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 5.340707511,
+                "value": 7.602654222,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -19819,25 +19819,25 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 77.05857294,
+                "value": 78.75488008,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.4,
-                "value": 51.20848911,
+                "value": 52.33575272,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.9,
-                "value": 12.21296077,
+                "value": 12.48180733,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.94,
-                "value": 8.11599846,
+                "value": 8.294657698,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -19849,13 +19849,13 @@
               },
               {
                 "time": 1.5,
-                "value": 44.25852799,
+                "value": 45.2328006,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.0,
-                "value": 77.05857294,
+                "value": 78.75488008,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -19867,25 +19867,25 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 4361.342768,
+                "value": 4487.209331,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.4,
-                "value": 2898.285877,
+                "value": 2981.929218,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.9,
-                "value": 691.2262463,
+                "value": 711.1747523,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.94,
-                "value": 459.3473556,
+                "value": 472.6039319,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -19897,13 +19897,13 @@
               },
               {
                 "time": 1.5,
-                "value": 2504.933632,
+                "value": 2577.224989,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.0,
-                "value": 4361.342768,
+                "value": 4487.209331,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -19938,7 +19938,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.PhaseInterface_Transfer",
-      "description": "Heat and mass through the surface between water and steam, and droplets leaving wet steam. x[1], x[2]: heat flows, x[3], x[4]: mass flows by gas kinetic theory and by a coefficient, x[5]: droplets, relative 1e-5 (x[3] and x[5]: 1e-4). Status: validated (reference: the formulas by hand, with the steam properties of CoolProp).",
+      "description": "Heat and mass through the surface between water and steam, and droplets leaving wet steam. x[1], x[2]: heat flows, x[3], x[4]: mass flows by gas kinetic theory and by a coefficient, x[5]: droplets, relative 1e-5 (x[3] and x[5]: 1e-4). Status: validated (reference: the formulas by hand, with the steam properties of CoolProp, IAPWS-IF97 as in the test).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -20171,6 +20171,240 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.PhaseSeparation_BubbleRelease",
+      "description": "Steam that leaves boiling water through its surface at 70 bar (x[1], Evaporation_PhaseSeparation_Hypothesis) and 20 bar (x[2], PhaseSeparationHypothesis), from below saturation to a void fraction of 0.8 and more: zero below saturation, 1.9 times the void fraction up to one half, 0.9 + 0.1 times the void fraction above, relative 1e-3 (steam properties). Status: validated (reference: the formula of NUREG/CR-4449 by hand, with the steam properties of CoolProp, IAPWS-IF97 as in the test; its viscosity at 20 bar is 0.2 % higher, x[2] 3e-3).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.05,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.15,
+                "value": 0.2651618162,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.563169489,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.8513712055,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.9141834236,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9329855477,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.05,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.15,
+                "value": 0.05539572101,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.105752355,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.1255030249,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.1263698438,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.1284223685,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.WallRadius_SplitSurfaces",
+      "description": "Pipe_Wall.StraightPipe and Pipe_Wallx2.StraightPipe with the wetted wall divided over two transfer surfaces, sections growing by half. x[1], x[2]: inner radius of the wall around a round bore and a slot, x[3]: radius given by the user, x[4]: area of surface 2 in one volume, relative 1e-6. Status: validated (reference: circumference of a circle, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.01,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.0125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.015,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.02546479089,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.03183098862,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.03819718634,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.02,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.025,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.03,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.06597344573,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.08246680716,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.09896016859,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }

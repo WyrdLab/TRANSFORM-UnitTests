@@ -23,7 +23,7 @@ model McCarthyWolf_HotWall "Gas with walls much hotter than the gas, flow forwar
     Ts_start=Ts) annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   HM.Nus_SinglePhase_2Region_modelBased modelBased(
     redeclare package Medium = Medium,
-    redeclare model Nus_region2 = HM.BaseClasses.SinglePhase.Nu_McCarthyWolf (A=0.023, gamma=-0.5),
+    redeclare model Nus_region2 = HM.BaseClasses.SinglePhase.Nu_McCarthyWolf,
     nHT=2,
     nSurfaces=2,
     nParallel=3,
@@ -50,8 +50,8 @@ equation
 <p>Validation test for <code>Nus_McCartyWolf_Simple</code> and <code>Nu_McCarthyWolf</code>: air at 2 bar in three parallel pipes of 20 mm, with gas
 at 300 and 350 K in two segments and walls from 320 to 1200 K. The velocity goes from 30 m/s forward to 30 m/s backward.</p>
 <p>x[1], x[2]: Nusselt number of the first surface in each segment, at every Reynolds number the turbulent formula. x[3], x[4]: heat flow from the
-second surface; the wall of the second segment is colder than the gas. x[5]: Nusselt number with laminar flow at low velocity and other
-coefficients (0.023 and -0.5). x[6]: heat flow with them.</p>
+second surface; the wall of the second segment is colder than the gas. x[5], x[6]: Nusselt number and heat flow of the second model,
+whose flow is laminar at low velocity.</p>
 <p>Status: validated (reference: the formula with the constant properties of the medium, by hand).</p>
 </html>"));
 end McCarthyWolf_HotWall;

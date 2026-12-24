@@ -40,18 +40,19 @@ model Geometry_FlowPaths "Areas, volumes and heights of annuli, ducts, a shell s
     dimension=0.4*s,
     angle=Modelica.Constants.pi/6,
     height_a=1) annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={annulus.V_total,annulus.dimensions[2],annulus.surfaceArea_total,duct.V_total,duct.dimensions[2],
-        straightDuct.height_b/m + straightDuct.surfaceAreas[3, 1]/m^2,shell.crossAreas[2],shell.perimeters[4],cylinder.V/m^3 + cylinder.height_b/m})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={annulus.V_total,annulus.dimensions[2],annulus.surfaceArea_total,duct.V_total/m^3 + duct.surfaceAreas[1, 1]/m^2 + duct.surfaceAreas[2, 1]/m^2,
+        duct.dimensions[2],straightDuct.height_b/m + straightDuct.surfaceAreas[3, 1]/m^2 + straightDuct.crossAreas[1]/m^2,shell.crossAreas[2],shell.perimeters[4]/m +
+        shell.surfaceAreas[4, 1]/m^2,cylinder.V/m^3 + cylinder.height_b/m})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>GenericAnnulus</code>, <code>GenericDuct</code>, <code>StraightDuct</code>, <code>ShellSide_STHX</code> and
 <code>Cylinder_specifyDiameter</code> of <code>TRANSFORM.Fluid.ClosureRelations.Geometry.Models</code>. One size of each shape grows by half
 during the run.</p>
-<p>x[1] to x[3]: volume, hydraulic diameter of the second part and wall area of an annulus in two parts. x[4], x[5]: volume and hydraulic diameter of
-the second part of a duct around a solid core, in two parts. x[6]: height of the outlet plus the wall area in one of four volumes of a duct that
-falls at 30 deg. x[7], x[8]: flow area and wetted perimeter around 40 tubes that become longer than the shell. x[9]: volume plus height of the top of
-a cylinder at 30 deg.</p>
+<p>x[1] to x[3]: volume, hydraulic diameter of the second part and wall area of an annulus in two parts. x[4], x[5]: volume plus wall area, and hydraulic
+diameter of the second part, of a duct around a solid core, in two parts. x[6]: height of the outlet plus the wall area of one of four volumes plus the
+flow area of a duct that falls at 30 deg. x[7], x[8]: flow area, and wetted perimeter plus the area of the tubes in one of five volumes, around 40 tubes
+that become longer than the shell. x[9]: volume plus height of the top of a cylinder at 30 deg.</p>
 <p>Status: validated (reference: areas and perimeters of circles and rectangles, by hand).</p>
 </html>"));
 end Geometry_FlowPaths;

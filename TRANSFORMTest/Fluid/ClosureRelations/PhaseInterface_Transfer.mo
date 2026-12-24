@@ -48,6 +48,6 @@ and 465 K over water that warms from 420 to 480 K, with a surface of 2.5 m2.</p>
 <p>x[1], x[2]: heat flow from the liquid port and from the vapor port; it turns at 465 K. x[3]: mass flow from the vapor pressure and the
 saturation pressure of the liquid; it turns from condensation to evaporation where the water reaches 453 K. x[4]: mass flow from the temperature
 difference. x[5]: liquid that leaves a region of 30 kg within a time constant of 5 s, from all liquid to dry steam.</p>
-<p>Status: validated (reference: the four formulas by hand, with the steam properties of another code).</p>
+<p>Status: validated (reference: the four formulas by hand, with the steam properties of CoolProp, which come from the same standard, IAPWS-IF97, as those of the test).</p>
 </html>"));
 end PhaseInterface_Transfer;

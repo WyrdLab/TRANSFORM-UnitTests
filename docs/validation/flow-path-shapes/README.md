@@ -10,7 +10,7 @@ With the flow area $A$ and the wetted perimeter $P$ of a volume of length $L$ th
 
 $$D = \frac{4A}{P}, \qquad V = A L, \qquad S = P L, \qquad \Delta z = L \sin\theta$$
 
-$S$ is the area of all walls together, unless the area of the transfer surfaces is given.
+$S$ is the area of all walls together, unless the area of the transfer surfaces is given. For the shell it is that of the tubes alone, $n \pi d L_t$.
 
 | Shape | $A$ | $P$ |
 | --- | --- | --- |
@@ -25,6 +25,6 @@ The factor $L_t/L$ gives the shell the right fluid volume when the tubes are lon
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths` | an annulus and a duct in two unequal parts, a duct in four volumes that falls at 30°, a shell of 3 m with 40 tubes of 3 to 4.5 m, and a cylinder at 30°; one size of each shape grows by half during the run | volumes, hydraulic diameters, wall areas, flow area and perimeter of the shell, and heights match the equations by hand within 1e-6 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths` | an annulus and a duct in two unequal parts, a duct in four volumes that falls at 30°, a shell of 3 m with 40 tubes of 3 to 4.5 m, and a cylinder at 30°; one size of each shape grows by half during the run | volumes, hydraulic diameters, wall and tube areas, flow areas of the falling duct and the shell, perimeter of the shell, and heights match the equations by hand within 1e-6 |
 
 Not covered by a test: a wall area given for each transfer surface.
