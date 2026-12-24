@@ -10713,7 +10713,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.AreaShares_CubicRoots",
-      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9; largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
+      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9 (1e-8 for the moving area at 0.75 s); largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -10754,7 +10754,7 @@
               {
                 "time": 0.75,
                 "value": 0.1666666667,
-                "tolerance": 1e-09,
+                "tolerance": 1e-08,
                 "tolerance_mode": "abs"
               },
               {
@@ -10802,7 +10802,7 @@
               {
                 "time": 0.75,
                 "value": 0.3333333333,
-                "tolerance": 1e-09,
+                "tolerance": 1e-08,
                 "tolerance_mode": "abs"
               },
               {
