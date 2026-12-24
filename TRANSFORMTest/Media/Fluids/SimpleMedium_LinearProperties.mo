@@ -14,6 +14,6 @@ model SimpleMedium_LinearProperties "Properties that are straight lines in tempe
 <p>Test of the property functions of <code>TRANSFORM.Media.Interfaces.Fluids.PartialSimpleMedium_other</code> with <code>Sodium_simpleLinear</code>, from 600 to 1000 K.</p>
 <p>x[1] to x[5]: density, viscosity in 1e-4 Pa.s, heat capacity at constant pressure, conductivity and velocity of sound of sodium. x[6]: heat capacity at constant volume
 with own coefficients. x[7]: heat capacity at constant pressure as a function of the enthalpy with own coefficients.</p>
-<p>Status: validated (reference: the straight lines by hand; the coefficients of sodium were not taken from a source). The time derivatives of the functions are not tested.</p>
+<p>Status: validated (reference: the straight lines by hand; the coefficients of sodium were not taken from a source).</p>
 </html>"));
 end SimpleMedium_LinearProperties;

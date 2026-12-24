@@ -61,10 +61,11 @@ in which the difference holds; the help page of each function says what happens 
 | NaK (22-78 % by mass) | IAEA-THPH, Table 3.20 | 283 to 783 K | 0.9 % | 0.5 % | 10 % | 0.2 % |
 | Sodium | Fink and Leibowitz, ANL/RE-95/2 | 500 to 1200 K | 3.4 % | 0.3 % | 2.8 % | 3.9 % |
 | Water at 15.5 MPa | IAPWS, from CoolProp | 340 to 560 K | 1.4 % | 2.3 % | 6 % high to 15 % low | 0.4 % |
-| Ethylene glycol with 50 % water | Dow, form 180-01190 | -30 to 120 °C | see below | 0.1 % | wrong, see below | see below |
+| Ethylene glycol with 50 % water | Dow, form 180-01190 (density); MEGlobal product guide, Figure 7 (viscosity) | -30 to 120 °C; -18 to 121 °C | see below | 0.1 % | 0.7 % | see below |
 
 Heat capacity and conductivity of the glycol mixture are the equations of the MEGlobal product guide for 50 % by mass; the density is a fit for 50 % by
-volume. Its viscosity is a fit for temperatures in degrees Fahrenheit that is given degrees Celsius: 11.8 mPa s at 20 °C against 3.94 in the table.
+volume. The viscosity, for 50 % by mass, is $\eta = 10^{-3} \exp(-3.47509 + 691.856/(T - 148.398))$ Pa s, fitted to the supplier's data from 0 to 250 °F. CoolProp
+gives the same within 2.4 % from -18 to 38 °C and up to 5.4 % more from 66 to 93 °C.
 
 The functions of the salts repeat the relations of their sources, which their help pages name. Not compared with their source are the heat
 capacity and conductivity of option 1 of NaCl-KCl-MgCl2.
@@ -85,13 +86,18 @@ $$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rh
 
 $$h(p, T) = h_0 + \int_{T_0}^{T} c_p\, dT + \frac{p - p_0}{\rho}\left(1 + \frac{T}{\rho}\frac{d\rho}{dT}\right), \qquad s(T) = s_0 + \int_{T_0}^{T} \frac{c_p}{T}\, dT$$
 
-The bracket is 1 by default. With tables in K the entropy is this integral. With tables in degrees Celsius a term of the second-degree polynomial is
-missing: for Therminol 66 the rise from 300 to 600 K is 1499 J/(kg K) in place of 1424.
+The bracket is 1 by default. For the entropy the polynomial $c_p$ is divided by $T = t - t_z$, where $t$ is the temperature of the tables and $t_z$ is 0, or
+-273.15 for tables in degrees Celsius:
+
+$$c_p(t) = (t - t_z)\, q(t) + r, \qquad s = s_0 + \int_{t_0}^{t} q\, dt + r \ln\frac{T}{T_0}$$
 
 ## Liquids with straight lines
 
-`PartialSimpleMedium_other` gives each property as $a T + b$. The functions named `_der` for the time derivative return $a$ and not
-$a\, dT/dt$: a model that differentiates the heat capacity is wrong. The tests cover the values only.
+`PartialSimpleMedium_other` gives each property as $a T + b$, with the time derivative $a\, dT/dt$. With $c_p = a T + b$ and $c_0 = a T_0 + b$:
+
+$$h = \frac{a}{2}(T^2 - T_0^2) + b (T - T_0), \qquad s = a (T - T_0) + b \ln\frac{T}{T_0}, \qquad u = h - \frac{p_{ref}}{\rho}, \qquad T(h) = T_0 + \frac{2 h}{c_0 + \sqrt{c_0^2 + 2 a h}}$$
+
+$T(s)$ is found by iteration. The enthalpy leaves out $(p - p_{ref})/\rho$, so $h - p/\rho$ of the full enthalpy is the $u$ above, which does not depend on the pressure.
 
 ## Tests
 
@@ -103,6 +109,11 @@ $a\, dT/dt$: a model that differentiates the heat capacity is wrong. The tests c
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_TemperatureFunctions` | sodium and FLiNaK at 50 bar: temperature from enthalpy and from entropy | within 1e-5 of the equations by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
-| `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density and enthalpy of Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
+| `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
+| `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives` | 1 m³ of sodium at 600 K heated with 1 W/kg for 1000 s; the seven functions for time derivatives | temperature rise of 0.774 K within 1e-4 of the energy balance by hand |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_States` | enthalpy, entropy, internal energy and the way back to the temperature, for sodium and for a liquid with cp = 1000 + 2 T | within 1e-5 by hand |
+| `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Viscosity` | viscosity from -18 to 121 °C | within 0.8 % of the supplier's data |
+| `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of seven mixtures | within 0.2 % of the sums over the composition |
 
-Not covered by a test: the acentric factors, the entropy of a medium with tables in degrees Celsius, and the comparison of the property functions with tables above.
+Not covered by a test: the acentric factors, the message for a wrong `option` of NaCl-KCl-MgCl2 (it stops the run), and the comparison of the property functions with tables above.
