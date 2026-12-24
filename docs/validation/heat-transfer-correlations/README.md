@@ -3,7 +3,7 @@
 This page covers functions of `TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions`:
 Chen's boiling coefficient (`TwoPhase.NucleateBoiling.alpha_Chen_TubeFlow`), the EPRI correlation for the
 critical heat flux (`TwoPhase.CHF.EPRI_flux`, `EPRI_quality`), the critical quality of Biasi
-(`TwoPhase.CHF.Biasi_quality`), film condensation on a plate
+(`TwoPhase.CHF.Biasi_quality`) and of Kon'kov (`TwoPhase.CHF.Konkov_quality`), film condensation on a plate
 (`TwoPhase.Condensation.alpha_NusseltTheory_Condensation`), and the Nusselt number of liquid metal in a
 tube (`SinglePhase.InternalFlow.Nu_LiquidMetal_Developed_Circular`) and along rod bundles
 (`SinglePhase.ExternalFlow.LiquidMetal.Nu_GraberRieger`). It also covers the film state of the heat transfer
@@ -67,6 +67,29 @@ where $q_1$ decides at high and $q_2$ at low quality. `Biasi_quality` solves eac
 uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality. Tubes below 10 mm need $n = 0.6$, which
 the function does not have.
 
+## Kon'kov: quality at dryout in a round tube
+
+With the heat flux $q$ in kW/m², the pressure $p$ in bar and all else in SI units, the liquid film dries out at the quality $x$ where
+
+$$q = C\, x^{-8} G^{-2.664} (1000 D)^{-0.56} e^{b p}$$
+
+| Pressure | $C$ | $b$ |
+| --- | --- | --- |
+| 4.9 to 29.4 bar | 1.8447e8 | 0.1372 |
+| 29.4 to 98 bar | 2.0048e10 | -0.0204 |
+| 98 to 196 bar | 1.1853e12 | -0.0636 |
+
+`Konkov_quality` solves this for $x$ and takes the lowest of the three laws. The source prints -0.00636 for the last $b$: with it the
+quality at 98 bar would jump by a factor of two, with -0.0636 the laws meet within 2 %.
+
+Against the 7949 measured dryout points of the data collection NUREG/KM-0011 inside the range of the correlation (round tubes, water, 4.9 to 196 bar,
+200 to 5000 kg/(m² s), 4.5 to 25 mm, below 1200 kW/m², quality above 0.2, length above 50 diameters), with the upper limit of 0.9 of the region models:
+
+| Heat flux used | Mean error of the quality | Scatter |
+| --- | --- | --- |
+| the measured one | -0.026 | 0.084 |
+| 500 kW/m² for all, the default | -0.011 | 0.092 |
+
 ## Film condensation on a vertical plate
 
 $$\alpha = 0.943 \left[\frac{g\, \rho_l (\rho_l - \rho_v)\, h'_{lv}\, \lambda_l^3}{\mu_l\, L\, (T_{sat} - T_{wall})}\right]^{1/4}, \qquad h'_{lv} = h_{lv} + 0.68\, c_{p,l} (T_{sat} - T_{wall})$$
@@ -77,8 +100,12 @@ The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
 
 - The models take properties at the film state: the pressure and the composition of the fluid, at the mean of its
   temperature and that of the wall.
-- `Alphas_TwoPhase_5Region` changes from liquid to boiling at a quality of 0 and from boiling to vapor at `x_CHF`
-  (default 0.9), each within 0.02.
+- If that mean is on the other side of saturation than the fluid, the film temperature stops 0.1 K before saturation, on the side of the fluid. A mixture
+  counts as vapor from a quality of 0.5 (in `Alphas_TwoPhase_5Region`, from the quality where the change to vapor begins).
+- The limit fades out towards the critical pressure with the density ratio of saturated liquid to vapor, from 2.5 (water: about 206 bar) to 1.5 (about 219 bar).
+  At higher pressure the film takes the mean temperature, and its density jumps when that passes saturation.
+- `Alphas_TwoPhase_5Region` changes from liquid to boiling at a quality of 0, within 0.02, and from boiling to vapor at `x_CHF`, within `dx_CHF` = 0.1. The
+  default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. A wall more than 2 K colder than the fluid keeps the boiling value up to 0.9.
 
 ## Liquid metals
 
@@ -100,6 +127,9 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov` | `Konkov_quality` from 5 to 195 bar with 200 kW/m² and with the default heat flux, reversed flow | matches the correlation written out outside Modelica within 1e-4 |
+| the same | 20 measured dryout points drawn at random from the 7949 above | mean error -0.027, root mean square 0.095 in quality |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation` | water at 70 bar: heated liquid, cooled vapor and mixtures with a quality of 0.3 and 0.7 while the wall passes saturation, and water at 240 bar; `Alphas_TwoPhase_5Region` with a hot wall up to a quality of 0.95 | density of the film within 1e-3 of CoolProp, coefficients within 1.1 % of the equations written out outside Modelica |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors` | the factors 1 to 6 on the critical heat flux of the Groeneveld look-up table, for a hydraulic diameter of 1 to 31 mm, a mass flux of 3000 to -1500 kg/(m² s) and a steam quality of 0 to 0.8, beyond both ends of the diameter range and with a heated length below five diameters | matches Table 3.3 of IAEA-TECDOC-1203 by hand within 1e-5; the value 1 below 2 mm is a choice of the library, the source gives none there. |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow` | factor 7 (orientation) for -200 kg/(m² s) in 15 mm and qualities of 0 to 1; the critical heat flux with factor 8 (slow downward flow) at 7 MPa and a quality of 0.1 for -500 to 500 kg/(m² s), and at 10 MPa and -100 kg/(m² s) for qualities of -0.2 to 1, without and with factor 7 | matches the equations above by hand, with the printed values of the look-up table, within 1e-5: factor 7 from 1 (no steam) over 0.173 at a quality of 0.1 to 0.698 at 1; 3.82 MW/m² at -300, 1.71 at -100 and 1.27 at -50 kg/(m² s) |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat` | film condensation of steam at 1 atm with 0 to 100 K of superheat, and with a wall 10 to 30 K below saturation | matches the equation written out outside Modelica within 1e-6 |
@@ -107,7 +137,7 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 
 The bundle is calculated as one channel with average conditions, which shows that the units are right, not how
 accurate the correlation is. Not covered by a test: the sign of $1 - Y$ in $F_{nu}$ against the original EPRI
-report, and the join near dry steam.
+report, the join near dry steam, and the film near the critical pressure.
 
 ![Top: boiling coefficient against steam quality with its two parts; middle: predicted against measured critical rod power; bottom: Nusselt numbers of liquid metal against the Peclet number, with the reference points](figure.svg)
 
@@ -116,6 +146,8 @@ report, and the join near dry steam.
 - International Atomic Energy Agency. *Thermohydraulic Relationships for Advanced Water Cooled Reactors*. IAEA-TECDOC-1203, 2001 (Table 3.3, correction factors of the look-up table).
 - Choi, Y.-J. *Update on RELAP5-3D CHF Geometry Correction Factors*. Idaho National Laboratory, 2016 (factors 7 and 8).
 - Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. *Nuclear Engineering and Design* 388, 2022, 111631 (Biasi, equations 2 to 7).
+- Koehler, W. and Hein, D. *Influence of the Wetting State of a Heated Surface on Heat Transfer and Pressure Loss in an Evaporator Tube*. NUREG/IA-0003, 1986 (Kon'kov, equation 3-2).
+- U.S. Nuclear Regulatory Commission. NUREG/KM-0011, data file ML22264A009 (measured dryout points).
 - Lienhard, J. H. V and Lienhard, J. H. IV. *A Heat Transfer Textbook*, 6th edition. Phlogiston Press, 2024 (condensation, equation 8.62b).
 - Chen, J. C. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow*. BNL 6672, 1962.
 - Ganesan, V., Patel, R., Hartwig, J. and Mudawar, I. *Int. J. Heat Mass Transfer* 179, 2021, 121656 (fits of $F$ and $S$).

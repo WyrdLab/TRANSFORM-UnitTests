@@ -15,15 +15,15 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     alphas_NucleateBoiling=[5000],
     alphas_PostCHF=[300],
     alphas_SinglePhaseVapor=[40],
-    Var_smooth={0.9 + 0.1*time},
-    states={state},
+    x_CHF={0.7},
+    states={Medium.setState_ph(p, (0.5 - 0.5*time)*Medium.bubbleEnthalpy(sat) + (0.5 + 0.5*time)*Medium.dewEnthalpy(sat))},
     vs={1},
     dimensions={D},
     crossAreas={crossArea},
     dlengths={1},
     roughnesses={1e-5},
     surfaceAreas=[0.01],
-    Ts_start={sat.Tsat}) "Given coefficients, default place of the changes" annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
+    Ts_start={sat.Tsat}) "Given coefficients, quality 0.5 to 1, dryout at a quality of 0.7" annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   HM.Alphas_TwoPhase_4Region postCHF(
     redeclare package Medium = Medium,
     nSurfaces=3,
@@ -38,7 +38,6 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
   HM.Alphas_TwoPhase_4Region highPressure(
     redeclare package Medium = Medium,
     states={Medium.setBubbleState(sat_high)},
-    Var_smooth={0.97},
     vs={0},
     dimensions={D},
     crossAreas={crossArea},
@@ -52,8 +51,9 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     each alphas_SinglePhaseLiquid=[7],
     each alphas_NucleateBoiling=[5000],
     each alphas_SinglePhaseVapor=[40],
-    HT_width={{0.02,0.03,0.005},{0.02,0.005,0.03}},
-    Var_smooth={{0.99},{0.95}},
+    each x_CHF={0.65},
+    each dx_CHF=0.15,
+    each alphas_PostCHF=[300],
     each states={state},
     each vs={G/Medium.density(state)},
     each dimensions={D},
@@ -61,12 +61,11 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     each dlengths={1},
     each roughnesses={1e-5},
     each surfaceAreas=[0.01],
-    each Ts_start={sat.Tsat}) "Changes of unequal width, in the wide one" annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
+    each Ts_start={sat.Tsat}) "In a wide change at dryout, with a hot and with a cold wall" annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   HM.Alphas_TwoPhase_4Region nearSaturation(
     redeclare package Medium = Medium,
     nSurfaces=2,
     states={Medium.setState_ph(sat_high.psat, 0.4*Medium.bubbleEnthalpy(sat_high) + 0.6*Medium.dewEnthalpy(sat_high))},
-    Var_smooth={0.97},
     vs={1},
     dimensions={D},
     crossAreas={crossArea},
@@ -75,7 +74,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     surfaceAreas=[0.01,0.01],
     alphas_NucleateBoiling=[0,0],
     Ts_start={sat_high.Tsat}) "Walls less than 1 K above and 20 K below saturation" annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
-  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[9](T={sat.Tsat + 10,sat.Tsat + 250,sat.Tsat - 20,1150,sat_high.Tsat - 0.5,sat.Tsat + 250,sat.Tsat + 250,sat_high.Tsat + 0.9,sat_high.Tsat - 20}) annotation (Placement(transformation(extent={{20,-10},{40,10}})));
+  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[9](T={sat.Tsat + 10,sat.Tsat + 250,sat.Tsat - 20,1150,sat_high.Tsat - 0.5,sat.Tsat + 250,sat.Tsat - 20,sat_high.Tsat + 0.9,sat_high.Tsat - 20}) annotation (Placement(transformation(extent={{20,-10},{40,10}})));
   parameter Medium.SaturationProperties sat_high=Medium.setSat_p(190e5);
   Real alpha_forward, alpha_backward "Post-CHF coefficient of both flow directions";
   Real alpha_low "Post-CHF coefficient at a pressure far below the range of the correlation";
@@ -99,14 +98,14 @@ equation
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Alphas_TwoPhase_4Region</code> and <code>alpha_Groeneveld</code> with water at 70 bar.</p>
-<p>x[1]: coefficient while the void fraction goes from 0.9 to 1, with 5000, 300 and 40 W/(m2.K) for boiling, post-CHF and vapor: it changes at 0.96
-and 0.98. x[2] to x[4]: post-CHF coefficient at a quality of 0.6 with a wall 250 K above and 20 K below saturation, and at 1150 K, where the Prandtl
+<p>x[1]: coefficient while the quality goes from 0.5 to 1, with 5000, 300 and 40 W/(m2.K) for boiling, post-CHF and vapor: it changes at the given
+quality at dryout, 0.7, and at 0.95. x[2] to x[4]: post-CHF coefficient at a quality of 0.6 with a wall 250 K above and 20 K below saturation, and at 1150 K, where the Prandtl
 number of vapor is that at 1073 K. x[5]: result of the function with given properties and reversed flow. x[6]: the same with the properties of
 water at 5 bar, where the factor <code>Y</code> is held at 0.25. x[7], x[8]: status of the function, forward and reversed; the mass flux is inside the limits, the
 density ratio is not. x[9]: post-CHF coefficient of water at rest at 190 bar with a wall 0.5 K below saturation, zero. x[10], x[11]: coefficient at a
-void fraction of 0.99 and 0.95 with half widths of 0.03 for the change to vapor and to post-CHF, and 0.005 for the other. x[12]: ratio of the post-CHF
+quality of 0.6 with dryout at 0.65 and a half width of 0.15, with a wall 250 K above and 20 K below saturation; the cold one does not dry out. x[12]: ratio of the post-CHF
 coefficients at 190 bar with walls 0.9 K above and 20 K below saturation, 1.</p>
-<p>Status: validated (reference: mean of the two coefficients at each change, and Groeneveld's correlation by hand with the Prandtl number of vapor at
+<p>Status: validated (reference: the smooth step between the coefficients on both sides of each change, and Groeneveld's correlation by hand with the Prandtl number of vapor at
 the wall temperature, not below saturation; steam properties of another code).</p>
 </html>"));
 end PostCHF_FourRegions;

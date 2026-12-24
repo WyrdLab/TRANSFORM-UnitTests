@@ -31,7 +31,8 @@ model Chen_Boiling "Chen's correlation for boiling in a tube, alone and in the f
     dimensions={D},
     crossAreas={Modelica.Constants.pi/4*D^2},
     dlengths={1},
-    roughnesses={2.5e-5}) annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+    roughnesses={2.5e-5},
+    x_CHF=1) "Dryout moved to dry steam, so that boiling lasts" annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={F,S,alpha,alpha_old,heatTransfer.alphas[1],alpha_reverse})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
@@ -43,8 +44,8 @@ equation
 <p>Validation test for <code>alpha_Chen_TubeFlow</code> and for the boiling region of
 <code>HeatAndMassTransfer...Models.Alphas_TwoPhase_5Region</code>, for steam qualities from 0 to 0.95 at 70 bar.</p>
 <p>x[1], x[2]: convection factor F and suppression factor S. x[3]: boiling coefficient. x[4]: the same from the older copy of the
-function in <code>Fluid.Pipes_Obsolete</code>. x[5]: coefficient of the five-region model with water; it leaves the boiling region at a
-quality of 0.9. x[6]: as x[3] with reversed flow and the wall 5 K below saturation, so without nucleate boiling.</p>
+function in <code>Fluid.Pipes_Obsolete</code>. x[5]: coefficient of the five-region model with water; its quality at dryout is set to 1,
+so that it boils up to 0.9. x[6]: as x[3] with reversed flow and the wall 5 K below saturation, so without nucleate boiling.</p>
 <p>Status: validated (reference: the equations of Chen, BNL 6672, 1962, with the fits of F and S listed by Ganesan et al.,
 Int. J. Heat Mass Transfer 179, 2021, 121656, written out outside Modelica; for x[5] with the water properties of CoolProp).</p>
 </html>"));

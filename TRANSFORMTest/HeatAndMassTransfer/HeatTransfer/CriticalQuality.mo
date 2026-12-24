@@ -34,7 +34,7 @@ model CriticalQuality "Critical quality of Biasi, and the change from boiling to
       alpha_SinglePhaseVapor_turb={1000});
   end Region;
   Region early(state=state, h(x_CHF=0.3)) "Boiling ends at a quality of 0.3";
-  Region late(state=state) "Boiling ends at the default quality of 0.9";
+  Region late(state=state, h(x_CHF=0.9)) "Boiling ends at a quality of 0.9";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={x_low,x_low2,x_high,early.h.alphas[1],late.h.alphas[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.005, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
@@ -42,8 +42,8 @@ model CriticalQuality "Critical quality of Biasi, and the change from boiling to
 <p>Validation test for <code>Biasi_quality</code> with boiling lengths of 0.2 to 2.2 m, and for the regions of
 <code>Alphas_TwoPhase_5Region</code> with constant coefficients while the quality of water at 70 bar rises from -0.1 to 1.1.</p>
 <p>x[1], x[2]: critical quality where the low quality branch of the correlation decides. x[3]: where the high quality branch decides, with five
-times the boiling length. x[4], x[5]: heat transfer coefficient with boiling that ends at a quality of 0.3 and at the default of 0.9.</p>
+times the boiling length. x[4], x[5]: heat transfer coefficient with boiling that ends at a quality of 0.3 and of 0.9, each within 0.1.</p>
 <p>Status: validated (reference: x[1] to x[3] the published critical heat flux solved with the heat balance of the tube outside Modelica;
-x[4], x[5] the coefficient given for each region).</p>
+x[4], x[5] the coefficient given for each region and the smooth step between them).</p>
 </html>"));
 end CriticalQuality;
