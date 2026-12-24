@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions",
   "status": "active",
   "date_added": "2026-12-24T02:42:11.816325+00:00",
-  "last_updated": "2026-12-24T14:10:01.641247+00:00",
+  "last_updated": "2026-12-24T14:51:31.945899+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,20 +25,20 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T14:09:46+00:00"
+    "run_started": "2026-12-24T14:51:13+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.175688702,
-      "backend": 0.49165751300000005,
-      "simcode": 0.098130694,
-      "templates": 0.6769142749999999,
-      "compile": 2.334843477,
-      "simulation": 0.088892369,
-      "total": 3.866311666,
-      "translation_wall": 3.78,
-      "sim_wall": 0.09,
-      "other_wall": 0.29,
+      "frontend": 0.17916811900000001,
+      "backend": 0.475768454,
+      "simcode": 0.097218605,
+      "templates": 0.592485449,
+      "compile": 2.418037284,
+      "simulation": 0.084729575,
+      "total": 3.847575706,
+      "translation_wall": 3.76,
+      "sim_wall": 0.08,
+      "other_wall": 0.3,
       "total_wall": 4.15
     },
     "translation": {
