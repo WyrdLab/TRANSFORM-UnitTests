@@ -1,0 +1,683 @@
+{
+  "model_id": "TRANSFORMTest.Units.Conversions_TimeAndRates",
+  "status": "active",
+  "date_added": "2026-12-24T09:35:32.227349+00:00",
+  "last_updated": "2026-12-24T09:35:32.227349+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T09:35:11+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 9.9e-05,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 125,
+      "scalar_equations": 125,
+      "original_components": 2,
+      "original_variables": 17,
+      "original_unknowns_scalars": 125,
+      "original_equations": 6,
+      "nontrivial_equations": 6,
+      "constants": 96,
+      "free_parameters": 4,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 20,
+      "alias_variables": 12,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 2.34,
+      "sim_wall": 0.03,
+      "other_wall": 0.03,
+      "total_wall": 2.4
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.00025400001322850585,
+      "min": 0.00015199999324977398,
+      "max": 0.00025400001322850585
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 30,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "C.Time_s.to_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "C.Time_s.from_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "C.Time_s.to_min(u)",
+      "values": [
+        0.0416666679,
+        0.043333333,
+        0.0450000018,
+        0.0466666669,
+        0.0483333319,
+        0.0500000007,
+        0.0516666658,
+        0.0533333346,
+        0.0549999997,
+        0.0566666685,
+        0.0583333336,
+        0.0583333336
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "C.Time_s.from_min(u)",
+      "values": [
+        150.0,
+        156.0,
+        162.0,
+        168.0,
+        174.0,
+        180.0,
+        186.0,
+        192.0,
+        198.0,
+        204.0,
+        210.0,
+        210.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "C.Time_s.to_hr(u)",
+      "values": [
+        0.000694444461,
+        0.000722222205,
+        0.000750000007,
+        0.00077777775,
+        0.000805555552,
+        0.000833333354,
+        0.000861111097,
+        0.000888888899,
+        0.000916666642,
+        0.000944444444,
+        0.000972222246,
+        0.000972222246
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "C.Time_s.from_hr(u)",
+      "values": [
+        9000.0,
+        9360.0,
+        9720.0,
+        10080.0,
+        10440.0,
+        10800.0,
+        11160.0,
+        11520.0,
+        11880.0,
+        12240.0,
+        12600.0,
+        12600.0
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "C.Time_s.to_day(u)",
+      "values": [
+        2.89351847e-05,
+        3.00925931e-05,
+        3.12500015e-05,
+        3.24074063e-05,
+        3.35648147e-05,
+        3.47222231e-05,
+        3.58796278e-05,
+        3.70370362e-05,
+        3.81944446e-05,
+        3.9351853e-05,
+        4.05092578e-05,
+        4.05092578e-05
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "C.Time_s.from_day(u)",
+      "values": [
+        216000.0,
+        224640.0,
+        233280.0,
+        241920.0,
+        250560.0,
+        259200.0,
+        267840.0,
+        276480.0,
+        285120.0,
+        293760.0,
+        302400.0,
+        302400.0
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "C.Time_s.to_yr(u)",
+      "values": [
+        7.92744785e-08,
+        8.24454602e-08,
+        8.56164348e-08,
+        8.87874165e-08,
+        9.19583982e-08,
+        9.51293728e-08,
+        9.83003545e-08,
+        1.01471336e-07,
+        1.04642311e-07,
+        1.07813293e-07,
+        1.10984274e-07,
+        1.10984274e-07
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "C.Time_s.from_yr(u)",
+      "values": [
+        78840000.0,
+        81993600.0,
+        85147200.0,
+        88300800.0,
+        91454400.0,
+        94608000.0,
+        97761600.0,
+        100915200.0,
+        104068800.0,
+        107222400.0,
+        110376000.0,
+        110376000.0
+      ]
+    },
+    {
+      "index": 11,
+      "name": "unitTests.x[11]",
+      "expression": "C.AngularVelocity_rad_s.to_rad_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 12,
+      "name": "unitTests.x[12]",
+      "expression": "C.AngularVelocity_rad_s.from_rad_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 13,
+      "name": "unitTests.x[13]",
+      "expression": "C.AngularVelocity_rad_s.to_rpm(u)",
+      "values": [
+        23.8732414,
+        24.8281708,
+        25.7831001,
+        26.7380314,
+        27.6929607,
+        28.6478901,
+        29.6028194,
+        30.5577488,
+        31.5126781,
+        32.4676094,
+        33.4225388,
+        33.4225388
+      ]
+    },
+    {
+      "index": 14,
+      "name": "unitTests.x[14]",
+      "expression": "C.AngularVelocity_rad_s.from_rpm(u)",
+      "values": [
+        0.261799395,
+        0.272271365,
+        0.282743335,
+        0.293215305,
+        0.303687304,
+        0.314159274,
+        0.324631244,
+        0.335103214,
+        0.345575184,
+        0.356047153,
+        0.366519153,
+        0.366519153
+      ]
+    },
+    {
+      "index": 15,
+      "name": "unitTests.x[15]",
+      "expression": "C.Frequency_Hz.to_Hz(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 16,
+      "name": "unitTests.x[16]",
+      "expression": "C.Frequency_Hz.from_Hz(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 17,
+      "name": "unitTests.x[17]",
+      "expression": "C.Velocity_m_s.to_m_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 18,
+      "name": "unitTests.x[18]",
+      "expression": "C.Velocity_m_s.from_m_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 19,
+      "name": "unitTests.x[19]",
+      "expression": "C.Velocity_m_s.to_ft_s(u)",
+      "values": [
+        8.2020998,
+        8.53018379,
+        8.85826778,
+        9.18635178,
+        9.51443577,
+        9.84251976,
+        10.1706038,
+        10.4986877,
+        10.8267717,
+        11.1548557,
+        11.4829397,
+        11.4829397
+      ]
+    },
+    {
+      "index": 20,
+      "name": "unitTests.x[20]",
+      "expression": "C.Velocity_m_s.from_ft_s(u)",
+      "values": [
+        0.762000024,
+        0.792479992,
+        0.822960019,
+        0.853439987,
+        0.883920014,
+        0.914399981,
+        0.944880009,
+        0.975359976,
+        1.00583994,
+        1.03631997,
+        1.0668,
+        1.0668
+      ]
+    },
+    {
+      "index": 21,
+      "name": "unitTests.x[21]",
+      "expression": "C.VolumeFlowRate_m3_s.to_m3_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 22,
+      "name": "unitTests.x[22]",
+      "expression": "C.VolumeFlowRate_m3_s.from_m3_s(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 23,
+      "name": "unitTests.x[23]",
+      "expression": "C.VolumeFlowRate_m3_s.to_ft3_min(u)",
+      "values": [
+        5297.2002,
+        5509.08789,
+        5720.97607,
+        5932.86377,
+        6144.75195,
+        6356.64014,
+        6568.52783,
+        6780.41602,
+        6992.3042,
+        7204.19189,
+        7416.08008,
+        7416.08008
+      ]
+    },
+    {
+      "index": 24,
+      "name": "unitTests.x[24]",
+      "expression": "C.VolumeFlowRate_m3_s.from_ft3_min(u)",
+      "values": [
+        0.00117986859,
+        0.00122706336,
+        0.00127425813,
+        0.00132145279,
+        0.00136864756,
+        0.00141584233,
+        0.0014630371,
+        0.00151023187,
+        0.00155742653,
+        0.0016046213,
+        0.00165181607,
+        0.00165181607
+      ]
+    },
+    {
+      "index": 25,
+      "name": "unitTests.x[25]",
+      "expression": "C.VolumeFlowRate_m3_s.to_gpm(u)",
+      "values": [
+        39625.8086,
+        41210.8398,
+        42795.8711,
+        44380.9062,
+        45965.9375,
+        47550.9688,
+        49136.0,
+        50721.0352,
+        52306.0664,
+        53891.0977,
+        55476.1328,
+        55476.1328
+      ]
+    },
+    {
+      "index": 26,
+      "name": "unitTests.x[26]",
+      "expression": "C.VolumeFlowRate_m3_s.from_gpm(u)",
+      "values": [
+        0.000157725488,
+        0.000164034514,
+        0.000170343526,
+        0.000176652553,
+        0.000182961565,
+        0.000189270591,
+        0.000195579603,
+        0.00020188863,
+        0.000208197642,
+        0.000214506668,
+        0.000220815695,
+        0.000220815695
+      ]
+    },
+    {
+      "index": 27,
+      "name": "unitTests.x[27]",
+      "expression": "C.Activity_Bq.to_Bq(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 28,
+      "name": "unitTests.x[28]",
+      "expression": "C.Activity_Bq.from_Bq(u)",
+      "values": [
+        2.5,
+        2.5999999,
+        2.70000005,
+        2.79999995,
+        2.9000001,
+        3.0,
+        3.0999999,
+        3.20000005,
+        3.29999995,
+        3.4000001,
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "index": 29,
+      "name": "unitTests.x[29]",
+      "expression": "C.Activity_Bq.to_Ci(u)",
+      "values": [
+        6.75675696e-11,
+        7.02702688e-11,
+        7.29729749e-11,
+        7.56756741e-11,
+        7.83783802e-11,
+        8.10810794e-11,
+        8.37837855e-11,
+        8.64864846e-11,
+        8.91891908e-11,
+        9.18918899e-11,
+        9.4594596e-11,
+        9.4594596e-11
+      ]
+    },
+    {
+      "index": 30,
+      "name": "unitTests.x[30]",
+      "expression": "C.Activity_Bq.from_Ci(u)",
+      "values": [
+        92500000800.0,
+        96199999500.0,
+        99899998200.0,
+        103599997000.0,
+        107300004000.0,
+        111000003000.0,
+        114700001000.0,
+        118400000000.0,
+        122099999000.0,
+        125799997000.0,
+        129499996000.0,
+        129499996000.0
+      ]
+    }
+  ]
+}

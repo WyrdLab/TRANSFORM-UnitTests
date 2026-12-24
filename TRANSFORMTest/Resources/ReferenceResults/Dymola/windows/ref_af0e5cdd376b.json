@@ -1,0 +1,170 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Sensors.DisplayUnits_Choices",
+  "status": "active",
+  "date_added": "2026-12-24T09:35:41.042341+00:00",
+  "last_updated": "2026-12-24T09:35:41.042341+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-24T09:35:09+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.001,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 84,
+      "scalar_equations": 84,
+      "original_components": 11,
+      "original_variables": 145,
+      "original_unknowns_scalars": 84,
+      "original_equations": 90,
+      "nontrivial_equations": 70,
+      "constants": 84,
+      "free_parameters": 15,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 8,
+      "alias_variables": 23,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 3.08,
+      "sim_wall": 0.06,
+      "other_wall": 0.05,
+      "total_wall": 3.19
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.003000000026077032,
+      "min": 0.0010000000474974513,
+      "max": 0.003000000026077032
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 3,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "volumeFlow.y",
+      "values": [
+        4.2565484,
+        4.8950305,
+        5.53351307,
+        6.17199516,
+        6.81047726,
+        7.44895983,
+        8.0874424,
+        8.72592449,
+        9.36440659,
+        10.0028887,
+        10.6413708,
+        10.6413708
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "pressure.y",
+      "values": [
+        29.0075474,
+        30.4579258,
+        31.9083023,
+        33.3586807,
+        34.8090553,
+        36.2594337,
+        37.7098122,
+        39.1601906,
+        40.6105652,
+        42.0609436,
+        43.511322,
+        43.511322
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "entropy.y",
+      "values": [
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378,
+        0.247746378
+      ]
+    }
+  ]
+}
