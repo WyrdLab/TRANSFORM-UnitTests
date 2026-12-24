@@ -25,7 +25,8 @@
 - `Logical.Latch` stays true once its input has been true. `LatchHold` follows a signal and holds it while its trigger is true. `SwitchHold` takes the value of one of two signals at each change of
   a third and holds it until the next.
 - `Noise.PRBS` and `PRTS` step through a sequence of `max_len_seq` or `max_len_seq_ternary`, see [Mathematical functions](../mathematical-functions/README.md); one step lasts $1/f$. `MFBS` has the upper level where
-  $\sum_j w_j \cos(2 \pi h_j t/T) > 0$ and changes at the roots of this sum. With the harmonics 1 and 3 and the weights 1 and 0.5 they lie at 1/6, 1/4, 1/3, 2/3, 3/4 and 5/6 of the period $T$. The levels are offset + amplitude (value + bias).
+  $\sum_j w_j \cos(2 \pi h_j t/T) > 0$ and changes at the roots of this sum. With the harmonics 1 and 3 and the weights 1 and 0.5 they lie at 1/6, 1/4, 1/3, 2/3, 3/4 and 5/6 of the period $T$. The levels are offset + amplitude (value + bias). With a
+  `startTime` before the start of the run all three have the level that belongs to the time since `startTime`.
 
 ## Tests
 
@@ -38,7 +39,8 @@
 | `TRANSFORMTest.Blocks.OffTimer_Transition` | the timer for a rising and a falling signal, the transition between a moving and a fixed signal, a combination with a factor that changes | reset times and formulas by hand within 1e-5 |
 | `TRANSFORMTest.Blocks.Hold_Decay` | the three blocks that hold, the timer, a decay that begins late, an expression; `AssertEquality` and `CheckEquality` of `Utilities.Diagnostics` | by hand within 1e-5 |
 | `TRANSFORMTest.Blocks.Binary_Ternary_Sequences` | binary sequence of 15 and ternary sequence of 26 steps, a signal of four cosines, over two to three periods; the default generators of `PRBS` for 2, 3 and 5 to 11 bits and of `PRTS` for 4 to 6 digits; integrals of `MFBS` with own weights and with the three sets of weights | division of polynomials modulo 2, recurrence modulo 3, sum of cosines and its roots, calculated outside Modelica, and the known number of ones and of pairs of ones, within 1e-6 |
-| `TRANSFORMTest.Blocks.MFBS_SwitchTimes` | level of `MFBS` less than 0.2 ms before and after some of its changes, in two periods of 1 s: default harmonics with the first and third set of weights, and the harmonics 1 and 3 only; its share of the period at the upper level; a sum that only touches zero | roots of the sum of cosines, found outside Modelica: every level right, shares within 1e-6 |
+| `TRANSFORMTest.Blocks.MFBS_SwitchTimes` | level of `MFBS` less than 0.2 ms before and after some of its changes, in two periods of 1 s: default harmonics with the first and third set of weights, and the harmonics 1 and 3 only; its share of the period at the upper level; a sum that only touches zero, and one that is below zero for only 5.5 millionths of the period | roots of the sum of cosines, found outside Modelica, or by hand: every level right, shares within 1e-6 |
+| `TRANSFORMTest.Blocks.Sequence_PeriodStarts` | integrals of `MFBS` over 100 periods of 0.3 s and 297 of 0.1 s; `MFBS`, `PRBS` and `PRTS` that begin before the run, which then starts within a period or step or together with one | changes of level by hand for `MFBS`, division of polynomials modulo 2 and recurrence modulo 3, calculated outside Modelica, within 1e-6 |
 | `TRANSFORM.Blocks.Examples.EasingRamp_Test`, `PulseSine_Test` | rising ramps, a sine without phase | compared with their baselines |
 
 With `use_RampSlope = false` the `curvature` must be below 1; a ramp lower than its duration (as plain numbers) also takes 1. Other
