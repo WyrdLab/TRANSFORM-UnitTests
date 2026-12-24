@@ -31829,42 +31829,6 @@
             "points": [
               {
                 "time": 0.05,
-                "value": 0.125,
-                "tolerance": 1e-06,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.25,
-                "value": 0.625,
-                "tolerance": 1e-06,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.45,
-                "value": 1.125,
-                "tolerance": 1e-06,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.75,
-                "value": 1.875,
-                "tolerance": 1e-06,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.95,
-                "value": 2.375,
-                "tolerance": 1e-06,
-                "tolerance_mode": "rel"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "unitTests.x[15]",
-            "points": [
-              {
-                "time": 0.05,
                 "value": 0.45,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
@@ -31897,7 +31861,7 @@
           },
           {
             "metric": "points",
-            "variable": "unitTests.x[16]",
+            "variable": "unitTests.x[15]",
             "points": [
               {
                 "time": 0.05,
@@ -31933,7 +31897,7 @@
           },
           {
             "metric": "points",
-            "variable": "unitTests.x[17]",
+            "variable": "unitTests.x[16]",
             "points": [
               {
                 "time": 0.05,
@@ -32030,10 +31994,6 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[16]"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "unitTests.x[17]"
           }
         ]
       }
