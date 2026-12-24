@@ -37,7 +37,8 @@ model Vessels_VaporMass "Deaerator and condenser with and without the mass of th
     use_T_start=false,
     level_start=0.3,
     p_start=1e4,
-    alphaInt_WExt=0.001) "Next to no heat to the tubes" annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
+    alphaInt_WExt=0.001,
+    R_b_coolant=1e3) "Next to no heat to the tubes" annotation (Placement(transformation(extent={{-10,-60},{10,-40}})));
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_h steam[3](
     redeclare each package Medium = Medium,
     each m_flow=1,
