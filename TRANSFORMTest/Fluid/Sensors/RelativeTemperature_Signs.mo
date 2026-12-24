@@ -17,7 +17,8 @@ equation
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Fluid.Sensors.RelativeTemperature</code>: water between 290 and 330 K on one side and at 310 K on the other.</p>
-<p>x[1], x[2]: the difference in both directions. x[3], x[4]: its positive part, which a tool may calculate wrongly if the sensor states that its signal cannot be negative.</p>
+<p>x[1], x[2]: the difference in both directions. x[3], x[4]: its positive part. Dymola and OpenModelica give these values also when the signal is declared with a lower limit of zero, as it was before: the test holds the sign,
+it does not prove that correction.</p>
 <p>Status: validated (reference: by hand).</p>
 </html>"));
 end RelativeTemperature_Signs;

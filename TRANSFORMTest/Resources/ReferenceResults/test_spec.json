@@ -22349,7 +22349,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature",
-      "description": "HeatFlowRate and RelativeTemperature at a heat flow that turns. x[1], x[2]: signals of the sensors, the second first negative, x[3], x[4]: heat flows into the two sides, x[5]: positive part of x[2], relative 1e-6. Status: validated (reference: temperature difference over resistance, by hand).",
+      "description": "HeatFlowRate and RelativeTemperature at a heat flow that turns. x[1], x[2]: signals of the sensors, the second first negative, x[3], x[4]: heat flows into the two sides, x[5]: positive part of x[2], relative 1e-6. Holds the sign of x[2]; passes also with its former lower limit of zero. Status: validated (reference: temperature difference over resistance, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -24129,31 +24129,31 @@
               },
               {
                 "time": 0.1,
-                "value": 110020590.2,
+                "value": 111213103.9,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 114015335.6,
+                "value": 115397571.6,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 123593583.6,
+                "value": 125218911.9,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": 132989156.1,
+                "value": 134868850.3,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 140164466.4,
+                "value": 142247701.4,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24171,31 +24171,31 @@
               },
               {
                 "time": 0.1,
-                "value": 1.492437738e-11,
+                "value": 1.492437735e-11,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1.492435959e-11,
+                "value": 1.492435937e-11,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 1.492424199e-11,
+                "value": 1.49242404e-11,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": 1.492388902e-11,
+                "value": 1.492388298e-11,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 1.492282656e-11,
+                "value": 1.492280628e-11,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24208,36 +24208,36 @@
               {
                 "time": 0.0,
                 "value": 0.0,
-                "tolerance": 163000000000.0,
+                "tolerance": 165000000000.0,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.1,
-                "value": 51861052600000.0,
+                "value": 52256385440000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 269432253300000.0,
+                "value": 272408831400000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 1691006423000000.0,
+                "value": 1712104601000000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": 5753508590000000.0,
+                "value": 5830652768000000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 1.626079296e+16,
+                "value": 1.649292872e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24250,36 +24250,36 @@
               {
                 "time": 0.0,
                 "value": 0.0,
-                "tolerance": 391000000000.0,
+                "tolerance": 397000000000.0,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.1,
-                "value": 124830928100000.0,
+                "value": 125782504400000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 648529741400000.0,
+                "value": 655694424300000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 4070257264000000.0,
+                "value": 4121040167000000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": 1.384834924e+16,
+                "value": 1.403402444e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 3.913550018e+16,
+                "value": 3.969412926e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24292,36 +24292,36 @@
               {
                 "time": 0.0,
                 "value": 0.0,
-                "tolerance": 560000000000.0,
+                "tolerance": 568000000000.0,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.1,
-                "value": 1314813020000000.0,
+                "value": 1324866940000000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 6445766939000000.0,
+                "value": 6517357623000000.0,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 2.906429198e+16,
+                "value": 2.943120904e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": 4.985355639e+16,
+                "value": 5.054209142e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 5.602040162e+16,
+                "value": 5.684908631e+16,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24339,31 +24339,31 @@
               },
               {
                 "time": 0.1,
-                "value": -1.04127716e+18,
+                "value": -1.052563572e+18,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": -1.079088205e+18,
+                "value": -1.092170298e+18,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": -1.169763909e+18,
+                "value": -1.185147309e+18,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10.0,
-                "value": -1.258764203e+18,
+                "value": -1.276557112e+18,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": -1.326917612e+18,
+                "value": -1.346643898e+18,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -24398,7 +24398,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain",
-      "description": "Both functions Initial_FissionProducts for a chain of twelve products at a rising power. x[1], x[2], x[3]: atoms of the products 4, 11, 12 from ReactorKinetics.Functions, x[4], x[5], x[6]: from SparseMatrix.Functions, relative 1e-6. Status: validated (reference: equilibrium of the Bateman equations with absorption, by hand).",
+      "description": "Both functions Initial_FissionProducts for a chain of twelve products at a rising power. x[1], x[2], x[3]: atoms of the products 4, 11, 12 from ReactorKinetics.Functions, x[4], x[5], x[6]: from SparseMatrix.Functions with the fuel first and the products in reverse order, x[7], x[8], x[9]: with the fuel last, relative 1e-6. Status: validated (reference: equilibrium of the Bateman equations with absorption, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -24619,6 +24619,114 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 7.575757576e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 9.398496241e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 1.083707025e+20,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1.296296296e+20,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.470588235e+20,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.957946815e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 4.885309721e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 5.610293195e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 6.670388982e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 7.529411765e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.653489368e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 4.492238824e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 5.143125924e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 6.08704698e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 6.844919786e+19,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -24641,6 +24749,18 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
@@ -24975,7 +25095,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs",
-      "description": "Fluid.Sensors.RelativeTemperature between 290 to 330 K and 310 K. x[1], x[2]: difference in both directions, x[3], x[4]: its positive part, relative 1e-6. Status: validated (reference: by hand).",
+      "description": "Fluid.Sensors.RelativeTemperature between 290 to 330 K and 310 K. x[1], x[2]: difference in both directions, x[3], x[4]: its positive part, relative 1e-6. Holds the sign; passes also with the former lower limit of zero. Status: validated (reference: by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -25138,6 +25258,95 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Utilities.MolarMass_Mixtures",
+      "description": "PeriodicTable.CalculateMolarMass_MoleFractionBased with fractions that add up to 1 only within rounding. x[1]: seven gases, equal parts at the start, x[2]: a salt of LiF, NaF and KF, relative 1e-4 (atomic weights). Status: validated (reference: standard atomic weights, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.02058537143,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.01953554643,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 0.01869568643,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.01743589643,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.01638607143,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.04129011,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.04048471,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 0.03984039,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.03887391,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.03806851,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
           }
         ]
       }

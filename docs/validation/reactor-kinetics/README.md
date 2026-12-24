@@ -65,7 +65,10 @@ that of a core that is everywhere like it.
 
 The flux follows from the atoms $N_f$ of the fissile isotopes instead of a macroscopic cross-section. With the share $s_i$ of the power in the volume $i$:
 
-$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}, \qquad \rho_{ij} = -s_i\,\frac{\sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}$$
+$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}, \qquad \rho_{ij} = -\frac{\phi_i\,\sigma_j N_{ij}}{\sum_m \phi_m\,\nu \sigma_f N_{f,m}}$$
+
+The reactivity is the number of neutrons that an isotope absorbs in a volume per fission neutron of all volumes. With $w_c = 0$ and one fissile isotope it is
+$-s_i\,\sigma_j N_{ij}/(\nu\,\sigma_f N_{f,i})$.
 
 The power $Q$ contains the energy $w_{c,j}$ of every neutron that the isotope $j$ absorbs; it is 0 in the data of the library. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
 of the gamma rays. While power and fuel are constant, the balances are linear, and the reference is their matrix exponential. Fuel that is consumed falls by $\sigma_a/\sigma_f$ atoms per fission.
@@ -125,8 +128,8 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; one with the products in reverse order | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume, so that the shares of power and of fission neutrons differ | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; the second with the fuel first and the products in reverse order, and with the products in their order and the fuel last | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |

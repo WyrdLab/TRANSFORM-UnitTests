@@ -25,7 +25,7 @@ model FissionProducts_LongChain "Equilibrium of twelve fission products in a row
       mCs_guess=fill(1e10, nC),
       Qs_fission_start=Q,
       Vs_start=V) "Atoms of each product";
-  Real sparse[nC + 1]=RK.SparseMatrix.Functions.Initial_FissionProducts(
+  Real reversed[nC + 1]=RK.SparseMatrix.Functions.Initial_FissionProducts(
       nC=nC + 1,
       phi=Q/(w_f*SigmaF*V),
       lambdas=cat(1, {0}, {lambda[nC + 1 - j] for j in 1:nC}),
@@ -38,13 +38,28 @@ model FissionProducts_LongChain "Equilibrium of twelve fission products in a row
       f_sigmasA={yield*sigmaF},
       mCs_guess=cat(1, {SigmaF*V/sigmaF}, fill(1e10, nC)),
       i_noGen={1}) "The fuel, then the same chain with the last product first";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={dense[4],dense[11],dense[12],sparse[10],sparse[3],sparse[2]})
+  Real sparse[nC + 1]=RK.SparseMatrix.Functions.Initial_FissionProducts(
+      nC=nC + 1,
+      phi=Q/(w_f*SigmaF*V),
+      lambdas=cat(1, lambda, {0}),
+      l_lambdas_col={j for j in 1:nC - 1},
+      l_lambdas_count=cat(1, {0}, fill(1, nC - 1), {0}),
+      l_lambdas={lambda[j] for j in 1:nC - 1},
+      sigmasA=cat(1, sigma, {600e-28}),
+      f_sigmasA_col={nC + 1},
+      f_sigmasA_count=cat(1, {1}, fill(0, nC)),
+      f_sigmasA={yield*sigmaF},
+      mCs_guess=cat(1, fill(1e10, nC), {SigmaF*V/sigmaF}),
+      i_noGen={nC + 1}) "The chain with the first product first, then the fuel";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={dense[4],dense[11],dense[12],reversed[10],reversed[3],reversed[2],sparse[4],sparse[11],sparse[12]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the two functions <code>Initial_FissionProducts</code>, of <code>ReactorKinetics.Functions</code> and of <code>SparseMatrix.Functions</code>, with a
-chain of twelve products of which every fourth also absorbs neutrons. Only the first is made by fission. The second function gets the products in reverse order.</p>
-<p>x[1], x[2], x[3]: atoms of the products 4, 11 and 12 from the first function. x[4], x[5], x[6]: the same from the second.</p>
+chain of twelve products of which every fourth also absorbs neutrons. Only the first is made by fission. The second function gets the list in two orders: the fuel
+first and the products in reverse order, and the products in their order with the fuel last.</p>
+<p>x[1], x[2], x[3]: atoms of the products 4, 11 and 12 from the first function. x[4], x[5], x[6]: the same from the second, with the fuel first. x[7], x[8], x[9]:
+with the fuel last.</p>
 <p>Status: validated (reference: the equilibrium of the Bateman equations with loss by absorption, by hand).</p>
 </html>"));
 end FissionProducts_LongChain;

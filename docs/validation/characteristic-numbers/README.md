@@ -21,7 +21,7 @@ $\nu = \mu/\rho$, the conductivity $\lambda$, the thermal diffusivity $a = \lamb
 | Time constants | $L^2/(4a)$ for conduction and $L^2/(4 D_{ab})$ for diffusion over a distance, $R\,C$ for a body with one temperature |
 
 The Reynolds number is positive for both flow directions. The two Reynolds functions agree when $\dot m = \rho v A$. The Grashof and the Jakob number are tested on the page
-[Checks of a run, plot maps, Grashof number, sensors](../utilities-and-sensors/README.md).
+[Checks of a run, plot maps, Grashof number, molar masses, sensors](../utilities-and-sensors/README.md).
 
 ## Tests
 

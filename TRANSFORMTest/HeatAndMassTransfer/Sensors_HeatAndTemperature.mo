@@ -24,7 +24,8 @@ equation
 <p>Validation test for the sensors <code>HeatFlowRate</code> and <code>RelativeTemperature</code> of <code>TRANSFORM.HeatAndMassTransfer.Sensors</code>, and with
 them for their base classes. One side warms from 320 to 420 K, the other stays at 350 K.</p>
 <p>x[1]: heat flow through the sensor, which turns. x[2]: temperature difference to a third body, first negative, then positive. x[3], x[4]: heat flows into the two
-sides, which the sensors must not change. x[5]: positive part of the difference, which a tool may calculate wrongly if the sensor states that its signal cannot be negative.</p>
+sides, which the sensors must not change. x[5]: positive part of the difference. Dymola and OpenModelica give these values also when the signal is declared with a lower limit of zero, as it was before: the test holds the sign,
+it does not prove that correction.</p>
 <p>Status: validated (reference: temperature difference over resistance, by hand).</p>
 </html>"));
 end Sensors_HeatAndTemperature;

@@ -1,4 +1,4 @@
-# Checks of a run, plot maps, Grashof number, sensors
+# Checks of a run, plot maps, Grashof number, molar masses, sensors
 
 - `TRANSFORM.Utilities.ErrorAnalysis.UnitTests` with `errorCalcs = true` compares `x` with `x_reference`.
   `allPassed` is false once the root mean square of the errors is not below `errorExpected` at any time from
@@ -14,6 +14,8 @@
 - `TRANSFORM.HeatAndMassTransfer.Sensors.HeatFlowRate` sits in the path of a heat flow and passes it on unchanged, at one temperature.
   `RelativeTemperature` gives $T_a - T_b$ and takes no heat. The sensor of the same name in `TRANSFORM.Fluid.Sensors` does this for the fluids that arrive at two connections,
   or $T_b - T_a$ with `refPort_a = false`. All these differences may be negative.
+- `TRANSFORM.PeriodicTable.CalculateMolarMass_MoleFractionBased` gives $\sum_i x_i M_i$, with the molar masses $M_i$ from the chemical formulas and the atomic
+  weights. The fractions $x_i$ must add up to 1 within $10^{-10}$.
 
 ## Tests
 
@@ -21,7 +23,11 @@
 | --- | --- | --- |
 | `TRANSFORMTest.Utilities.UnitTests_PlotMap_Grashof` | `allPassed` for an error that is there all the time, one before `t_check` only, one that comes for a while and one that is already there at `t_check`; two dots on logarithmic axes and one on an axis from 0; a wall in air, warmer and colder; the obsolete `GrashofNumber`, a Jakob number | verdicts as defined; positions and Grashof number by hand within 1e-6 |
 | `TRANSFORMTest.Fluid.Sensors.MassFractionsTwoPort_Substance` | moist air and a flue gas of six components, flow in both directions; a medium whose last substance has the name of the first | the mass fraction of the boundary the fluid comes from, within 1e-6 |
-| `TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature` | a heat flow through a resistance that turns, with a second path that the sensor must not see; a temperature difference that changes its sign | temperature difference over resistance by hand within 1e-6 |
-| `TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs` | water of 290 to 330 K beside water of 310 K, both directions of the difference | by hand within 1e-6 |
+| `TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature` | a heat flow through a resistance that turns, with a second path that the sensor must not see; a temperature difference that changes its sign (see below) | temperature difference over resistance by hand within 1e-6 |
+| `TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs` | water of 290 to 330 K beside water of 310 K, both directions of the difference (see below) | by hand within 1e-6 |
+| `TRANSFORMTest.Utilities.MolarMass_Mixtures` | seven gases, in equal parts at the start, and a salt of LiF, NaF and KF; sums that are not exactly 1 as rounded numbers | standard atomic weights by hand within 1e-4 |
+
+The two tests of `RelativeTemperature` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
+Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
 Not covered by a test: a run that starts before time 0, the message for a substance that the medium does not have, and how the maps look on the screen.
