@@ -6,8 +6,9 @@ model Volume_EnthalpyStart "Volumes and a pipe that start from an enthalpy, with
   package Water = Modelica.Media.Water.StandardWater;
   model TwoRegions "Closed vessel with a level"
     extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialTwoVolume_wlevel(
-      level=V_liquid,
+      level=V_liquid/A,
       V_vapor=3 - V_liquid);
+    constant Modelica.Units.SI.Area A=1 "Cross section of the vessel";
   equation
     medium_vapor.p = medium_liquid.p;
     mb_liquid = 0;
