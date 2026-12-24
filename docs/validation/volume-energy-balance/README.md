@@ -2,7 +2,7 @@
 
 The lumped volumes of `Fluid.Volumes`: the volumes built on `BaseClasses.PartialVolume` (`SimpleVolume`,
 `MixingVolume`, `MoistureSeparator`, `Separator` and others), the tanks with a free surface (`ExpansionTank`,
-`ExpansionTank_1Port`, `DumpTank`), and the start values and summaries of `BoilerDrum` and `Deaerator`. The energy balance with a steady option also covers the pipes, the vessels
+`ExpansionTank_1Port`, `DumpTank`), `Condenserold`, `Deaeratorold`, and the start values and summaries of `BoilerDrum` and `Deaerator`. The energy balance with a steady option also covers the pipes, the vessels
 with a level and the pumps that hold fluid; the vapor space covers `Deaerator`, `Condenser` and `Condenser2`.
 
 ## Energy balance
@@ -62,6 +62,24 @@ $$U = V_l \rho_l h_l + (V - V_l) \rho_v h_v - p V, \qquad \frac{dV_l}{dt} = \fra
 
 The enthalpy of the steam enters $Q$ at once and does not change the energy that is stored.
 
+## Vessels with built-in dimensions
+
+`Deaeratorold` is a cylinder with the radius $r$ and the length $L$. Its state always fills the whole vessel, $V = \pi r^2 L$. The level $l$ counts from the centerline and the pressure at the drain is that at the bottom, lying and standing
+
+$$V_l = L \left( r^2 \arccos\frac{-l}{r} + l \sqrt{r^2 - l^2} \right), \quad p_{drain} = p + \rho_l g (l + r), \qquad V_l = \pi r^2 \left(l + \frac{L}{2}\right), \quad p_{drain} = p + \rho_l g \left(l + \frac{L}{2}\right)$$
+
+
+`Condenserold` is a cylinder above a hotwell of the volume $V_h$ and the area $A_h$. Its state too always fills the whole vessel, $V = V_h + \pi D^2 L/4$, with the balances of mass and energy above. Below the top of the hotwell the level is
+$l = (V_l - V_h)/A_h$, negative. Above it, in a standing shell $l = 4 (V_l - V_h)/(\pi D^2)$, and in a lying one with the radius $r = D/2$
+
+$$V_l = V_h + L \left( r^2 \arccos\frac{r - l}{r} - (r - l)\sqrt{2 r l - l^2} \right), \qquad p_{drain} = p + \rho_l g \left(l + \frac{V_h}{A_h}\right)$$
+
+The coolant stores nothing. It has the logarithmic mean temperature difference $\Delta T_{lm}$ to the mean temperature $T_w$ of the tube wall. With half the resistance of the wall $R_w$ on each side
+
+$$Q_c = \frac{\Delta T_{lm}}{R_w/2 + 1/(\alpha_i A_i)} = \dot m_c (h_{out} - h_{in}), \qquad C_w \frac{dT_w}{dt} = \frac{T - T_w}{R_w/2 + 1/(\alpha_o A_o)} - Q_c$$
+
+$\alpha_o$ is given; $\alpha_i$ is that of turbulent flow in a smooth pipe (VDI Heat Atlas) at the mean of the temperatures of the coolant and the inner surface.
+
 ## Start
 
 - `Deaerator`, `Condenser` and `Condenser2` start their mass and energy at saturation at `p_start` with the liquid at `level_start`, also when the
@@ -92,6 +110,8 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s; superheated steam that gets hotter (2.7 to 3.1 MJ/kg) enters a vapor space of 480 m³ | liquid volume, heat flow rate, mass, internal energy and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5, internal energy within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat` | `Condenserold` with a steam flow and a coolant temperature that change: a lying shell that loses water above its hotwell, and a standing one whose hotwell fills, with the coolant in the other direction | the balances above, solved outside Modelica with IAPWS properties: pressure within 1e-3, level within 1 mm, heat flow rate and temperature rise of the coolant within 2.1e-3 at the start and 7e-4 later. In OpenModelica the mass of the lying shell is 1.6 kg of 1177 kg off the balance after 1000 s: pressure and enthalpy are the states, and the derivative of the density of wet steam with the pressure is 0.09 % off the density itself at 24 kPa |
+| `TRANSFORMTest.Fluid.Volumes.Deaeratorold_LevelAndPressure` | `Deaeratorold`: a lying vessel that fills with feed water and steam while its heat flow changes from heating to cooling, a standing one that is heated, gives off steam and empties | the balances above, solved outside Modelica with IAPWS-IF97: pressure within 2e-5, level within 0.1 mm, static head at the drain within 2e-4 |
 
-Not covered by a test: `Condenser2` with `use_VaporMass`; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
+Not covered by a test: `Condenser2` with `use_VaporMass`; `Deaeratorold` with free initial conditions; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
 `PartialTwoVolume_wlevelnew`, `PartialDistributedVolumeold`) with a steady energy balance and changing mass; the work of a pipe whose volume changes, which the pipes do not contain.

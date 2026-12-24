@@ -77,7 +77,7 @@ With constant $c_p$, $\beta$ and $\kappa$ and the density $\rho_0$ at the refere
 
 $$s = s_0 + c_p \frac{T - T_0}{T} - (p - p_0)\frac{\beta}{\rho_0}, \qquad T(p, s) = \frac{c_p T_0}{c_p - s + s_0 - (p - p_0)\beta/\rho_0}, \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
 
-With `constantJacobian = true`, $c_v$ is taken at $T_0$. The temperature follows from the enthalpy by
+With `constantJacobian = true`, $c_v$ is taken at $T_0$. `heatCapacity_cp` and `heatCapacity_cv` of `PartialMedium` are short names of the functions for $c_p$ and $c_v$. The temperature follows from the enthalpy by
 
 $$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rho_0}\right)$$
 
@@ -125,6 +125,7 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LiquidMetals_Sources` | density, heat capacity, viscosity and conductivity of lithium at 523 and 723 K; velocity of sound, molar mass and constants | lithium within 1.3 % of a second source, IAEA-THPH, Table 3.13 |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_TemperatureFunctions` | sodium and FLiNaK at 50 bar: temperature from enthalpy and from entropy | within 1e-5 of the equations by hand |
+| `TRANSFORMTest.Media.Fluids.HeatCapacity_ShortNames` | `heatCapacity_cp` and `heatCapacity_cv` for sodium from 500 to 1000 K and FLiNaK from 1100 down to 800 K at 30 bar | within 1e-6 of the equations by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
