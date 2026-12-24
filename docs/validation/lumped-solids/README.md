@@ -1,0 +1,27 @@
+# Solid volumes with one temperature or concentration
+
+`HeatAndMassTransfer.Volumes.SimpleWall_noMedia` is a plane wall with one temperature between two heat ports; density, heat
+capacity and conductivity are inputs. `Resistances.Mass.Plane` is the diffusion resistance of a plane layer, and
+`Volumes.UnitVolume_wTraceMass` a volume with one concentration for each substance; joined in a row they divide a slab into volumes.
+
+## Equations
+
+Wall with the thickness $\delta$, the area $A$ and the resistance $R = \delta/(\lambda A)$:
+
+$$\frac{d}{dt}\left[\rho \delta A\, c_p (T - T_{ref})\right] = \dot Q_a + \dot Q_b + \dot Q_{gen}, \qquad \dot Q_{a,b} = \frac{T_{a,b} - T}{R/2}$$
+
+With one of `exposeState_a` and `exposeState_b` true, that port is at $T$ and the other is joined to it through all of $R$; with
+both true, both ports are at $T$. Where $c_p$ is an expression of $T$, the heat capacity of the wall is the derivative of the whole bracket, not $m c_p$.
+
+Diffusion through a layer, for each substance $k$, and a slab of the thickness $L$ that starts at $c_0$ and has $c_s$ at both faces:
+
+$$\dot n_k = \frac{D_k A}{\delta} (c_{a,k} - c_{b,k}), \qquad \frac{\bar c - c_s}{c_0 - c_s} = \frac{8}{\pi^2} \sum_{j=0}^{\infty} \frac{1}{(2j+1)^2} \exp\left(-\frac{(2j+1)^2 \pi^2 D_k t}{L^2}\right)$$
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.HeatAndMassTransfer.LumpedWall_GivenProperties` | five walls of 40 mm and 0.5 m² (36 kJ/K, 0.00533 K/W): between two temperatures with a heat source of 1.5 kW, with each port at the wall temperature, with both ports at it and a heat capacity that rises with the temperature, and with a steady balance | temperatures and heat flow rates match the exponential solutions and the root of the quadratic energy balance by hand within 1e-5 |
+| `TRANSFORMTest.HeatAndMassTransfer.Resistances.MassPlane_Slab` | three equal slabs of 10 mm in parallel, with 20 and with 5 volumes; one substance diffuses in (2e-8 m²/s, from 2 to 8 mol/m³), another out (8e-8 m²/s, from 5 to 3 mol/m³) | with 20 volumes the mean concentrations are within 0.3 % and the flow into the slabs within 1 % of the series from 100 s on; with 5 volumes the mean concentrations are within 1e-5 of the exact solution of the five balances, which itself is up to 5 % from the series at 100 s and 0.8 % at 1000 s |
+
+The error of a divided slab is largest at the start, while the change of concentration has not yet passed the first volume.

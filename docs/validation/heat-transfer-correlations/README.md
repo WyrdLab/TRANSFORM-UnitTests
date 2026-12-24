@@ -85,6 +85,7 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors` | the factors 1 to 6 on the critical heat flux of the Groeneveld look-up table, for a hydraulic diameter of 1 to 31 mm, a mass flux of 3000 to -1500 kg/(m² s) and a steam quality of 0 to 0.8, beyond both ends of the diameter range and with a heated length below five diameters | matches Table 3.3 of IAEA-TECDOC-1203 by hand within 1e-5; the value 1 below 2 mm is a choice of the library, the source gives none there. The factors 7 (orientation) and 8 (low flow downward) are not in this test |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat` | film condensation of steam at 1 atm with 0 to 100 K of superheat, and with a wall 10 to 30 K below saturation | matches the equation written out outside Modelica within 1e-6 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Composition` | film state of a hydrogen-nitrogen mixture whose composition changes, of humid air, and of water, each in two segments of different pressure, temperature and composition | densities of the gases match the ideal gas law within 1e-4; heat capacities and densities of water match CoolProp within 1e-3 |
 
@@ -96,6 +97,7 @@ report, and the join near dry steam.
 
 ## References
 
+- International Atomic Energy Agency. *Thermohydraulic Relationships for Advanced Water Cooled Reactors*. IAEA-TECDOC-1203, 2001 (Table 3.3, correction factors of the look-up table).
 - Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. *Nuclear Engineering and Design* 388, 2022, 111631 (Biasi, equations 2 to 7).
 - Lienhard, J. H. V and Lienhard, J. H. IV. *A Heat Transfer Textbook*, 6th edition. Phlogiston Press, 2024 (condensation, equation 8.62b).
 - Chen, J. C. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow*. BNL 6672, 1962.

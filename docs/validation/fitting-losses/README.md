@@ -39,6 +39,12 @@ The join gives the contraction a dip: at half the area $K$ falls from 6 at Re = 
 
 `MassTranportCoefficient` is not a pressure loss: its flow is $\dot m = \alpha S (T_a - T_b)$ with the temperatures of the fluid at each side.
 
+`GasKineticTheory` is the flow of vapor to or from a liquid surface $S$, of which the fraction $f$ of the striking molecules passes:
+
+$$\dot m = f S \sqrt{\frac{M}{2 \pi R T_a}} (p_a - p_b)$$
+
+$T_a$ is the temperature of the vapor in `port_a`: that of the side the flow comes from. `MinorLossEstimate` is a calculator without ports, $\Delta p = K \rho v^2/2$, positive in both directions.
+
 Buoyancy: a vertical or inclined passage with height difference $\Delta z$ = height(`port_b`) - height(`port_a`)
 carries the flow that balances the density difference $\Delta \rho = \rho_b - \rho_a$ of the fluid at
 its two ends against friction and the loss coefficient $K$:
@@ -58,6 +64,7 @@ negative. `Buoyancy_withFriction` takes the friction factor $f$ from the Reynold
 | `TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Limits` | water, the flow a sine of 0.01 kg/s, from a slot of 100 x 2 mm to a duct of 10 x 10 mm (Re = 1000) and from 9.5 to 10 mm; the coefficients for Re from 1 to 1000 and for area ratios from 0.6 to 1 | the pressure drops (1.507 and -4.520 Pa, 0.336 and -0.726 Pa) and the velocities match the tabulated coefficients by hand; the coefficients are 30 at Re = 1, follow the joining function at Re = 6.7 and 7.9 (4.614 and 4.559 for the contraction), and are 0 at equal areas; all within 1e-3 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.MassTransportCoefficient_Directions` | 0.003 kg/(s.K) between water at 340 K and at 300 to 380 K | 0.12 to -0.12 kg/s, and the enthalpy flow with the temperature of the side the fluid comes from, within 1e-6 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.SpacerGrid_Blockage` | water through three grids with a blockage of 0.2, 0.3 and 0.45, the Reynolds number from 10,000 to 100,000 | the loss coefficients match the equation above by hand within 1e-3, from 0.405, 0.911 and 2 (the limit) to 0.280, 0.630 and 1.418 |
+| `TRANSFORMTest.Fluid.FittingsAndResistances.VaporFlux_MinorLoss` | steam through 0.3 m² with $f$ = 0.04, from 1.3 to 0.7 bar at 400 K against 1 bar at 500 K; a loss coefficient of 2.5 at a density of 900 kg/m³ and a velocity from 3 to -3 m/s | flows of 0.3343 to -0.2991 kg/s match the equation above with IAPWS-IF97 temperatures within 1e-4; pressure losses of 10,125 Pa at both ends and 0 between within 1e-5 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Buoyancy_Reversal` | water, the near end at 325 K and the far end at $325 + 25 \sin(\pi t)$ K, both at 1 bar. A rising passage (`Buoyancy_withFriction`, +90°, D = 0.05 m, L = 1 m, K = 1) and a falling one (`Buoyancy_specifyFriction`, -90°, f = 0.02, K = 1) | the flows match hand solutions of the equation above with IAPWS-IF97 properties (-0.82826 and 0.68197 kg/s rising, 0.84441 and -0.70825 kg/s falling, at t = 0.5 and 1.5 s) within 2e-3, and pass through zero at t = 1 s |
 
 Not covered by a test: the way the coefficient of a sudden change falls to zero between an area ratio of 0.6 and 1, for which no data are at hand, the turbulent shape factors, which come from a handbook table without a
