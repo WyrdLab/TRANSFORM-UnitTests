@@ -1,4 +1,4 @@
-# Blocks: matrices from vectors, eased ramps, pulsed sine
+# Blocks: matrices from vectors, tables, timers, eased ramps, pulsed sine
 
 - `TRANSFORM.Blocks.ArrayToMatrix` arranges a vector as a matrix, row by row:
   $y_{ij} = u_{(i-1) n_{col} + j}$.
@@ -12,6 +12,13 @@
   calculated directly, so a ramp of any height and duration starts.
 - `TRANSFORM.Blocks.Sources.PulseSine` is `offset` before `startTime`, then the positive half waves of
   $A \sin(2 \pi f (t - t_0) + \varphi)$ on top of `offset`, with `offset` in between.
+- `DataTable`, `DataTable_Inputs`, `IntegerTable` and `StringTable` hold values for other components and calculate nothing.
+  `Tables.CombiTable1Ds_start` reads a table at one point, with the interpolation and extrapolation of
+  `Modelica.Blocks.Tables.CombiTable1Ds`. The result is a parameter and can set a start value.
+- `OffTimer_DerivativeInformed` gives the time since the input `u` was last false and the signal `s` began to rise (or fall), whichever
+  came later. Before the first such moment it is the time since the start of the run.
+- `SmoothTransition` passes from $u_2$ to $u_1$: $y = u_2 + (u_1 - u_2)\,\tfrac12 \left(1 + \tanh \tan \frac{\pi x}{2 \Delta x}\right)$ for
+  $|x| < \Delta x$. `LinearDependency` is $y = k_0 (k_1 u_1 + k_2 u_2)$.
 
 ## Tests
 
@@ -19,8 +26,10 @@
 | --- | --- | --- |
 | `TRANSFORMTest.Blocks.ArrayToMatrix_Sources` | a 2 x 3 and a 3 x 2 matrix; falling ramps with both settings of `use_RampSlope`, height 0, duration 0; a sine with a phase of 60 deg | agrees within 1e-5 with circle and tangent constructed by hand and with the sine |
 | `TRANSFORMTest.Blocks.EasingRamp_Sizes` | ramps from 1e-6 to 1e5 high in 2 to 10 s, up and down, with a `curvature` up to 0.95, and one with `use_RampSlope = true` | agree within 1e-6 of the height with circle and tangent by hand |
+| `TRANSFORMTest.Blocks.Tables_StartValue` | the four tables; a state that starts at a value of a table; exchanged columns, steps, extrapolation and a held end | interpolation by hand within 1e-6 |
+| `TRANSFORMTest.Blocks.OffTimer_Transition` | the timer for a rising and a falling signal, the transition between a moving and a fixed signal, a combination with a factor that changes | reset times and formulas by hand within 1e-5 |
 | `TRANSFORM.Blocks.Examples.EasingRamp_Test`, `PulseSine_Test` | rising ramps, a sine without phase | compared with their baselines |
 
 With `use_RampSlope = false` the `curvature` must be below 1; a ramp lower than its duration (as plain numbers) also takes 1. Other
-values stop with a message. Not covered by a test: this message, and with `use_RampSlope = true` a `curvature` so large that
+values stop with a message. Not covered by a test: this message, a table read from a file, and with `use_RampSlope = true` a `curvature` so large that
 the two arcs meet.

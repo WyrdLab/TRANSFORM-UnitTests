@@ -3,7 +3,7 @@
 `TRANSFORM.Nuclear.ReactorKinetics.PointKinetics_L1_powerBased` balances the precursors itself, `PointKinetics_L1_atomBased_external` leaves
 them to the fluid volumes. `Reactivity.FissionProducts` and `Reactivity.FissionProducts_externalBalance_withTritium` give the amounts or
 sources of fission products and tritium, and their reactivity. `CoreSubchannels` puts the kinetics together with coolant channels and the pins of
-`FuelModels`.
+`FuelModels`. The models of `SparseMatrix` do the same with one list of isotopes that contains the fuel.
 
 ## Point kinetics
 
@@ -58,6 +58,40 @@ $-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N
 A contributor is lost at the rate $(\sigma_A + \sigma_T)\,\phi N$, and $\sigma_T \phi N$ of it becomes tritium. For Li-6 in FLiBe,
 $\sigma_T$ = 148.026 b and $\sigma_A$ = 0.006 b, so each lithium atom that is lost makes practically one tritium atom.
 
+In `Reactivity.TraceSubstances` the volumes are independent: the flux is $\phi_i = Q_i/(w_f \Sigma_f V_i)$, and the reactivity of a volume, $-\sigma N_i/(\bar\nu\,\Sigma_f V_i)$, is
+that of a core that is everywhere like it.
+
+## Isotope lists (SparseMatrix)
+
+The flux follows from the atoms $N_f$ of the fissile isotopes instead of a macroscopic cross-section. With the share $s_i$ of the power in the volume $i$:
+
+$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i}}, \qquad \rho_{ij} = -s_i\,\frac{\sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}$$
+
+The energy $w_c$ per captured neutron, a further term of the flux, is 0 in the data used here. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
+of the gamma rays. While power and fuel are constant, the balances are linear, and the reference is their matrix exponential. Fuel that is consumed falls by $\sigma_a/\sigma_f$ atoms per fission.
+
+`PointKinetics_L1_atomBased_external_sparseMatrix` balances the fission power,
+
+$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \frac{w_f}{\nu \Lambda} \left(\sum_{ij} \lambda_j C_{ij} + S\right)$$
+
+with the precursor atoms $C_{ij}$ and an external source of $S$ neutrons per second.
+
+## Channels of a square lattice
+
+With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius $r$, `SquareSubChannel` has
+
+| Channel | Flow area | Wetted perimeter | Pins |
+| --- | --- | --- | --- |
+| center | $p^2 - \pi r^2$ | $2 \pi r$ | 1 |
+| edge | $p\,g - \pi r^2/2$ | $\pi r + p$ | 1/2 |
+| corner | $g^2 - \pi r^2/4$ | $\pi r/2 + 2 g$ | 1/4 |
+
+The channels of a box with $n \times n$ pins add up to the box without its pins.
+
+## Dose of a particle beam
+
+The dose rate in a thin layer is $\dot D = -\frac{dE}{dx}\,\frac{\phi}{d}$ with the energy change per length $dE/dx < 0$ and the density $d$.
+
 ## Fuel pins
 
 The heat $q'''$ is uniform over the cross-section of the pellet, and each axial volume makes the power it is given, whatever its height. The temperature rise over
@@ -78,10 +112,15 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is held constant | the balances integrated separately, within 1e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
 
 `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
 long operation present: signs and reference values of these terms.
 
-Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and the reactivity of
-fission products in the `SparseMatrix` models after a power change.
+Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and in the `SparseMatrix` models
+more than one fissile isotope, energy from capture, and a start of the atom-based kinetics with the fuel among the balanced atoms.

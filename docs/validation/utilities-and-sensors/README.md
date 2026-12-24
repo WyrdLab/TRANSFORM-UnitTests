@@ -1,4 +1,4 @@
-# Checks of a run, plot maps, Grashof number, mass fraction sensor
+# Checks of a run, plot maps, Grashof number, sensors
 
 - `TRANSFORM.Utilities.ErrorAnalysis.UnitTests` with `errorCalcs = true` compares `x` with `x_reference`.
   `allPassed` is false once the root mean square of the errors is not below `errorExpected` at any time from
@@ -11,6 +11,8 @@
 - `TRANSFORM.Fluid.Sensors.MassFractionsTwoPort` gives the mass fraction of one substance on the side the
   fluid comes from. The substance is one of the independent mass fractions `Xi` of the medium; in a medium
   where these are reduced by one, the last substance cannot be chosen.
+- `TRANSFORM.HeatAndMassTransfer.Sensors.HeatFlowRate` sits in the path of a heat flow and passes it on unchanged, at one temperature.
+  `RelativeTemperature` gives $T_a - T_b$ and takes no heat.
 
 ## Tests
 
@@ -18,5 +20,6 @@
 | --- | --- | --- |
 | `TRANSFORMTest.Utilities.UnitTests_PlotMap_Grashof` | `allPassed` for an error that is there all the time, one before `t_check` only, one that comes for a while and one that is already there at `t_check`; two dots on logarithmic axes and one on an axis from 0; a wall in air, warmer and colder; the obsolete `GrashofNumber`, a Jakob number | verdicts as defined; positions and Grashof number by hand within 1e-6 |
 | `TRANSFORMTest.Fluid.Sensors.MassFractionsTwoPort_Substance` | moist air and a flue gas of six components, flow in both directions; a medium whose last substance has the name of the first | the mass fraction of the boundary the fluid comes from, within 1e-6 |
+| `TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature` | a heat flow through a resistance that turns, with a second path that the sensor must not see | temperature difference over resistance by hand within 1e-6 |
 
 Not covered by a test: a run that starts before time 0, the message for a substance that the medium does not have, and how the maps look on the screen.

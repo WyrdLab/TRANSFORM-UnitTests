@@ -1,9 +1,10 @@
-# PID controllers (LimPID)
+# PID, PI and P controllers, and the on-off control of a tank
 
 `TRANSFORM.Controls.LimPID` is a P, PI, PD or PID controller with limited output, made from
 `Modelica.Blocks.Continuous.LimPID`. `LimPIDold` is its earlier form. `LimPID_Hysteresis` and
 `LimPID_HysteresisTimer` use a `LimPID` while they are on. `PI_Control2` and `PID_Control2` are the same
-controllers without limits, built from single blocks.
+controllers without limits, built from single blocks. `PI_Control`, `P_Control` and `P_Control2` have no limits either.
+`TankLevelControl` opens the drain of a tank above one level and closes it below another.
 
 ## Equations
 
@@ -30,16 +31,23 @@ stands for $k_m u_m$, with `derMeas = false` for $-k_m u_m$.
 With `initType = InitialOutput` the controllers start at $y$ = `y_start`: the derivative part starts at 0 and
 the start value of the integral part $I$ follows from $y$; `xi_start` and `xd_start` are not used.
 
+`PI_Control` is $y = y_b + K_c\,e + \frac{K_c}{T_i}\,x$ with the error $e = k_s u_s - k_m u_m$ and $dx/dt = e$. The gain $K_c$ is $k$, or $-k$ with
+`directActing = false`. For an error $e_0 + e_1 t$ the integral is $x = x_0 + e_0 t + e_1 t^2/2$; with `InitialOutput`,
+$x_0 = (y_{start} - y_b - K_c e_0)\,T_i/K_c$. `P_Control` and `P_Control2` are the same without the integral.
+
+With a constant inflow and the two constant drain rates of `TankLevelControl`, the level is a zigzag line between its limits.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement` | `LimPID` (with a positive gain and `wd = 1`, and with a negative gain), `LimPIDold`, `LimPID_Hysteresis` and `LimPID_HysteresisTimer`, all with `derMeas = true`, each in a loop with the plant $1/((10 s + 1)(2 s + 1))$; set point step and load step | the five measurements follow the loop with `Modelica.Blocks.Continuous.LimPID` (`wd = 0`): the integral of the squared differences over 80 s stays below 1e-8 |
 | `TRANSFORMTest.Controls.PI_PID_InitialOutput` | `PI_Control2` and `PID_Control2` (derivative of the measurement, and of the error with `directActing = false`), started at a given output, with a measurement that rises steadily | the output agrees with the solution of the equations by hand within 5e-4 |
+| `TRANSFORMTest.Controls.P_PI_TankLevel` | `P_Control`, `P_Control2` and `PI_Control` (started at an output and at an integral, both directions of action) with a set point and a measurement that both change; `TankLevelControl` on a tank through two cycles | the exact solutions above within 1e-5 |
 | `TRANSFORM.Controls.Examples.LimPID_Test` | `derMeas = false`, positive and negative gain, beside `Modelica.Blocks.Continuous.LimPID` | compared with its baseline |
 | `TRANSFORM.Controls.Examples.LimPID_withReset_Test` | the resets of the integral part | compared with its baseline |
 
-Not covered by a test: a `PD` controller, $k_m \ne 1$ with a derivative part, the hysteresis
+Not covered by a test: a steady state start of `PI_Control`, a `PD` controller, $k_m \ne 1$ with a derivative part, the hysteresis
 controllers switching with a derivative part or with `derMeas = false`, and with `derMeas = true` an
 active limit, a reset, `xd_start` other than 0 and an `initType` other than `InitialState`.
 
