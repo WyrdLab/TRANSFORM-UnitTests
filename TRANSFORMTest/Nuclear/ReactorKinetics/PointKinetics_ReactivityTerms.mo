@@ -19,7 +19,6 @@ model PointKinetics_ReactivityTerms
     rho_input=0.0065,
     redeclare record Data_FP = RK.Data.FissionProducts.fissionProducts_TeIXe_U235,
     V=V,
-    V_start=V,
     nu_bar_start=2.4,
     SigmaF_start=10,
     nC_add=1,
