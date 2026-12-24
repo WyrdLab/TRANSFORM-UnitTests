@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_PowerCurveOptions",
   "status": "active",
   "date_added": "2026-12-08T16:25:32.824970+00:00",
-  "last_updated": "2026-12-08T16:25:32.824970+00:00",
+  "last_updated": "2026-12-24T19:28:38.766338+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-08T16:25:18+00:00"
+    "run_started": "2026-12-24T19:27:59+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.078,
+      "cpu_time_integration": 0.084,
       "result_points": 1003,
       "accepted_steps": 38,
       "f_evaluations": 38,
@@ -40,20 +40,20 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 399,
-      "scalar_equations": 399,
+      "scalar_unknowns": 406,
+      "scalar_equations": 406,
       "original_components": 54,
-      "original_variables": 805,
-      "original_unknowns_scalars": 399,
-      "differentiated_variables": 8,
-      "original_equations": 371,
-      "nontrivial_equations": 250,
-      "constants": 711,
-      "free_parameters": 53,
-      "parameter_depending": 153,
+      "original_variables": 834,
+      "original_unknowns_scalars": 406,
+      "differentiated_variables": 10,
+      "original_equations": 388,
+      "nontrivial_equations": 266,
+      "constants": 719,
+      "free_parameters": 58,
+      "parameter_depending": 157,
       "outputs": 2,
       "time_varying_variables": 87,
-      "alias_variables": 168,
+      "alias_variables": 170,
       "mixed_systems": 1,
       "numerical_jacobians": 0,
       "nonlinear": [
@@ -134,18 +134,18 @@
       "init_homotopy_nonlinear_after_manipulation_max": 1
     },
     "timing": {
-      "translation_wall": 2.7,
-      "sim_wall": 0.14,
-      "other_wall": 0.03,
-      "total_wall": 2.88
+      "translation_wall": 2.75,
+      "sim_wall": 0.2,
+      "other_wall": 0.05,
+      "total_wall": 3.0
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0820000022649765,
-      "min": 0.004000000189989805,
-      "max": 0.0820000022649765
+      "final": 0.09099999815225601,
+      "min": 0.006000000052154064,
+      "max": 0.09099999815225601
     },
     {
       "name": "EventCounter",
