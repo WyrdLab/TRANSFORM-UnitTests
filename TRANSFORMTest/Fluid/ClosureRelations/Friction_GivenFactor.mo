@@ -13,7 +13,7 @@ model Friction_GivenFactor "Pipes whose friction factor is an input, in both flo
       roughness=5e-5);
   model Pipe "Pipe of 2.5 m that rises by 1.2 m"
     extends TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface(
-      redeclare package Medium = TRANSFORMTest.Fluid.ClosureRelations.Friction_GivenFactor.Medium,
+      redeclare package Medium = TRANSFORM.Media.Fluids.FLiBe.LinearFLiBe_pT,
       p_a_start=2e5,
       p_b_start=2e5,
       T_a_start=900,
