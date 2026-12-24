@@ -21,7 +21,7 @@ model TubeBank_Grimison "Coefficient of tube banks in cross flow: dimension of t
     S_L={1.4*D,5*D,2*D,0.55*D},
     nRows={12,12,4,12},
     tubesAligned={false,true,true,false}) "Staggered, aligned and wide, aligned with 4 rows, staggered and flat" annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
-  TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D.FlowAcrossTubeBundles_Grimison bank_1D[2](
+  TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D.FlowAcrossTubeBundles_Grimison bank_1D[3](
     redeclare each package Medium = Medium,
     each states={state},
     each vs={v},
@@ -32,13 +32,13 @@ model TubeBank_Grimison "Coefficient of tube banks in cross flow: dimension of t
     each roughnesses={1e-5},
     each Ts_start={T},
     each D=D,
-    S_T={1.6*D,4*D},
-    S_L={1.4*D,0.55*D},
+    S_T={1.6*D,4*D,5*D},
+    S_L={1.4*D,0.55*D,5*D},
     each nRows=12,
-    each tubesAligned=false) "Model with one surface" annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
+    tubesAligned={false,false,true}) "Model with one surface" annotation (Placement(transformation(extent={{-40,-50},{-20,-30}})));
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[4](each T=T + 20) annotation (Placement(transformation(extent={{20,-10},{40,10}})));
-  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall_1D[2](each T=T + 20) annotation (Placement(transformation(extent={{20,-50},{40,-30}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={bank[1].alphas[1, 1],bank[2].alphas[1, 1],bank[3].alphas[1, 1],bank[4].alphas[1, 1],bank_1D[1].alphas[1],bank_1D[2].alphas[1]})
+  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall_1D[3](each T=T + 20) annotation (Placement(transformation(extent={{20,-50},{40,-30}})));
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={bank[1].alphas[1, 1],bank[2].alphas[1, 1],bank[3].alphas[1, 1],bank[4].alphas[1, 1],bank_1D[1].alphas[1],bank_1D[2].alphas[1],bank_1D[3].alphas[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(wall.port, bank.heatPorts[1, 1]) annotation (Line(points={{40,0},{-20,0}}, color={191,0,0}));
@@ -49,7 +49,8 @@ equation
 <code>DistributedPipe_1D</code>: air at 300 K across tubes of 20 mm, 8 m/s forward to 8 m/s backward. The characteristic dimension of the geometry
 differs from the tube diameter, and two banks have pitches outside the tables of the correlation.</p>
 <p>x[1] to x[4]: coefficient for (transverse pitch, longitudinal pitch) in tube diameters of (1.6, 1.4) staggered, (5, 5) aligned,
-(2, 2) aligned with 4 rows, and (4, 0.55) staggered. x[5], x[6]: first and last of them with the other model.</p>
+(2, 2) aligned with 4 rows, and (4, 0.55) staggered. x[5] to x[7]: the first, the last and the second of them with the
+other model.</p>
 <p>Status: validated (reference: Grimison's correlation by hand, with the value at the edge of its tables).</p>
 </html>"));
 end TubeBank_Grimison;

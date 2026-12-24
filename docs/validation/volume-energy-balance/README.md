@@ -24,9 +24,13 @@ together changes only with the flows and the heat. A medium with `singleState = 
 enthalpy; the work term is then left out as well, as in `Modelica.Fluid`. For such a liquid below a gas, the energy of
 both changes by the flow work $p\,dV$ that the medium does not contain.
 
-`energyDynamics` and `massDynamics` of `DumpTank` choose each balance alone. With a steady energy balance
-$0 = \sum \dot m_i h_i + \dot Q$; it needs an outflow to fix $h$. In a steady mass balance the level follows from the
-pressure at the outlet.
+`energyDynamics` and `massDynamics` of `DumpTank` choose each balance alone. A steady energy balance means that $h$ does not
+change, also while the mass does:
+
+$$0 = \sum \dot m_i (h_i - h) + \dot Q$$
+
+What flows out has the enthalpy $h$ and drops out, so the result does not depend on the zero of enthalpy; an inflow or a heat port has to fix $h$.
+In a steady mass balance the level follows from the pressure at the outlet.
 
 Species: $m_{X} = m X$, $dm_X/dt = \sum \dot m_i X_i$, for every tank and any number of species.
 
@@ -48,13 +52,13 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true` | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK |
-| `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed | temperature, pressure and energy within 1e-5; steam within 2e-4 |
-| `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | one tank with a steady energy balance, one with a steady mass balance | within 1e-4 |
-| `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition | within 1e-5 |
-| `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes and a pipe from an enthalpy, and of one volume from a temperature | within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt at 900 K without heat, a tank that only drains, with a heat port; and one tank with a steady mass balance | within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition; a `DumpTank` with a steady energy balance | within 1e-5; the last 2e-3, because it starts 2 K warmer |
+| `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
 
-Not covered by a test: the message of `DumpTank` for a steady energy balance without outflow, and the work of a pipe
+Not covered by a test: the message of `DumpTank` for a steady energy balance without inflow, and the work of a pipe
 whose volume changes, which the pipes do not contain.

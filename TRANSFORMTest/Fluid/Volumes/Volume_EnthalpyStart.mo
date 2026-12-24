@@ -4,7 +4,31 @@ model Volume_EnthalpyStart "Volumes and a pipe that start from an enthalpy, with
   package Air = Modelica.Media.Air.SimpleAir;
   package Salt = TRANSFORM.Media.Fluids.FLiNaK.LinearFLiNaK_pT;
   package Water = Modelica.Media.Water.StandardWater;
+  model TwoRegions "Closed vessel with a level"
+    extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialTwoVolume_wlevel(
+      level=V_liquid,
+      V_vapor=3 - V_liquid);
+  equation
+    medium_vapor.p = medium_liquid.p;
+    mb_liquid = 0;
+    mb_vapor = 0;
+    Ub_liquid = -medium_liquid.p*der(V_liquid);
+    Ub_vapor = -medium_vapor.p*der(V_vapor);
+    mXib_liquid = zeros(Medium.nXi);
+    mXib_vapor = zeros(Medium.nXi);
+    mCb_liquid = zeros(Medium.nC);
+    mCb_vapor = zeros(Medium.nC);
+  end TwoRegions;
   inner TRANSFORM.Fluid.SystemTF systemTF(g_n=0) annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
+  TwoRegions twoRegions(
+    redeclare package Medium = Salt,
+    use_T_start=false,
+    p_liquid_start=1e5,
+    p_vapor_start=1e5,
+    h_liquid_start=1.2e6,
+    h_vapor_start=1.4e6,
+    level_start=1,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial) "Base class of the boiler drum, with a medium whose states are pressure and temperature" annotation (Placement(transformation(extent={{-10,60},{10,80}})));
   TRANSFORM.Fluid.Volumes.SimpleVolume gas(
     redeclare package Medium = Air,
     redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=2),
@@ -48,7 +72,7 @@ model Volume_EnthalpyStart "Volumes and a pipe that start from an enthalpy, with
     p=1e5,
     h=1.3e6,
     nPorts=1) annotation (Placement(transformation(extent={{70,-40},{50,-20}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={gas.medium.T,gas_T.medium.T,water.medium.T,pipe.mediums[1].T,pipe.mediums[2].T})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={gas.medium.T,gas_T.medium.T,water.medium.T,pipe.mediums[1].T,pipe.mediums[2].T,twoRegions.medium_liquid.T,twoRegions.medium_vapor.T})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(closed.ports[1], pipe.port_a) annotation (Line(points={{-50,-30},{-10,-30}}, color={0,127,255}));
@@ -58,7 +82,8 @@ equation
 <p>Validation test for <code>use_T_start = false</code> in the volumes and <code>use_Ts_start = false</code> in the pipes, with
 <code>energyDynamics = FixedInitial</code>. Nothing flows and no heat is exchanged, so the start temperatures stay.</p>
 <p>x[1]: air that starts from an enthalpy. x[2]: air that starts from a temperature. x[3]: water, whose states are pressure and enthalpy. x[4], x[5]: the two
-halves of a pipe with a molten salt whose start enthalpy changes along the pipe.</p>
+halves of a pipe with a molten salt whose start enthalpy changes along the pipe. x[6], x[7]: the lower and the upper region of a vessel with a level, each
+with its own start enthalpy.</p>
 <p>Status: validated (reference: temperature of the given enthalpy, by hand from the constant heat capacities, and for water from another code).</p>
 </html>"));
 end Volume_EnthalpyStart;
