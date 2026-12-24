@@ -76727,6 +76727,159 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_LiquidAtRest",
+      "description": "Heat transfer coefficient of water at rest beside a colder wall, at qualities of -0.05 to 0.01, in the three Alphas_TwoPhase_5Region models: 1 bar (x[1]), one surface at 20 bar (x[2]), HeatAndMassTransfer at 60 bar (x[3]). Relative 5e-3 to 1e-2. Status: validated (reference: laminar Nusselt number 4.36, for x[3] 3.66, with the conductivity of water from CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 288.585,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 290.582,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 292.314,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 293.789,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 295.017,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.9,
+                "value": 295.198,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 295.198,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 181.447,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 180.588,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 179.668,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 178.69,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 177.654,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.9,
+                "value": 177.475,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 177.475,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 87.7358,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 87.3733,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 87.0089,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 86.6427,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 86.2751,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.9,
+                "value": 86.2137,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 86.2137,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
