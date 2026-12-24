@@ -8453,6 +8453,107 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay",
+      "description": "ConstantTimeDelay of ClosureModels.MassTransfer with a time constant of 5 s, water at 10 bar from subcooled to superheated: vapor that leaves a liquid region of 800 kg (x[1]) and liquid that leaves a vapor region of 30 kg (x[2]); zero within 1e-6 kg/s, else relative 0.002. Status: validated (reference: vapor or liquid mass over the time constant, by hand with steam properties of CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.2,
+                "value": 29.98004,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 82.39756,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 134.8151,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 160.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 4.875749,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 2.910092,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 0.9444345,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork",
       "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp).",
       "metrics": {
@@ -9013,6 +9114,146 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows",
+      "description": "Liquid that Separator, Separator_2phaseOnly and MoistureSeparator take out of steam of quality 0.7 with a separation of 0.9: 2 kg/s into the first side and 1.5 kg/s into (t = 0) or out of (t = 1 s) the second side; the first two also lose 0.5 kg/s on the first side; relative 0.001. Status: validated (reference: 0.9 of the liquid in all inflows, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.945,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.54,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.945,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.54,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.945,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.54,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Deaerator_Summary",
+      "description": "Wall temperature (x[1]) and heat loss in kW (x[2]) in the summary of a deaerator whose wall cools to the outside only, at t = 0, 10000 and 20000 s, relative 1e-5. Status: validated (reference: exponential cooling of one heat capacity, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10000.0,
+                "value": 306.2796,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 285.7551,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 229.6441,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10000.0,
+                "value": 50.29131,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 11.01363,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
           }
         ]
       }
