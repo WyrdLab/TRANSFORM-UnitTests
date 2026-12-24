@@ -54,17 +54,17 @@ $$\frac{h}{\alpha^2} = W_H(\theta)\,\bigl(1 + (v/\alpha)^2\bigr), \qquad \frac{h
 and the same for torque with $W_B$. The sets `Radial`, `Mixed` and `Axial` are converted this way from
 the Suter data of Wylie and Streeter (Fluid Transients, 1978, Fig. 6-2; specific speeds 35, 147 and
 261 in SI units), on abscissae $\tan(k\pi/44)$, $k = 0 \dots 11$, so every table point falls on a
-point of the Suter grid ($\pi/44$). The sets `Bingham` and
-`Westinghouse` come from the TRACE manual, `LOFT` from the description of the facility and `Semiscale` from the curves built into
-TRAC-P1; their Suter copies agree with them by the same rule. At the design point ($\alpha = v = 1$) every set gives
+point of the Suter grid ($\pi/44$). The sets `Semiscale`, `LOFT`,
+`Bingham` and `Westinghouse` are the curves built into TRACE, which its manual gives as figures; their Suter copies agree with them by the same rule. At the design point ($\alpha = v = 1$) every set gives
 $h = \beta_c = 1$, with the divisors `hCCF` and `tCCF` (`Semiscale`: 0.87 for the torque).
 
 What must hold in any case was checked on the tables of all seven sets outside Modelica:
 
 - The curves of adjoining regions have the same value at their common edge, eight edges each for head and torque.
 - With $\eta_R = 0.8$ the shaft and the flow never give out more power than they take in, anywhere on the circle.
-- `Semiscale`: every table point of head and torque lies on the curves of TRAC-P1 within 0.007, nearly all within 0.001,
-  except the torque at $\alpha/v = 0.2$ in normal pumping: 0.02 in the table, -0.02 in the figure.
+- `Semiscale`, `LOFT`, `Bingham`, `Westinghouse`: every corner point of the head and torque curves in the figures of the TRACE manual is met by
+  the tables of both forms within 0.001 (read from the line drawings of the file). One exception: the head of `Bingham` at $v/\alpha = 0$ in reverse
+  rotation is -0.1 in the tables and 0 in the figure.
 
 `Westinghouse` has only the two end points in reverse rotation, so it does not describe that region.
 
@@ -77,18 +77,18 @@ What must hold in any case was checked on the tables of all seven sets outside M
 | `TRANSFORM.Fluid.Machines.Examples.PumpTests.rampHomologous` | both models in one transient (speed and flow ramps) | the two pumps end at the same speed within 0.03 % |
 | `TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous` | the design point | flow and torque equal the design values |
 | `TRANSFORMTest.Fluid.Machines.PumpSets_MixedAxial` | both models with the sets `Mixed` and `Axial`, speed and flow once around all four quadrants, through zero speed and zero flow, $\gamma = 1.25$ | $h = 1$ and $\beta = 1.25$ at the rated point; the two forms agree at the table points within 0.006 and between them within 0.035; otherwise locked only |
-| `TRANSFORMTest.Fluid.Machines.PumpSets_SemiscaleLOFT` | the same with `Semiscale` and `LOFT` | `Semiscale`: head and torque in both forms match 27 points read from the figures of TRAC-P1 within 0.005 and 0.008; `LOFT`: the rated point, otherwise locked only |
-| `TRANSFORMTest.Fluid.Machines.PumpSets_BinghamWestinghouse` | the same with `Bingham` and `Westinghouse` | the rated point, otherwise locked only |
+| `TRANSFORMTest.Fluid.Machines.PumpSets_SemiscaleLOFT` | the same with `Semiscale` and `LOFT` | head and torque in both forms match 77 points of the figures of the TRACE manual, among them the head of `LOFT` at $v/\alpha = -0.05$ |
+| `TRANSFORMTest.Fluid.Machines.PumpSets_BinghamWestinghouse` | the same with `Bingham` and `Westinghouse` | head and torque in both forms match 77 points of the figures of the TRACE manual; the head of `Bingham` at $v/\alpha = 0$ in reverse rotation is not compared |
 | `TRANSFORMTest.Fluid.Machines.PumpTrip_Coastdown` | the function `PumpTripCoastdown`, $\dot m = \dot m_0/(1 + t/t_{1/2})$, and a loop whose flow is slowed by friction in proportion to $\dot m^2$ | half of the flow after $t_{1/2}$, a quarter after three times that, by hand within 1e-6; the loop follows it within 1e-5 |
 
 The tables of `LOFT`, `Bingham` and `Westinghouse` are coarse: between their points the two forms, which interpolate differently, are
-up to 0.35 apart in $\beta$ and 0.11 in $h$.
+up to 0.16 apart in $\beta_c$ and 0.06 in $h$, for `Westinghouse` 0.28 and 0.11.
 
-Not covered by a test: the published values of `Mixed`, `Axial`, `LOFT`, `Bingham` and `Westinghouse`; the temperature near zero flow.
+Not covered by a test: the published values of `Mixed` and `Axial`; the temperature near zero flow.
 
 ![Head and torque curves of the Radial data](figure.svg)
 
 ## References
 
-- Los Alamos Scientific Laboratory. *TRAC-P1: An Advanced Best Estimate Computer Program for PWR LOCA Analysis*, Vol. I. NUREG/CR-0063, 1978, Figs. 11 and 14. https://www.osti.gov/servlets/purl/6714009
+- U.S. Nuclear Regulatory Commission. *TRACE V5.0 User's Manual, Volume 2: Modeling Guidelines*. ML071720510, 2007, Figs. 2-51, 2-54, 2-56, 2-59, 2-61, 2-63, 2-65 and 2-67. https://www.nrc.gov/docs/ML0717/ML071720510.pdf
 - Reeder, D. L. *LOFT System and Test Description*. NUREG/CR-0247, 1978, Fig. 97 and Table XX.

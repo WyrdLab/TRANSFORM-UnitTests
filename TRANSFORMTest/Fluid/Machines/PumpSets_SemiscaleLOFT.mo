@@ -13,7 +13,7 @@ model PumpSets_SemiscaleLOFT "The pump sets Semiscale and LOFT in both forms, ar
 <code>PumpSet_Circuit</code>); the water is 1.25 times as dense as at the rated point.</p>
 <p>x[1], x[2]: relative head and relative torque of <code>TurboPump_homologouscurves</code> with <code>Semiscale</code>; x[3], x[4]: the same of <code>TurboPump</code>.
 x[5] to x[8]: the same for <code>LOFT</code>. At the rated point, at 2 s, the head is 1 and the torque 1.25.</p>
-<p>Status: x[1] to x[4] validated (reference: head and torque read from Figs. 11 and 14 of NUREG/CR-0063, the curves of TRAC-P1); x[5] to x[8]
-regression-locked only, except the rated point.</p>
+<p>Status: validated (reference: corner points of the curves in Figs. 2-51 and 2-54 for <code>Semiscale</code>, 2-56 and 2-59 for <code>LOFT</code>, of the
+TRACE V5.0 User's Manual, Volume 2, in both forms). Between the points regression-locked only.</p>
 </html>"));
 end PumpSets_SemiscaleLOFT;

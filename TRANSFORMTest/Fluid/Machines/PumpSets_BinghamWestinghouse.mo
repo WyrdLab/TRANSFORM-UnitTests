@@ -13,6 +13,8 @@ model PumpSets_BinghamWestinghouse "The pump sets Bingham and Westinghouse in bo
 <code>PumpSet_Circuit</code>); the water is 1.25 times as dense as at the rated point.</p>
 <p>x[1], x[2]: relative head and relative torque of <code>TurboPump_homologouscurves</code> with <code>Bingham</code>; x[3], x[4]: the same of <code>TurboPump</code>.
 x[5] to x[8]: the same for <code>Westinghouse</code>. At the rated point, at 2 s, the head is 1 and the torque 1.25.</p>
-<p>Status: regression-locked only, except the rated point. The source gives the curves as figures, which were not available for a comparison.</p>
+<p>Status: validated (reference: corner points of the curves in Figs. 2-61 and 2-63 for <code>Bingham</code>, 2-65 and 2-67 for <code>Westinghouse</code>, of the
+TRACE V5.0 User's Manual, Volume 2, in both forms). The head of <code>Bingham</code> at 5 s, where the tables hold -0.1 and the figure 0, is not compared with the figure.
+Between the points regression-locked only.</p>
 </html>"));
 end PumpSets_BinghamWestinghouse;

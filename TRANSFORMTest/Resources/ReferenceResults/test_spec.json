@@ -38531,7 +38531,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpSets_SemiscaleLOFT",
-      "description": "Pump sets Semiscale and LOFT as homologous curves and in the Suter form, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Semiscale within 0.005 (head) and 0.008 (torque) of the published figures, rated point within 1e-5. Status: Semiscale validated (reference: NUREG/CR-0063, Figs. 11 and 14, read from the figures), LOFT regression-locked only, except the rated point.",
+      "description": "Pump sets Semiscale and LOFT in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-51 and 2-54, 2-56 and 2-59).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -38541,13 +38541,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 1.501,
+                "value": 1.5,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 0.46,
+                "time": 0.2,
+                "value": 1.25,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.36,
+                "value": 1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.52,
                 "value": 1.37,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": 1.24,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38558,8 +38576,8 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 1.8,
-                "value": 1.081,
+                "time": 1.4,
+                "value": 1.17,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38582,8 +38600,8 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 3.55,
-                "value": -0.3,
+                "time": 3.4,
+                "value": -0.38,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38600,8 +38618,14 @@
                 "tolerance_mode": "abs"
               },
               {
+                "time": 5.5,
+                "value": 1.35,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 6.0,
-                "value": 1.951,
+                "value": 1.95,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38618,8 +38642,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 7.6,
-                "value": 0.951,
+                "time": 7.2,
+                "value": 0.775,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.8,
+                "value": 1.15,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
@@ -38636,8 +38666,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 0.6,
-                "value": 0.65948,
+                "time": 0.2,
+                "value": 0.97701,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": 0.70402,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38648,8 +38684,20 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 1.8,
-                "value": 1.36494,
+                "time": 1.2,
+                "value": 0.8477,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.4,
+                "value": 0.93391,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.9,
+                "value": 1.40805,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38660,8 +38708,20 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 2.6,
-                "value": 0.31753,
+                "time": 2.05,
+                "value": 1.22126,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.4,
+                "value": 0.66092,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.8,
+                "value": 0.02874,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38684,14 +38744,38 @@
                 "tolerance_mode": "abs"
               },
               {
+                "time": 4.2,
+                "value": -1.79598,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.8,
+                "value": -1.10632,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 5.0,
                 "value": -0.90517,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 5.6,
-                "value": -0.41667,
+                "time": 5.2,
+                "value": -0.73276,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.4,
+                "value": -0.56034,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.9,
+                "value": -0.22989,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38702,8 +38786,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 6.6,
-                "value": 0.38793,
+                "time": 6.4,
+                "value": 0.25862,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.8,
+                "value": 0.45977,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38715,7 +38805,7 @@
               },
               {
                 "time": 7.6,
-                "value": 0.66236,
+                "value": 0.66092,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
@@ -38727,13 +38817,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 1.501,
+                "value": 1.5,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 0.46,
+                "time": 0.2,
+                "value": 1.25,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.36,
+                "value": 1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.52,
                 "value": 1.37,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": 1.24,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38744,8 +38852,8 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 1.8,
-                "value": 1.081,
+                "time": 1.4,
+                "value": 1.17,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38768,8 +38876,8 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 3.55,
-                "value": -0.3,
+                "time": 3.4,
+                "value": -0.38,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38786,8 +38894,14 @@
                 "tolerance_mode": "abs"
               },
               {
+                "time": 5.5,
+                "value": 1.35,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 6.0,
-                "value": 1.951,
+                "value": 1.95,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               },
@@ -38804,8 +38918,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 7.6,
-                "value": 0.951,
+                "time": 7.2,
+                "value": 0.775,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.8,
+                "value": 1.15,
                 "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
@@ -38822,8 +38942,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 0.6,
-                "value": 0.65948,
+                "time": 0.2,
+                "value": 0.97701,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": 0.70402,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38834,8 +38960,20 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 1.8,
-                "value": 1.36494,
+                "time": 1.2,
+                "value": 0.8477,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.4,
+                "value": 0.93391,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.9,
+                "value": 1.40805,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38846,8 +38984,20 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 2.6,
-                "value": 0.31753,
+                "time": 2.05,
+                "value": 1.22126,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.4,
+                "value": 0.66092,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.8,
+                "value": 0.02874,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38870,14 +39020,38 @@
                 "tolerance_mode": "abs"
               },
               {
+                "time": 4.2,
+                "value": -1.79598,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.8,
+                "value": -1.10632,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 5.0,
                 "value": -0.90517,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 5.6,
-                "value": -0.41667,
+                "time": 5.2,
+                "value": -0.73276,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.4,
+                "value": -0.56034,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.9,
+                "value": -0.22989,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38888,8 +39062,14 @@
                 "tolerance_mode": "abs"
               },
               {
-                "time": 6.6,
-                "value": 0.38793,
+                "time": 6.4,
+                "value": 0.25862,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.8,
+                "value": 0.45977,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               },
@@ -38901,7 +39081,7 @@
               },
               {
                 "time": 7.6,
-                "value": 0.66236,
+                "value": 0.66092,
                 "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
@@ -38912,9 +39092,117 @@
             "variable": "unitTests.x[5]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.44,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 2.03,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.2,
+                "value": 0.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.28,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.3,
+                "value": -0.83,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.2,
+                "value": -0.6,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.77,
+                "value": 0.1,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.95,
+                "value": 0.23,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.39,
+                "value": 0.33,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.4,
+                "value": 0.27,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.5,
+                "value": 0.83,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 0.93,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.45,
+                "value": 1.32,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.83,
+                "value": 2.0,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -38924,9 +39212,87 @@
             "variable": "unitTests.x[6]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.6,
+                "value": 1.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.6,
+                "value": 1.0375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.3375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.85,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.2,
+                "value": -1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.7,
+                "value": -1.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.5,
+                "value": 0.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.425,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.1,
+                "value": 1.6875,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -38936,9 +39302,117 @@
             "variable": "unitTests.x[7]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.44,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 2.03,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.2,
+                "value": 0.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.28,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.3,
+                "value": -0.83,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.2,
+                "value": -0.6,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.77,
+                "value": 0.1,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.95,
+                "value": 0.23,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.39,
+                "value": 0.33,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.4,
+                "value": 0.27,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.5,
+                "value": 0.83,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 0.93,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.45,
+                "value": 1.32,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.83,
+                "value": 2.0,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -38948,9 +39422,87 @@
             "variable": "unitTests.x[8]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.6,
+                "value": 1.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.6,
+                "value": 1.0375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.3375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.85,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.2,
+                "value": -1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.7,
+                "value": -1.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.5,
+                "value": 0.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.425,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.1,
+                "value": 1.6875,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -38992,7 +39544,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpSets_BinghamWestinghouse",
-      "description": "Pump sets Bingham and Westinghouse as homologous curves and in the Suter form, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Rated point within 1e-5. Status: regression-locked only, except the rated point.",
+      "description": "Pump sets Bingham and Westinghouse in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-61 and 2-63, 2-65 and 2-67; Bingham's head at zero flow in reverse rotation, 0 there and -0.1 in the tables, is not compared).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -39001,9 +39553,129 @@
             "variable": "unitTests.x[1]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.1,
+                "value": 2.28,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 1.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.38,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.65,
+                "value": 1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.15,
+                "value": 0.6,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.63,
+                "value": -0.5,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.02,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.12,
+                "value": -1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -2.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.72,
+                "value": -0.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.87,
+                "value": -0.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.15,
+                "value": 0.05,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.55,
+                "value": 0.3,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.96,
+                "value": 0.8,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.25,
+                "value": 0.88,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.3,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.5,
+                "value": 1.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.9,
+                "value": 2.28,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39013,9 +39685,111 @@
             "variable": "unitTests.x[2]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.7,
+                "value": 1.1875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.35,
+                "value": 1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.8,
+                "value": 1.2,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.44,
+                "value": 0.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.7,
+                "value": -0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.08,
+                "value": -1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.93,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -1.15,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.42,
+                "value": -0.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.7125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.67,
+                "value": 1.375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.8,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.4,
+                "value": 2.2375,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39025,9 +39799,129 @@
             "variable": "unitTests.x[3]",
             "points": [
               {
+                "time": 0.0,
+                "value": 2.5,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.1,
+                "value": 2.28,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 1.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.38,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.65,
+                "value": 1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.15,
+                "value": 0.6,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.63,
+                "value": -0.5,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.02,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.12,
+                "value": -1.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -2.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.72,
+                "value": -0.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.87,
+                "value": -0.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.15,
+                "value": 0.05,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.55,
+                "value": 0.3,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.96,
+                "value": 0.8,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 1.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.25,
+                "value": 0.88,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.3,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.5,
+                "value": 1.68,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.9,
+                "value": 2.28,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39037,9 +39931,111 @@
             "variable": "unitTests.x[4]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.7,
+                "value": 1.1875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.35,
+                "value": 1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.8,
+                "value": 1.2,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.44,
+                "value": 0.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.7,
+                "value": -0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.08,
+                "value": -1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.93,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -1.15,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.42,
+                "value": -0.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.7125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.67,
+                "value": 1.375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.8,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.4,
+                "value": 2.2375,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39049,9 +40045,123 @@
             "variable": "unitTests.x[5]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.55,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.4,
+                "value": 2.73,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.73,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.52,
+                "value": 1.23,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.8,
+                "value": 1.17,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.2,
+                "value": 0.37,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.54,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.9,
+                "value": -0.9,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.96,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": 0.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -0.16,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.28,
+                "value": 0.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.7,
+                "value": 0.42,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.59,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.42,
+                "value": 0.64,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.63,
+                "value": 0.8,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.46,
+                "value": 2.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.89,
+                "value": 3.2,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39061,9 +40171,111 @@
             "variable": "unitTests.x[6]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.725,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.18,
+                "value": 3.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.66,
+                "value": 1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.2625,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.3,
+                "value": 1.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.7,
+                "value": 1.2375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.7,
+                "value": -0.6,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": 0.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.25,
+                "value": -0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.6,
+                "value": -0.2,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.1375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.2,
+                "value": 0.4375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.775,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.42,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.8,
+                "value": 3.25,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39073,9 +40285,123 @@
             "variable": "unitTests.x[7]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.55,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.4,
+                "value": 2.73,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.73,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.52,
+                "value": 1.23,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.8,
+                "value": 1.17,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.0,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.2,
+                "value": 0.37,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.6,
+                "value": -0.54,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.9,
+                "value": -0.9,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -0.96,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": 0.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -0.16,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.28,
+                "value": 0.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.7,
+                "value": 0.42,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.59,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.42,
+                "value": 0.64,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.63,
+                "value": 0.8,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.46,
+                "value": 2.2,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.89,
+                "value": 3.2,
+                "tolerance": 0.005,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39085,9 +40411,111 @@
             "variable": "unitTests.x[8]",
             "points": [
               {
+                "time": 0.0,
+                "value": 3.725,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.18,
+                "value": 3.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.66,
+                "value": 1.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.2625,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.3,
+                "value": 1.125,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.7,
+                "value": 1.2375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
                 "time": 2.0,
                 "value": 1.25,
                 "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.7,
+                "value": -0.6,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.0875,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": 0.0,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -1.25,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.25,
+                "value": -0.75,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.6,
+                "value": -0.2,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": 0.1375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.2,
+                "value": 0.4375,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": 1.775,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.42,
+                "value": 2.5,
+                "tolerance": 0.008,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.8,
+                "value": 3.25,
+                "tolerance": 0.008,
                 "tolerance_mode": "abs"
               }
             ]
@@ -39123,6 +40551,83 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_CombiTableCurve",
+      "description": "Pump_Controlled with the head curve CombiTableCurve at nominal and at half speed, the head rising past the shut-off head: flow at the table points, by the affinity laws half of it at half speed. Status: validated (reference: table points and affinity laws, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.0145,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0105,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 25.0,
+                "value": 0.005,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 28.0,
+                "value": 0.0,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.00725,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 0.00525,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 25.0,
+                "value": 0.0025,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 28.0,
+                "value": 0.0,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
           }
         ]
       }
