@@ -8451,6 +8451,526 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork",
+      "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 1.095767,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2.400941,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 10.76286,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 19.00058,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 4.312854,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 5.57512,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 2.298071,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.503265,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 2.891886,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.595003,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 2.253325,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.5,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.GasVolume_Compression",
+      "description": "Closed vessel with air above water; 8 kg/s of water flow in for 50 s and out for 50 s: temperature (x[1]) and pressure (x[2]) of the air, relative 5e-4, level (x[3]), relative 5e-4, energy gained (x[4]), relative 0.001. A closed volume of wet steam expanded from 2 to 3 m3 (t = 25 s) and compressed to 1 m3 (t = 75 s): pressure (x[5]) and enthalpy (x[6]), relative 0.002. Status: validated (reference: change of state at constant entropy, enthalpy balance of the water, steam properties of CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 346.8558,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 295.0652,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 35.26657,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 20.01548,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 2.199844,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.800663,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 52.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 25.0,
+                "value": 19.25703,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 75.0,
+                "value": 63.08604,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 25.0,
+                "value": 2.427398,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 75.0,
+                "value": 2.627397,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances",
+      "description": "DumpTank heated with 50 kW, 2 kg/s in. Steady energy balance with 1.25 kg/s out: enthalpy (x[1]), relative 1e-5, and mass (x[2]), relative 0.001 (at the start the density belongs to that enthalpy). Steady mass balance: enthalpy (x[3]), relative 5e-4, and mass (x[4]), relative 1e-4. Status: validated (reference: h = (m_flow_in*h_in + Q)/m_flow_out; exponential approach of a mixed tank whose mass follows from the pressure at its outlet, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 200.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000.0,
+                "value": 200.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.934219,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000.0,
+                "value": 7.434219,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 70.82246,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 84.75059,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000.0,
+                "value": 95.09804,
+                "tolerance": 0.0005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.730127,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000.0,
+                "value": 6.730127,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tanks_Species",
+      "description": "Tanks of humid air (ideal gases) filled at 0.1 kg/s with air of another humidity and the same temperature: water in g/kg (x[1] to x[3]) and level (x[4] to x[6]) of ExpansionTank, ExpansionTank_1Port and DumpTank at t = 30 and 60 s, relative 2e-4. Status: validated (reference: mixing of start mass and inflow, ideal gas law of the mixture, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 6.729727,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 8.070525,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 6.729727,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 8.070525,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 6.729727,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 8.070525,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 1.650575,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 2.301151,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 1.650575,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 2.301151,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 1.650575,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 2.301151,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
     }
   ]
 }
