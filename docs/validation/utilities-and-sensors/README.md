@@ -26,7 +26,8 @@
   weights. The fractions $x_i$ must add up to 1 within $10^{-10}$.
 - A two port sensor of `TRANSFORM.Fluid.Sensors` shows the fluid that passes; within `m_flow_small` of zero flow it goes over from one side to the other with the cubic
   $\frac{y_a + y_b}{2} + \frac{y_a - y_b}{4} (3 x - x^3)$, $x = \dot m/\dot m_{small}$. A one port sensor shows the mixture of all fluid that arrives at its connection.
-  One port and relative sensors take no fluid and leave what other components see unchanged; at rest they show equal parts of all streams that can arrive.
+  One port and relative sensors take no fluid and leave what other components see unchanged; at rest they show a mixture of the streams that can arrive. The shares of the streams in it are then not defined
+  and may differ between tools; only if all streams have the same state is the reading certain.
 
 ## Tests
 
@@ -43,7 +44,7 @@
 | `TRANSFORMTest.Utilities.Checks_Strings` | a check that begins late and one with a threshold, which must not stop the run; four choices of the outer delimiter and a single string | the run reaches its end; strings by hand |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces` | water with two trace substances, 350 K forward and 420 K backward: `PressureTemperatureTwoPort`, `SpecificEnthalpyTwoPort`, `SpecificEntropyTwoPort`, `TraceSubstancesTwoPort`, `TraceSubstancesTwoPort_multi` with a wide `m_flow_small`, `RelativePressure`, `Density`, `SpecificEnthalpy` | the state of the boundary the water comes from, IAPWS-IF97 outside Modelica, within 1e-5 to 2e-4; the cubic between both sides in the band of small flow within 1e-5 |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_GasMixture` | a flue gas of six components that joins another stream, forward and backward: `MassFlowRate`, `MassFractionsTwoPort_multi`, and at the junction `MassFractions`, `Density`, `PressureTemperature` | balances of mass, substances and energy and the ideal gas law by hand within 1e-5 |
-| `TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow` | water that flows forward, rests for 1 s and flows back: `SpecificEnthalpy` and `TraceSubstances` together beside a source, `Temperature` at a node of three streams, `RelativeTemperature` between two nodes, two port sensors beside them, and a node of four streams that never stops | balances of energy and of the trace substance at each node, by hand with IAPWS-IF97 outside Modelica, within 1e-5, temperatures within 1e-4 and the difference within 0.05 K |
+| `TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow` | water that flows forward, rests for 1 s and flows back; at rest all streams of a node have the same state, which differs from the default state of the sensors: `SpecificEnthalpy` and `TraceSubstances` together beside a source, `Temperature` at a node of three streams, `RelativeTemperature` between two nodes, two port sensors beside them, and a node of four streams that never stops | balances of energy and of the trace substance at each node, by hand with IAPWS-IF97 outside Modelica, within 1e-5, temperatures within 1e-4 and the difference within 0.05 K |
 
 `Sensors_HeatAndTemperature` and `RelativeTemperature_Signs` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.

@@ -27,7 +27,7 @@ With `d_wall` or `cp_wall` at zero, their default, the wall stores no heat.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Volumes.Deaerator_WallHeat` | a closed deaerator, half full of water at 5 bar, with a wall 0.1 m thick at 480 K and cold air outside, for 10000 s | the temperatures of water and wall and the level match the two balances above, solved with other water properties (CoolProp), within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Deaerator_WallHeat` | a closed deaerator, half full of water at 5 bar, with a wall 0.1 m thick at 480 K and cold air outside, for 10000 s | the temperatures of water and wall and the level match the two balances above, solved with other water properties (IAPWS-95 from CoolProp; with IAPWS-IF97 the wall ends 0.015 K higher), within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_WallLoss` | a closed drum whose wall exchanges heat with the outside only | the wall temperature and the heat loss follow exponential cooling with $\alpha_o A_o / C_w$ within 1e-5, and the liquid keeps its temperature |
 
 Not covered by a test: the heat between the drum's wall and its two regions, and wall heat with flow through the ports.

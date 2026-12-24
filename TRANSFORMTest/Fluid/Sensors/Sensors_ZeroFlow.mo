@@ -4,20 +4,22 @@ model Sensors_ZeroFlow "One port and relative sensors do not disturb the fluid a
   package Medium = Modelica.Media.Water.StandardWater(extraPropertiesNames={"A"});
   parameter SI.Pressure p=5e5;
   Real s=if time < 1 then 1 - time elseif time < 2 then 0 else 2 - time "1 to 0, a rest, then 0 to -1";
+  // At rest any mixture of the streams at a node is allowed, so all streams of one node then have the same state.
+  Real w=abs(s) "Weight of the different states of the streams";
   // A line with a single source
-  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T source(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=2*s, T=350, C={2e-3}, nPorts=1)
+  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T source(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=2*s, use_T_in=true, T_in=390 - 40*w, use_C_in=true, C_in={3e-3 - 1e-3*w}, nPorts=1)
     annotation (Placement(transformation(extent={{-100,50},{-80,70}})));
   TRANSFORM.Fluid.Sensors.SpecificEnthalpyTwoPort line(redeclare package Medium = Medium) annotation (Placement(transformation(extent={{-20,50},{0,70}})));
-  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sink(redeclare package Medium = Medium, p=p, T=420, C={4e-3}, nPorts=1) annotation (Placement(transformation(extent={{60,50},{40,70}})));
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sink(redeclare package Medium = Medium, p=p, use_T_in=true, T_in=390 + 30*w, use_C_in=true, C_in={3e-3 + 1e-3*w}, nPorts=1) annotation (Placement(transformation(extent={{60,50},{40,70}})));
   TRANSFORM.Fluid.Sensors.SpecificEnthalpy h(redeclare package Medium = Medium) annotation (Placement(transformation(extent={{-70,80},{-50,100}})));
   TRANSFORM.Fluid.Sensors.TraceSubstances C(redeclare package Medium = Medium, substanceName="A") annotation (Placement(transformation(extent={{-50,80},{-30,100}})));
   // Three streams, which all stop
-  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T in_1(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=s, T=330, nPorts=1)
+  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T in_1(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=s, use_T_in=true, T_in=360 - 30*w, nPorts=1)
     annotation (Placement(transformation(extent={{-100,0},{-80,20}})));
-  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T in_2(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=2.5*s, T=380, nPorts=1)
+  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T in_2(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=2.5*s, use_T_in=true, T_in=360 + 20*w, nPorts=1)
     annotation (Placement(transformation(extent={{-100,-30},{-80,-10}})));
   TRANSFORM.Fluid.Sensors.SpecificEnthalpyTwoPort outlet(redeclare package Medium = Medium) annotation (Placement(transformation(extent={{0,-10},{20,10}})));
-  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sink_2(redeclare package Medium = Medium, p=p, T=400, nPorts=1) annotation (Placement(transformation(extent={{60,-10},{40,10}})));
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sink_2(redeclare package Medium = Medium, p=p, use_T_in=true, T_in=360 + 40*w, nPorts=1) annotation (Placement(transformation(extent={{60,-10},{40,10}})));
   TRANSFORM.Fluid.Sensors.Temperature T(redeclare package Medium = Medium) annotation (Placement(transformation(extent={{-50,-20},{-30,-40}})));
   // Four streams, which do not stop
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T in_3(redeclare package Medium = Medium, use_m_flow_in=true, m_flow_in=1.5 + s, T=330, C={1e-3}, nPorts=1)
@@ -51,12 +53,13 @@ equation
   annotation (experiment(StopTime=3, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the one port and the relative sensors of <code>TRANSFORM.Fluid.Sensors</code>: they take no fluid, so they must not change what others
-see at the same connection. Water of 5 bar flows forward until 1 s, rests until 2 s and flows back.</p>
+see at the same connection. Water of 5 bar flows forward until 1 s, rests until 2 s and flows back. Its temperatures at the start and the end are given below. As the flow
+stops, all streams that meet at a node come to one state, 390 K in the line and 360 K at the node of three.</p>
 <p>x[1] to x[3]: a line between a source of 350 K and a boundary of 420 K: specific enthalpy that a two port sensor shows, specific enthalpy and trace
 substance that two one port sensors at the connection of the source show. x[4], x[5]: two sources of 330 and 380 K and a boundary of 400 K at one node:
 specific enthalpy towards the boundary, temperature at the node. x[6]: temperature of that node less that of the line at its boundary, from a relative
 sensor. x[7], x[8]: three sources and an outlet at one node that never stop: specific enthalpy at the outlet and trace substance at the node.</p>
-<p>At rest the reference is the mixture of equal parts of all streams that can arrive, and for the two port sensor the mean of its two sides.</p>
+<p>At rest the mixture of different streams would not be defined. With one state for all of them the sensors must show just this state.</p>
 <p>Status: validated (reference: balances of energy and of the trace substance at each node, by hand, with IAPWS-IF97 outside Modelica).</p>
 </html>"));
 end Sensors_ZeroFlow;

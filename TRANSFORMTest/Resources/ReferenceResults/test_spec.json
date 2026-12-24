@@ -60265,7 +60265,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow",
-      "description": "One port and relative sensors on water that flows forward, rests from 1 to 2 s and flows back. x[1] to x[3]: a line: specific enthalpy from a two port sensor, specific enthalpy and trace substance from one port sensors, x[4], x[5]: three streams at a node: specific enthalpy towards the boundary, temperature, x[6]: temperature difference between two nodes, x[7], x[8]: four streams that never stop: specific enthalpy and trace substance (relative 1e-5, temperatures 1e-4, difference 0.05 K). Status: validated (reference: balances at each node by hand, IAPWS-IF97 outside Modelica).",
+      "description": "One port and relative sensors on water that flows forward, rests from 1 to 2 s, then with one state for all streams of a node, and flows back. x[1] to x[3]: a line: specific enthalpy from a two port sensor, specific enthalpy and trace substance from one port sensors, x[4], x[5]: three streams at a node: specific enthalpy towards the boundary, temperature, x[6]: temperature difference between two nodes, x[7], x[8]: four streams that never stop: specific enthalpy and trace substance (relative 1e-5, temperatures 1e-4, difference 0.05 K). Status: validated (reference: balances at each node by hand, IAPWS-IF97 outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -60281,31 +60281,31 @@
               },
               {
                 "time": 0.5,
-                "value": 322099.8497,
+                "value": 406125.1641,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.25,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.5,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.75,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.5,
-                "value": 618702.0492,
+                "value": 554435.4672,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -60329,31 +60329,31 @@
               },
               {
                 "time": 0.5,
-                "value": 322099.8497,
+                "value": 406125.1641,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.25,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.5,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.75,
-                "value": 470400.9495,
+                "value": 490631.1528,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.5,
-                "value": 618702.0492,
+                "value": 554435.4672,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -60377,7 +60377,7 @@
               },
               {
                 "time": 0.5,
-                "value": 0.002,
+                "value": 0.0025,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -60401,7 +60401,7 @@
               },
               {
                 "time": 2.5,
-                "value": 0.004,
+                "value": 0.0035,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -60425,31 +60425,31 @@
               },
               {
                 "time": 0.5,
-                "value": 388329.8691,
+                "value": 376131.9072,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.25,
-                "value": 438233.7991,
+                "value": 364063.118,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.5,
-                "value": 438233.7991,
+                "value": 364063.118,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.75,
-                "value": 438233.7991,
+                "value": 364063.118,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.5,
-                "value": 533120.6941,
+                "value": 448307.1557,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
@@ -60473,31 +60473,31 @@
               },
               {
                 "time": 0.5,
-                "value": 365.7724598,
+                "value": 362.8719045,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.25,
-                "value": 370.1138841,
+                "value": 360.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.5,
-                "value": 370.1138841,
+                "value": 360.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.75,
-                "value": 370.1138841,
+                "value": 360.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.5,
-                "value": 400.0,
+                "value": 380.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
@@ -60521,31 +60521,31 @@
               },
               {
                 "time": 0.5,
-                "value": 15.7724598,
+                "value": -7.128095504,
                 "tolerance": 0.05,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 1.25,
-                "value": -15.11080119,
+                "value": -30.0,
                 "tolerance": 0.05,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 1.5,
-                "value": -15.11080119,
+                "value": -30.0,
                 "tolerance": 0.05,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 1.75,
-                "value": -15.11080119,
+                "value": -30.0,
                 "tolerance": 0.05,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 2.5,
-                "value": -20.0,
+                "value": -25.0,
                 "tolerance": 0.05,
                 "tolerance_mode": "abs"
               },
