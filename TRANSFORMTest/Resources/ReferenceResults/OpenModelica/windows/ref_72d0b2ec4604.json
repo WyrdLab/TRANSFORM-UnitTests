@@ -1,0 +1,179 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.TableBased_MolarMass",
+  "status": "active",
+  "date_added": "2026-12-24T18:44:49.685865+00:00",
+  "last_updated": "2026-12-24T18:44:49.685865+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-24T18:44:30+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.0346834,
+      "backend": 0.0205767,
+      "simcode": 0.0056525,
+      "templates": 0.0153093,
+      "compile": 1.8151637,
+      "simulation": 0.1595977,
+      "total": 2.0523247,
+      "translation_wall": 1.89,
+      "sim_wall": 0.16,
+      "other_wall": 0.06,
+      "total_wall": 2.11
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "amount*Na.molarMass(na.state)",
+      "values": [
+        0.04597953856,
+        0.05287646934399999,
+        0.059773400128,
+        0.06667033091199999,
+        0.073567261696,
+        0.08046419248,
+        0.08736112326399999,
+        0.09425805404799999,
+        0.101154984832,
+        0.108051915616,
+        0.1149488464,
+        0.1149488464
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "amount*Li.molarMass(li.state)",
+      "values": [
+        0.013882,
+        0.0159643,
+        0.0180466,
+        0.020128899999999998,
+        0.0222112,
+        0.0242935,
+        0.026375799999999998,
+        0.028458099999999997,
+        0.030540400000000002,
+        0.032622700000000004,
+        0.034705,
+        0.034705
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "amount*Therminol.molarMass(Therminol.setState_pT(1.5e5, T))",
+      "values": [
+        0.504,
+        0.5796,
+        0.6552,
+        0.7308,
+        0.8064,
+        0.882,
+        0.9576,
+        1.0332,
+        1.1088,
+        1.1844000000000001,
+        1.26,
+        1.26
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "amount*na.MM",
+      "values": [
+        0.04597953856,
+        0.05287646934399999,
+        0.059773400128,
+        0.06667033091199999,
+        0.073567261696,
+        0.08046419248,
+        0.08736112326399999,
+        0.09425805404799999,
+        0.101154984832,
+        0.108051915616,
+        0.1149488464,
+        0.1149488464
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "amount*li.R_s",
+      "values": [
+        2395.7535277779107,
+        2755.1165569445966,
+        3114.479586111284,
+        3473.84261527797,
+        3833.205644444657,
+        4192.568673611344,
+        4551.93170277803,
+        4911.294731944717,
+        5270.6577611114035,
+        5630.02079027809,
+        5989.383819444776,
+        5989.383819444776
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "amount*(1 + sum(Na.massFraction(na.state)) + sum(Li.massFraction(li.state)) + sum(Oil.massFraction(oil)))",
+      "values": [
+        2.0,
+        2.3,
+        2.6,
+        2.9,
+        3.2,
+        3.5,
+        3.8,
+        4.1,
+        4.4,
+        4.7,
+        5.0,
+        5.0
+      ]
+    }
+  ]
+}

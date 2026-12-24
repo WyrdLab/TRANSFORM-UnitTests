@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Pump_FourQuadrant_PumpingSystem",
   "status": "active",
   "date_added": "2026-12-09T13:38:03.484963+00:00",
-  "last_updated": "2026-12-09T13:38:03.484963+00:00",
+  "last_updated": "2026-12-24T18:44:49.657078+00:00",
   "simulation": {
     "stop_time": 2000.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-09T13:37:53+00:00"
+    "run_started": "2026-12-24T18:44:30+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.2786721,
-      "backend": 0.8335986,
-      "simcode": 0.1616529,
-      "templates": 0.1930472,
-      "compile": 3.7983496,
-      "simulation": 1.7335384,
-      "total": 6.9993008,
-      "translation_wall": 5.27,
-      "sim_wall": 1.73,
-      "other_wall": 0.16,
-      "total_wall": 7.16
+      "frontend": 0.3892538,
+      "backend": 1.5169988,
+      "simcode": 0.2772261,
+      "templates": 0.2323188,
+      "compile": 7.9984261,
+      "simulation": 2.4299312,
+      "total": 12.844993,
+      "translation_wall": 10.41,
+      "sim_wall": 2.43,
+      "other_wall": 0.33,
+      "total_wall": 13.17
     },
     "translation": {
       "continuous_time_states": 5
