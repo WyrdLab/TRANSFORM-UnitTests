@@ -10,7 +10,8 @@ left for the conversion is $P = P_m - J\,\omega\,d\omega/dt$ (`Generator_Basic` 
 
 $$P_e = \eta\,P \quad \text{for } P \ge 0, \qquad P_e = \frac{P}{\eta} \quad \text{for } P < 0$$
 
-so that the losses are always taken from the side that gives the power. The electrical frequency is
+so that the power taken is always larger than the power given, by the factor $1/\eta$. `Generator_Basic` with $\eta = 0$ has no
+electrical power in either direction. The electrical frequency is
 $f = n_p\,\omega/(2\pi)$, where the parameter `nPoles` is the number $n_p$ of pole pairs: the synchronous speed is
 $60 f/n_p$ rpm.
 
@@ -18,6 +19,6 @@ $60 f/n_p$ rpm.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Electrical.Generator_GridDriven` | both machines with a shaft that first gives and then takes power; 3 pole pairs at 50 Hz | powers and speed agree with the equations above, by hand, within 1e-6 |
+| `TRANSFORMTest.Electrical.Generator_GridDriven` | both machines with a shaft that first gives and then takes power; 3 pole pairs at 50 Hz; a machine with inertia at a rising frequency; one that turns backwards; one with the efficiency 0 | powers and speed agree with the equations above, by hand, within 1e-6 |
 
-Not covered by a test: the inertia `J` above 0.
+Not covered by a test: a shaft and a grid that both change their speed because of the inertia.

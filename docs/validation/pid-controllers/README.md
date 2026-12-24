@@ -28,7 +28,7 @@ two choices are the same, except for the start value `xd_start` of the filter: w
 stands for $k_m u_m$, with `derMeas = false` for $-k_m u_m$.
 
 With `initType = InitialOutput` the controllers start at $y$ = `y_start`: the derivative part starts at 0 and
-the start value of the integral part $I$ follows from $y$.
+the start value of the integral part $I$ follows from $y$; `xi_start` and `xd_start` are not used.
 
 ## Tests
 

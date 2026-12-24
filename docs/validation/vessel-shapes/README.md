@@ -25,7 +25,7 @@ the run with a message.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Volumes.DrumCaps_EmptyAndFull` | the three shapes of both packages, filled from empty to full; one vessel has a radius of only 4 cm | level, liquid surface and wetted wall agree with the volume of a spherical cap, solved for the level by bisection, within 1e-5 m and m2 |
+| `TRANSFORMTest.Fluid.Volumes.DrumCaps_EmptyAndFull` | the three shapes of both packages, filled from empty to full; caps and cylinders have different radii, one cap only 4 cm | level, liquid surface and wetted wall agree with the volume of a spherical cap, solved for the level by bisection, within 1e-5 m and m2 |
 | `TRANSFORMTest.Fluid.Volumes.IntegralDrum_UnequalHeights` | `Integral` with a lower cylinder whose height differs from its radius | areas and volume in the cap agree with the geometry of a sphere |
 | `TRANSFORM.Fluid.Volumes.Examples.Pressurizer_Test`, `Pressurizer_withWall_Test` | the shapes inside a pressurizer | compared with their baselines |
 
