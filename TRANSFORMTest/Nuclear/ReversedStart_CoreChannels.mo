@@ -27,11 +27,14 @@ model ReversedStart_CoreChannels
         length=1,
         rs_outer={0.004}),
     Q_nominal=1000,
+    Teffref_fuel=600,
+    Teffref_coolant=600,
     p_a_start=2e5,
     T_a_start=600,
     T_b_start=600,
     T_start_1=600,
     m_flow_a_start=-0.4,
+    exposeState_a=false,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     energyDynamics_fuel=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{-10,30},{10,50}})));
@@ -48,12 +51,15 @@ model ReversedStart_CoreChannels
         length=1,
         rs_outer={0.004,0.0045}),
     Q_nominal=1000,
+    Teffref_fuel=600,
+    Teffref_coolant=600,
     p_a_start=2e5,
     T_a_start=600,
     T_b_start=600,
     T_start_1=600,
     T_start_2=600,
     m_flow_a_start=-0.4,
+    exposeState_a=false,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     energyDynamics_fuel=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
@@ -71,6 +77,8 @@ model ReversedStart_CoreChannels
         length=1,
         rs_outer={0.004,0.0041,0.0046}),
     Q_nominal=1000,
+    Teffref_fuel=600,
+    Teffref_coolant=600,
     p_a_start=2e5,
     T_a_start=600,
     T_b_start=600,
@@ -78,6 +86,7 @@ model ReversedStart_CoreChannels
     T_start_2=600,
     T_start_3=600,
     m_flow_a_start=-0.4,
+    exposeState_a=false,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     energyDynamics_fuel=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{-10,-50},{10,-30}})));

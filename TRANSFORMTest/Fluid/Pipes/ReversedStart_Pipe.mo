@@ -25,6 +25,7 @@ model ReversedStart_Pipe
     p_a_start=2e5,
     T_a_start=600,
     m_flow_a_start=-0.5,
+    exposeState_a=false,
     energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=3, x={pipe.mediums[1].p,pipe.mediums[2].p,pipe.mediums[3].p})

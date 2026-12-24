@@ -44,6 +44,8 @@ model ReversedStart_Distributed
     T_a_start_tube=600,
     T_a_start_shell=600,
     m_flow_a_start_tube=-0.3,
+    exposeState_a_tube=false,
+    exposeState_a_shell=false,
     m_flow_a_start_shell=-0.3,
     energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3))
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
@@ -57,6 +59,8 @@ model ReversedStart_Distributed
     T_a_start_tube=600,
     T_a_start_shell=600,
     m_flow_a_start_tube=-0.3,
+    exposeState_a_tube=false,
+    exposeState_a_shell=false,
     m_flow_a_start_shell=-0.3,
     energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3))
     annotation (Placement(transformation(extent={{-10,0},{10,20}})));
@@ -70,6 +74,8 @@ model ReversedStart_Distributed
     T_a_start_tube=600,
     T_a_start_shell=600,
     m_flow_a_start_tube=-0.3,
+    exposeState_a_tube=false,
+    exposeState_a_shell=false,
     m_flow_a_start_shell=-0.3,
     energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3))
     annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
