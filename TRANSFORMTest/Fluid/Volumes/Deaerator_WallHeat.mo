@@ -18,7 +18,7 @@ model Deaerator_WallHeat "A closed deaerator is warmed by its hot wall, then coo
   parameter SI.CoefficientOfHeatTransfer alpha_i=300;
   parameter SI.CoefficientOfHeatTransfer alpha_o=50;
   parameter SI.Area A_i=2*pi*r_i*length + 2*pi*r_i^2;
-  parameter SI.Area A_o=2*pi*r_o*length + 2*pi*r_o^2;
+  parameter SI.Area A_o=2*pi*r_o*(length + 2*th_wall) + 2*pi*r_o^2 "With the rims of the end plates";
   parameter SI.HeatCapacity C_wall=8000*500*(pi*(r_o^2 - r_i^2)*length + 2*pi*r_o^2*th_wall);
   parameter SI.Mass m=pi*r_i^2*level_start*Medium.bubbleDensity(Medium.setSat_p(p_start));
   inner TRANSFORM.Fluid.SystemTF systemTF annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
@@ -58,7 +58,7 @@ equation
 saturated water at 5 bar, with a wall 0.1 m thick at 480 K and cold air outside. The wall first warms the water, then both
 cool.</p>
 <p>x[1]: water temperature. x[2]: wall temperature. x[3]: liquid level, which follows the density of saturated water.</p>
-<p>Status: validated (reference: the energy balances of water and wall for the inner and outer area of the cylinder, solved
+<p>Status: validated (reference: the energy balances of water and wall for the inner and outer area of the cylinder, the outer one with the rims of the end plates, solved
 outside Modelica with another implementation of the water properties).</p>
 </html>"));
 end Deaerator_WallHeat;

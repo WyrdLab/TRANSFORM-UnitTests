@@ -26,6 +26,6 @@ model Deaerator_Summary "Wall temperature and heat loss in the summary of a deae
 <p>Validation test for the <code>summary</code> of <code>TRANSFORM.Fluid.Volumes.Deaerator</code>: a closed vessel whose wall, 50 mm thick, cools to the
 outside and exchanges no heat with the fluid.</p>
 <p>x[1]: wall temperature. x[2]: heat loss to the outside (kW).</p>
-<p>Status: validated (reference: exponential cooling of one heat capacity through the outer area of the cylinder, by hand).</p>
+<p>Status: validated (reference: exponential cooling of one heat capacity through the outer area of the cylinder, with the rims of its end plates, by hand).</p>
 </html>"));
 end Deaerator_Summary;

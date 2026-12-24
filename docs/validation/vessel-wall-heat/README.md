@@ -6,7 +6,8 @@ the fluid and the outside. This page covers the heat that passes through it.
 ## Equations
 
 With the wall temperature $T_w$, its heat capacity $C_w$ (`d_wall*cp_wall` times the volume of the wall), the inner area
-$A_i$ and the outer area $A_o$:
+$A_i$ and the outer area $A_o$, for a cylinder of the length $L$ with shell and flat ends of the thickness $s$
+$A_o = 2 \pi r_o (L + 2 s) + 2 \pi r_o^2$:
 
 $$C_w \frac{dT_w}{dt} = -Q_i - Q_o, \qquad Q_o = \alpha_o A_o (T_w - T_{ext})$$
 

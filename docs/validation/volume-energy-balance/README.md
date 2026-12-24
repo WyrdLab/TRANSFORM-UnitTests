@@ -56,6 +56,12 @@ $$m = V_l \rho_l + (V - V_l) \rho_v, \qquad U = V_l \rho_l u_l + (V - V_l) \rho_
 $V$ is the volume of the vessel, in the condensers less that of the tubes, which are taken as above the liquid. In a steady state the flows and the
 heat fix the pressure, so it is the same with both.
 
+`IdealCondenser` holds saturated liquid and saturated vapor at a given pressure $p$ in a fixed volume $V$. With the enthalpies $h_l$ and $h_v$ of both, $h_{in}$ of the steam and the flow $\dot m_{out}$ of the drain:
+
+$$U = V_l \rho_l h_l + (V - V_l) \rho_v h_v - p V, \qquad \frac{dV_l}{dt} = \frac{\dot m_{in} - \dot m_{out}}{\rho_l - \rho_v}, \qquad Q = \frac{dU}{dt} - \dot m_{in} h_{in} + \dot m_{out} h_l$$
+
+The enthalpy of the steam enters $Q$ at once and does not change the energy that is stored.
+
 ## Start
 
 - `Deaerator`, `Condenser` and `Condenser2` start their mass and energy at saturation at `p_start` with the liquid at `level_start`, also when the
@@ -85,7 +91,7 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
-| `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s | liquid volume, heat flow rate, mass and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5 |
+| `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s; superheated steam that gets hotter (2.7 to 3.1 MJ/kg) enters a vapor space of 480 m³ | liquid volume, heat flow rate, mass, internal energy and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5, internal energy within 1e-4 |
 
 Not covered by a test: `Condenser2` with `use_VaporMass`; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
 `PartialTwoVolume_wlevelnew`, `PartialDistributedVolumeold`) with a steady energy balance and changing mass; the work of a pipe whose volume changes, which the pipes do not contain.

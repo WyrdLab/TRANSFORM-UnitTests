@@ -37,8 +37,7 @@ equation
 <p>x[1] to x[3]: flow of the first substance after the simple separator takes 25 % of it, amount of the third one after it takes 90 % falling to 10 %, and the flow that it takes. x[4] to x[9]: a
 separator that moves the third substance (60 %) and the first one (30 % rising to 60 %) to the second substance of 0.05 kg/s of helium, while 20 % of the water leaves at the side. x[4]: first substance in the
 water after it, x[5]: flow of the second one, which stays. x[6]: water that goes on, x[7]: flow of the third substance with the water that leaves at the side. x[8], x[9]: first substance of the helium,
-times the flow rate of the water, and the second one, which adds to what the helium brings;
-it is compared at the start and after the change.</p>
+times the flow rate of the water, and the second one, which adds to what the helium brings.</p>
 <p>Status: validated (reference: balances of the substances by hand).</p>
 </html>"));
 end Separators_Fractions;

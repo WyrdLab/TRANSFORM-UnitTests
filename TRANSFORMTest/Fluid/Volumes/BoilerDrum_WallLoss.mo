@@ -12,7 +12,7 @@ model BoilerDrum_WallLoss "The wall of a boiler drum cools through its outer are
   parameter SI.Temperature Twall_start=550;
   parameter SI.Temperature T_o=283.15 "Temperature outside";
   parameter SI.CoefficientOfHeatTransfer alpha_o=50;
-  parameter SI.Area A_o=2*pi*r_o*length + 2*pi*r_o^2;
+  parameter SI.Area A_o=2*pi*r_o*(length + 2*th_wall) + 2*pi*r_o^2 "With the rims of the end plates";
   parameter SI.HeatCapacity C_wall=8000*500*(pi*(r_o^2 - r_i^2)*length + 2*pi*r_o^2*th_wall);
   parameter SI.Temperature T_liquid=Medium.temperature_ph(p_start, Medium.bubbleEnthalpy(Medium.setSat_p(p_start)) - 100e3) "Start temperature of the liquid";
   SI.Temperature Tw=T_o + (Twall_start - T_o)*exp(-alpha_o*A_o*time/C_wall) "By hand";
@@ -44,6 +44,7 @@ model BoilerDrum_WallLoss "The wall of a boiler drum cools through its outer are
 wall, 0.1 m thick, exchanges heat with the outside only.</p>
 <p>x[1]: wall temperature. x[2]: heat flow from the wall to the outside. x[3]: liquid
 temperature, which does not change.</p>
-<p>Status: validated (reference: exponential cooling of one heat capacity through the outer area of the cylinder).</p>
+<p>Status: validated (reference: exponential cooling of one heat capacity through the outer area of the cylinder, with the rims of its
+end plates).</p>
 </html>"));
 end BoilerDrum_WallLoss;

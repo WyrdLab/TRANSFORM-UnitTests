@@ -80,7 +80,9 @@ branch over that of the pipe and the angle $\theta$ of the branch:
 | Straight leg, dividing flow | $M q^2$ |
 | Straight leg, combining flow | $1 - (1 - q)^2 - F q^2/\beta^2$; from 75° on $1.55 q - q^2$ |
 
-$C$, $F$, $G$, $H$, $J$ and $M$ come from the tables of the source. `TeeJunctionVolume_withResistances` takes a resistance for each leg instead.
+$C$, $F$, $G$, $H$, $J$ and $M$ come from the tables of the source. For the branch of a tee in dividing flow the source, as the `fluids` library for Python quotes it, gives $H$ = 0.3 and $J$ = 0 for equal
+diameters only and $H$ = 1, $J$ = 2 otherwise. `K_branchDiverging_Crane` uses the first pair from $\beta$ = 2/3 on and for all angles of 60° and more, as the code of `fluids` does. With 90 % of the flow in the
+branch this gives $K$ = 2.01 instead of 4.37 for $\beta$ = 0.7 and 1.70 instead of 2.78 for 0.9; with 10 %, 1.012 instead of 1.042 and 1.008 instead of 1.018. `TeeJunctionVolume_withResistances` takes a resistance for each leg instead.
 
 ### Sector and ellipse
 
@@ -98,18 +100,19 @@ The laminar factor of an `Ellipse` with the axes $a \ge b$ and the perimeter $P$
 | `TRANSFORMTest.Fluid.FittingsAndResistances.VaporFlux_MinorLoss` | steam through 0.3 m² with $f$ = 0.04, from 1.3 to 0.7 bar at 400 K against 1 bar at 500 K; a loss coefficient of 2.5 at a density of 900 kg/m³ and a velocity from 3 to -3 m/s | flows of 0.3343 to -0.2991 kg/s match the equation above with IAPWS-IF97 temperatures within 1e-4; pressure losses of 10,125 Pa at both ends and 0 between within 1e-5 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Buoyancy_Reversal` | water, the near end at 325 K and the far end at $325 + 25 \sin(\pi t)$ K, both at 1 bar. A rising passage (`Buoyancy_withFriction`, +90°, D = 0.05 m, L = 1 m, K = 1) and a falling one (`Buoyancy_specifyFriction`, -90°, f = 0.02, K = 1) | the flows match hand solutions of the equation above with IAPWS-IF97 properties (-0.82826 and 0.68197 kg/s rising, 0.84441 and -0.70825 kg/s falling, at t = 0.5 and 1.5 s) within 2e-3, and pass through zero at t = 1 s |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Bends_Cones_Plates` | a smooth bend of 75°, a mitered bend of 60°, an orifice, two perforated plates and a cone of 12° in a line of 30 mm, water at 300 K forward (1.2 kg/s) and at 350 K backward (0.8 kg/s); expansions to 2 and 9 times the area and a contraction to half of it for cones of 10 to 170° | the pressure drops match the equations above, calculated outside Modelica with IAPWS-IF97 properties, within 2e-4 (from -139 to 318 Pa for the smooth bend); the coefficients of the cones within 1e-6 |
-| `TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Coefficients` | tees and wyes with a branch of 90, 70 or 50 % of the diameter at 90° or 40°, which takes 10 to 90 % of the flow, dividing and combining | the equations above within 1e-6 |
+| `TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Coefficients` | tees and wyes with a branch of 100, 90, 70 or 50 % of the diameter at 90° or 40°, which takes 10 to 90 % of the flow, dividing and combining; the branch of the tee in dividing flow has equal diameters | the equations above within 1e-6 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Losses` | `TeeJunctionVolumeLoss` and `TeeJunctionVolume_withResistances` with water; a dividing flow of 4 kg/s turns into a combining flow of 2.5 kg/s with water of 360 K from the branch | pressure differences and coefficients by the equations above within 1e-3; temperature of the mixture by its heat balance within 1e-4 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_OtherShapes` | laminar factor and hydraulic diameter of a sector of 20 to 180° and of an ellipse from 1:1 to 5:1; laminar pressure drop, forward and reversed, in a sector, an ellipse and a section with given sizes and factors | exact laminar solution: the table of the sector within 1.5 %, the factor of the ellipse within 1e-5, the pressure drops within 0.5 % |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage` | links between components: `Pipes.parallelFlow` with 3.5 streams, `Machines.Pump_PressureBooster`, `Machines.ReverseVapourEnthalpy` and `MultiPort` with two streams of 2 and 0.5 kg/s; forward, then backward | flow rates, specific enthalpies and a trace substance by hand: balances where streams split or join, within 1e-6; saturated steam behind `ReverseVapourEnthalpy` in backward flow within 1e-5 |
 
-Not covered by a test: the way the coefficient of a sudden change falls to zero between an area ratio of 0.6 and 1, for which no data are at hand, the turbulent shape factors, which come from a handbook table without a
+Not covered by a test: the branch of a tee in dividing flow with 67 to 99 % of the diameter, for which the sources differ (see above), the way the coefficient of a sudden change falls to zero between an area ratio of 0.6 and 1, for which no data are at hand, the turbulent shape factors, which come from a handbook table without a
 second source (those of a circle sector are the same numbers as those of a triangle), two-phase or compressible flow, and the property state of the buoyancy fittings when the two ends are at different pressures.
 
 ## References
 
 - Rennels, D. C. and Hudson, H. M. *Pipe Flow: A Practical and Comprehensive Guide*. Wiley, 2012 (bends and cones).
 - Crane Co. *Flow of Fluids Through Valves, Fittings, and Pipe*. Technical Paper No. 410, 2009 (tees and wyes).
-- Idelchik, I. E. *Handbook of Hydraulic Resistance*, 3rd edition, 1994 (thin orifice).
+- Idelchik, I. E. *Handbook of Hydraulic Resistance: Coefficients of Local Resistance and of Friction*. AEC-tr-6630, U.S. Atomic Energy Commission, 1966, p. 139 (thin orifice). The third
+  edition, 1994, diagram 4-14, has $(1 - a)^{0.375}$ in place of the square root: $K$ = 8.76 instead of 8.23 for an open share $a$ of 0.4.
 
 ![Left: the three minor losses against time; right: the two buoyancy flows](figure.svg)
