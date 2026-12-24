@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality",
   "status": "active",
   "date_added": "2026-12-24T02:36:22.156767+00:00",
-  "last_updated": "2026-12-24T14:51:31.555901+00:00",
+  "last_updated": "2026-12-24T15:11:14.175059+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T14:51:11+00:00"
+    "run_started": "2026-12-24T15:10:55+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.1713701,
-      "backend": 0.5767793,
-      "simcode": 0.0579914,
-      "templates": 0.0915918,
-      "compile": 2.6181721,
-      "simulation": 0.1593605,
-      "total": 3.6759323,
-      "translation_wall": 3.52,
-      "sim_wall": 0.16,
-      "other_wall": 0.04,
-      "total_wall": 3.72
+      "frontend": 0.1639631,
+      "backend": 0.5511307,
+      "simcode": 0.0599302,
+      "templates": 0.0948141,
+      "compile": 2.6355185,
+      "simulation": 0.1518759,
+      "total": 3.6580479,
+      "translation_wall": 3.51,
+      "sim_wall": 0.15,
+      "other_wall": 0.03,
+      "total_wall": 3.69
     },
     "translation": {
       "continuous_time_states": 0

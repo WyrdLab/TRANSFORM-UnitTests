@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov",
   "status": "active",
   "date_added": "2026-12-24T14:10:01.778308+00:00",
-  "last_updated": "2026-12-24T14:51:31.557438+00:00",
+  "last_updated": "2026-12-24T15:11:14.178058+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T14:51:11+00:00"
+    "run_started": "2026-12-24T15:10:55+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0045641,
-      "backend": 0.0232278,
-      "simcode": 0.0032378,
-      "templates": 0.0096383,
-      "compile": 1.1929577,
-      "simulation": 0.1275271,
-      "total": 1.3617118,
-      "translation_wall": 1.23,
-      "sim_wall": 0.13,
+      "frontend": 0.0045484,
+      "backend": 0.0244323,
+      "simcode": 0.0044657,
+      "templates": 0.0085707,
+      "compile": 1.2236146,
+      "simulation": 0.0649834,
+      "total": 1.3313039,
+      "translation_wall": 1.27,
+      "sim_wall": 0.06,
       "other_wall": 0.03,
-      "total_wall": 1.39
+      "total_wall": 1.36
     },
     "translation": {
       "continuous_time_states": 0

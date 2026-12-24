@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling",
   "status": "active",
   "date_added": "2026-12-23T14:20:06.461576+00:00",
-  "last_updated": "2026-12-23T15:20:42.611721+00:00",
+  "last_updated": "2026-12-24T15:12:51.476132+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-23T15:20:26+00:00"
+    "run_started": "2026-12-24T15:12:25+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.002,
+      "cpu_time_integration": 0.004,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 165,
-      "scalar_equations": 165,
-      "original_components": 21,
-      "original_variables": 223,
-      "original_unknowns_scalars": 165,
-      "original_equations": 96,
-      "nontrivial_equations": 74,
-      "constants": 104,
-      "free_parameters": 6,
-      "parameter_depending": 44,
+      "scalar_unknowns": 175,
+      "scalar_equations": 175,
+      "original_components": 22,
+      "original_variables": 234,
+      "original_unknowns_scalars": 175,
+      "original_equations": 102,
+      "nontrivial_equations": 78,
+      "constants": 107,
+      "free_parameters": 7,
+      "parameter_depending": 38,
       "outputs": 2,
-      "time_varying_variables": 35,
-      "alias_variables": 54,
+      "time_varying_variables": 46,
+      "alias_variables": 56,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.84,
-      "sim_wall": 0.08,
-      "other_wall": 0.03,
-      "total_wall": 2.95
+      "translation_wall": 2.69,
+      "sim_wall": 0.06,
+      "other_wall": 0.06,
+      "total_wall": 2.81
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.003000000026077032,
-      "min": 0.0010000000474974513,
-      "max": 0.003000000026077032
+      "final": 0.006000000052154064,
+      "min": 0.0020000000949949026,
+      "max": 0.006000000052154064
     },
     {
       "name": "EventCounter",
@@ -640,8 +640,8 @@
       "name": "unitTests.x[5]",
       "expression": "heatTransfer.alphas[1]",
       "values": [
-        22414.0176,
-        33745.4531,
+        24891.918,
+        34419.5078,
         37802.9961,
         36596.6914,
         35871.3906,
@@ -733,15 +733,15 @@
         60381.0156,
         60251.3984,
         60086.1719,
-        59839.7188,
-        47696.3555,
-        28046.1836,
-        10118.624,
-        6993.63184,
-        6993.63135,
-        6993.63086,
-        6993.63037,
-        6993.63037
+        59883.6953,
+        59645.9023,
+        59384.6523,
+        59137.0117,
+        58999.8984,
+        59199.457,
+        60181.1523,
+        62462.1094,
+        62462.1094
       ]
     },
     {
