@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Units.Conversions_Thermal",
   "status": "active",
   "date_added": "2026-12-24T09:35:32.226577+00:00",
-  "last_updated": "2026-12-24T09:37:04.727849+00:00",
+  "last_updated": "2026-12-24T09:38:43.739671+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T09:36:59+00:00"
+    "run_started": "2026-12-24T09:38:38+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 9.3e-05,
+      "cpu_time_integration": 0.000118,
       "result_points": 12,
       "accepted_steps": 14,
       "f_evaluations": 14,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.28,
-      "sim_wall": 0.02,
+      "translation_wall": 2.2,
+      "sim_wall": 0.03,
       "other_wall": 0.03,
-      "total_wall": 2.34
+      "total_wall": 2.26
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00022600000374950469,
-      "min": 0.0001289999927394092,
-      "max": 0.00022600000374950469
+      "final": 0.0003209999995306134,
+      "min": 0.00019999999494757503,
+      "max": 0.0003209999995306134
     },
     {
       "name": "EventCounter",

@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Units.Conversions_Thermal",
   "status": "active",
   "date_added": "2026-12-24T09:35:20.113455+00:00",
-  "last_updated": "2026-12-24T09:37:01.119095+00:00",
+  "last_updated": "2026-12-24T09:38:37.178021+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T09:36:56+00:00"
+    "run_started": "2026-12-24T09:38:32+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0077755,
-      "backend": 0.0687398,
-      "simcode": 0.0063257,
-      "templates": 0.0147142,
-      "compile": 1.0323243,
-      "simulation": 0.0829361,
-      "total": 1.2135406,
-      "translation_wall": 1.13,
-      "sim_wall": 0.08,
-      "other_wall": 0.19,
-      "total_wall": 1.41
+      "frontend": 0.0091509,
+      "backend": 0.0732517,
+      "simcode": 0.0049772,
+      "templates": 0.0134894,
+      "compile": 0.9670307,
+      "simulation": 0.0724666,
+      "total": 1.1411244,
+      "translation_wall": 1.07,
+      "sim_wall": 0.07,
+      "other_wall": 0.22,
+      "total_wall": 1.36
     },
     "translation": {
       "continuous_time_states": 0
