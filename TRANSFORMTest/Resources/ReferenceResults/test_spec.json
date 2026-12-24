@@ -48541,7 +48541,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions",
-      "description": "Region models of a boiling pipe with default coefficients, quality 0.05 to 1.05. Alphas_TwoPhase_3Region at 70 bar and 1200 kg/(m2.s) with a wall 40 K hotter (x[1]) and 20 K colder (x[2]) than the fluid, relative 0.02; _4Region with a wall 200 K hotter (x[3]), relative 0.05; _5Region at 10 bar, reversed flow (x[4]), relative 0.02; the models with one surface at 1 bar (x[5]), relative 0.02, and at 155 bar (x[6]), relative 0.05, because the steam table and CoolProp differ more there. _4Region after dryout at 70, 100 and 150 bar divided by the look-up table for film boiling (x[7] to x[9]): 0.7 to 1.4. _5Region with condensing vapor at 10 bar divided by the correlation of Shah (x[10]): 0.8 to 1.15. End of boiling at high quality, 70 bar: x_CHF = 0.95 with a hotter wall (x[11], x[15]), dx_CHF = 0.15 with a colder wall (x[12] to x[14]), relative 0.02, and the limit of 0.9 for the default at a low mass flux (x[16], x[17]), relative 0.03. Status: validated (reference: the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and their joins written out outside Modelica with CoolProp; the film boiling table of 2001 in IAEA-TECDOC-1203; Shah 1979 as printed in Shah, Inventions 7(4), 114, 2022).",
+      "description": "Region models of a boiling pipe with default coefficients, quality 0.05 to 1.05. Alphas_TwoPhase_3Region at 70 bar and 1200 kg/(m2.s) with a wall 40 K hotter (x[1]) and 20 K colder (x[2]) than the fluid, relative 0.02; _4Region with a wall 200 K hotter (x[3]), relative 0.05; _5Region at 10 bar, reversed flow (x[4]), relative 0.02; the models with one surface at 1 bar (x[5]), relative 0.02, and at 155 bar (x[6]), relative 0.05, because the steam table and CoolProp differ more there. _4Region after dryout at 70, 100 and 150 bar divided by the look-up table for film boiling (x[7] to x[9]): 0.7 to 1.4. _5Region with condensing vapor at 10 bar divided by the correlation of Shah (x[10]): 0.8 to 1.15. End of boiling at high quality, 70 bar: x_CHF = 0.95 with a hotter wall (x[11], x[15]), dx_CHF = 0.15 with a colder wall (x[12] to x[14]), relative 0.02, and the limit of 0.9 for the default at a low mass flux (x[16] to x[20]), relative 0.03. Status: validated (reference: the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and their joins written out outside Modelica with CoolProp; the film boiling table of 2001 in IAEA-TECDOC-1203; Shah 1979 as printed in Shah, Inventions 7(4), 114, 2022).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -49404,6 +49404,204 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[18]",
+            "points": [
+              {
+                "time": 0,
+                "value": 316584.2851,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 212321.5198,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 183215.6601,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 169186.6558,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 168392.9543,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.82,
+                "value": 158989.4992,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.85,
+                "value": 85715.78174,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.87,
+                "value": 31113.65266,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 1019.644365,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 890.416183,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[19]",
+            "points": [
+              {
+                "time": 0,
+                "value": 316584.2851,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 212321.5198,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 183215.6601,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 174480.6398,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 169186.6558,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 168066.1748,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 168392.9543,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.85,
+                "value": 85926.42983,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 1019.644365,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 890.416183,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[20]",
+            "points": [
+              {
+                "time": 0,
+                "value": 316584.2851,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 212321.5198,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 183215.6601,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 174480.6398,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 169186.6558,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 168066.1748,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 168392.9543,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.85,
+                "value": 85926.42983,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 1019.644365,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 890.416183,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -49470,6 +49668,18 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[17]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[18]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[19]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[20]"
           }
         ]
       }

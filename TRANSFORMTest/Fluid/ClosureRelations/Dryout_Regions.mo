@@ -184,15 +184,49 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, vapor val
     surfaceAreas={0.01},
     Ts_start={560},
     dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-110},{60,-90}})));
-  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall_e[7](each use_port=true)
+  HM.Alphas_TwoPhase_4Region slow4(
+    redeclare package Medium = Medium,
+    states={state[1]},
+    vs={G_slow/Medium.density(state[1])},
+    dimensions={D[1]},
+    crossAreas={0.25*Modelica.Constants.pi*D[1]^2},
+    dlengths={1},
+    roughnesses={1e-5},
+    surfaceAreas=[0.01],
+    Ts_start={560},
+    dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-130},{60,-110}})));
+  HM.Alphas_TwoPhase_5Region slow5(
+    redeclare package Medium = Medium,
+    states={state[1]},
+    vs={G_slow/Medium.density(state[1])},
+    dimensions={D[1]},
+    crossAreas={0.25*Modelica.Constants.pi*D[1]^2},
+    dlengths={1},
+    roughnesses={1e-5},
+    surfaceAreas=[0.01],
+    Ts_start={560},
+    dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-150},{60,-130}})));
+  HS.Alphas_TwoPhase_5Region slow_single5(
+    redeclare package Medium = Medium,
+    states={state[1]},
+    vs={G_slow/Medium.density(state[1])},
+    dimensions={D[1]},
+    crossAreas={0.25*Modelica.Constants.pi*D[1]^2},
+    dlengths={1},
+    roughnesses={1e-5},
+    surfaceAreas={0.01},
+    Ts_start={560},
+    dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-170},{60,-150}})));
+  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall_e[10](each use_port=true)
     annotation (Placement(transformation(extent={{100,-10},{80,10}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=17, x={three.alphas[1, 1],three.alphas[1, 2],four.alphas[1, 1],five.alphas[1, 1],three_single.alphas[1],five_single.alphas[1],
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=20, x={three.alphas[1, 1],three.alphas[1, 2],four.alphas[1, 1],five.alphas[1, 1],three_single.alphas[1],five_single.alphas[1],
         dry[1].alphas[1, 1]/alpha_table[1],dry[2].alphas[1, 1]/alpha_table[2],dry[3].alphas[1, 1]/alpha_table[3],condensing.alphas[1, 1]/alpha_Shah,
-        late.alphas[1, 1],cold.alphas[1, 1],cold_single.alphas[1],cold_single5.alphas[1],late5.alphas[1, 1],slow.alphas[1, 1],slow_single.alphas[1]})
+        late.alphas[1, 1],cold.alphas[1, 1],cold_single.alphas[1],cold_single5.alphas[1],late5.alphas[1, 1],slow.alphas[1, 1],slow_single.alphas[1],
+        slow4.alphas[1, 1],slow5.alphas[1, 1],slow_single5.alphas[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   wall.T_ext = {T[1] + 40,T[1] - 20,T[1] + 200,T[2] + 30,T[3] + 15,T[4] + 10};
-  wall_e.T_ext = {T[1] + 40,T[1] - 20,T[1] - 20,T[1] - 20,T[1] + 40,T[1] + 40,T[1] + 40};
+  wall_e.T_ext = {T[1] + 40,T[1] - 20,T[1] - 20,T[1] - 20,T[1] + 40,T[1] + 40,T[1] + 40,T[1] + 40,T[1] + 40,T[1] + 40};
   connect(wall[1:2].port, three.heatPorts[1, :]) annotation (Line(points={{0,0},{-20,0},{-20,50},{-40,50}}, color={191,0,0}));
   connect(wall[3].port, four.heatPorts[1, 1]) annotation (Line(points={{0,0},{-20,0},{-20,20},{-40,20}}, color={191,0,0}));
   connect(wall[4].port, five.heatPorts[1, 1]) annotation (Line(points={{0,0},{-20,0},{-20,-10},{-40,-10}}, color={191,0,0}));
@@ -207,6 +241,9 @@ equation
   connect(wall_e[5].port, late5.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-60},{60,-60}}, color={191,0,0}));
   connect(wall_e[6].port, slow.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-80},{60,-80}}, color={191,0,0}));
   connect(wall_e[7].port, slow_single.heatPorts[1]) annotation (Line(points={{80,0},{70,0},{70,-100},{60,-100}}, color={191,0,0}));
+  connect(wall_e[8].port, slow4.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-120},{60,-120}}, color={191,0,0}));
+  connect(wall_e[9].port, slow5.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-140},{60,-140}}, color={191,0,0}));
+  connect(wall_e[10].port, slow_single5.heatPorts[1]) annotation (Line(points={{80,0},{70,0},{70,-160},{60,-160}}, color={191,0,0}));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the region models <code>Alphas_TwoPhase_3Region</code>, <code>_4Region</code> and <code>_5Region</code> with their default
@@ -215,10 +252,10 @@ coefficients, while the thermodynamic quality of water rises from 0.05 to 1.05.<
 which stays wet up to 0.9. x[3]: the same fluid with a post-CHF coefficient and a wall 200 K above it. x[4]: 10 bar, reversed flow. x[5], x[6]: the models with one
 surface at 1 and 155 bar. x[7] to x[9]: coefficient of the four-region model after dryout, divided by the value of the look-up table for film boiling, at 70, 100 and
 150 bar. x[10]: coefficient at a wall 15 K below saturation, where vapor condenses, divided by the value of Shah's correlation.</p>
-<p>x[11] to x[17], at 70 bar: dry steam has the vapor coefficient whatever ends boiling. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
-<code>dx_CHF</code> = 0.15 with a wall 20 K below it, in the model with several surfaces and in those with one. x[16], x[17]: 100 kg/(m2.s), where the correlation gives a
+<p>x[11] to x[20], at 70 bar: dry steam has the vapor coefficient whatever ends boiling. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
+<code>dx_CHF</code> = 0.15 with a wall 20 K below it, in the model with several surfaces and in those with one. x[16] to x[20]: 100 kg/(m2.s), where the correlation gives a
 quality above 0.9 and the limit of 0.9 counts, with <code>dx_CHF</code> = 0.05.</p>
-<p>Status: validated (reference: x[1] to x[6] and x[11] to x[17] the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and their joins written out outside Modelica with the
+<p>Status: validated (reference: x[1] to x[6] and x[11] to x[20] the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and their joins written out outside Modelica with the
 steam properties of CoolProp; x[7] to x[9] the table for film boiling of 2001 in IAEA-TECDOC-1203; x[10] the correlation of Shah of 1979, as printed in Shah, Inventions 7(4), 114, 2022, eq. 1).</p>
 </html>"));
 end Dryout_Regions;

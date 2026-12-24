@@ -100,7 +100,8 @@ The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
 
 - The models take properties at the film state: the pressure and the composition of the fluid, at the mean of its
   temperature and that of the wall.
-- If that mean is on the other side of saturation than the fluid, the film temperature is on the fluid's side of saturation, as far from it as the mean, but between 0.1 and 1.05 K. A mixture
+- If that mean is on the other side of saturation than the fluid, the film temperature is on the fluid's side of saturation, as far from it as the mean, but between 0.1 and 1.05 K. Against a film at saturation itself the
+  coefficient of water is lower by up to 1.7 % (vapor, 70 bar), 4.9 % (150 bar) and 20 % (200 bar), and for liquid by up to 13 % at 200 bar. A mixture
   counts as vapor from a quality of 0.5 (in `Alphas_TwoPhase_5Region`, from the quality where the change to vapor begins).
 - The limit fades out towards the critical pressure with the density ratio of liquid to vapor 1.05 K below and above saturation, from 2.4 (water: about 215 bar) to
   2.2 (about 219 bar). In between the density of the film still jumps, at a wall temperature that depends on the pressure; at higher pressure the film takes the mean
