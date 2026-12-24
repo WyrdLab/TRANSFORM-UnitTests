@@ -10,31 +10,34 @@ model Trace_SteadyChangingMass "Volumes, a pipe, vessels and tanks with a steady
     extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialVolume_wlevel(redeclare package Medium = Air, p_start=1e5, T_start=300,
       C_start={0.25}, level_start=1, level=1, traceDynamics=Dynamics.SteadyState);
     parameter SI.MassFlowRate m_flow_in=0.03;
+    parameter TRANSFORM.Units.ExtraProperty C_in=1 "Concentration of the inflow";
     parameter SI.MassFlowRate m_flow_out=0.01;
   equation
     V = 2;
     mb = m_flow_in - m_flow_out;
     Ub = m_flow_in*Medium.specificEnthalpy_pTX(1e5, 300, Medium.X_default) - m_flow_out*medium.h;
     mXib = zeros(Medium.nXi);
-    mCb = {m_flow_in - m_flow_out*C[1]};
+    mCb = {m_flow_in*C_in - m_flow_out*C[1]};
   end Vessel;
   model Vessel_old "Vessel with a level, older base class"
     extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialVolume_wlevelold(redeclare package Medium = Water, p_start=1e5, T_start=500,
       C_start={0.25}, level_start=1, V=2, traceDynamics=Dynamics.SteadyState);
     parameter SI.MassFlowRate m_flow_in=0.02;
+    parameter TRANSFORM.Units.ExtraProperty C_in=1 "Concentration of the inflow";
     parameter SI.MassFlowRate m_flow_out=0.01;
   equation
     level = 1;
     mb = m_flow_in - m_flow_out;
     Ub = m_flow_in*Medium.specificEnthalpy_pTX(1e5, 500, Medium.X_default) - m_flow_out*medium.h;
     mXib = zeros(Medium.nXi);
-    mCb = {m_flow_in - m_flow_out*C[1]};
+    mCb = {m_flow_in*C_in - m_flow_out*C[1]};
   end Vessel_old;
   model TwoVessel "Vessel with a liquid and a vapor side"
     extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialTwoVolume_wlevel(redeclare package Medium = Air, p_liquid_start=1e5,
       p_vapor_start=1e5, T_liquid_start=300, T_vapor_start=300, C_liquid_start={0.25}, C_vapor_start={2}, level_start=1,
       level=1, V_vapor=1, traceDynamics=Dynamics.SteadyState);
     parameter SI.MassFlowRate m_flow_in=0.03;
+    parameter TRANSFORM.Units.ExtraProperty C_in=1 "Concentration of the inflow";
     parameter SI.MassFlowRate m_flow_out=0.02;
   equation
     V_liquid = 2;
@@ -42,14 +45,15 @@ model Trace_SteadyChangingMass "Volumes, a pipe, vessels and tanks with a steady
     {Ub_liquid,Ub_vapor} = m_flow_in*Medium.specificEnthalpy_pTX(1e5, 300, Medium.X_default) .- m_flow_out*{medium_liquid.h,medium_vapor.h};
     mXib_liquid = zeros(Medium.nXi);
     mXib_vapor = zeros(Medium.nXi);
-    mCb_liquid = {m_flow_in - m_flow_out*C_liquid[1]};
-    mCb_vapor = {m_flow_in - m_flow_out*C_vapor[1]};
+    mCb_liquid = {m_flow_in*C_in - m_flow_out*C_liquid[1]};
+    mCb_vapor = {m_flow_in*C_in - m_flow_out*C_vapor[1]};
   end TwoVessel;
   model TwoVessel_new "Vessel with a liquid and a vapor side, newer base class"
     extends TRANSFORM.Fluid.Volumes.BaseClasses.PartialTwoVolume_wlevelnew(redeclare package Medium = Water, p_liquid_start=1e5,
       p_vapor_start=1e5, T_liquid_start=500, T_vapor_start=500, C_liquid_start={0.25}, C_vapor_start={2}, level_start=1,
       level=1, traceDynamics=Dynamics.SteadyState);
     parameter SI.MassFlowRate m_flow_in=0.02;
+    parameter TRANSFORM.Units.ExtraProperty C_in=1 "Concentration of the inflow";
     parameter SI.MassFlowRate m_flow_out=0.015;
   equation
     V_liquid = 2;
@@ -58,8 +62,8 @@ model Trace_SteadyChangingMass "Volumes, a pipe, vessels and tanks with a steady
     {Ub_liquid,Ub_vapor} = m_flow_in*Medium.specificEnthalpy_pTX(1e5, 500, Medium.X_default) .- m_flow_out*{medium_liquid.h,medium_vapor.h};
     mXib_liquid = zeros(Medium.nXi);
     mXib_vapor = zeros(Medium.nXi);
-    mCb_liquid = {m_flow_in - m_flow_out*C_liquid[1]};
-    mCb_vapor = {m_flow_in - m_flow_out*C_vapor[1]};
+    mCb_liquid = {m_flow_in*C_in - m_flow_out*C_liquid[1]};
+    mCb_vapor = {m_flow_in*C_in - m_flow_out*C_vapor[1]};
   end TwoVessel_new;
   inner TRANSFORM.Fluid.SystemTF systemTF annotation (Placement(transformation(extent={{-100,80},{-80,100}})));
   inner TRANSFORM.Fluid.System system annotation (Placement(transformation(extent={{-70,80},{-50,100}})));
