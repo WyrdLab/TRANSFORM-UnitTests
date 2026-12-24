@@ -24,7 +24,7 @@ and the slope off that the published Expo and Elastic have at $s = 0$. The slope
 **Smooth steps.** `spliceTanh`: $\tfrac12 (1 + \tanh\tan\frac{\pi x}{2 \Delta x})$ for $|x| < \Delta x$, 0 and 1 outside. `sigmoid` and `spliceSigmoid`:
 $1/(1 + e^{-kx})$, which `spliceSigmoid` sets to 0 or 1 within $10^{-9}$ of them. `spliceCosN` and `smoothing_cosN`: the integral of $\cos^n$ from
 $-\pi/2$ to $\pi x/\Delta x$, kept within $\pm\pi/2$, over the integral up to $\pi/2$; here $\Delta x$ is the whole width of the step, and `smoothing_cosN` falls from 1 to 0.
-The first $n$ derivatives of the step are continuous; both functions declare one, which holds for every $n$ from 1 to 4.
+The first $n$ derivatives of the step are continuous; `smoothing_cosN` declares one, which holds for every $n$ from 1 to 4, and `spliceCosN` four, so a derivative above the $n$-th should not be used.
 
 **Regularized powers.** `regExponent_cinterp` is $\mathrm{sign}(x)|x|^z$ for $|x| > \Delta x$ and an odd cubic with the same value and slope at $\Delta x$ inside:
 $\left(\frac{3 - z}{2} \Delta x^{z - 1} + \frac{z - 1}{2} \Delta x^{z - 3} x^2\right) x$. `regRoot_cinterp` is the case $z = 1/2$; its slope at zero is $\frac54 \Delta x^{-1/2}$.
@@ -43,8 +43,8 @@ period; `max_len_seq__sine_time` gives the times at which it changes, on the gri
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Math.Easing_Curves` | all 27 functions over the whole step and outside it | the equations above, calculated outside Modelica, within 1e-6 |
-| `TRANSFORMTest.Math.Splice_Curves` | `smoothing_cosN` and `spliceCosN` with n = 1 to 4 inside and outside the step, and the slope of one of each; `spliceTanh` between two lines; `spliceSigmoid` and `sigmoid`; how closely `spliceTanh` and `spliceSigmoid` reach the values before and after the step | numerical integral of the power of the cosine and the equations above within 1e-6 |
+| `TRANSFORMTest.Math.Easing_Curves` | all 27 functions over the whole step and outside it | the equations above, calculated outside Modelica, within 1e-5 |
+| `TRANSFORMTest.Math.Splice_Curves` | `smoothing_cosN` and `spliceCosN` with n = 1 to 4 inside and outside the step, and the slope of one of each; `spliceTanh` between two lines; `spliceSigmoid` and `sigmoid`; how closely `spliceTanh` and `spliceSigmoid` reach the values before and after the step | numerical integral of the power of the cosine and the equations above, within 1e-5 |
 | `TRANSFORMTest.Math.Interpolation_Regularization` | powers 0.5, 0.7 and 2 with their cubic, the time derivatives of the first two, also at zero; a cubic given from right to left; a spline through four points with its time derivative and both extrapolations; `arrheniusEquation` with exponent 2 | cubics from their end values and slopes, calculated outside Modelica, within 1e-6 |
 | `TRANSFORMTest.Math.Arrays_Sequences` | arrays with one and several points; an integral with uneven steps; a parabola from points in mixed order; rising factorial with a change of sign; a ternary sequence of 80 values; a binary sequence of 64 values and its times of change, with a bias; `hypergeometric2F1` for a logarithm with 10 and an arc tangent with 40 terms | by hand, from the known properties of the sequences, and $-\ln(1 - z)/z$ and $\arctan(z)/z$, within 1e-6 |
 
