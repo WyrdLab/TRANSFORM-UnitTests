@@ -20,7 +20,7 @@ model FissionProducts_LongChain "Equilibrium of twelve fission products in a row
       w_f_start=w_f,
       SigmaF_start=SigmaF,
       sigmasA_start=sigma,
-      fissionYields_start={{{if j == 1 then yield else 0}} for j in 1:nC},
+      fissionYields_start={{{if j == 1 then yield else 0 for k in 1:1} for i in 1:1} for j in 1:nC},
       lambdas_start=lambda,
       mCs_guess=fill(1e10, nC),
       Qs_fission_start=Q,
