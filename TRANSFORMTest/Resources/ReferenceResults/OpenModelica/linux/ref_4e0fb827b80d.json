@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass",
   "status": "active",
   "date_added": "2026-12-24T14:12:18.455231+00:00",
-  "last_updated": "2026-12-24T14:12:18.455231+00:00",
+  "last_updated": "2026-12-24T14:16:42.421993+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-08,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T14:11:12+00:00"
+    "run_started": "2026-12-24T14:15:29+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.553755366,
-      "backend": 0.666818359,
-      "simcode": 0.129077779,
-      "templates": 0.579267728,
-      "compile": 3.087411174,
-      "simulation": 47.857827185,
-      "total": 52.874291171,
-      "translation_wall": 5.02,
-      "sim_wall": 47.86,
-      "other_wall": 0.05,
-      "total_wall": 52.92
+      "frontend": 0.522375361,
+      "backend": 0.75859203,
+      "simcode": 0.14855706500000002,
+      "templates": 0.45861157700000005,
+      "compile": 4.357916825,
+      "simulation": 52.354529751,
+      "total": 58.600748367,
+      "translation_wall": 6.25,
+      "sim_wall": 52.35,
+      "other_wall": 0.07,
+      "total_wall": 58.67
     },
     "translation": {
       "continuous_time_states": 11

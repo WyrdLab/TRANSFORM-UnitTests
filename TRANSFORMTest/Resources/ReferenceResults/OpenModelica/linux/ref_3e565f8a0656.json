@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.TraceSubstances.Trace_SteadyChangingMass",
   "status": "active",
   "date_added": "2026-12-24T14:12:18.449503+00:00",
-  "last_updated": "2026-12-24T14:12:18.449503+00:00",
+  "last_updated": "2026-12-24T14:16:42.412966+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-08,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T14:11:12+00:00"
+    "run_started": "2026-12-24T14:15:29+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.741947982,
-      "backend": 0.628731424,
-      "simcode": 0.105863076,
-      "templates": 0.937536066,
-      "compile": 3.724266588,
-      "simulation": 0.23063677300000002,
-      "total": 6.36918339,
-      "translation_wall": 6.14,
-      "sim_wall": 0.23,
-      "other_wall": 0.23,
-      "total_wall": 6.6
+      "frontend": 0.793192957,
+      "backend": 0.5893661680000001,
+      "simcode": 0.10631054099999993,
+      "templates": 0.870593908,
+      "compile": 3.758040855,
+      "simulation": 0.266492394,
+      "total": 6.38420347,
+      "translation_wall": 6.12,
+      "sim_wall": 0.27,
+      "other_wall": 0.31,
+      "total_wall": 6.69
     },
     "translation": {
       "continuous_time_states": 36

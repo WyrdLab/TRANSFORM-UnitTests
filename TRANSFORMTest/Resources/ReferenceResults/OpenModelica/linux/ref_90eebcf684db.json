@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.TraceSubstances.Trace_FreeStart",
   "status": "active",
   "date_added": "2026-12-24T12:03:38.808899+00:00",
-  "last_updated": "2026-12-24T14:12:18.447986+00:00",
+  "last_updated": "2026-12-24T14:16:42.410680+00:00",
   "simulation": {
     "stop_time": 36000.0,
     "tolerance": 1e-08,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T14:11:12+00:00"
+    "run_started": "2026-12-24T14:15:29+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.73836111,
-      "backend": 3.178535398,
-      "simcode": 0.332923972,
-      "templates": 1.562317043,
-      "compile": 3.3088689970000003,
-      "simulation": 0.268265299,
-      "total": 9.389491217,
-      "translation_wall": 9.12,
-      "sim_wall": 0.27,
-      "other_wall": 0.28,
-      "total_wall": 9.67
+      "frontend": 0.791835746,
+      "backend": 2.222509465,
+      "simcode": 0.28065178700000004,
+      "templates": 1.85285608,
+      "compile": 5.344597649,
+      "simulation": 0.611224392,
+      "total": 11.103982827,
+      "translation_wall": 10.49,
+      "sim_wall": 0.61,
+      "other_wall": 0.4,
+      "total_wall": 11.5
     },
     "translation": {
       "continuous_time_states": 54
