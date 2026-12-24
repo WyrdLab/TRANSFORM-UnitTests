@@ -11252,6 +11252,99 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Controls.PI_PID_InitialOutput",
+      "description": "PI_Control2 (x[1]) and PID_Control2 with the derivative of the measurement (x[2]) and of the error with directActing = false (x[3]), initType = InitialOutput, start at 3: output, absolute 5e-4. Status: validated (reference: solution of the controller equations by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.0,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 3.09375,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.0,
+                "value": 3.3,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.0,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 2.726583999,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.0,
+                "value": 2.90001816,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.0,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 3.273416001,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.0,
+                "value": 3.09998184,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
     }
   ]
 }

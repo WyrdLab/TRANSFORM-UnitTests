@@ -2,7 +2,8 @@
 
 `TRANSFORM.Controls.LimPID` is a P, PI, PD or PID controller with limited output, made from
 `Modelica.Blocks.Continuous.LimPID`. `LimPIDold` is its earlier form. `LimPID_Hysteresis` and
-`LimPID_HysteresisTimer` use a `LimPID` while they are on.
+`LimPID_HysteresisTimer` use a `LimPID` while they are on. `PI_Control2` and `PID_Control2` are the same
+controllers without limits, built from single blocks.
 
 ## Equations
 
@@ -26,11 +27,15 @@ set point gives no peak from the derivative part, whatever $w_d$ is. With $w_d =
 two choices are the same, except for the start value `xd_start` of the filter: with `derMeas = true` it
 stands for $k_m u_m$, with `derMeas = false` for $-k_m u_m$.
 
+With `initType = InitialOutput` the controllers start at $y$ = `y_start`: the derivative part starts at 0 and
+the start value of the integral part $I$ follows from $y$.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement` | `LimPID` (with a positive gain and `wd = 1`, and with a negative gain), `LimPIDold`, `LimPID_Hysteresis` and `LimPID_HysteresisTimer`, all with `derMeas = true`, each in a loop with the plant $1/((10 s + 1)(2 s + 1))$; set point step and load step | the five measurements follow the loop with `Modelica.Blocks.Continuous.LimPID` (`wd = 0`): the integral of the squared differences over 80 s stays below 1e-8 |
+| `TRANSFORMTest.Controls.PI_PID_InitialOutput` | `PI_Control2` and `PID_Control2` (derivative of the measurement, and of the error with `directActing = false`), started at a given output, with a measurement that rises steadily | the output agrees with the solution of the equations by hand within 5e-4 |
 | `TRANSFORM.Controls.Examples.LimPID_Test` | `derMeas = false`, positive and negative gain, beside `Modelica.Blocks.Continuous.LimPID` | compared with its baseline |
 | `TRANSFORM.Controls.Examples.LimPID_withReset_Test` | the resets of the integral part | compared with its baseline |
 
