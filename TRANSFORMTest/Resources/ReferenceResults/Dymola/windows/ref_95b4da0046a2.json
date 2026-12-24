@@ -1,0 +1,218 @@
+{
+  "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume",
+  "status": "active",
+  "date_added": "2026-12-24T00:20:51.817150+00:00",
+  "last_updated": "2026-12-24T00:20:51.817150+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-24T00:20:23+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.0,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 123,
+      "scalar_equations": 123,
+      "original_components": 9,
+      "original_variables": 234,
+      "original_unknowns_scalars": 123,
+      "differentiated_variables": 6,
+      "original_equations": 98,
+      "nontrivial_equations": 66,
+      "constants": 139,
+      "free_parameters": 41,
+      "parameter_depending": 60,
+      "outputs": 2,
+      "continuous_time_states": 6,
+      "time_varying_variables": 13,
+      "alias_variables": 40,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
+      "state_names": [
+        "kinetics.Cs[1]",
+        "kinetics.Cs[2]",
+        "kinetics.Cs[3]",
+        "kinetics.Cs[4]",
+        "kinetics.Cs[5]",
+        "kinetics.Cs[6]"
+      ]
+    },
+    "timing": {
+      "translation_wall": 2.95,
+      "sim_wall": 0.09,
+      "other_wall": 0.09,
+      "total_wall": 3.14
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0020000000949949026,
+      "min": 0.0010000000474974513,
+      "max": 0.0020000000949949026
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "products.rhos_add[1]",
+      "values": [
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845,
+        -0.00114676845
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "products.rhos_add[2]",
+      "values": [
+        -0.000453929184,
+        -0.000522018527,
+        -0.000590107928,
+        -0.000658197328,
+        -0.000726286671,
+        -0.000794376072,
+        -0.000862465415,
+        -0.000930554816,
+        -0.000998644158,
+        -0.00106673362,
+        -0.00113482296,
+        -0.00113482296
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "products.mC_gens_add[1]",
+      "values": [
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16,
+        -8.69631578e+16
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "products.mC_gens_add[2]",
+      "values": [
+        -3.44229152e+16,
+        -3.95863528e+16,
+        -4.47497882e+16,
+        -4.9913228e+16,
+        -5.50766634e+16,
+        -6.02401032e+16,
+        -6.54035386e+16,
+        -7.05669741e+16,
+        -7.57304096e+16,
+        -8.08938536e+16,
+        -8.6057289e+16,
+        -8.6057289e+16
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "kinetics.rho",
+      "values": [
+        -0.000600697589,
+        -0.00066878699,
+        -0.000736876391,
+        -0.000804965734,
+        -0.000873055134,
+        -0.000941144477,
+        -0.00100923388,
+        -0.00107732322,
+        -0.00114541268,
+        -0.00121350202,
+        -0.00128159137,
+        -0.00128159137
+      ]
+    }
+  ]
+}
