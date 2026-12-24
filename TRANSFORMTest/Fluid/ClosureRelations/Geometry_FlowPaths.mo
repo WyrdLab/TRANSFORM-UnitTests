@@ -1,6 +1,7 @@
 within TRANSFORMTest.Fluid.ClosureRelations;
 model Geometry_FlowPaths "Areas, volumes and heights of annuli, ducts, a shell side and a cylinder"
   extends TRANSFORM.Icons.Example;
+  constant Modelica.Units.SI.Length m=1 "Unit of length, for sums of values with different units";
   package G = TRANSFORM.Fluid.ClosureRelations.Geometry.Models;
   Real s=1 + 0.5*time "Factor on one size of each shape, 1 to 1.5";
   G.DistributedVolume_1D.GenericAnnulus annulus(
@@ -40,7 +41,7 @@ model Geometry_FlowPaths "Areas, volumes and heights of annuli, ducts, a shell s
     angle=Modelica.Constants.pi/6,
     height_a=1) annotation (Placement(transformation(extent={{-80,-40},{-60,-20}})));
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={annulus.V_total,annulus.dimensions[2],annulus.surfaceArea_total,duct.V_total,duct.dimensions[2],
-        straightDuct.height_b + straightDuct.surfaceAreas[3, 1],shell.crossAreas[2],shell.perimeters[4],cylinder.V + cylinder.height_b})
+        straightDuct.height_b/m + straightDuct.surfaceAreas[3, 1]/m^2,shell.crossAreas[2],shell.perimeters[4],cylinder.V/m^3 + cylinder.height_b/m})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
