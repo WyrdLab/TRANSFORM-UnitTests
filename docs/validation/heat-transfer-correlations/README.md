@@ -38,6 +38,21 @@ $$q_{crit} = \frac{A F_A - x_{in}}{C F_C F_g F_{nu} + (x - x_{in})/q}, \qquad A 
 - Inputs and outputs are in SI units; the functions convert.
 - The correlation needs $x \ge x_{in}$. Below that the denominator can pass through zero, and the result is negative or very large.
 
+## Groeneveld look-up table: correction factors 7 and 8
+
+Correction factors 7 and 8 of the Groeneveld look-up table, with the void fraction $\alpha$ of the homogeneous model:
+
+$$K_7 = 1 - e^{-\sqrt{T_1/3}}, \qquad T_1 = \left(\frac{1-x}{1-\alpha}\right)^2 \frac{f_L G^2}{g D \rho_l (\rho_l - \rho_v) \sqrt{\alpha}}, \qquad \frac{1-x}{1-\alpha} = \frac{x \rho_l + (1-x) \rho_v}{\rho_v}$$
+
+The last form has a value at $x = 1$. Without steam $K_7 = 1$. For $-400 < G < 0$ kg/(m² s) and $x \ge 0$ the critical heat flux is interpolated between the
+table and pool boiling:
+
+$$q = \frac{|G|}{400}\, q_{table}(|G|, x) + \left(1 - \frac{|G|}{400}\right) q_{table}(0, 0)\,(1 - \alpha)\, C_1$$
+
+with $C_1 = 1$ below $\alpha = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\alpha + (1-\alpha) \rho_l/\rho_v)$ above. IAEA-TECDOC-1203 names the "table value for upward flow" without its mass flux;
+the slides of Idaho National Laboratory (see References) write the factor out as a ratio to the table value it multiplies, which is the one at $|G|$. For subcooled water the
+table is not changed, so there is a step at $x = 0$ (24 % at 7 MPa and -100 kg/(m² s)), where the sources are silent.
+
 ## Biasi: critical quality in a round tube
 
 With the pressure $p$ in bar and all else in SI units, $n = 0.4$ and
@@ -75,19 +90,6 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | Tube, constant heat flux (Lyon) | $7 + 0.025\, Pe^{0.8}$ |
 | Rod bundle (Graber and Rieger) | $0.25 + 6.2\, P/D + (0.032\, P/D - 0.007)\, Pe^{0.8 - 0.024 P/D}$ |
 
-Correction factors 7 and 8 of the Groeneveld look-up table, with the void fraction $\alpha$ of the homogeneous model:
-
-$$K_7 = 1 - e^{-\sqrt{T_1/3}}, \qquad T_1 = \left(\frac{1-x}{1-\alpha}\right)^2 \frac{f_L G^2}{g D \rho_l (\rho_l - \rho_v) \sqrt{\alpha}}, \qquad \frac{1-x}{1-\alpha} = \frac{x \rho_l + (1-x) \rho_v}{\rho_v}$$
-
-The last form has a value at $x = 1$. Without steam $K_7 = 1$. For $-400 < G < 0$ kg/(m² s) and $x \ge 0$ the critical heat flux is interpolated between the
-table and pool boiling:
-
-$$q = \frac{|G|}{400}\, q_{table}(|G|, x) + \left(1 - \frac{|G|}{400}\right) q_{table}(0, 0)\,(1 - \alpha)\, C_1$$
-
-with $C_1 = 1$ below $\alpha = 0.8$ and $(0.8 + 0.2 \rho_l/\rho_v)/(\alpha + (1-\alpha) \rho_l/\rho_v)$ above. The first source names the "table value for upward flow" without its mass flux;
-the second writes the factor out as a ratio to the table value it multiplies, which is the one at $|G|$. For subcooled water the
-table is not changed, so there is a step at $x = 0$ (24 % at 7 MPa and -100 kg/(m² s)), where the sources are silent.
-
 ## Tests
 
 | Test | What it checks | Result |
@@ -99,7 +101,7 @@ table is not changed, so there is a step at $x = 0$ (24 % at 7 MPa and -100 kg/(
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors` | the factors 1 to 6 on the critical heat flux of the Groeneveld look-up table, for a hydraulic diameter of 1 to 31 mm, a mass flux of 3000 to -1500 kg/(m² s) and a steam quality of 0 to 0.8, beyond both ends of the diameter range and with a heated length below five diameters | matches Table 3.3 of IAEA-TECDOC-1203 by hand within 1e-5; the value 1 below 2 mm is a choice of the library, the source gives none there. |
-| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow` | factor 7 (orientation) for -200 kg/(m² s) in 15 mm and qualities of 0 to 1; the critical heat flux with factor 8 (slow downward flow) at 7 MPa and a quality of 0.1 for -500 to 500 kg/(m² s), and at 10 MPa and -100 kg/(m² s) for qualities of -0.2 to 1, without and with factor 7 | matches the equations below by hand, with the printed values of the look-up table, within 1e-5: factor 7 from 1 (no steam) over 0.173 at a quality of 0.1 to 0.698 at 1; 3.82 MW/m² at -300, 1.71 at -100 and 1.27 at -50 kg/(m² s) |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow` | factor 7 (orientation) for -200 kg/(m² s) in 15 mm and qualities of 0 to 1; the critical heat flux with factor 8 (slow downward flow) at 7 MPa and a quality of 0.1 for -500 to 500 kg/(m² s), and at 10 MPa and -100 kg/(m² s) for qualities of -0.2 to 1, without and with factor 7 | matches the equations above by hand, with the printed values of the look-up table, within 1e-5: factor 7 from 1 (no steam) over 0.173 at a quality of 0.1 to 0.698 at 1; 3.82 MW/m² at -300, 1.71 at -100 and 1.27 at -50 kg/(m² s) |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat` | film condensation of steam at 1 atm with 0 to 100 K of superheat, and with a wall 10 to 30 K below saturation | matches the equation written out outside Modelica within 1e-6 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Composition` | film state of a hydrogen-nitrogen mixture whose composition changes, of humid air, and of water, each in two segments of different pressure, temperature and composition | densities of the gases match the ideal gas law within 1e-4; heat capacities and densities of water match CoolProp within 1e-3 |
 
