@@ -1,8 +1,9 @@
 # Properties of gases, salts and liquid metals
 
 This page covers fluid data in `TRANSFORM.Media` that are checked against published values: the thermal
-conductivity of helium-xenon mixtures, constants and relations of some molten salts and liquid metals, and
-two functions of `Interfaces.Fluids.PartialLinearFluid`, the base of the linear liquids.
+conductivity of helium-xenon mixtures, constants and relations of some molten salts and liquid metals, the
+property functions of heat transfer fluids, and functions of the base packages `PartialLinearFluid`, `PartialSimpleMedium_other` and
+`TableBased` in `Interfaces.Fluids`.
 
 ## Helium-xenon mixtures
 
@@ -48,13 +49,49 @@ of the first-order kinetic theory with the same data.
 The acentric factors of lithium and sodium follow from the vapor pressure relations of the same two sources at 0.7 times the critical
 temperature of the record. The dipole moment of a single atom is zero.
 
+## Property functions compared with tables
+
+The functions `cp_T`, `d_T`, `eta_T` and `lambda_T` of these fluids, calculated outside Modelica and compared with tables. The range is the one
+in which the difference holds; the help page of each function says what happens outside it.
+
+| Fluid | Compared with | Range | cp | density | viscosity | conductivity |
+| --- | --- | --- | --- | --- | --- | --- |
+| DOWTHERM A | Dow, form 176-01472 | 15 to 305 °C | 0.3 % | 1.1 % | 8 % to 116 °C, 29 % low at 305 °C | 0.1 % |
+| Therminol 66 | Solutia, 1998 | 30 to 345 °C | 0.1 % | 0.1 % | 5 % | 0.8 % |
+| NaK (22-78 % by mass) | IAEA-THPH, Table 3.20 | 283 to 783 K | 0.9 % | 0.5 % | 10 % | 0.2 % |
+| Sodium | Fink and Leibowitz, ANL/RE-95/2 | 500 to 1200 K | 3.4 % | 0.3 % | 2.8 % | 3.9 % |
+| Water at 15.5 MPa | IAPWS, from CoolProp | 340 to 560 K | 1.4 % | 2.3 % | 6 % high to 15 % low | 0.4 % |
+| Ethylene glycol with 50 % water | Dow, form 180-01190 | -30 to 120 °C | see below | 0.1 % | wrong, see below | see below |
+
+Heat capacity and conductivity of the glycol mixture are the equations of the MEGlobal product guide for 50 % by mass; the density is a fit for 50 % by
+volume. Its viscosity is a fit for temperatures in degrees Fahrenheit that is given degrees Celsius: 11.8 mPa s at 20 °C against 3.94 in the table.
+
+The functions of the salts repeat the relations of their sources, which their help pages name. Not compared with their source are the heat
+capacity and conductivity of option 1 of NaCl-KCl-MgCl2.
+
 ## Linear liquids
 
 With constant $c_p$, $\beta$ and $\kappa$ and the density $\rho_0$ at the reference state:
 
 $$s = s_0 + c_p \frac{T - T_0}{T} - (p - p_0)\frac{\beta}{\rho_0}, \qquad T(p, s) = \frac{c_p T_0}{c_p - s + s_0 - (p - p_0)\beta/\rho_0}, \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
 
-With `constantJacobian = true`, $c_v$ is taken at $T_0$.
+With `constantJacobian = true`, $c_v$ is taken at $T_0$. The temperature follows from the enthalpy by
+
+$$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rho_0}\right)$$
+
+## Liquids defined by tables
+
+`TableBased` fits polynomials to tables of the density and the heat capacity. Then
+
+$$h(p, T) = h_0 + \int_{T_0}^{T} c_p\, dT + \frac{p - p_0}{\rho}\left(1 + \frac{T}{\rho}\frac{d\rho}{dT}\right), \qquad s(T) = s_0 + \int_{T_0}^{T} \frac{c_p}{T}\, dT$$
+
+The bracket is 1 by default. With tables in K the entropy is this integral. With tables in degrees Celsius a term of the second-degree polynomial is
+missing: for Therminol 66 the rise from 300 to 600 K is 1499 J/(kg K) in place of 1424.
+
+## Liquids with straight lines
+
+`PartialSimpleMedium_other` gives each property as $a T + b$. The functions named `_der` for the time derivative return $a$ and not
+$a\, dT/dt$: a model that differentiates the heat capacity is wrong. The tests cover the values only.
 
 ## Tests
 
@@ -64,5 +101,8 @@ With `constantJacobian = true`, $c_v$ is taken at $T_0$.
 | `TRANSFORMTest.Media.Fluids.Salts_Sources` | enthalpy of NaF-ZrF4, conductivity of Pb-17Li, viscosity and conductivity of NaF-NaBF4, density of NaCl-KCl-MgCl2 | within 0.25 % of the sources above |
 | `TRANSFORMTest.Media.Fluids.LiquidMetals_Sources` | density, heat capacity, viscosity and conductivity of lithium at 523 and 723 K; velocity of sound, molar mass and constants | lithium within 1.3 % of a second source, IAEA-THPH, Table 3.13 |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
+| `TRANSFORMTest.Media.Fluids.LinearFluid_TemperatureFunctions` | sodium and FLiNaK at 50 bar: temperature from enthalpy and from entropy | within 1e-5 of the equations by hand |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
+| `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density and enthalpy of Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
 
-Not covered by a test: the acentric factors.
+Not covered by a test: the acentric factors, the entropy of a medium with tables in degrees Celsius, and the comparison of the property functions with tables above.
