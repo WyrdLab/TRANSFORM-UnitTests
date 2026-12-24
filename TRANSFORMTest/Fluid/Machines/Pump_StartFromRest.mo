@@ -3,6 +3,25 @@ model Pump_StartFromRest
   "Shaft-driven simple pumps started from rest by a constant torque"
   extends TRANSFORM.Icons.Example;
   package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
+  model LineInertia "Fluid line with inertia L/A and a linear loss dp = R*m_flow, no storage"
+    replaceable package Medium = Modelica.Media.Interfaces.PartialMedium;
+    parameter Real LoA(unit="1/m") "Length over flow area";
+    parameter Real R(unit="1/(m.s)") "Linear loss coefficient";
+    parameter SI.MassFlowRate m_flow_start = 0 "Mass flow rate at the start";
+    TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_a(redeclare package Medium = Medium);
+    TRANSFORM.Fluid.Interfaces.FluidPort_Flow port_b(redeclare package Medium = Medium);
+    SI.MassFlowRate m_flow(start=m_flow_start, fixed=true, stateSelect=StateSelect.prefer);
+  equation
+    port_a.m_flow = m_flow;
+    port_a.m_flow + port_b.m_flow = 0;
+    LoA*der(m_flow) = port_a.p - port_b.p - R*m_flow;
+    port_a.h_outflow = inStream(port_b.h_outflow);
+    port_b.h_outflow = inStream(port_a.h_outflow);
+    port_a.Xi_outflow = inStream(port_b.Xi_outflow);
+    port_b.Xi_outflow = inStream(port_a.Xi_outflow);
+    port_a.C_outflow = inStream(port_b.C_outflow);
+    port_b.C_outflow = inStream(port_a.C_outflow);
+  end LineInertia;
   parameter SI.MassFlowRate m_flow_nominal=40 "Nominal flow of each pump";
   parameter SI.PressureDifference dp_nominal=2.5e5 "Nominal pressure rise of each pump";
   parameter Modelica.Units.NonSI.AngularVelocity_rpm N_nominal=1200 "Nominal speed";
@@ -28,7 +47,7 @@ model Pump_StartFromRest
     p_b_start=p,
     T_a_start=300,
     redeclare model EfficiencyChar = TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.Efficiency.Constant (eta_constant=eta)) "Default flow curve";
-  Pump_wShaft_Trip.LineInertia line[2](
+  LineInertia line[2](
     redeclare each package Medium = Medium,
     each LoA=2000,
     each R=dp_nominal/m_flow_nominal) "Suction line with inertia and a linear loss";
