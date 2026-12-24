@@ -52,10 +52,10 @@ equation
 <p>Validation test for <code>Volumes.SimpleWall_noMedia</code> and <code>UnitVolume_wTraceMass</code>. All walls start at 300 K.</p>
 <p>x[1], x[2]: temperature and heat flow rate at <code>port_b</code> of a wall with a heat source between 400 and 300 K, with half of the resistance at each
 port. x[3]: a wall heated at the port that has the temperature of the wall, with the whole resistance at the other. x[4], x[5]: the same the other way around, with
-the heat flow rate into the wall. x[6]: a wall without resistance whose heat capacity rises with its temperature, so that its energy is
-<code>m*cp(T)*(T - T_reference)</code>. x[7]: a wall with a steady energy balance and a rising heat source.</p>
+the heat flow rate into the wall. x[6]: a wall without resistance whose heat capacity rises with its temperature, so that it
+takes up <code>m</code> times the integral of <code>cp</code> over the temperature. x[7]: a wall with a steady energy balance and a rising heat source.</p>
 <p>x[8], x[9]: concentrations of two substances in one of four parallel volumes of 2 liters. All four together take 4e-5 and 8e-5 mol/s through the mass port;
 inside each, 2e-5 mol/s of the first are lost and 3e-5 mol/s of the second released.</p>
-<p>Status: validated (reference: exponential solutions of the energy balance, the root of its quadratic form for x[6], and the mole balance, by hand).</p>
+<p>Status: validated (reference: exponential solutions of the energy balance, the root of its integral for x[6], and the mole balance, by hand).</p>
 </html>"));
 end LumpedWall_GivenProperties;

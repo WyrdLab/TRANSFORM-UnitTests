@@ -55,6 +55,12 @@ The flow runs from `port_a` to `port_b` when $\Delta z\, \Delta \rho > 0$ and th
 negative. `Buoyancy_withFriction` takes the friction factor $f$ from the Reynolds number (laminar below
 `Re_lam`, Swamee-Jain above `Re_turb`); `Buoyancy_specifyFriction` takes a fixed $f$.
 
+A resistance built on `BaseClasses.PartialResistance_wHeat` heats the passing fluid, whichever way it flows:
+
+$$h_{out} = h_{in} + \frac{\dot Q}{\max(|\dot m|, \dot m_{small})}$$
+
+It stores nothing. Below $\dot m_{small}$ the fluid takes up the share $|\dot m|/\dot m_{small}$ of the heat, and none at rest; the rest is lost from the balance.
+
 ### Bends, cones, orifices
 
 All of these use $\Delta p = K \dot m |\dot m|/(2 \rho A^2)$ with the density of the fluid that enters and the area $A$ of the pipe, for a cone that of its narrow end.
@@ -104,6 +110,7 @@ The laminar factor of an `Ellipse` with the axes $a \ge b$ and the perimeter $P$
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Tees_Losses` | `TeeJunctionVolumeLoss` and `TeeJunctionVolume_withResistances` with water; a dividing flow of 4 kg/s turns into a combining flow of 2.5 kg/s with water of 360 K from the branch | pressure differences and coefficients by the equations above within 1e-3; temperature of the mixture by its heat balance within 1e-4 |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.PipeLoss_OtherShapes` | laminar factor and hydraulic diameter of a sector of 20 to 180° and of an ellipse from 1:1 to 5:1; laminar pressure drop, forward and reversed, in a sector, an ellipse and a section with given sizes and factors | exact laminar solution: the table of the sector within 1.5 %, the factor of the ellipse within 1e-5, the pressure drops within 0.5 % |
 | `TRANSFORMTest.Fluid.FittingsAndResistances.Links_WithoutStorage` | links between components: `Pipes.parallelFlow` with 3.5 streams, `Machines.Pump_PressureBooster`, `Machines.ReverseVapourEnthalpy` and `MultiPort` with two streams of 2 and 0.5 kg/s; forward, then backward | flow rates, specific enthalpies and a trace substance by hand: balances where streams split or join, within 1e-6; saturated steam behind `ReverseVapourEnthalpy` in backward flow within 1e-5 |
+| `TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Reversal` | a linear resistance on `PartialResistance_wHeat` with 20 kW generated and one with 12 kW taken away, partly through the heat port; the water flow goes from 0.5 through 0 to -0.5 kg/s; one with 0.3 W in a flow of 1e-5 to -1e-5 kg/s and the default `m_flow_small` of 1e-6 kg/s | temperature of the leaving water and the enthalpy flow that the two boundaries receive (20 kW in both directions, 8 kW at 40 % of `m_flow_small`, none at rest) match the energy balance by hand within 1e-6 |
 
 Not covered by a test: the branch of a tee in dividing flow with 67 to 99 % of the diameter, for which the sources differ (see above), the way the coefficient of a sudden change falls to zero between an area ratio of 0.6 and 1, for which no data are at hand, the turbulent shape factors, which come from a handbook table without a
 second source (those of a circle sector are the same numbers as those of a triangle), two-phase or compressible flow, and the property state of the buoyancy fittings when the two ends are at different pressures.
