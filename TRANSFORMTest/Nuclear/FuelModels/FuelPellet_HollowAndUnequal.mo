@@ -16,7 +16,6 @@ model FuelPellet_HollowAndUnequal
     r_1_inner=0.002,
     r_1_outer=0.005,
     T_start_1=T_s,
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     Power_in=fill(1500, 4)) "Hollow pellet, equal heights";
   FM.Regions_2_FD2DCyl unequal(
     nParallel=nP,
@@ -28,7 +27,6 @@ model FuelPellet_HollowAndUnequal
     r_2_outer=0.0052,
     T_start_1=T_s,
     T_start_2=T_s,
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     Power_in={1200,500,900,300}) "Unequal heights, any power";
   FM.Regions_3_FD2DCyl both(
     nParallel=nP,
@@ -45,7 +43,6 @@ model FuelPellet_HollowAndUnequal
     T_start_1=T_s,
     T_start_2=T_s,
     T_start_3=T_s,
-    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
     Power_in={500,1000,1500,2000}) "Hollow pellet, unequal heights, the same power per length";
   BC.FixedTemperature_FD surface[3](each nNodes=4, each T=fill(T_s, 4)) "Outer surfaces";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={-sum(hollow.heatPorts_b.Q_flow),hollow.region_1.solutionMethod.Ts[1, 2] - T_s,-sum(
