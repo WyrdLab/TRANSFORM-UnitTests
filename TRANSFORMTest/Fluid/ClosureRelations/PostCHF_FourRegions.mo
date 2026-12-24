@@ -47,12 +47,40 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     surfaceAreas=[0.01],
     alphas_NucleateBoiling=[0],
     Ts_start={sat_high.Tsat}) "Water at rest near the critical pressure, wall colder than saturation" annotation (Placement(transformation(extent={{-40,-80},{-20,-60}})));
-  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[5](T={sat.Tsat + 10,sat.Tsat + 250,sat.Tsat - 20,1150,sat_high.Tsat - 0.5}) annotation (Placement(transformation(extent={{20,-10},{40,10}})));
+  HM.Alphas_TwoPhase_4Region widths[2](
+    redeclare each package Medium = Medium,
+    each alphas_SinglePhaseLiquid=[7],
+    each alphas_NucleateBoiling=[5000],
+    each alphas_SinglePhaseVapor=[40],
+    HT_width={{0.02,0.03,0.005},{0.02,0.005,0.03}},
+    Var_smooth={{0.99},{0.95}},
+    each states={state},
+    each vs={G/Medium.density(state)},
+    each dimensions={D},
+    each crossAreas={crossArea},
+    each dlengths={1},
+    each roughnesses={1e-5},
+    each surfaceAreas=[0.01],
+    each Ts_start={sat.Tsat}) "Changes of unequal width, in the wide one" annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
+  HM.Alphas_TwoPhase_4Region nearSaturation(
+    redeclare package Medium = Medium,
+    nSurfaces=2,
+    states={Medium.setState_ph(sat_high.psat, 0.4*Medium.bubbleEnthalpy(sat_high) + 0.6*Medium.dewEnthalpy(sat_high))},
+    Var_smooth={0.97},
+    vs={1},
+    dimensions={D},
+    crossAreas={crossArea},
+    dlengths={1},
+    roughnesses={1e-5},
+    surfaceAreas=[0.01,0.01],
+    alphas_NucleateBoiling=[0,0],
+    Ts_start={sat_high.Tsat}) "Walls less than 1 K above and 20 K below saturation" annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
+  TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[9](T={sat.Tsat + 10,sat.Tsat + 250,sat.Tsat - 20,1150,sat_high.Tsat - 0.5,sat.Tsat + 250,sat.Tsat + 250,sat_high.Tsat + 0.9,sat_high.Tsat - 20}) annotation (Placement(transformation(extent={{20,-10},{40,10}})));
   parameter Medium.SaturationProperties sat_high=Medium.setSat_p(190e5);
   Real alpha_forward, alpha_backward "Post-CHF coefficient of both flow directions";
   Real alpha_low "Post-CHF coefficient at a pressure far below the range of the correlation";
   Real status_forward, status_backward "Limits of the correlation that the state is outside of";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={regions.alphas[1, 1],postCHF.alphas_PostCHF[1, 1],postCHF.alphas_PostCHF[1, 2],postCHF.alphas_PostCHF[1, 3],alpha_backward,alpha_low,status_forward,status_backward,highPressure.alphas_PostCHF[1, 1]})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=12, x={regions.alphas[1, 1],postCHF.alphas_PostCHF[1, 1],postCHF.alphas_PostCHF[1, 2],postCHF.alphas_PostCHF[1, 3],alpha_backward,alpha_low,status_forward,status_backward,highPressure.alphas_PostCHF[1, 1],widths[1].alphas[1, 1],widths[2].alphas[1, 1],nearSaturation.alphas_PostCHF[1, 1]/nearSaturation.alphas_PostCHF[1, 2]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   (alpha_forward,status_forward) = TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.TwoPhase.PostCHF.alpha_Groeneveld(
@@ -66,6 +94,8 @@ equation
   connect(wall[3].port, postCHF.heatPorts[1, 2]) annotation (Line(points={{40,0},{0,0},{0,-30},{-20,-30}}, color={191,0,0}));
   connect(wall[4].port, postCHF.heatPorts[1, 3]) annotation (Line(points={{40,0},{0,0},{0,-30},{-20,-30}}, color={191,0,0}));
   connect(wall[5].port, highPressure.heatPorts[1, 1]) annotation (Line(points={{40,0},{0,0},{0,-70},{-20,-70}}, color={191,0,0}));
+  connect(wall[6:7].port, widths.heatPorts[1, 1]) annotation (Line(points={{40,0},{0,0},{0,50},{-50,50},{-50,30},{-60,30}}, color={191,0,0}));
+  connect(wall[8:9].port, nearSaturation.heatPorts[1, :]) annotation (Line(points={{40,0},{0,0},{0,-50},{-50,-50},{-50,-70},{-60,-70}}, color={191,0,0}));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Alphas_TwoPhase_4Region</code> and <code>alpha_Groeneveld</code> with water at 70 bar.</p>
@@ -73,7 +103,9 @@ equation
 and 0.98. x[2] to x[4]: post-CHF coefficient at a quality of 0.6 with a wall 250 K above and 20 K below saturation, and at 1150 K, where the Prandtl
 number of vapor is that at 1073 K. x[5]: result of the function with given properties and reversed flow. x[6]: the same with the properties of
 water at 5 bar, where the factor <code>Y</code> is held at 0.25. x[7], x[8]: status of the function, forward and reversed; the mass flux is inside the limits, the
-density ratio is not. x[9]: post-CHF coefficient of water at rest at 190 bar with a wall 0.5 K below saturation, zero.</p>
+density ratio is not. x[9]: post-CHF coefficient of water at rest at 190 bar with a wall 0.5 K below saturation, zero. x[10], x[11]: coefficient at a
+void fraction of 0.99 and 0.95 with half widths of 0.03 for the change to vapor and to post-CHF, and 0.005 for the other. x[12]: ratio of the post-CHF
+coefficients at 190 bar with walls 0.9 K above and 20 K below saturation, 1.</p>
 <p>Status: validated (reference: mean of the two coefficients at each change, and Groeneveld's correlation by hand with the Prandtl number of vapor at
 the wall temperature, not below saturation; steam properties of another code).</p>
 </html>"));

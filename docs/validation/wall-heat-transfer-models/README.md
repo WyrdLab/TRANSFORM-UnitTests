@@ -19,7 +19,8 @@ $$Nu = \frac{\alpha D}{\lambda} = 1.13\, C_1 C_2 \left(\frac{\rho\, v_{max} D}{\
 - $D$ is the outer diameter of the tubes, whatever the characteristic dimension of the geometry is.
 - $v_{max}$ is the velocity in the narrowest gap: $v\, S_T/(S_T - D)$, or for staggered tubes with a narrower diagonal gap
   $v\, S_T/(2(S_D - D))$ with $S_D^2 = S_L^2 + S_T^2/4$.
-- $C_1$ and $m$ are interpolated in tables of $S_T/D$ and $S_L/D$; outside, the value at the edge is used. $C_2$ corrects for
+- $C_1$ and $m$ are interpolated in tables of $S_T/D$ and $S_L/D$; outside, the value at the edge is used, also for
+  aligned tubes that touch in the direction of flow (with a warning). $C_2$ corrects for
   fewer than ten rows.
 
 The model with one surface in `DistributedPipe_1D` uses the same equations.
@@ -42,7 +43,8 @@ $$\alpha = 0.00327 \left(\frac{G D}{\mu_v} \frac{x}{\varepsilon}\right)^{0.9} Pr
 $Pr_{v,w}$ is the Prandtl number of vapor at the wall temperature, or that of saturated vapor up to a wall 1 K above saturation, joined smoothly
 over the next kelvin; above `T_wall_max`, the limit of the medium's transport data, it stays constant. The exponent
 of the source is 0.901, which gives a coefficient about 1 % higher. The correlation is for 34 to 215 bar; below that it
-is an extrapolation, and $Y$, which falls below 0 at low pressure, is held at 0.25 (reached at about 10 bar).
+is an extrapolation, and $Y$, which falls below 0 at low pressure, is held at 0.25 (reached at about 10 bar). At 5 bar the coefficient then reaches 2 to 3 times that
+of dry steam at the same mass flux, at a quality around 0.5.
 
 ## Bubbles and droplets with a time constant
 
@@ -53,9 +55,9 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison` | four tube banks, two of them with pitches outside the tables, in a geometry with another characteristic dimension; both models; forward and reversed flow | matches the equations written out outside Modelica within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison` | five tube banks, three of them with pitches outside the tables, in a geometry with another characteristic dimension; both models; forward and reversed flow | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow` | heat flow with an added resistance, and Gnielinski's correlation, while the flow stops and reverses | matches within 1e-5 |
-| `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change; post-CHF coefficient with walls above, below and far above saturation at 70 bar, downward flow, and with the properties of water at 5 bar; a wall just below saturation at 190 bar; status of the function | changes within 1e-5; coefficient within 1.4 % with the steam properties of CoolProp |
+| `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change; post-CHF coefficient with walls above, below and far above saturation at 70 bar, downward flow, and with the properties of water at 5 bar; walls just below and just above saturation at 190 bar; changes of unequal width; status of the function | changes within 1e-5; coefficient within 1.4 % with the steam properties of CoolProp |
 | `TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay` | both time-constant models from subcooled water to superheated steam | within 4e-4 |
 
 Not covered by a test: the message for tubes that touch, and the void fractions at which a real channel changes from boiling to post-CHF and vapor.
