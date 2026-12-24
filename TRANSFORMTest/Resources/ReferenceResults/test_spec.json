@@ -18820,6 +18820,539 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_Regions",
+      "description": "Shs_SinglePhase_Overall and Shs in ConvectionMedia, water with two substances: laminar, transition and backward turbulent segment (x[1] to x[4]), molar flow rate to the wall (x[5]), given Sherwood numbers and length (x[6], x[7]), and a pipe with as many segments as substances (x[8], x[9]). Relative 1e-6. Status: validated for laminar and turbulent flow (reference: the Sieder-Tate and Dittus-Boelter equations by hand) and for the given Sherwood numbers; regression-locked for the value between them at the start of x[3] and x[5].",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.384831864e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 4.264620916e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.234913603e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 7.855498892e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.876473521e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 2.599483112e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 7.600607933e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.0001323342703,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -2.028692987e-07,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -8.490868767e-07,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.25e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.25e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.507964474e-07,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.507964474e-07,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 6.716357077e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 8.46207966e-06,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.38615854e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 7.636745575e-05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.FaceAreas_Cylinder",
+      "description": "Every volume and face area of six cylinder shapes on uneven edges against the closed forms: 1 plus the summed relative error (x[1] to x[6]). x[7]: faces at constant theta of the shapes that are not divided around the axis, 1 plus their part of the full area for an angle typed as 6.2831853, where they must be zero, plus their relative error 1e-5 rad short of a circle, where they must be complete. Relative 1e-6. Status: validated (reference: the closed forms).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.FaceAreas_Sphere",
+      "description": "Every volume and face area of six sphere shapes on uneven edges against the closed forms: 1 plus the summed relative error (x[1] to x[6]). x[7]: faces at constant theta of the shapes that are not divided around the axis, 1 plus their part of the full area for an angle typed as 6.2831853, where they must be zero, plus their relative error 1e-5 rad short of a circle, where they must be complete. Relative 1e-6. Status: validated (reference: the closed forms).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          }
+        ]
+      }
     }
   ]
 }

@@ -8,6 +8,8 @@ conduction models (`Conduction_1D/2D/3D`, `HMTransfer_1D/2D/3D`) use the areas b
 Every value is the exact area of the volume's own faces, computed from its edges. There is no
 approximation in the geometry; the only approximation is the finite-volume method itself.
 
+A shape that is not divided around the axis has no faces at constant $\theta$ if its angle is $2\pi$ within $10^{-6}$ rad.
+
 Interactive figure: [`index.html`](index.html) (open from a local checkout).
 
 ## Sphere
@@ -69,8 +71,8 @@ Windows.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `FaceAreas_Sphere` | every volume and face of six sphere geometries (1-D, 2-D, 3-D) against the formulas above, on uneven edges and a partial sphere | exact (tracked value 1 = no error) |
-| `FaceAreas_Cylinder` | the same for six cylinder geometries | exact |
+| `FaceAreas_Sphere` | every volume and face of six sphere geometries (1-D, 2-D, 3-D) against the formulas above, on uneven edges and a partial sphere; the faces at the cut of `Sphere_1D_r` and `Sphere_2D_r_phi` for an angle typed as 6.2831853 and for one 1e-5 rad short of a circle | exact (tracked value 1 = no error) |
+| `FaceAreas_Cylinder` | the same for six cylinder geometries, the cut with `Cylinder_1D_r`, `Cylinder_1D_z` and `Cylinder_2D_r_z` | exact |
 | `Sphere_3D_UnequalCounts` | `Sphere_3D` with 4 x 3 x 2 volumes, and a thin shell of 1 x 8 x 6 | exact areas; shell decay 96 % of exact on that coarse mesh |
 | `ShellConduction_2D` | heat moving along a thin insulated shell: a pattern $\cos\varphi$ (or $\sin\varphi\cos\theta$) fades as $e^{-2\lambda t/(\rho c_p r^2)}$ | `Sphere_2D_r_phi`, 30 volumes: 99.8 % of the exact rate; `Sphere_2D_theta_phi`, 8 x 8: 96 % (the error of the coarse mesh; an independent calculation of the same scheme gives the same, and 99.0 % at 16 x 16) |
 | `ClosedRings` | rings of 6, 12, 13 and 24 sectors, heated in one and cooled in the opposite sector; which lines are closed in all cylinder and sphere shapes, also with angles typed as 6.2831853 and 3.1415927 and with angles 1e-5 rad short | temperatures and the split of the heat as the resistances in parallel, within 1e-6; all whole and typed lines closed, all short ones open |

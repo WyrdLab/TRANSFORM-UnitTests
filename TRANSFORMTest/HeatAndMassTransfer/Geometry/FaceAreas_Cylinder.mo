@@ -73,9 +73,24 @@ model FaceAreas_Cylinder
     + sum(abs(g2tz.surfaceAreas_3a[j, k] - re[1]*dt[j]*dz[k]) + abs(g2tz.surfaceAreas_3b[j, k] - re[5]*dt[j]*dz[k]) for j in 1:3, k in 1:3)/sum((re[1] + re[5])*dt[j]*dz[k] for j in 1:3, k in 1:3)
     "Cylinder_2D_theta_z";
 
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={y_1D_r,y_1D_theta,y_1D_z,y_2D_r_theta,y_2D_r_z,y_2D_theta_z})
+  model CutFaces "Two faces at constant theta of the shapes not split in theta, as part of 2*(r_outer - r_inner)*length_z"
+    parameter Modelica.Units.SI.Angle angle "Angle around the axis";
+    constant Modelica.Units.SI.Length r_inner=0.2 "Inner radius";
+    constant Modelica.Units.SI.Length r_outer=1 "Outer radius";
+    constant Modelica.Units.SI.Length length_z=0.7 "Length";
+    Geo.Cylinder_1D_r r(nR=2, r_inner=r_inner, r_outer=r_outer, length_z=length_z, angle_theta=angle);
+    Geo.Cylinder_1D_z z(nZ=2, r_inner=r_inner, r_outer=r_outer, length_z=length_z, angle_theta=angle);
+    Geo.Cylinder_2D_r_z r_z(nR=2, nZ=3, r_inner=r_inner, r_outer=r_outer, length_z=length_z, angle_theta=angle);
+    Real A[3]={sum(r.surfaceAreas_2a) + sum(r.surfaceAreas_2b),sum(z.surfaceAreas_3a) + sum(z.surfaceAreas_3b),sum(r_z.surfaceAreas_3a) + sum(r_z.surfaceAreas_3b)}/(2*(r_outer - r_inner)*length_z);
+  end CutFaces;
+  CutFaces typed(angle=6.2831853) "Whole circle with the angle as a user types it: no cut";
+  CutFaces short(angle=2*Modelica.Constants.pi - 1e-5) "Not quite closed: cut";
+  Real y_cut = 1 + sum(abs(typed.A[i]) for i in 1:3) + sum(abs(short.A[i] - 1) for i in 1:3) "Faces at the cut";
+
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={y_1D_r,y_1D_theta,y_1D_z,y_2D_r_theta,y_2D_r_z,y_2D_theta_z,y_cut})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1), Documentation(info="<html>
-<p>Each cylinder geometry, with uneven radial and axial cells and a partial ring, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error.</p>
+<p>Each cylinder geometry, with uneven radial and axial cells and a partial ring, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error. The last value is for shapes that are not divided around the axis: the faces at the cut have no area for a whole circle, also with an angle typed as 6.2831853, and their full area 1e-5 rad short of it.</p>
+<p>Status: validated (reference: the closed forms).</p>
 </html>"));
 end FaceAreas_Cylinder;
