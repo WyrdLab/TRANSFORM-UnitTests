@@ -11,7 +11,7 @@ model Turbine_MechanicalEfficiency
   //   unitTests.x: P_shaft, the power at the shaft, = -omega*tau; m_flow; T_out (compared with the
   //   baseline); P_shaft/(eta_mech*P_fluid) - 1 with P_fluid from the formula above (within 1e-6).
   // Not checked: reverse flow, a medium whose cp varies, Turbine_SinglePhase and
-  // Turbine_SinglePhase_Mechanical (under construction).
+  // Turbine_SinglePhase_Mechanical (obsolete).
   package Medium "Air as an ideal gas with constant cp (Modelica.Media.Air.SimpleAir), valid to 600 K"
     extends Modelica.Media.Interfaces.PartialSimpleIdealGasMedium(
       mediumName="SimpleAir, 150-600 K",

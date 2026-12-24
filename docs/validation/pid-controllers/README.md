@@ -1,7 +1,7 @@
 # PID, PI and P controllers, and the on-off control of a tank
 
 `TRANSFORM.Controls.LimPID` is a P, PI, PD or PID controller with limited output, made from
-`Modelica.Blocks.Continuous.LimPID`. `LimPIDold` is its earlier form. `LimPID_Hysteresis` and
+`Modelica.Blocks.Continuous.LimPID`. `LimPIDold` is its earlier form (obsolete, removed in 1.5.0). `LimPID_Hysteresis` and
 `LimPID_HysteresisTimer` use a `LimPID` while they are on. `PI_Control2` and `PID_Control2` are the same
 controllers without limits, built from single blocks. `PI_Control`, `P_Control` and `P_Control2` have no limits either.
 `TankLevelControl` opens the drain of a tank above one level and closes it below another.

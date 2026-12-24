@@ -1,7 +1,7 @@
 # Turbine energy balance and flow (PartialTurbine, SteamTurbine)
 
-`TRANSFORM.Fluid.Machines.BaseClasses.PartialTurbine` is the base of `Turbine_SinglePhase_Stodola`,
-`Turbine_SinglePhase` and `Turbine_SinglePhase_Mechanical`. It has the ports, the shaft and the energy
+`TRANSFORM.Fluid.Machines.BaseClasses.PartialTurbine` is the base of `Turbine_SinglePhase_Stodola`
+and of the obsolete `Turbine_SinglePhase` and `Turbine_SinglePhase_Mechanical`. It has the ports, the shaft and the energy
 balance, with the isentropic efficiency `eta_is` and the mechanical efficiency `eta_mech` as inputs; the
 class that extends it adds one more equation, in `Turbine_SinglePhase_Stodola` for the flow rate.
 
@@ -49,6 +49,6 @@ $$\eta_{is} = \eta_{nom} \left(1 - \alpha \left(1 - \frac{x_{in} + x_{out}}{2}\r
 | `TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies` | the three efficiency models in `SteamTurbine` from 60 to 8 bar, the inlet steam from 37 % of moisture to superheated | with $\eta_{nom}$ = 0.88 and $\alpha$ = 0.8 the efficiency rises from 0.6248 to 0.8596; efficiency and outlet enthalpy by hand with the steam properties of CoolProp within 2e-4 |
 
 Not covered by a test: reverse flow, a medium whose $c_p$ varies, `Turbine_SinglePhase` and
-`Turbine_SinglePhase_Mechanical` (under construction).
+`Turbine_SinglePhase_Mechanical` (obsolete).
 
 ![Left: the power the gas gives up, eta_mech times that, and the power at the shaft. Right: eta_mech](figure.svg)

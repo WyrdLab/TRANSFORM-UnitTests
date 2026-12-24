@@ -17,7 +17,7 @@ With the design (nominal) values marked $R$:
 | $\beta = \tau/\tau_R$ | hydraulic torque |
 | $\gamma = \rho_a/\rho_R$ | density at `port_a` (the inlet in forward flow) |
 
-with $\tau_R = g\,\rho_R\,H_R\,\dot V_R/(\eta_R\,\omega_R)$.
+with $\tau_R = g\,\rho_R\,H_R\,\dot V_R/(\eta_R\,\omega_R)$. The default of $\omega_R$ is 1500 rpm.
 
 ## Equations
 
@@ -74,6 +74,7 @@ What must hold in any case was checked on the tables of all seven sets outside M
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_Octants` | both pump models with the `Radial` data swept through every region, design density 0.8 times the fluid's ($\gamma = 1.25$) | the two models agree at every table point; between points, where they interpolate differently, within 0.008 in $h$ and 0.021 in $\beta$; torque is 1.25 times the curve value in every region |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_Density` | helium at design speed and flow with $\gamma \approx 0.70$ | efficiency 0.8 = $\eta_R$ in both models; torque $= \gamma\,\tau_R$ |
+| `TRANSFORMTest.Fluid.Machines.TurboPump_DefaultSpeed` | both models with the default rated speed, speed and flow together from 0.7 to 1.2 times the rated values | $\Delta p$ and $\tau$ follow the square of the speed, by hand within 1e-4 |
 | `TRANSFORM.Fluid.Machines.Examples.PumpTests.rampHomologous` | both models in one transient (speed and flow ramps) | the two pumps end at the same speed within 0.03 % |
 | `TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous` | the design point | flow and torque equal the design values |
 | `TRANSFORMTest.Fluid.Machines.PumpSets_MixedAxial` | both models with the sets `Mixed` and `Axial`, speed and flow once around all four quadrants, through zero speed and zero flow, $\gamma = 1.25$ | $h = 1$ and $\beta = 1.25$ at the rated point; the two forms agree at the table points within 0.006 and between them within 0.035; otherwise locked only |
