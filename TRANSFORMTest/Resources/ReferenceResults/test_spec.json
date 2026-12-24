@@ -31860,6 +31860,114 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[15]",
+            "points": [
+              {
+                "time": 0.05,
+                "value": 0.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 17.05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 33.65,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 58.55,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 75.15,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[16]",
+            "points": [
+              {
+                "time": 0.05,
+                "value": 1.16,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 7.4,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 13.64,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 23.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 29.24,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[17]",
+            "points": [
+              {
+                "time": 0.05,
+                "value": 0.3025,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.5125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 0.7225,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1.0375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.95,
+                "value": 1.2475,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -31914,6 +32022,18 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[14]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[15]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[16]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[17]"
           }
         ]
       }
