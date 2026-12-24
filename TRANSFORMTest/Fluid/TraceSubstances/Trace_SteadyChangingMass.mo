@@ -153,8 +153,8 @@ equation
   connect(tank_1Port_out.ports[1], tank_1Port.port) annotation (Line(points={{-20,-90},{0,-90},{0,-78.4}}, color={0,127,255}));
   annotation (experiment(StopTime=100, Interval=1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for <code>traceDynamics=SteadyState</code> while the mass balance is dynamic, for every class that has a trace balance of its own
-and holds fluid. The flows are given; what enters has the concentration 1, at a start value of 0.25 or 2.</p>
+<p>Validation test for <code>traceDynamics=SteadyState</code> while the mass balance is dynamic, for the classes that have a trace balance of their own
+and hold fluid; the older pipe base <code>PartialDistributedVolumeold</code>, which no model uses, is not covered. The flows are given; what enters has the concentration 1, at a start value of 0.25 or 2.</p>
 <p>x[1]: <code>SimpleVolume</code>, air, 0.03 kg/s in and 0.01 kg/s out; after 50 s only the flow out remains and the concentration stays. x[2]: second volume of
 a pipe of air with two volumes, 0.04 kg/s in, 0.03 kg/s out. x[3] to x[6]: vessels on <code>PartialVolume_wlevel</code>, <code>PartialVolume_wlevelold</code>,
 <code>PartialTwoVolume_wlevel</code> (liquid side) and <code>PartialTwoVolume_wlevelnew</code> (vapor side). x[7]: <code>ExpansionTank</code>, 30 kg/s in and

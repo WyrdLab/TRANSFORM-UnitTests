@@ -47524,7 +47524,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy",
-      "description": "energyDynamics = SteadyState with a dynamic mass balance, at t = 0, 25, 50, 75 and 100 s. Water, 0.2 m3 from 10 bar and 300 K, 2 kg/s at 320 K in, 1.99 kg/s out, 50 kW: temperature (x[1]) and pressure in bar (x[2]). Air, 2 m3 from 1 bar and 300 K, 0.03 kg/s at 300 K in until 50 s, 0.01 kg/s out: temperature (x[3]) and pressure (x[4]). Pipe of air with two volumes, 0.04 kg/s at 310 K in, 0.03 kg/s out: temperatures (x[5], x[6]) and pressure (x[7]). Relative 1e-4, for x[2] 2e-3. Status: validated (reference: balances of mass and internal energy solved outside Modelica, water properties of CoolProp, air as an ideal gas with constant heat capacity).",
+      "description": "energyDynamics = SteadyState with a dynamic mass balance, at t = 0, 25, 50, 75 and 100 s. Water, 0.2 m3 from 10 bar and 300 K, 2 kg/s at 320 K in, 1.99 kg/s out, 50 kW: temperature (x[1]) and pressure in bar (x[2]). Air, 2 m3 from 1 bar and 300 K, 0.03 kg/s at 300 K in until 50 s, 0.01 kg/s out: temperature (x[3]) and pressure (x[4]). Pipe of air with two volumes, 0.04 kg/s at 310 K in, 0.03 kg/s out: temperatures (x[5], x[6]) and pressure (x[7]). Vessel on PartialVolume_wlevel, 2 m3 of air from 1 bar and 300 K, 0.02 kg/s at 330 K in, 0.015 kg/s out, 400 W: temperature (x[8]). PartialTwoVolume_wlevel with substanceDynamics = SteadyState, 2 m3 of moist air at 1 bar and 300 K, water 0.3 % at the start, 0.03 kg/s with 1.2 % in, 0.01 kg/s out: mass fraction of water in percent (x[9]). Relative 1e-4, for x[2] 2e-3. Status: validated (reference: balances of mass, internal energy and species solved outside Modelica, water properties of CoolProp, air as an ideal gas with constant heat capacity).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -47781,6 +47781,78 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 300.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 318.3171,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 331.65596,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 75.0,
+                "value": 341.52094,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 348.91978,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.3,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 0.528551,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 0.674445,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 75.0,
+                "value": 0.77422,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 0.845986,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -47807,6 +47879,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }

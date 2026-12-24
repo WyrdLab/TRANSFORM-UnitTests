@@ -38,7 +38,8 @@ a balance of $U$ would.
 
 Species: $m_{X} = m X$, $dm_X/dt = \sum \dot m_i X_i$, for every tank and any number of species.
 
-The balance of the species is steady only together with the balance of the mass. The balance of the trace substances
+The balance of the species is steady only together with the balance of the mass; where `substanceDynamics` can be set alone, in the base class
+`PartialTwoVolume_wlevel`, a volume whose mass can change stores the species also with `SteadyState`. The balance of the trace substances
 is steady when `traceDynamics` and `massDynamics` are both `SteadyState`, see [trace substances](../trace-substances/README.md).
 
 ## Vapor above the liquid
@@ -77,7 +78,7 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true` | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK |
 | `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt whose inflow changes from the top to the bottom; steady mass balance at a rising pressure and level; both steady | the balance above, solved outside Modelica: within 1e-4, enthalpy within 5e-4 |
-| `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes | the balance above, solved outside Modelica: temperatures within 1e-4, pressure of the water within 2e-3 |
+| `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes, heated air in a vessel on `PartialVolume_wlevel`; `substanceDynamics = SteadyState` in `PartialTwoVolume_wlevel`, filled with moister air | the balances above, solved outside Modelica: temperatures and mass fraction within 1e-4, pressure of the water within 2e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass` | pressure and level of a deaerator without and with `use_VaporMass`, the first with default dynamics, and of a condenser with it; steam flows in, liquid is drained | the balances above, solved outside Modelica: within 1e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition; a `DumpTank` with `massDynamics = SteadyState` | within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
@@ -85,5 +86,5 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
 
-Not covered by a test: `Condenser2` with `use_VaporMass`; the drums, `Pressurizer_Simple` and the pumps with a steady energy balance and changing
-mass; the work of a pipe whose volume changes, which the pipes do not contain.
+Not covered by a test: `Condenser2` with `use_VaporMass`; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
+`PartialTwoVolume_wlevelnew`, `PartialDistributedVolumeold`) with a steady energy balance and changing mass; the work of a pipe whose volume changes, which the pipes do not contain.
