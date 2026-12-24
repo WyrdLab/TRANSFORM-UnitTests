@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions",
   "status": "active",
   "date_added": "2026-12-24T14:10:01.762184+00:00",
-  "last_updated": "2026-12-24T15:11:14.160429+00:00",
+  "last_updated": "2026-12-24T15:16:39.081000+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T15:10:55+00:00"
+    "run_started": "2026-12-24T15:16:29+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.5107476,
-      "backend": 1.6946621,
-      "simcode": 0.2836787,
-      "templates": 0.3345699,
-      "compile": 2.8785623,
-      "simulation": 0.3190083,
-      "total": 6.0220391,
-      "translation_wall": 5.7,
-      "sim_wall": 0.32,
-      "other_wall": 0.23,
-      "total_wall": 6.25
+      "frontend": 0.534629,
+      "backend": 1.5088794,
+      "simcode": 0.3068674,
+      "templates": 0.4304853,
+      "compile": 2.6145262,
+      "simulation": 0.2587179,
+      "total": 5.6549625,
+      "translation_wall": 5.4,
+      "sim_wall": 0.26,
+      "other_wall": 0.22,
+      "total_wall": 5.88
     },
     "translation": {
       "continuous_time_states": 0

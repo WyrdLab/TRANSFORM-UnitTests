@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions",
   "status": "active",
   "date_added": "2026-12-24T15:12:51.973103+00:00",
-  "last_updated": "2026-12-24T15:12:51.973103+00:00",
+  "last_updated": "2026-12-24T15:18:25.330694+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T15:12:27+00:00"
+    "run_started": "2026-12-24T15:18:17+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0117,
+      "cpu_time_integration": 0.0116,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.81,
-      "sim_wall": 0.05,
-      "other_wall": 0.03,
-      "total_wall": 3.9
+      "translation_wall": 3.84,
+      "sim_wall": 0.06,
+      "other_wall": 0.04,
+      "total_wall": 3.94
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.013346999883651733,
-      "min": 0.001614999957382679,
-      "max": 0.013346999883651733
+      "final": 0.01317100040614605,
+      "min": 0.0015310000162571669,
+      "max": 0.01317100040614605
     },
     {
       "name": "EventCounter",
