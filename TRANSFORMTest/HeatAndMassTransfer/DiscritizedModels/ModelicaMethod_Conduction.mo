@@ -60,10 +60,21 @@ model ModelicaMethod_Conduction "Cooling plates and blocks, and steady steel wal
     redeclare model Geometry = Geo.Plane_3D (nX=2, nY=1, nZ=3, length_x=0.2, length_y=0.5, dzs={{{0.01,0.02,0.03}},{{0.01,0.02,0.03}}}),
     Q_gen=zeros(2, 1, 3),
     Ts_start=fill(500, 2, 1, 3)) "State of the last layer at the cold face";
+  // The same layers with a constant conductivity and a heat source, both faces cold
+  parameter SI.Power Q_layers[3]={6000,18000,12000} "Heat of the layers in half of the three walls, at the start";
+  MM.Conduction_12D heated(
+    nParallel=3,
+    use_dim2=true,
+    exposeState_a2=false,
+    exposeState_b2=false,
+    energyDynamics=Dynamics.SteadyState,
+    redeclare package Material = Mat,
+    redeclare model Geometry = Geo.Plane_2D (nX=2, nY=3, length_x=0.2, length_z=0.5, dys={{0.01,0.02,0.03},{0.01,0.02,0.03}}),
+    Q_gen={{Q_layers[j]*(1 + time/t_end) for j in 1:3} for i in 1:2});
   BC.Temperature hot(use_port=true, T_ext=600 + 200*time/t_end);
   BC.Temperature cold(T=350);
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={coarse.wall.unitCell[1, 1].T,fine.wall.unitCell[1, 1].T,coarse3.wall.unitCell[1, 1, 1].T,
-        fine3.wall.unitCell[1, 1, 1].T,sum(layers.port_a2.Q_flow),layers.unitCell[2, 2].T,layers3.port_a3[1, 1].Q_flow,layers3.unitCell[2, 1, 2].T})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={coarse.wall.unitCell[1, 1].T,fine.wall.unitCell[1, 1].T,coarse3.wall.unitCell[1, 1, 1].T,
+        fine3.wall.unitCell[1, 1, 1].T,sum(layers.port_a2.Q_flow),layers.unitCell[2, 2].T,layers3.port_a3[1, 1].Q_flow,layers3.unitCell[2, 1, 2].T,heated.unitCell[1, 2].T})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   for i in 1:2 loop
@@ -71,6 +82,8 @@ equation
     connect(cold.port, layers.port_b2[i]);
     connect(hot.port, layers3.port_a3[i, 1]);
     connect(cold.port, layers3.port_b3[i, 1]);
+    connect(cold.port, heated.port_a2[i]);
+    connect(cold.port, heated.port_b2[i]);
   end for;
   annotation (experiment(StopTime=100, Interval=1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -80,6 +93,7 @@ equation
 <p>Three parallel steel walls of 0.1 m2 whose conductivity rises with temperature, in layers of 10, 20 and 30 mm between 600 to 800 K and 350 K. x[5], x[6]: heat
 flow rate and temperature of the second layer in 2-D, where the state of the first layer lies at the hot face. x[7], x[8]: heat flow rate into half of the walls and
 the same temperature in 3-D, where the state of the last layer lies at the cold face.</p>
-<p>Status: validated (reference: the fading of a cosine profile on a grid and in the continuum; for the walls the integral of the conductivity, by hand).</p>
+<p>x[9]: temperature of the second layer of the same three walls with a constant conductivity, both faces at 350 K, while a heat source in the layers of all three walls doubles.</p>
+<p>Status: validated (reference: the fading of a cosine profile on a grid; for the walls the integral of the conductivity and, for x[9], the resistances of the layers, by hand).</p>
 </html>"));
 end ModelicaMethod_Conduction;

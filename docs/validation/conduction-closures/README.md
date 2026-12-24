@@ -31,7 +31,8 @@ $\dot Q(v)$, a parabola through the flows $\dot Q_q$ at up to three faces, a ste
 $$\lambda (T_{before} - T_{after}) = \int_{before} f\, \frac{\dot Q}{A}\, dx + \int_{after} (1 - f)\, \frac{\dot Q}{A}\, dx = \sum_q w_q \dot Q_q$$
 
 `fluxMoments` gives the integrals of $f^k/A$, `parabolicFluxWeights` the weights $w_q$ of one step, and `parabolicFluxMatrix` the inverse of the matrix of all
-weights. `ParabolicFluxLine` finds the matrix once and scales each step with its resistance when the geometry changes.
+weights. `ParabolicFluxLine` finds the matrix once and scales each step with its resistance when the geometry changes. That is an approximation: for a tube whose radii grow from 1, 1.5, 2.5 and 3 to 1, 2, 3.5 and 5
+the conductance of the second step is 11.75, 2.9 % above the 11.43 of the integrals.
 
 ## A profile that fades
 
@@ -75,7 +76,7 @@ All in `TRANSFORMTest.HeatAndMassTransfer`.
 | `DiscritizedModels.ParabolicFluxMass_Shell` | `ParabolicFluxMass` in 1-D, three choices of the exposed states | the exact flow through the layer |
 | `DiscritizedModels.ParabolicFlux_*` | `ParabolicFlux`: layers, heated bodies, a power step, a moving wall, the axis of a rod | exact solutions; the power step against 60 volumes with `ForwardDifference_1O` |
 | `nParallel_Generation` | the volumetric sources of heat and trace substances with `nParallel` above 1 | see [parallel-components](../parallel-components/README.md) |
-| `DiscritizedModels.BackwardDifference_HeatAndMass` | `BackwardDifference_1O` and `BackwardDifferenceMass_1O`: fading profiles of temperature and two substances along an arc of 4 and 16 volumes; steady shells of stainless steel, whose conductivity rises with temperature | the solution on the grid within 1e-5; the heat through a sphere is 2.7 % low with 3 layers and 0.05 % low with 24 |
-| `DiscritizedModels.ModelicaMethod_Conduction` | `ModelicaMethod.Conduction_12D` and `Conduction_123D`: fading profiles in a plate of 4 x 3 and 8 x 6 volumes and a block of 3 x 2 x 4 and 4 x 4 x 6; three parallel steel walls with layers of unequal thickness and a state at one face | the solution on the grid, and the integral of the conductivity, within 1e-5 |
-| `DiscritizedModels.ParabolicFlux_Functions` | `fluxMoments`, `parabolicFluxWeights`, `parabolicFluxMatrix` and `ParabolicFluxLine` by themselves, for a ball and tubes with layers of unequal thickness | the integrals above, by numerical integration outside Modelica, within 1e-5 |
-| `DiscritizedModels.DiffusionCoefficients_Volumes` | `ArrheniusMassDiffusionCoefficient` with $\beta$ of 1 and 2 at 700 to 1200 K, and `GenericMassDiffusionCoefficient` | by hand within 1e-6 |
+| `DiscritizedModels.BackwardDifference_HeatAndMass` | `BackwardDifference_1O` and `BackwardDifferenceMass_1O`: fading profiles of temperature and two substances along an arc of 4 and 16 volumes; steady diffusion through a sector of a cylinder in unequal rings; steady shells of stainless steel, whose conductivity rises with temperature | the solution on the grid and the steps in series within 1e-5; the heat through a sphere is 2.7 % low with 3 layers and 0.05 % low with 24 |
+| `DiscritizedModels.ModelicaMethod_Conduction` | `ModelicaMethod.Conduction_12D` and `Conduction_123D`: fading profiles in a plate of 4 x 3 and 8 x 6 volumes and a block of 3 x 2 x 4 and 4 x 4 x 6; three parallel steel walls with layers of unequal thickness and a state at one face; the same walls with a heat source in every layer, 2-D | the solution on the grid, the integral of the conductivity and the resistances of the layers, within 1e-5 |
+| `DiscritizedModels.ParabolicFlux_Functions` | `fluxMoments`, `parabolicFluxWeights`, `parabolicFluxMatrix` and `ParabolicFluxLine` by themselves, for a ball and tubes with layers of unequal thickness | the integrals above, by numerical integration outside Modelica, within 1e-5. When the tube of `ParabolicFluxLine` grows, the reference repeats the scaling rule, so it confirms the rule is applied, not that it is exact |
+| `DiscritizedModels.DiffusionCoefficients_Volumes` | `ArrheniusMassDiffusionCoefficient` with $\beta$ of 1 and 2 at 700 to 1200 K, and `GenericMassDiffusionCoefficient`, the same in every volume and another one in each | by hand within 1e-6 |

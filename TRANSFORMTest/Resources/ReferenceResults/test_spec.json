@@ -51204,7 +51204,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt",
-      "description": "Nusselt numbers. Nu_Grimison_FlowAcrossTubeBanks for aligned (x[1]) and staggered tubes with the narrowest gap on the diagonal (x[2]) and in the row (x[3]); Nu_Laminar_Local_Developed_Rectangular for sides of 0.1 to 1 at constant wall temperature (x[4]) and constant heat flux (x[5]); Nu_Overall_Local_Developed_Circular in a rough pipe from laminar to turbulent flow (x[6]); Nu_SiederTate (x[7]). Relative 1e-6, the duct 1e-3. Status: validated (reference: x[4], x[5] the energy equation of the duct, solved outside Modelica; the others the published equations and tables, written out outside Modelica).",
+      "description": "Nusselt numbers. Nu_Grimison_FlowAcrossTubeBanks for aligned (x[1]) and staggered tubes with the narrowest gap on the diagonal (x[2]) and in the row (x[3]); Nu_Laminar_Local_Developed_Rectangular for sides of 0.1 to 1 at constant wall temperature (x[4]) and constant heat flux (x[5]); Nu_Overall_Local_Developed_Circular in a rough pipe from laminar to turbulent flow (x[6]); Nu_SiederTate (x[7]); Nu_Overall_Local_Developed_Circular in laminar flow far from the inlet at constant wall temperature (x[8]). Relative 1e-6, the duct 1e-3. Status: validated (reference: x[4], x[5] the energy equation of the duct, solved outside Modelica; the others the published equations and tables, written out outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -51377,6 +51377,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.671808323,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 3.680050686,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 3.690975395,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -51403,6 +51427,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
@@ -52229,7 +52257,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.BackwardDifference_HeatAndMass",
-      "description": "BackwardDifference_1O and BackwardDifferenceMass_1O. Cosine profiles along an arc: temperature with 4 and 16 volumes (x[1], x[2]), first concentration (x[3], x[4]), second concentration (x[5]). Steady shells of SS316: heat flow rate and temperature of a cylinder (x[6], x[7]), heat flow rate of a sphere with 3 and 24 layers (x[8], x[9]). Relative 1e-5, x[9] 1e-3. Status: validated (reference: the fading of a cosine profile on a grid; for the shells the integral of the conductivity and the steps in series, for x[9] the exact resistance of the sphere, by hand).",
+      "description": "BackwardDifference_1O and BackwardDifferenceMass_1O. Cosine profiles along an arc: temperature with 4 and 16 volumes (x[1], x[2]), first and second concentration (x[4], x[5]). Steady diffusion through unequal rings: molar flow rate in 1e-6 mol/s (x[3]). Steady shells of SS316: heat flow rate and temperature of a cylinder (x[6], x[7]), heat flow rate of a sphere with 3 and 24 layers (x[8], x[9]). Relative 1e-5, x[9] 1e-3. Status: validated (reference: the fading of a cosine profile on a grid; for the shells the integral of the conductivity and the steps in series, for x[9] the exact resistance of the sphere, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -52287,19 +52315,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 4.847759065,
+                "value": 6.315949367,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 500.0,
-                "value": 3.851615583,
+                "value": 12.63189873,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1000.0,
-                "value": 3.392501985,
+                "value": 18.9478481,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -52490,7 +52518,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction",
-      "description": "ModelicaMethod.Conduction_12D and Conduction_123D. Corner volume of insulated plates of 4 x 3 and 8 x 6 volumes (x[1], x[2]) and blocks of 3 x 2 x 4 and 4 x 4 x 6 volumes (x[3], x[4]) with a cosine profile. Steady walls of SS316 in unequal layers: heat flow rate and temperature of the second layer in 2-D (x[5], x[6]) and 3-D (x[7], x[8]). Relative 1e-5. Status: validated (reference: the fading of a cosine profile on a grid, and the integral of the conductivity for the walls, by hand).",
+      "description": "ModelicaMethod.Conduction_12D and Conduction_123D. Corner volume of insulated plates of 4 x 3 and 8 x 6 volumes (x[1], x[2]) and blocks of 3 x 2 x 4 and 4 x 4 x 6 volumes (x[3], x[4]) with a cosine profile. Steady walls of SS316 in unequal layers: heat flow rate and temperature of the second layer in 2-D (x[5], x[6]) and 3-D (x[7], x[8]). Steady walls with a heat source in unequal layers: temperature of the second layer (x[9]). Relative 1e-5. Status: validated (reference: the fading of a cosine profile on a grid; for the walls the integral of the conductivity and, for x[9], the resistances of the layers, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -52687,6 +52715,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 456.6666667,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 510.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 563.3333333,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -52717,6 +52769,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
@@ -52956,7 +53012,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_TransientMethods",
-      "description": "Cooling tubes. Inner surface with NodeCentered_1DRadial (x[1], x[2]) and AxVolCentered_1DRadial (x[3], x[4]) with 5 and 20 nodes along the radius; cosine profile along the axis with NodeCentered_1DAxial (x[5], x[6]) and AxVolCentered_1DAxial (x[7], x[8]) with 4 and 16 nodes. Relative 1e-5. Status: validated (reference: the balances of the nodes solved by eigenvalues outside Modelica, which tend to the exact solution of the tube; the fading of a cosine profile on a grid).",
+      "description": "Cooling tubes. Inner surface with NodeCentered_1DRadial (x[1], x[2]) and AxVolCentered_1DRadial (x[3], x[4]) with 5 and 20 nodes along the radius; cosine profile along the axis with NodeCentered_1DAxial (x[5], x[6], x[9]) and AxVolCentered_1DAxial (x[7], x[8]) with 4 and 16 nodes. Relative 1e-5. Status: validated (reference: the balances of the nodes solved by eigenvalues outside Modelica, which tend to the exact solution of the tube; the fading of a cosine profile on a grid).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -52996,13 +53052,13 @@
               },
               {
                 "time": 50.0,
-                "value": 464.8270303,
+                "value": 439.8981243,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 427.4840311,
+                "value": 387.3170332,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -53153,6 +53209,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 560.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 532.1156857,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 517.1902878,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -53183,6 +53263,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
@@ -53450,7 +53534,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Functions",
-      "description": "fluxMoments of a ball layer (x[1], x[2]), parabolicFluxWeights of a solid ball in four layers (x[3] to x[5]), flow rates with parabolicFluxMatrix of a tube in four layers (x[6], x[7]), and ParabolicFluxLine of a tube that gets thicker (x[8], x[9]). Relative 1e-5. Status: validated (reference: the integrals over radius of a heat flow that is a parabola in the volume, by numerical integration outside Modelica).",
+      "description": "fluxMoments of a ball layer (x[1], x[2]), parabolicFluxWeights of a solid ball in four layers (x[3] to x[5]), flow rates with parabolicFluxMatrix of a tube in four layers (x[6], x[7]), and ParabolicFluxLine of a tube that gets thicker (x[8], x[9]). Relative 1e-5. Status: validated (reference: the integrals over radius of a heat flow that is a parabola in the volume, by numerical integration outside Modelica, for x[1] to x[7] and for x[9] at the start; as the tube grows, x[8] and x[9] only repeat the scaling rule of the model).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -53711,7 +53795,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.DiffusionCoefficients_Volumes",
-      "description": "ArrheniusMassDiffusionCoefficient for two substances in three volumes (x[1] to x[3]) and GenericMassDiffusionCoefficient (x[4]), in 1e-9 m2/s. Relative 1e-6. Status: validated (reference: the equation, by hand).",
+      "description": "ArrheniusMassDiffusionCoefficient for two substances in three volumes (x[1] to x[3]) and GenericMassDiffusionCoefficient, the same in every volume (x[4]) and another one in each (x[5], x[6]), in 1e-9 m2/s. Relative 1e-6. Status: validated (reference: the equation, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -53812,6 +53896,54 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 4.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 6.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 8.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 12.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 16.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -53826,6 +53958,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
@@ -54690,6 +54830,239 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures",
+      "description": "Sizing_EffectivenessNTU. Known area in counter flow where the hot stream leaves colder than the cold one leaves: outlet temperature and heat flow rate (x[1], x[2]). The same in parallel flow with stream 2 as the hot one, hotStream1 false (x[3], x[4]). Also with hotStream1 false: area and mass flow rate from four given temperatures (x[5], x[6]) and inlet temperatures from given outlets (x[7], x[8]). Relative 1e-6. Status: validated (reference: the temperature equations of both streams along the exchanger, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 380.2452329,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 380.2452329,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 380.2452329,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 320871.9286,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 320871.9286,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 320871.9286,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 332.9962746,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 332.9962746,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 332.9962746,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 119688.2651,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 119688.2651,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 119688.2651,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.247942952,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 5.247942952,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 5.247942952,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.3423710792,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.3423710792,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.3423710792,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 331.7983825,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 331.7983825,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 331.7983825,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 371.0914816,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 371.0914816,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 371.0914816,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }

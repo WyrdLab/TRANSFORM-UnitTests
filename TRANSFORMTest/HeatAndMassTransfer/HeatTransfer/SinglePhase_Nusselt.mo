@@ -41,7 +41,12 @@ model SinglePhase_Nusselt "Nusselt numbers across tube banks, in rectangular duc
       Re=2e4 + 6e4*time/t_end,
       Pr=30,
       R_mu=0.5 + 2*time/t_end) "Pipe whose wall is colder, then hotter than the fluid";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={Nu_aligned,Nu_diagonal,Nu_transverse,Nu_T,Nu_H,Nu_join,Nu_viscosity})
+  SI.NusseltNumber Nu_far=F.InternalFlow.Nu_Overall_Local_Developed_Circular(
+      Re=800 + 1300*time/t_end,
+      Pr=0.71,
+      x=8,
+      dimension=0.02) "Laminar flow far from the inlet, constant wall temperature";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={Nu_aligned,Nu_diagonal,Nu_transverse,Nu_T,Nu_H,Nu_join,Nu_viscosity,Nu_far})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -50,7 +55,8 @@ model SinglePhase_Nusselt "Nusselt numbers across tube banks, in rectangular duc
 the points of the table, 2 rows of staggered tubes whose narrowest gap is the diagonal one, and 12 rows whose narrowest gap is that in the row. x[4], x[5]:
 <code>Nu_Laminar_Local_Developed_Rectangular</code> for sides of 0.1 to 1, at constant wall temperature and at constant heat flux. x[6]:
 <code>Nu_Overall_Local_Developed_Circular</code> in a rough pipe, 30 diameters from the start of heating, Reynolds number 1500 to 10800. x[7]:
-<code>Nu_SiederTate</code> with a ratio of the viscosities of 0.5 to 2.5.</p>
+<code>Nu_SiederTate</code> with a ratio of the viscosities of 0.5 to 2.5. x[8]: <code>Nu_Overall_Local_Developed_Circular</code> in laminar flow, 400 diameters from the start of heating,
+at constant wall temperature.</p>
 <p>Status: validated (reference: x[4], x[5] the energy equation of the duct, solved outside Modelica; the others the published equations and tables, written
 out outside Modelica).</p>
 </html>"));

@@ -58,8 +58,10 @@ model ParabolicFlux_Functions "Parts of ParabolicFlux: moments, weights and matr
 <code>ParabolicFlux</code> and <code>ParabolicFluxMass</code>.</p>
 <p>x[1], x[2]: first and fourth moment of a layer of a ball with a growing inner radius. x[3] to x[5]: weights of the heat flow rates at faces 2 to 4 for the step across
 face 3 of a solid ball in four layers of unequal thickness. x[6], x[7]: heat flow rates across faces 2 and 4 of a tube in four layers for given steps of the temperature,
-with the first state at the inner face. x[8], x[9]: a tube whose three layers get thicker: change of the first step, and conductance of the second.</p>
+with the first state at the inner face. x[8], x[9]: a tube whose three layers get thicker: change of the first step, and conductance of the second.
+<code>ParabolicFluxLine</code> does not integrate again then, it scales the values of the start with the resistance of each step. This is an approximation: at the end x[9] is 2.9 % above
+the integrals for the grown tube.</p>
 <p>Status: validated (reference: the integrals over radius of the heat flow, a parabola in the volume through the flow rates at three faces, by numerical
-integration outside Modelica).</p>
+integration outside Modelica, for x[1] to x[7] and for x[9] at the start; as the tube grows, x[8] and x[9] only repeat the scaling rule of the model).</p>
 </html>"));
 end ParabolicFlux_Functions;

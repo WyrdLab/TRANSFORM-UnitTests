@@ -39,8 +39,8 @@ within a relative 1e-6 up to $NTU$ = 4.
 
 $$Q = C_1 (T_{1,in} - T_{1,out}) = C_2 (T_{2,out} - T_{2,in}) = \varepsilon\, C_{min} (T_{1,in} - T_{2,in}), \qquad NTU = \frac{UA}{C_{min}}$$
 
-for the outlet temperatures of a known exchanger (`Option1`) or for its area (`Option2`). It takes the larger of $T_{1,in} - T_{2,in}$ and $T_{2,out} - T_{1,out}$, so with a known exchanger and
-$\varepsilon (1 + C_r) > 1$ a second solution without physical meaning exists, in which stream 1 leaves colder than stream 2 enters.
+for the outlet temperatures of a known exchanger (`Option1`) or for its area (`Option2`); this is for stream 1 as the hot one. If stream 2 is, with `hotStream1 = false`, the streams change places. The difference of the outlet temperatures is $1 - \varepsilon (1 + C_r)$ times that of the inlets, so it is never larger in size. An assertion checks this and that the difference of the inlets, hot minus cold, is not negative.
+For $\varepsilon (1 + C_r) > 1$ it has the other sign: the hot stream leaves colder than the cold one leaves.
 
 ## Tests
 
@@ -55,7 +55,8 @@ $\varepsilon (1 + C_r) > 1$ a second solution without physical meaning exists, i
 | `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0$ in all its forms, once from an infinite rate, and with $C_r = 0.02$, each stream mixed once | matches $1 - e^{-NTU}$ and its inverse, and the heat balance of the cross flow integrated outside Modelica, within 1e-6 (cross flow with $C_r = 0$: 1e-5) |
 | `HeatExchangers.Examples.IncroperaAndDeWitt.Example_11_1_*`, `TRANSFORMTest.HeatExchangers.LMTD_HX_parallelFlow` | the exchangers with unequal end differences, counter and parallel flow | match the book's answers and the exact parallel-flow solution |
 | `TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance` | `LMTD_HX_A` in counter flow with unequal coefficients, 8 to 17 kW; `LMTD_HX_UA` in parallel flow with side 2 as the hot side; `Sizing_EffectivenessNTU` with a known area in counter flow, where $\varepsilon (1 + C_r)$ = 0.77, and with known temperatures in parallel flow | matches the temperature equations of both streams along the exchanger, integrated outside Modelica, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures` | `Sizing_EffectivenessNTU` in counter flow with a known area and $\varepsilon (1 + C_r)$ = 1.04; stream 2 as the hot one (`hotStream1 = false`) with given inlets, with given outlets and with four given temperatures | matches the same equations within 1e-6 |
 
-Not covered by a test: `Sizing_EffectivenessNTU` where a second solution exists, cross flow with both streams unmixed at $C_r > 0$, more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
+Not covered by a test: cross flow with both streams unmixed at $C_r > 0$, more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
 
 ![Left: the log mean against the second difference with the first held at 20 K and at -20 K; right: effectiveness against NTU for one, two and three shell passes with the reference points](figure.svg)
