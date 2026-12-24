@@ -10,12 +10,15 @@ model SimpleMedium_States "Enthalpy, entropy and internal energy with a heat cap
   SI.SpecificEntropy s=300 + 1500*time/t_unit "Specific entropy of the other liquid";
   SI.Temperature T_s=Steep.temperature(Steep.setState_psX(p, s)) "Temperature of the other liquid from its entropy";
   Real dT_s(unit="K/s")=der(T_s) "Its time derivative";
-  Na.BaseProperties medium(p=p, T=T);
+  Na.BaseProperties medium;
   Na.ThermodynamicState state=Na.setState_pTX(p, T);
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=10, x={Na.temperature_phX(p, medium.h, Na.reference_X),Na.temperature(Na.setState_psX(p, Na.specificEntropy(state))),
       medium.h,Na.specificEntropy(state),medium.u,Na.specificInternalEnergy(state),Steep.temperature(Steep.setState_phX(p, h)),
       T_s,Steep.specificHeatCapacityCp_h(h),dT_s})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
+equation
+  medium.p = p;
+  medium.T = T;
   annotation (experiment(StopTime=1, Interval=0.05, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Test of the states of <code>TRANSFORM.Media.Interfaces.Fluids.PartialSimpleMedium_other</code>, with <code>Sodium_simpleLinear</code> from 400 to 1200 K and with a liquid
