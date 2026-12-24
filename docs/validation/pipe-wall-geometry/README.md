@@ -6,21 +6,25 @@ geometries `Pipe_Wall` and `Pipe_Wallx2` in `Fluid.ClosureRelations.Geometry.Mod
 
 ## Equations
 
-The wall is joined to the first transfer surface of the fluid. With the area $S_{i,1}$ of this surface in
-volume $i$ of length $L_i$, the inner radius of `GenericPipe` is
+With the wetted perimeter $P_i$ (`perimeters`) of volume $i$ of length $L_i$, the inner radius of `GenericPipe` is
 
-$$r_i = \frac{\sum_i S_{i,1}}{2 \pi \sum_i L_i}$$
+$$r_i = \frac{\sum_i P_i L_i}{2 \pi \sum_i L_i}$$
 
-one radius for the whole pipe. The thickness is `ths_wall`, divided evenly over `nR` radial nodes, or the sum of the node
+one radius for the whole pipe, however the circumference is split over transfer surfaces. For another radius set
+`r_inner`. The thickness is `ths_wall`, divided evenly over `nR` radial nodes, or the sum of the node
 thicknesses `drs` (`dr` in `StraightPipe`) if they are given. The outer wall of `GenericPipe_withWallx2` starts where
 the inner wall ends, at
 
 $$r_o = r_i + \frac{1}{n_Z} \sum_{j,k} \Delta r_{j,k}$$
 
+`GenericPipe_withWall` and `GenericPipe_wWall_wTraceMass` report an outer radius from the mean of `ths_wall`. In `StraightPipe` this
+is the sum of `dr`. In `GenericPipe` with `drs` alone, `ths_wall` and so the reported radius do not follow `drs`; the
+wall itself does.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes` | water at 300 K, 1 kg/s, in pipes of 20 mm with the outside at 350 K: a wall of 2 mm around volumes of 1 and 3 m with a second transfer surface inside the pipe; walls of 2 and 5 mm around 2 m, given by `dr` and `dr_2` alone; the radius for volumes of 4, 1 and 1 m | the radii (10 mm) and the volumes of the walls match the rings by hand within 1e-6; the steady heat flows, 6372 and 705 W with the exact conduction through round walls, are met within 0.7 % by 4 and 6 radial nodes |
+| `TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes` | water at 300 K, 1 kg/s, in pipes of 20 mm with the outside at 350 K: a wall of 2 mm around volumes of 1 and 3 m with a second transfer surface inside the pipe; walls of 2 and 5 mm around 2 m, given by `dr` and `dr_2` alone; the radius for volumes of 4, 1 and 1 m and for a bore of 20 and then 40 mm, both with the circumference split over two transfer surfaces; the outer radius of the first wall, and the thicknesses that follow from `dr` and `dr_2` | the radii (10 mm, 15 mm for the changing bore, 12 mm outside), the thicknesses and the volumes of the walls match the rings by hand within 1e-6; the steady heat flows, 6372 and 705 W with the exact conduction through round walls, are met within 0.7 % by 4 and 6 radial nodes |
 
-Not covered by a test: a bore that changes along the pipe, for which the wall has the mean radius.
+Not covered by a test: the heat through the wall of a pipe whose bore changes, for which the wall has the mean radius.

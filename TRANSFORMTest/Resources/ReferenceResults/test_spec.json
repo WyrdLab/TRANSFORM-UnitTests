@@ -13218,7 +13218,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart",
-      "description": "Preset pressure drops of Simple_HX (x[1], x[2]) and Simple_HX_A (x[4], x[5]) with negative start flows and of Simple_HX with start flows of zero (x[7], x[8]), relative 1e-6; x[3], x[6]: heat flow at the end, relative 1e-4. Status: validated (reference: preset resistance times flow, and heat balance of well-mixed volumes, by hand).",
+      "description": "Preset pressure drops of Simple_HX (x[1], x[2]) and Simple_HX_A (x[4], x[5]) with negative start flows and with start flows of zero of Simple_HX (x[7], x[8]) and Simple_HX_A (x[9], sum of both), relative 1e-6; x[3], x[6]: heat flow at the end, relative 1e-4. Status: validated (reference: preset resistance times flow, and heat balance of well-mixed volumes, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -13355,6 +13355,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1100.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1100.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -13385,6 +13403,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
@@ -13448,7 +13470,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes",
-      "description": "Pipe walls around volumes of unequal length and with node thicknesses. x[1], x[6]: inner radius, x[2], x[4]: volume of the wall, relative 1e-6, x[3], x[5]: steady heat flow at the end, relative 1e-2 (error of 4 to 6 radial nodes). Status: validated (reference: rings and steady conduction through round walls, by hand).",
+      "description": "Pipe walls around volumes of unequal length and with node thicknesses. x[1], x[6], x[8]: inner radius (x[6], x[8]: circumference split over two transfer surfaces), x[7]: outer radius, x[9]: wall thickness from the nodes, x[2], x[4]: volume of the wall, relative 1e-6, x[3], x[5]: steady heat flow at the end, relative 1e-2 (error of 4 to 6 radial nodes). Status: validated (reference: rings and steady conduction through round walls, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -13525,6 +13547,42 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 2000.0,
+                "value": 0.012,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 2000.0,
+                "value": 0.015,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 2000.0,
+                "value": 0.009,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -13547,13 +13605,25 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
     },
     {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Limits",
-      "description": "Sudden change of area outside the table of the loss coefficients. x[1]: pressure drop from a slot to a square duct, forward and backward, x[2], x[3]: velocities in both, x[5], x[6]: coefficients of an expansion and a contraction for Reynolds numbers from 1 to 1000 (relative 1e-3 between the nodes), x[7], x[8]: for area ratios from 0.6 to 1; relative 1e-4; x[4]: pressure drop between nearly equal diameters, relative 1e-3. Status: validated (reference: tabulated coefficients, 30/Re, zero at equal areas, and the velocity from the area, by hand).",
+      "description": "Sudden change of area outside the table of the loss coefficients. x[1]: pressure drop from a slot to a square duct, forward and backward, x[2], x[3]: velocities in both, x[5], x[6]: coefficients of an expansion and a contraction for Reynolds numbers from 1 to 1000 (relative 1e-3 between the nodes and where 30/Re joins the table), x[7], x[8]: for area ratios from 0.6 to 1; relative 1e-4; x[4]: pressure drop between nearly equal diameters, relative 1e-3. Status: validated (reference: tabulated coefficients, 30/Re, the function that joins them, zero at equal areas, and the velocity from the area, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -13640,6 +13710,18 @@
                 "tolerance_mode": "rel"
               },
               {
+                "time": 0.55,
+                "value": 4.148809,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 3.344178,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
                 "time": 0.67,
                 "value": 3.093052,
                 "tolerance": 0.001,
@@ -13661,6 +13743,18 @@
                 "time": 0.0,
                 "value": 30.0,
                 "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.55,
+                "value": 4.61385,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 4.558666,
+                "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
@@ -13815,7 +13909,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_SectionShapes",
-      "description": "Laminar friction factor times Reynolds number of a rectangle with sides from 1:1 to 8:1 (x[1], and x[2] with the ratio inverted), an ellipse (x[3]), relative 1e-4, and a triangle from 10 to 90 deg (x[4]), relative 3e-3; pressure drop with the turbulent region from a Reynolds number of 2300 (x[5]), relative 1e-5. Status: validated (reference: Fourier series, elliptic integral, finite elements and the quadratic law, outside Modelica).",
+      "description": "Laminar friction factor times Reynolds number of a rectangle with sides from 1:1 to 8:1 (x[1], and x[2] with the ratio inverted), an ellipse (x[3]), relative 1e-4, and a triangle from 10 to 150 deg (x[4]) and of the default angle, 10 deg (x[6]), relative 3e-3; pressure drop with the turbulent region from a Reynolds number of 2300 (x[5]), relative 1e-5. Status: validated (reference: Fourier series, elliptic integral, finite elements and the quadratic law, outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -13897,25 +13991,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 49.89672,
+                "value": 49.89696,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 53.26769,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 53.22939,
+                "value": 52.9909,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.75,
-                "value": 53.24208,
+                "time": 0.8,
+                "value": 50.82764,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 52.61025,
+                "value": 49.07241,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               }
@@ -13952,6 +14052,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 49.89696,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 49.89696,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -13970,6 +14088,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
