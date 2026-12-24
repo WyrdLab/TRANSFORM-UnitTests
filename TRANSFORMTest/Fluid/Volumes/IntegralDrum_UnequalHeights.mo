@@ -7,7 +7,7 @@ model IntegralDrum_UnequalHeights
   // sphere of radius r_3: its area is pi*(r_3^2 - z^2), the wetted cap wall 2*pi*r_3*z and the filled cap
   // volume pi*(r_3^2*z - z^3/3), which checks the level itself. A slip that
   // used r_1 where h_1 is meant moved the areas by up to 6.8 and 9.5 m2 here, and the example with
-  // r_1 = h_1 could not see it (I096).
+  // r_1 = h_1 could not see it.
   parameter SI.Length r_1 = 1.596;
   parameter SI.Length r_2 = 3.105;
   parameter SI.Length r_3 = 3.105;

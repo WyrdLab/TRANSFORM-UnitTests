@@ -92,6 +92,8 @@ The bracket is 1 by default. For the entropy the polynomial $c_p$ is divided by 
 
 $$c_p(t) = (t - t_z)\, q(t) + r, \qquad s = s_0 + \int_{t_0}^{t} q\, dt + r \ln\frac{T}{T_0}$$
 
+The molar mass is a constant of the medium; a single substance has no independent mass fraction. Engine oil has no molar mass, as its composition is not set.
+
 ## Liquids with straight lines
 
 `PartialSimpleMedium_other` gives each property as $a T + b$, with the time derivative $a\, dT/dt$. With $c_p = a T + b$ and $c_0 = a T_0 + b$:
@@ -131,6 +133,7 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Viscosity` | viscosity from -18 to 121 °C | within 0.8 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 1.5 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.7 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
 | `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of six mixtures | within 0.2 % of the sums over the composition |
+| `TRANSFORMTest.Media.Fluids.TableBased_MolarMass` | `molarMass` of sodium, lithium and Therminol 66, molar mass and gas constant in `BaseProperties`, `massFraction` of sodium, lithium and engine oil | standard atomic masses within 2e-4, the supplier's 252 g/mol |
 | `TRANSFORMTest.Media.BaseProperties_Water` | `BaseProperties1Phase` for water at 150 bar and 320 to 520 K; `BaseProperties2Phase` for water at 70 bar from liquid to steam with a slip ratio of 2.5 | CoolProp and the equations above: enthalpy, density, quality and void fraction within 1e-5, heat capacity 5e-5, temperature 1e-4, viscosity 0.5 %, conductivity 1 %; viscosity at 70 bar, also of mixtures, within 1e-3 of the IAPWS equation of 1985, written out outside Modelica |
 | `TRANSFORMTest.Media.Saturation_PowerLaw` | saturated water from 5 to 125 bar; vapor pressure of Therminol 66 from 150 to 350 °C; `PowerLawTemperature` with its data and with own coefficients | water: CoolProp within 1e-6, heat capacity 5e-4, viscosity 1 %, conductivity 2 %; Therminol 66 within 1.5 % of the supplier's table; diffusion by hand within 1e-6 |
 

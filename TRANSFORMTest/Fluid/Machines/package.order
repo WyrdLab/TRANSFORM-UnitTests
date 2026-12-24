@@ -18,6 +18,7 @@ Turbine_MechanicalEfficiency
 Pump_DeadHead
 Pump_Controlled_ZeroFlow
 Pump_Controlled_CheckValve
+Pump_ClosedCheckValve_Inlet
 Pump_Controlled_Storage
 TurboPump_LockedRotor
 Pump_ZeroFlow
@@ -27,6 +28,7 @@ Compressor_EnergyBalance
 PumpEfficiency_CurveEnds
 PumpCurve_OldPathDerivative
 PumpCurve_Options
+PumpCurve_SplineExample
 Pump_PowerCurveOptions
 QuadraticCurve_Ends
 PumpPower_QuadraticEnds

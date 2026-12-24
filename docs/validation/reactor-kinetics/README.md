@@ -90,6 +90,8 @@ $-s_i\,\sigma_j N_{ij}/(\nu\,\sigma_f N_{f,i})$.
 The power $Q$ contains the energy $w_{c,j}$ of every neutron that the isotope $j$ absorbs; it is 0 in the data of the library. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
 of the gamma rays. While power and fuel are constant, the balances are linear, and the reference is their matrix exponential. Fuel that is consumed falls by $\sigma_a/\sigma_f$ atoms per fission.
 
+An isotope that `use_noGen` holds constant has no balance, so it starts at `mCs_start` also where the others start in steady state, $0 = \sum_k a_{jk} N_k$.
+
 `PointKinetics_L1_atomBased_external_sparseMatrix` balances the fission power,
 
 $$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \frac{W}{\Lambda} \left(\sum_{ij} \lambda_j C_{ij} + S\right), \qquad
@@ -155,6 +157,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_SteadyStart` | Te-135, I-135 and Xe-135 that start in steady state with a constant amount of U-235, then a fall of the power from 30 to 12 MW | matrix exponential within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume, so that the shares of power and of fission neutrons differ | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; the second with the fuel first and the products in reverse order, and with the products in their order and the fuel last | by hand, within 1e-6 |

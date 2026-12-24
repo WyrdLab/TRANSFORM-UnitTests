@@ -536,7 +536,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "values checked against easings.net's published formulas (I083)"
+        "description": "values checked against easings.net's published formulas"
       }
     },
     {
@@ -550,7 +550,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails",
         "tolerance": 1e-05
       }
     },
@@ -565,7 +565,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails",
         "tolerance": 1e-05
       }
     },
@@ -580,7 +580,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "values checked against easings.net's published formulas (I083)"
+        "description": "values checked against easings.net's published formulas"
       }
     },
     {
@@ -1451,7 +1451,7 @@
         "lambda[1]"
       ],
       "comparison": {
-        "description": "regression lock; 500 degC only, where Fink and Leibowitz, ANL/RE-95/2 agree within its stated uncertainty; the example's 900 and 1350 degC points are above sodium's boiling point at 1 bar, so their liquid values are not tracked (I086)"
+        "description": "regression lock; 500 degC only, where Fink and Leibowitz, ANL/RE-95/2 agree within its stated uncertainty; the example's 900 and 1350 degC points are above sodium's boiling point at 1 bar, so their liquid values are not tracked"
       }
     },
     {
