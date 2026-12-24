@@ -65,6 +65,46 @@ $$N_{\mathrm{Xem}} = \frac{Y_{\mathrm{Xem}} F}{\lambda_{\mathrm{Xem}}}, \qquad N
 | U-235, fast | 6.01 | 1.23 | 6.32 |
 | Pu-239, fast | 6.24 | 1.97 | 7.5 |
 
+## Decay heat of the lumped fission products
+
+`fissionProducts_cut6_U235_Pu239` holds tritium, iodine-135, xenon-135 and xenon-135m, and three kinds of lumped products (gases Kr and Xe, noble metals Zn to Se and
+Nb to Te, others) with six groups each. A group $j$ of the yield $y_j$ decays once, into a stable atom of its kind, and releases $E_j$. After a pulse and after operation for
+the time $T$ at one fission per second its power is
+
+$$p_j(t) = y_j E_j \lambda_j e^{-\lambda_j t}, \qquad P_j(t, T) = y_j E_j \left(1 - e^{-\lambda_j T}\right) e^{-\lambda_j t}$$
+
+The reference is the standard ANSI/ANS-5.1-1979 without neutron absorption. It has the same form with 23 terms,
+$f(t) = \sum_i \alpha_i e^{-\lambda_i t}$ and $F(t, T) = \sum_i (\alpha_i/\lambda_i)(1 - e^{-\lambda_i T})\, e^{-\lambda_i t}$, with the parameters for thermal fission of U-235 and Pu-239 in the
+report LA-7452-MS (NUREG/CR-0349, 1978), Tables XI and XII.
+
+The groups are a fit in these steps:
+
+1. The heat of every kind of element over time comes from the independent yields and the decay data of ENDF/B-VIII.0 (all products, matrix exponential). This sum
+   is between 8 % below and 1 % above the standard from 1 s to 1e6 s after a pulse, and 2 % below it in long operation.
+2. The shares of the kinds from this sum, times the standard less the heat of the four single nuclides, are the curves to fit. For fast fission the standard is multiplied by the
+   ratio of fast (0.5 MeV) to thermal fission from ENDF/B-VIII.0.
+3. The 18 decay constants and the $y_j E_j \ge 0$ make the largest relative deviation of the total from $f(t)$ and from $F(t, T)$, with $T$ of one month, one year and without end, as
+   small as possible from 1 s to 1e6 s, with a bound on the deviation of each kind. U-235 and Pu-239 share the decay constants and energies and differ in the yields.
+4. $E_j$ is 5.5 MeV for the gases, 7 MeV for the noble metals and 8 MeV for the others, so that no more atoms decay than the fission makes. The stable groups get the rest of the two atoms.
+5. The share of the electrons in $E_j$ is fitted to that of the sum in step 1.
+
+Decay heat after the fissions, from the record and from the standard:
+
+| $t$ | U-235, pulse, $t\,p$ in MeV | standard | U-235, long operation, MeV | standard | Pu-239, pulse, $t\,p$ in MeV | standard | Pu-239, long operation, MeV | standard |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 s |  |  | 13.186 | 13.183 |  |  | 10.894 | 10.932 |
+| 1 s | 0.7152 | 0.7123 | 12.376 | 12.318 | 0.4926 | 0.5286 | 10.339 | 10.275 |
+| 10 s | 1.4298 | 1.5121 | 9.468 | 9.499 | 1.0806 | 1.1027 | 8.265 | 8.249 |
+| 100 s | 1.3738 | 1.2947 | 6.120 | 6.204 | 1.0199 | 1.0804 | 5.740 | 5.691 |
+| 1000 s | 0.9098 | 0.9588 | 3.741 | 3.801 | 0.9713 | 0.9505 | 3.518 | 3.522 |
+| 1e4 s | 0.5543 | 0.5897 | 1.868 | 1.914 | 0.4739 | 0.4790 | 1.744 | 1.733 |
+| 1e5 s | 0.2402 | 0.2579 | 0.934 | 0.975 | 0.2428 | 0.2496 | 0.954 | 0.948 |
+| 1e6 s | 0.1496 | 0.1606 | 0.518 | 0.557 | 0.1506 | 0.1616 | 0.514 | 0.516 |
+
+Between these times the largest deviation is 7.4 % after a pulse and about 8 % after operation for 10,000 s to three years. At 1e7 s the record is 15 to 28 % too low after a pulse or
+long operation. The calorimeter measurements in the same report, after 20,000 s of operation, are met within about 7 % for U-235 from 10 s and for Pu-239 from 20 s to 40,000 s; near 1e5 s the record is 7 to 9 % low.
+The standard itself is up to 7 % below those of Pu-239.
+
 ## Absorbers beside the fuel
 
 The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
@@ -150,6 +190,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups` | decay heat of `fissionProducts_cut6_U235_Pu239` in `FissionProducts_withDecayHeat` after long operation and after a pulse, for thermal fission of U-235 and Pu-239 and a mixture with fast fission; near part; number of atoms | the standard within 8 %, at the end of long operation within 1 %; two atoms and the tritium per fission within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
@@ -174,5 +215,5 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
 long operation present: signs and reference values of these terms.
 
-Not covered by a test: the decay heat groups `Data_DH`, the decay energies of the longer fission product records and their yields except those of iodine and xenon in `fissionProducts_cut6_U235_Pu239`, and in the `SparseMatrix` models
+Not covered by a test: the decay heat groups `Data_DH`, the decay energies and yields of `fissionProducts_91_U235_Pu239`, and in the `SparseMatrix` models
 more than one fissile isotope.

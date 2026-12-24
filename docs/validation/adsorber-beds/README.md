@@ -18,7 +18,8 @@ that form leave with the flow:
 
 $$d_{i,j} = \dot n_{i,j}\left(1 - e^{-\lambda_j \tau_j / n_V}\right), \qquad \dot n_{i+1,j} = \dot n_{i,j} - d_{i,j} + \sum_k P_{jk}\, d_{i,k}$$
 
-with $P_{jk}$ the daughters $j$ per decay of $k$. Each decay releases `Qs_decay`. The heat balance of a volume is
+with $P_{jk}$ the daughters $j$ per decay of $k$. Each decay releases the energy $E_j$ (`Qs_decay`), all of it in the bed. In the sparse bed it is by default the sum of
+near and far energy per decay in the data records; the other bed has no data record and needs it given. The heat balance of a volume is
 
 $$\frac{m_{ads}}{n_V} c_p \frac{dT_i}{dt} = \dot H_i - \dot H_{i+1} + \sum_j E_j d_{i,j} + \dot Q_i$$
 
@@ -37,6 +38,7 @@ and must not be zero.
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayChain` | tellurium-135, iodine-135 and xenon-135 through both beds with 100 volumes and unequal $K_j$; the residence time grows in the first bed, the flow doubles in the second | outflows and decay heat within 2.5 % of the exact solution |
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_HeatBalance` | both beds in steady state with water, a pressure drop, decay heat and a heat port that heats, then cools | the enthalpy rise equals the heat given and each volume has the temperature that follows from it, relative 1e-4 |
+| `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayEnergies` | the default energies of the sparse bed, for a precursor group, tellurium-135, iodine-135 and xenon-135 that all decay in it; the other bed with the same energies given | heat of each volume and temperature rise by hand, relative 1e-4 |
 | `TRANSFORM.Fluid.TraceComponents.Examples.TraceDecayAdsorberBed_Test` | first bed without daughters, inlet concentration halved | regression-locked |
 | `TRANSFORM.Fluid.TraceComponents.Examples.TraceDecayAdsorberBed_sparseMatrix_Test` | sparse bed with precursor groups and isotopes, inlet concentration halved | regression-locked |
 
