@@ -100,12 +100,14 @@ The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
 
 - The models take properties at the film state: the pressure and the composition of the fluid, at the mean of its
   temperature and that of the wall.
-- If that mean is on the other side of saturation than the fluid, the film temperature stops 0.1 K before saturation, on the side of the fluid. A mixture
+- If that mean is on the other side of saturation than the fluid, the film temperature is on the fluid's side of saturation, as far from it as the mean, but between 0.1 and 1.05 K. A mixture
   counts as vapor from a quality of 0.5 (in `Alphas_TwoPhase_5Region`, from the quality where the change to vapor begins).
-- The limit fades out towards the critical pressure with the density ratio of saturated liquid to vapor, from 2.5 (water: about 206 bar) to 1.5 (about 219 bar).
-  At higher pressure the film takes the mean temperature, and its density jumps when that passes saturation.
+- The limit fades out towards the critical pressure with the density ratio of liquid to vapor 1.05 K below and above saturation, from 2.4 (water: about 215 bar) to
+  2.2 (about 219 bar). In between the density of the film still jumps, at a wall temperature that depends on the pressure; at higher pressure the film takes the mean
+  temperature and the jump is where that passes saturation.
 - `Alphas_TwoPhase_5Region` changes from liquid to boiling at a quality of 0, within 0.02, and from boiling to vapor at `x_CHF`, within `dx_CHF` = 0.1. The
-  default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. A wall more than 2 K colder than the fluid keeps the boiling value up to 0.9.
+  default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. A wall more than 2 K colder than the fluid keeps the boiling value up to 0.9. `x_CHF` acts as at most 1 - `dx_CHF`,
+  so that dry steam has the vapor value.
 
 ## Liquid metals
 
@@ -129,7 +131,7 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov` | `Konkov_quality` from 5 to 195 bar with 200 kW/m² and with the default heat flux, reversed flow | matches the correlation written out outside Modelica within 1e-4 |
 | the same | 20 measured dryout points drawn at random from the 7949 above | mean error -0.027, root mean square 0.095 in quality |
-| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation` | water at 70 bar: heated liquid, cooled vapor and mixtures with a quality of 0.3 and 0.7 while the wall passes saturation, and water at 240 bar; `Alphas_TwoPhase_5Region` with a hot wall up to a quality of 0.95 | density of the film within 1e-3 of CoolProp, coefficients within 1.1 % of the equations written out outside Modelica |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation` | water at 70 bar: heated liquid, cooled vapor and mixtures with a quality of 0.3 and 0.7 while the wall passes saturation, and water at 240 bar; `Alphas_TwoPhase_5Region` with a hot wall up to a quality of 0.95, and up to 1.1 with a cold wall and with the limit of 0.9; water from 200 to 220.5 bar; a mixture with a quality of 0.9 and a wall 0 to 0.03 K above saturation; R134a, liquid heated and vapor cooled past saturation and `Alphas_TwoPhase_5Region` with a given boiling coefficient | density of the film within 1e-3 of CoolProp, coefficients within 1.2 % of the equations written out outside Modelica |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors` | the factors 1 to 6 on the critical heat flux of the Groeneveld look-up table, for a hydraulic diameter of 1 to 31 mm, a mass flux of 3000 to -1500 kg/(m² s) and a steam quality of 0 to 0.8, beyond both ends of the diameter range and with a heated length below five diameters | matches Table 3.3 of IAEA-TECDOC-1203 by hand within 1e-5; the value 1 below 2 mm is a choice of the library, the source gives none there. |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_DownwardFlow` | factor 7 (orientation) for -200 kg/(m² s) in 15 mm and qualities of 0 to 1; the critical heat flux with factor 8 (slow downward flow) at 7 MPa and a quality of 0.1 for -500 to 500 kg/(m² s), and at 10 MPa and -100 kg/(m² s) for qualities of -0.2 to 1, without and with factor 7 | matches the equations above by hand, with the printed values of the look-up table, within 1e-5: factor 7 from 1 (no steam) over 0.173 at a quality of 0.1 to 0.698 at 1; 3.82 MW/m² at -300, 1.71 at -100 and 1.27 at -50 kg/(m² s) |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat` | film condensation of steam at 1 atm with 0 to 100 K of superheat, and with a wall 10 to 30 K below saturation | matches the equation written out outside Modelica within 1e-6 |
