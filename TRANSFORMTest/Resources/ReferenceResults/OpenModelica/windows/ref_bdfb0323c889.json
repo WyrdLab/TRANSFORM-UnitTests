@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation",
   "status": "active",
   "date_added": "2026-12-24T14:10:01.781307+00:00",
-  "last_updated": "2026-12-24T15:11:14.184088+00:00",
+  "last_updated": "2026-12-24T21:02:33.096792+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T15:10:55+00:00"
+    "run_started": "2026-12-24T21:01:58+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.7257285,
-      "backend": 1.3255056,
-      "simcode": 1.7677107,
-      "templates": 0.2630646,
-      "compile": 4.3417828,
-      "simulation": 1.1147437,
-      "total": 9.5391761,
-      "translation_wall": 8.42,
-      "sim_wall": 1.11,
+      "frontend": 0.7879978,
+      "backend": 1.4100164,
+      "simcode": 1.4085214,
+      "templates": 0.3030779,
+      "compile": 4.8864102,
+      "simulation": 1.1769271,
+      "total": 9.9736363,
+      "translation_wall": 8.8,
+      "sim_wall": 1.18,
       "other_wall": 0.04,
-      "total_wall": 9.58
+      "total_wall": 10.02
     },
     "translation": {
       "continuous_time_states": 0
@@ -919,9 +919,9 @@
       "name": "unitTests.x[8]",
       "expression": "boiling.alphas[1]",
       "values": [
-        126113.8100435323,
-        211205.41677438424,
-        240329.66306529805,
+        240797.9492759544,
+        242655.9401033449,
+        240329.66306740267,
         220020.47891781345,
         204580.60362827667,
         191881.60191397584,
@@ -1464,9 +1464,9 @@
       "name": "unitTests.x[13]",
       "expression": "boiling_r.alphas[1]",
       "values": [
-        2984.7940675876,
-        4451.799148865914,
-        4999.999999962943,
+        5000.0,
+        5000.0,
+        5000.0,
         5000.0,
         5000.0,
         5000.0,

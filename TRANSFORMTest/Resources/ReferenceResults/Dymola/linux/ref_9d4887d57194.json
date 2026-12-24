@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Chen_Boiling",
   "status": "active",
   "date_added": "2026-12-23T14:19:47.401353+00:00",
-  "last_updated": "2026-12-24T15:12:51.976992+00:00",
+  "last_updated": "2026-12-24T21:00:36.463884+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T15:12:27+00:00"
+    "run_started": "2026-12-24T21:00:04+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00181,
+      "cpu_time_integration": 0.00183,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.17,
+      "translation_wall": 3.03,
       "sim_wall": 0.03,
-      "other_wall": 0.06,
-      "total_wall": 3.26
+      "other_wall": 0.1,
+      "total_wall": 3.16
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0021009999327361584,
-      "min": 0.00028899998869746923,
-      "max": 0.0021009999327361584
+      "final": 0.002113000024110079,
+      "min": 0.0002770000137388706,
+      "max": 0.002113000024110079
     },
     {
       "name": "EventCounter",
@@ -640,8 +640,8 @@
       "name": "unitTests.x[5]",
       "expression": "heatTransfer.alphas[1]",
       "values": [
-        24891.918,
-        34419.5078,
+        37833.7305,
+        37956.8828,
         37802.9961,
         36596.6914,
         35871.3906,
