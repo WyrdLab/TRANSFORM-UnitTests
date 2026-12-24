@@ -41,7 +41,7 @@ outside, at the ports, sees the totals: size it for all N components.
 The plane wall of one and of two components matches the book's temperatures (figure, left), and the
 closed bodies follow the heating rate by hand (figure, right).
 
-Not covered by a test: the 2-D and 3-D ohmic models, the superseded `GenericPipe`,
+Not covered by a test: the 2-D and 3-D ohmic models with `nParallel` above 1, the superseded `GenericPipe`,
 generation that changes in time.
 
 ![Left: plane wall with heat generation, one wall and two in parallel, against the book. Right: closed 2-D and 3-D bodies, three in parallel, against the heating rate by hand](figure.svg)
