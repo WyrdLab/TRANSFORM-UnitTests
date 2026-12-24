@@ -65,16 +65,26 @@ that of a core that is everywhere like it.
 
 The flux follows from the atoms $N_f$ of the fissile isotopes instead of a macroscopic cross-section. With the share $s_i$ of the power in the volume $i$:
 
-$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i}}, \qquad \rho_{ij} = -s_i\,\frac{\sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}$$
+$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}, \qquad \rho_{ij} = -s_i\,\frac{\sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}$$
 
-The energy $w_c$ per captured neutron, a further term of the flux, is 0 in the data used here. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
+The power $Q$ contains the energy $w_{c,j}$ of every neutron that the isotope $j$ absorbs; it is 0 in the data of the library. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
 of the gamma rays. While power and fuel are constant, the balances are linear, and the reference is their matrix exponential. Fuel that is consumed falls by $\sigma_a/\sigma_f$ atoms per fission.
 
 `PointKinetics_L1_atomBased_external_sparseMatrix` balances the fission power,
 
-$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \frac{w_f}{\nu \Lambda} \left(\sum_{ij} \lambda_j C_{ij} + S\right)$$
+$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \frac{W}{\Lambda} \left(\sum_{ij} \lambda_j C_{ij} + S\right), \qquad
+\frac{dC_{ij}}{dt} = \beta_j\,\frac{s_i Q}{W_i} - \lambda_j C_{ij}$$
 
-with the precursor atoms $C_{ij}$ and an external source of $S$ neutrons per second.
+with the precursor atoms $C_{ij}$ and an external source of $S$ neutrons per second. $W_i$ is the energy that the volume $i$ releases per fission neutron, and $W$ that of all volumes:
+
+$$W_i = \frac{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}, \qquad \frac{1}{W} = \sum_i \frac{s_i}{W_i}$$
+
+This follows from the balance of the neutrons. The volume $i$ makes $\nu \phi_i \sigma_f N_{f,i} = s_i Q/W_i$ of them per second, of which the share $\beta_j$ comes from the precursor group $j$. All volumes make
+$P = Q/W$ per second, and with the generation time $\Lambda$ there are $\Lambda P$ neutrons, so $\Lambda\,dP/dt = (\rho - \beta) P + \sum \lambda_j C_{ij} + S$. The model takes $W$ as constant in $dP/dt$, because
+the amounts of the isotopes change slowly.
+
+The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than 0.1 %. In a chain each pass can settle one more product, so it may make one pass more than there are
+products. The amounts at equilibrium are $N_1 = y F/(\lambda_1 + \sigma_1 \phi)$ and $N_j = \lambda_{j-1} N_{j-1}/(\lambda_j + \sigma_j \phi)$.
 
 ## Channels of a square lattice
 
@@ -114,7 +124,10 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is held constant | the balances integrated separately, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; one with the products in reverse order | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
@@ -123,4 +136,4 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 long operation present: signs and reference values of these terms.
 
 Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and in the `SparseMatrix` models
-more than one fissile isotope, energy from capture, and a start of the atom-based kinetics with the fuel among the balanced atoms.
+more than one fissile isotope.

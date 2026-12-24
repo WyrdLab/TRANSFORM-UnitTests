@@ -12,6 +12,7 @@ $\nu = \mu/\rho$, the conductivity $\lambda$, the thermal diffusivity $a = \lamb
 | --- | --- |
 | Reynolds | $Re = \lvert v \rvert D/\nu$, or $\lvert \dot m \rvert D/(A \mu)$ |
 | Prandtl, Schmidt, Lewis | $Pr = \nu/a$, $Sc = \nu/D_{ab}$, $Le = a/D_{ab} = Sc/Pr$ |
+| Peclet | $Pe = Re\,Pr = \lvert v \rvert D/a$, or $Re\,Sc$ for diffusion |
 | Nusselt, Sherwood | $Nu = \alpha D/\lambda$, $Sh = \alpha_M D/D_{ab}$ |
 | Friction coefficient | $C_f = \tau_s/(\rho v^2/2)$, with the shear stress $\tau_s$ at the wall |
 | Biot | $Bi = \alpha L/\lambda$ with the conductivity of the solid, or $R_{cond}/R_{conv}$ |
@@ -26,5 +27,5 @@ The Reynolds number is positive for both flow directions. The two Reynolds funct
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Utilities.CharacteristicNumbers_Flow` | nine functions for water whose viscosity and diffusion coefficient rise; velocity and mass flow rate turn independently of each other | the definitions by hand within 1e-6 |
+| `TRANSFORMTest.Utilities.CharacteristicNumbers_Flow` | ten functions for water whose viscosity and diffusion coefficient rise; velocity and mass flow rate turn independently of each other | the definitions by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.CharacteristicNumbers_Solids` | the five models, with both ways to give the inputs, and the functions of the same names; Bond and Knudsen number | the definitions by hand within 1e-6; functions and models differ by less than 1e-12 |
