@@ -118,9 +118,19 @@ With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius
 
 The channels of a box with $n \times n$ pins add up to the box without its pins.
 
-## Dose of a particle beam
+## Fuel assembly in a duct
 
-The dose rate in a thin layer is $\dot D = -\frac{dE}{dx}\,\frac{\phi}{d}$ with the energy change per length $dE/dx < 0$ and the density $d$.
+`Assembly` has the area and perimeter of the empty duct of the width $w$ over the flats, $A = w^2$ and $U = 4 w$ for a square, $A = \frac{\sqrt 3}{2} w^2$ and $U = 2 \sqrt 3\,w$ for a hexagon, and in it $n$ fuel pins with a wire of the
+diameter $d_w$ and $m$ other pins, all of the radius $r$:
+
+$$A_{flow} = A - \pi r^2 (n + m) - \frac{\pi}{4} d_w^2\,n, \qquad U_{wet} = U + 2 \pi r (n + m) + \pi d_w\,n$$
+
+Only the fuel pins are heated.
+
+## Dose
+
+The dose rate of a particle beam in a thin layer is $\dot D = -\frac{dE}{dx}\,\frac{\phi}{d}$ with the energy change per length $dE/dx < 0$ and the density $d$. An emitter in tissue with the activity $A$ per mass gives $\dot D = A \bar E$ with the mean energy $\bar E$ of its particles. A small source of gamma rays with
+the activity $C$ and the energy $E$ per decay gives $\dot D = C E\,(\mu_{en}/\rho)/(4 \pi r^2)$ at the distance $r$.
 
 ## Fuel pins
 
@@ -152,6 +162,9 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
+| `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
+| `TRANSFORMTest.Nuclear.Assembly_PowerProfile` | a square duct that grows and a hexagonal one with wire wrap and pins that grow, both with some pins without fuel; `GenericPowerProfile` | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_SparseAndDense` | `PointKinetics_L1_powerBased_sparseMatrix` that solves for the power, and `PointKinetics_L1_powerBased` with the same fuel, after a step of reactivity: xenon, a feedback, a neutron source, decay heat, changed $\beta$ and $\Lambda$; `FissionProducts_withDecayHeat` with two changed energies | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
 
 `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of

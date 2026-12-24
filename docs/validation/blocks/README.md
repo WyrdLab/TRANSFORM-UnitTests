@@ -1,4 +1,4 @@
-# Blocks: matrices from vectors, tables, timers, eased ramps, pulsed sine
+# Blocks: matrices from vectors, tables, timers, held signals, eased ramps, pulsed sine, test signals
 
 - `TRANSFORM.Blocks.ArrayToMatrix` arranges a vector as a matrix, row by row:
   $y_{ij} = u_{(i-1) n_{col} + j}$.
@@ -21,6 +21,11 @@
   came later. Before the first such moment it is the time since the start of the run.
 - `SmoothTransition` passes from $u_2$ to $u_1$: $y = u_2 + (u_1 - u_2)\,\tfrac12 \left(1 + \tanh \tan \frac{\pi x}{2 \Delta x}\right)$ for
   $|x| < \Delta x$. `LinearDependency` is $y = k_0 (k_1 u_1 + k_2 u_2)$.
+- `Sources.ExponentialDecay` is $y = y_0\,(f + (1 - f)\,e^{-\lambda (t - t_0)})$ from $t_0$ on and $y_0$ before. `TimerTotal` adds up the time for which its input is true. `RealExpression` takes a signal into a variable.
+- `Logical.Latch` stays true once its input has been true. `LatchHold` follows a signal and holds it while its trigger is true. `SwitchHold` takes the value of one of two signals at each change of
+  a third and holds it until the next.
+- `Noise.PRBS` and `PRTS` step through a sequence of `max_len_seq` or `max_len_seq_ternary`, see [Mathematical functions](../mathematical-functions/README.md); one step lasts $1/f$. `MFBS` has the upper level where
+  $\sum_j w_j \cos(2 \pi h_j t/T) > 0$. The levels are offset + amplitude (value + bias).
 
 ## Tests
 
@@ -31,6 +36,8 @@
 | `TRANSFORMTest.Blocks.Tables_StartValue` | the four tables; a state that starts at a value of a table; exchanged columns, steps, extrapolation and a held end | interpolation by hand within 1e-6 |
 | `TRANSFORMTest.Blocks.ShapeFactor_Sizes` | 7 and 14 equal shares and a sine shape over 4 elements, whose sums are not exactly 1 as rounded numbers; shares that change | by hand within 1e-6 |
 | `TRANSFORMTest.Blocks.OffTimer_Transition` | the timer for a rising and a falling signal, the transition between a moving and a fixed signal, a combination with a factor that changes | reset times and formulas by hand within 1e-5 |
+| `TRANSFORMTest.Blocks.Hold_Decay` | the three blocks that hold, the timer, a decay that begins late, an expression; `AssertEquality` and `CheckEquality` of `Utilities.Diagnostics` | by hand within 1e-5 |
+| `TRANSFORMTest.Blocks.Binary_Ternary_Sequences` | binary sequence of 15 and ternary sequence of 26 steps, a signal of four cosines, over two to three periods; the default generators of `PRBS` for 2, 3 and 5 to 10 bits | division of polynomials modulo 2, recurrence modulo 3 and sum of cosines, calculated outside Modelica, and the known number of ones and of pairs of ones, within 1e-6 |
 | `TRANSFORM.Blocks.Examples.EasingRamp_Test`, `PulseSine_Test` | rising ramps, a sine without phase | compared with their baselines |
 
 With `use_RampSlope = false` the `curvature` must be below 1; a ramp lower than its duration (as plain numbers) also takes 1. Other

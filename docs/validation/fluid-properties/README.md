@@ -101,6 +101,18 @@ $$h = \frac{a}{2}(T^2 - T_0^2) + b (T - T_0), \qquad s = a (T - T_0) + b \ln\fra
 $T(s)$ is found by iteration. The terms with $p/\rho$ are left out of $h$ and of $u$: the volumes leave out the work $p\, dV/dt$ for a liquid whose
 state does not depend on the pressure, so a volume that is filled with liquid of its own temperature keeps that temperature.
 
+## Collected properties
+
+`Media.BaseProperties1Phase` and `BaseProperties2Phase` collect the properties of a state. The second one also has those of the saturated liquid ($l$) and vapor ($v$) at the same pressure, the quality
+$x = (h - h_l)/(h_v - h_l)$, the void fraction $\alpha$ of the chosen model and the density $\alpha \rho_v + (1 - \alpha) \rho_l$. With the slip ratio $S$
+
+$$\alpha = \frac{x\,\rho_l}{x\,\rho_l + S\,(1 - x)\,\rho_v}$$
+
+## Vapor pressure and diffusion
+
+The vapor pressure of Therminol 66 is $1000 \exp(17.6371 - 9094.51/(\vartheta + 340))$ Pa with $\vartheta$ in °C. `PowerLawTemperature` gives a diffusion coefficient $D = D_0 T^n$; its data for tritium
+fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015, eq. 2.15).
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -119,5 +131,7 @@ state does not depend on the pressure, so a volume that is filled with liquid of
 | `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Viscosity` | viscosity from -18 to 121 °C | within 0.8 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 1.5 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.7 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
 | `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of six mixtures | within 0.2 % of the sums over the composition |
+| `TRANSFORMTest.Media.BaseProperties_Water` | `BaseProperties1Phase` for water at 150 bar and 320 to 520 K; `BaseProperties2Phase` for water at 70 bar from liquid to steam with a slip ratio of 2.5 | CoolProp and the equations above: enthalpy, density, quality and void fraction within 1e-5, heat capacity 5e-5, temperature 1e-4, viscosity 0.5 %, conductivity 1 % |
+| `TRANSFORMTest.Media.Saturation_PowerLaw` | saturated water from 5 to 125 bar; vapor pressure of Therminol 66 from 150 to 350 °C; `PowerLawTemperature` with its data and with own coefficients | water: CoolProp within 1e-6, heat capacity 5e-4, viscosity 1 %, conductivity 2 %; Therminol 66 within 1.5 % of the supplier's table; diffusion by hand within 1e-6 |
 
 Not covered by a test: the acentric factors, the message for a wrong `option` of NaCl-KCl-MgCl2 (it stops the run), and the comparison of the property functions with tables above.

@@ -14,6 +14,7 @@
 - `TRANSFORM.Utilities.printToFile` adds the line "time,value" to a file at time 0 and every `dtime` after it.
 - `TRANSFORM.Utilities.Diagnostics.AssertInequality` stops the run unless $u_1 > u_2 -$ `threshold`, from `startTime` after the start on. `Strings.concatenate` joins strings with a delimiter between
   them and, if chosen, at one or both ends.
+- `Diagnostics.AssertEquality` stops the run unless $|u_1 - u_2| <$ `threshold`; `CheckEquality` gives $u_2 - u_1$, or 0 while the difference is below `threshold`.
 - `TRANSFORM.Utilities.CharacteristicNumbers.GrashofNumber_buoyancy` is
   $Gr = g\,|\beta\,\Delta T|\,L^3 \rho^2/\mu^2$.
 - `TRANSFORM.Fluid.Sensors.MassFractionsTwoPort` gives the mass fraction of one substance on the side the
@@ -45,8 +46,9 @@
 | `TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces` | water with two trace substances, 350 K forward and 420 K backward: `PressureTemperatureTwoPort`, `SpecificEnthalpyTwoPort`, `SpecificEntropyTwoPort`, `TraceSubstancesTwoPort`, `TraceSubstancesTwoPort_multi` with a wide `m_flow_small`, `RelativePressure`, `Density`, `SpecificEnthalpy` | the state of the boundary the water comes from, IAPWS-IF97 outside Modelica, within 1e-5 to 2e-4; the cubic between both sides in the band of small flow within 1e-5 |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_GasMixture` | a flue gas of six components that joins another stream, forward and backward: `MassFlowRate`, `MassFractionsTwoPort_multi`, and at the junction `MassFractions`, `Density`, `PressureTemperature` | balances of mass, substances and energy and the ideal gas law by hand within 1e-5 |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow` | water that flows forward, rests for 1 s and flows back; at rest all streams of a node have the same state, which differs from the default state of the sensors: `SpecificEnthalpy` and `TraceSubstances` together beside a source, `Temperature` at a node of three streams, `RelativeTemperature` between two nodes, two port sensors beside them, and a node of four streams that never stops | balances of energy and of the trace substance at each node, by hand with IAPWS-IF97 outside Modelica, within 1e-5, temperatures within 1e-4 and the difference within 0.05 K |
+| `TRANSFORMTest.Blocks.Hold_Decay` | `CheckEquality` of two signals that come near each other; two `AssertEquality` that must not stop the run | by hand within 1e-5 |
 
 `Sensors_HeatAndTemperature` and `RelativeTemperature_Signs` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
-Not covered by a test: that `AssertInequality` stops a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.
+Not covered by a test: that `AssertInequality` and `AssertEquality` stop a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.

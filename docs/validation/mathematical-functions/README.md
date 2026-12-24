@@ -1,4 +1,4 @@
-# Mathematical functions: easing, smooth steps, regularized powers, splines, arrays, test sequences
+# Mathematical functions: easing, smooth steps, smooth maximum, regularized powers, splines, Bessel functions, arrays, test sequences
 
 This page covers functions of `TRANSFORM.Math` that other models use to join two laws, to keep a slope finite, to fill
 arrays and to excite a system in a test.
@@ -26,16 +26,32 @@ $1/(1 + e^{-kx})$, which `spliceSigmoid` sets to 0 or 1 within $10^{-9}$ of them
 $-\pi/2$ to $\pi x/\Delta x$, kept within $\pm\pi/2$, over the integral up to $\pi/2$; here $\Delta x$ is the whole width of the step, and `smoothing_cosN` falls from 1 to 0.
 The first $n$ derivatives of the step are continuous; `smoothing_cosN` declares one, which holds for every $n$ from 1 to 4, and `spliceCosN` four, so a derivative above the $n$-th should not be used.
 
+**Smooth maximum and minimum.** With $k = 4/\Delta x$, `smoothMax_exponential` is $\frac1k \ln(e^{k x_1} + e^{k x_2})$ and `smoothMin_exponential` is $-\frac1k \ln(e^{-k x_1} + e^{-k x_2})$: above
+the larger and below the smaller value, by $\Delta x \ln 2/4$ where both are equal. With $h = \max(\Delta x - |x_1 - x_2|, 0)$, `smoothMin_quadratic` is $\min(x_1, x_2) - h^2/(4 \Delta x)$ and `smoothMin_cubic`
+$\min(x_1, x_2) - h^3/(6 \Delta x^2)$. `smoothMax_splice` and `smoothMin_splice` pass from one value to the other with the step of `spliceTanh`. `clamp` is $\min(\max(x, x_{min}), x_{max})$.
+
 **Regularized powers.** `regExponent_cinterp` is $\mathrm{sign}(x)|x|^z$ for $|x| > \Delta x$ and an odd cubic with the same value and slope at $\Delta x$ inside:
 $\left(\frac{3 - z}{2} \Delta x^{z - 1} + \frac{z - 1}{2} \Delta x^{z - 3} x^2\right) x$. `regRoot_cinterp` is the case $z = 1/2$; its slope at zero is $\frac54 \Delta x^{-1/2}$.
 
 **Splines.** `cubicHermiteSpline` is the cubic through two points with given slopes. `cspline` joins several, with straight lines outside.
+`regFun3` joins two points with given slopes $d_1$, $d_2$ without leaving the range between them: with one cubic where that is possible, otherwise with a cubic, a straight line and a cubic. The slope of the line is a quarter of the
+smaller one of the mean slope between the points and the slope of the single cubic at its inflection point, but at least a tenth of the mean slope, and at least the slope at which the two cubics
+fill the whole interval. `PerformanceCurve` is a spline through the points of a pump curve, moved to the speed ratio $r$ with
+the similarity laws, $y = r^2 f(x/r)$.
 
 **Others.** `arrheniusEquation`: $A \exp(-(E_a/(R T))^\beta)$. `pochhammer`: $(q)_n = q (q + 1) \cdots (q + n - 1)$.
 `hypergeometric2F1`: $\sum_{i=0}^{n} \frac{(a)_i (b)_i}{(c)_i} \frac{z^i}{i!}$, for $|z| < 1$. `integral_TrapezoidalRule`: $\sum (x_{i+1} - x_i)(y_{i+1} + y_i)/2$.
 `quadraticCoefficients`: the parabola $c_1 + c_2 x + c_3 x^2$ through three points. `linspace_1D` and its matrix forms: evenly spaced values, and the mean for one point.
 
-**Test sequences.** `max_len_seq_ternary`: $y_i = \sum_j g_j\, y_{i-j}$ modulo 3, with -1 for 2. A generator $g$ of maximum length gives $3^n - 1$ values, of which $3^{n-1}$ are 1,
+**Bessel and gamma functions.** `besselJ` and `besselY` are $J_k(x)$ and $Y_k(x)$, `gamma_Lanczos` is $\Gamma(z)$. With an order that is not a whole number `besselJ` sums a power series, which is accurate only for small orders and
+small arguments: up to $x$ = 3.5 for order 2.5, but not for an order of about 10 or an argument far above the order.
+
+**Lists and tables.** `cumulativeSum`: running sums. `logspace`: $x_i = x_1 (x_n/x_1)^{(i-1)/(n-1)}$, and `logspace_dx` the steps between these. `radialspace`: radii with equal ring areas,
+$r_i^2 = r_1^2 + \frac{i - 1}{n - 1}(r_n^2 - r_1^2)$. `linspace_2Dcorner`: bilinear between four corners. `linspace_3Dface`: the mean of the three lines between opposite faces, and on an edge or in a corner the mean of the
+faces that meet there. `interpolate2D`: bilinear in a table. `findPlace`: the number of elements of a rising list below a value. `indexFilter`: the elements of a list that are, or are not, in a second one.
+`xor`: 1 where two lists of zeros and ones differ. `replaceArrayValues`: a copy with some elements exchanged.
+
+**Test sequences.** `max_len_seq`: the coefficients, modulo 2, of a division by the polynomial `generator`. With a primitive polynomial of degree $n$ the sequence has $2^n - 1$ values, of which $2^{n-1}$ are 1. `max_len_seq_ternary`: $y_i = \sum_j g_j\, y_{i-j}$ modulo 3, with -1 for 2. A generator $g$ of maximum length gives $3^n - 1$ values, of which $3^{n-1}$ are 1,
 $3^{n-1}$ are -1 and $3^{n-1} - 1$ are 0, and the second half is the first with the opposite sign. `max_len_seq_sine`: 1 where $\sum_j w_j \cos(2 \pi h_j t) > 0$, else 0, at $\max(h)^2$ points of one
 period; `max_len_seq__sine_time` gives the times at which it changes, on the grid of these points, and then the first level.
 
@@ -47,5 +63,10 @@ period; `max_len_seq__sine_time` gives the times at which it changes, on the gri
 | `TRANSFORMTest.Math.Splice_Curves` | `smoothing_cosN` and `spliceCosN` with n = 1 to 4 inside and outside the step, and the slope of one of each; `spliceTanh` between two lines; `spliceSigmoid` and `sigmoid`; how closely `spliceTanh` and `spliceSigmoid` reach the values before and after the step | numerical integral of the power of the cosine and the equations above, within 1e-5 |
 | `TRANSFORMTest.Math.Interpolation_Regularization` | powers 0.5, 0.7 and 2 with their cubic, the time derivatives of the first two, also at zero; a cubic given from right to left; a spline through four points with its time derivative and both extrapolations; `arrheniusEquation` with exponent 2 | cubics from their end values and slopes, calculated outside Modelica, within 1e-6 |
 | `TRANSFORMTest.Math.Arrays_Sequences` | arrays with one and several points; an integral with uneven steps; a parabola from points in mixed order; rising factorial with a change of sign; a ternary sequence of 80 values; a binary sequence of 64 values and its times of change, with a bias; `hypergeometric2F1` for a logarithm with 10 and an arc tangent with 40 terms | by hand, from the known properties of the sequences, and $-\ln(1 - z)/z$ and $\arctan(z)/z$, within 1e-6 |
+| `TRANSFORMTest.Math.SmoothMinMax_Crossing` | the six smooth forms and `clamp` for two values that cross while the width of the transition grows; the time derivative of `smoothMax_exponential`, and the same with 2000 added to both values | the equations above, calculated outside Modelica, and difference quotients, within 2e-6 |
+| `TRANSFORMTest.Math.Bessel_Gamma` | $J$ of order 0, 1, 5, -3 and 2.5, $Y$ of order 0 and 4, $\Gamma$ from -2.8 to -2.1 and from 0.2 to 6 | scipy, within 1e-6 ($J_{2.5}$ 1e-5) |
+| `TRANSFORMTest.Math.RegFun3_PerformanceCurve` | one cubic, two cubics with a line, a falling curve, the slope of the line, the time derivative; a pump curve whose speed ratio goes from 0.9 to -0.2, and its time derivative | cubics and similarity laws, calculated outside Modelica, within 1e-6; time derivative of the pump curve within 1e-4 |
+| `TRANSFORMTest.Math.Arrays_Spacing` | running sums, a point in a matrix, three points in a three-dimensional array, spacing with a constant ratio and with equal ring areas | by hand, within 1e-6 |
+| `TRANSFORMTest.Math.Tables_Selection` | a table read inside and outside its range, with both settings of `useBound`; places in a list, filters, differences and exchanged elements | by hand, within 1e-6 |
 
-Not covered by a test: derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than four digits.
+Not covered by a test: `besselJ` where its power series is not accurate, `findPlace` for a value equal to an element of the list; derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than four digits.
