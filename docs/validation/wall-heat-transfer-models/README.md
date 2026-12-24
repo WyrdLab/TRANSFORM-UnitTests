@@ -32,6 +32,15 @@ $$Nu = \frac{(f/8)(Re - 1000) Pr}{1 + 12.7 \sqrt{f/8}\,(Pr^{2/3} - 1)}, \qquad f
 The Reynolds number in it is held at 1000 or more, so that it has a value when the flow stops. `Nus_SinglePhase_2Region_modelBased`
 uses the laminar value there.
 
+## McCarthy-Wolf
+
+For a gas whose temperature $T$ is far below that of the wall:
+
+$$Nu = 0.025\, Re^{0.8} Pr^{0.4} \left(\frac{T_{wall}}{T}\right)^{-0.55}$$
+
+with the properties at $T$. `Nus_McCartyWolf_Simple` uses it at every Reynolds number, `Nu_McCarthyWolf` in
+`Nus_SinglePhase_2Region_modelBased` only for turbulent flow. The factor and the exponents are inputs.
+
 ## Four regions of a boiling channel
 
 `Alphas_TwoPhase_4Region` changes from liquid to boiling, from boiling to post-CHF at a void fraction of 0.96, and
@@ -57,6 +66,7 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison` | five tube banks, three of them with pitches outside the tables, in a geometry with another characteristic dimension; both models; forward and reversed flow | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow` | heat flow with an added resistance, and Gnielinski's correlation, while the flow stops and reverses | matches within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.McCarthyWolf_HotWall` | air at 300 and 350 K with walls of 320 to 1200 K, two segments and two surfaces, three parallel pipes; both models, the second with other coefficients; 30 m/s forward, through zero, to 30 m/s backward | Nusselt numbers up to 120 and heat flows from -763 to 4487 W match the formula by hand within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change; post-CHF coefficient with walls above, below and far above saturation at 70 bar, downward flow, and with the properties of water at 5 bar; walls just below and just above saturation at 190 bar; changes of unequal width; status of the function | changes within 1e-5; coefficient within 1.4 % with the steam properties of CoolProp |
 | `TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay` | both time-constant models from subcooled water to superheated steam | within 4e-4 |
 
@@ -66,4 +76,5 @@ Not covered by a test: the message for tubes that touch, and the void fractions 
 
 - Grimison, E. D. *Transactions of the ASME* 59, 583-594, 1937. https://doi.org/10.1115/1.4020557
 - *Thermohydraulic Relationships for Advanced Water Cooled Reactors*. IAEA-TECDOC-1203, 2001 (Groeneveld, eq. 25).
+- McCarthy, J. R. and Wolf, H. *The Heat Transfer Characteristics of Gaseous Hydrogen and Helium*. RR-60-12, 1960. https://www.osti.gov/biblio/4842792
 - Lienhard, J. H. *A Heat Transfer Textbook*, 6th edition, 2024 (Gnielinski, eq. 7.41 and 7.42; tube banks).
