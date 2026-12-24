@@ -6,6 +6,12 @@
 - `TRANSFORM.Utilities.Visualizers.PlotMap` places a dot at a fraction of the length of each axis. On a
   logarithmic axis from $a$ to $b$ the fraction is $\log(x/a)/\log(b/a)$. An x-axis that starts at 0 has no
   logarithm there and uses $\log(x + 1)/\log(b + 1)$.
+- The other displays of `TRANSFORM.Utilities.Visualizers` show a value at its fraction of an axis, $(u - u_{min})/(u_{max} - u_{min})$ (`Outputs.Bar`, `PolyLine`, `SpatialPlot`,
+  `SpatialPlot2`), as a number (`displayReal`) or as the color in row $1 + \lfloor (n - 1)(u - u_{min})/(u_{max} - u_{min}) \rfloor$ of a map of $n$ colors (`IconColorMap_1D`), where a value outside the
+  range takes the color of the nearer end.
+- `TRANSFORM.Utilities.printToFile` adds the line "time,value" to a file at each output point that is a whole multiple of `dtime`.
+- `TRANSFORM.Utilities.Diagnostics.AssertInequality` stops the run unless $u_1 > u_2 -$ `threshold`, from `startTime` after the start on. `Strings.concatenate` joins strings with a delimiter between
+  them and, if chosen, at one or both ends.
 - `TRANSFORM.Utilities.CharacteristicNumbers.GrashofNumber_buoyancy` is
   $Gr = g\,|\beta\,\Delta T|\,L^3 \rho^2/\mu^2$.
 - `TRANSFORM.Fluid.Sensors.MassFractionsTwoPort` gives the mass fraction of one substance on the side the
@@ -26,8 +32,11 @@
 | `TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature` | a heat flow through a resistance that turns, with a second path that the sensor must not see; a temperature difference that changes its sign (see below) | temperature difference over resistance by hand within 1e-6 |
 | `TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs` | water of 290 to 330 K beside water of 310 K, both directions of the difference (see below) | by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.MolarMass_Mixtures` | seven gases, in equal parts at the start, and a salt of LiF, NaF and KF; sums that are not exactly 1 as rounded numbers | standard atomic weights by hand within 1e-4 |
+| `TRANSFORMTest.Utilities.Visualizers.Displays_Values` | two bars, two numbers, curves with one and two pairs of axes, a gray that follows a value and one above its range, two dots with their own axes | by hand within 1e-6 |
+| `TRANSFORMTest.Utilities.PrintToFile_Lines` | a line every 2 s, read back from the file during the run | number of lines, their times and values by hand |
+| `TRANSFORMTest.Utilities.Checks_Strings` | a check that begins late and one with a threshold, which must not stop the run; four choices of the outer delimiter and a single string | the run reaches its end; strings by hand |
 
 The two tests of `RelativeTemperature` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
-Not covered by a test: a run that starts before time 0, the message for a substance that the medium does not have, and how the maps look on the screen.
+Not covered by a test: that `AssertInequality` stops a run, the graph and the traces over time (`DynamicGraph`, `PlotMap_2D_withTrace`, `PlotMap_2D_2points_withTrace`), a run that starts before time 0, the message for a substance that the medium does not have, and how the maps look on the screen.
