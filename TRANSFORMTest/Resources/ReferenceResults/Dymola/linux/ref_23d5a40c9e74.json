@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Mechanics.Motor_SpeedSources",
   "status": "active",
   "date_added": "2026-12-24T09:47:03.324426+00:00",
-  "last_updated": "2026-12-24T09:47:03.324426+00:00",
+  "last_updated": "2026-12-24T09:49:56.874315+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-08,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T09:46:32+00:00"
+    "run_started": "2026-12-24T09:49:50+00:00"
   },
   "statistics": {
     "simulation": {
@@ -86,18 +86,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.01,
+      "translation_wall": 2.47,
       "sim_wall": 0.03,
-      "other_wall": 0.08,
-      "total_wall": 3.12
+      "other_wall": 0.04,
+      "total_wall": 2.53
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0012799999676644802,
-      "min": 0.00015199999324977398,
-      "max": 0.0012799999676644802
+      "final": 0.0012789999600499868,
+      "min": 0.000155999994603917,
+      "max": 0.0012789999600499868
     },
     {
       "name": "EventCounter",
