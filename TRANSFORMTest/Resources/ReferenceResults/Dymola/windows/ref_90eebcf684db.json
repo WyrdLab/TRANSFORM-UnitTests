@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.TraceSubstances.Trace_FreeStart",
   "status": "active",
   "date_added": "2026-12-24T12:01:59.186733+00:00",
-  "last_updated": "2026-12-24T12:56:55.391202+00:00",
+  "last_updated": "2026-12-24T13:01:22.025885+00:00",
   "simulation": {
     "stop_time": 36000.0,
     "tolerance": 1e-08,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T12:56:39+00:00"
+    "run_started": "2026-12-24T13:01:07+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.056,
+      "cpu_time_integration": 0.054,
       "result_points": 102,
       "accepted_steps": 1197,
       "f_evaluations": 2385,
@@ -188,18 +188,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 6.69,
-      "sim_wall": 0.23,
+      "translation_wall": 5.39,
+      "sim_wall": 0.22,
       "other_wall": 0.02,
-      "total_wall": 6.94
+      "total_wall": 5.62
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0689999982714653,
+      "final": 0.06700000166893005,
       "min": 0.012000000104308128,
-      "max": 0.0689999982714653
+      "max": 0.06700000166893005
     },
     {
       "name": "EventCounter",
