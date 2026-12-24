@@ -52,13 +52,17 @@ with the properties at $T$. `Nus_McCartyWolf_Simple` uses it at every Reynolds n
 
 ## Boiling, dryout and condensation in a channel
 
-Liquid below saturation has the liquid coefficient. In `Alphas_TwoPhase_3Region`, `_4Region` and `_5Region` the change to the boiling coefficient begins where the first
-vapor forms. With the void fraction $\varepsilon$, the half width $w$ = `HT_width[1]` = 0.02 and the middle $\varepsilon_0$ = `HT_smooth[1]` = $w$:
+In all region models the change from the liquid coefficient $\alpha_l$ to the boiling coefficient $\alpha_b$ takes place in liquid just below saturation, at thermodynamic qualities
+$x_{th}$ of -0.04 to 0. With the half width $w$ = `HT_width[1]` = 0.02 and the middle $x_0$ = `HT_smooth[1]` = $-w$:
 
-$$\alpha = \alpha_l + (\alpha_b - \alpha_l)\,\frac{1}{2}\left[1 + \tanh\left(\tan\frac{\pi(\varepsilon - \varepsilon_0)}{2w}\right)\right], \qquad |\varepsilon - \varepsilon_0| < w$$
+$$\alpha = \alpha_l + (\alpha_b - \alpha_l)\,\frac{1}{2}\left[1 + \tanh\left(\tan\frac{\pi(x_{th} - x_0)}{2w}\right)\right], \qquad |x_{th} - x_0| < w$$
 
-The first derivative is continuous at both ends. Between liquid and vapor the liquid coefficient $\alpha_l$ is that of the whole flow as saturated liquid. Boiling in liquid below
-saturation is not covered: a wall above saturation is then calculated too hot.
+Colder liquid has the liquid coefficient, and from the first vapor on the boiling coefficient acts in full. The first derivative is continuous at both ends. Liquid in between stands for
+the first boiling at a hot wall; the heat flow is still calculated with the temperature of the liquid. This is a smooth join, not a correlation for subcooled boiling: a hot wall in
+colder liquid is calculated too hot. The change does not use the void fraction, because at low pressure that rises too fast: at 1 bar 0.04 is a quality of 3e-5, or 0.014 K of heating.
+
+Above $x_{th}$ = 0 `Var_smooth` of the pipe models is the void fraction, so a `HT_smooth[1]` of 0 changes from $x_{th}$ = -0.02 to a void fraction of 0.02. `Alphas_TwoPhase_3Region_CHFtransition`
+has no `HT_smooth`, and `HeatAndMassTransfer`'s `Alphas_TwoPhase_5Region` has the fixed range -0.04 to 0.
 
 `Alphas_TwoPhase_3Region` and `Alphas_TwoPhase_5Region` change from boiling to vapor at the steam quality at
 dryout, `x_CHF`, within `dx_CHF` = 0.1. The default of `x_CHF` is Kon'kov's quality
@@ -102,8 +106,8 @@ of dry steam at the same mass flux, at a quality around 0.5.
 ## Critical heat flux from the look-up table
 
 In `Alphas_TwoPhase_3Region_CHFtransition` each surface of a segment has the vapor coefficient above when its own heat flux is above the critical heat flux of the 2006 look-up table at the
-pressure, mass flux and quality of the fluid, and the boiling coefficient below it. The change from liquid to boiling is that above with the thermodynamic quality instead of the void
-fraction and with $\varepsilon_0 = 0$, so liquid with a quality of -0.02 to 0 has a part of the boiling coefficient.
+pressure, mass flux and quality of the fluid, and the boiling coefficient below it. The change from liquid to boiling is that of the other
+region models. A surface without area has no heat flux.
 
 ## Bubbles and droplets with a time constant
 
@@ -122,8 +126,8 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | `TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions` | the 3, 4 and 5 region models with default coefficients from a quality of 0.05 to 1.05: 70 bar with a hot and a cold wall, 10 bar with reversed flow, the models with one surface at 1 and 155 bar, and the end of boiling at high quality: `x_CHF` = 0.95, `dx_CHF` = 0.15 with a cold wall, and the limit of 0.9 at a low mass flux | matches the equations written out outside Modelica within 1.8 %, at 155 bar within 3.4 % (steam properties of CoolProp) |
 | the same | the 4 region model after dryout at 70, 100 and 150 bar, against the look-up table for film boiling | 1.11, 1.00 and 1.29 times the table |
 | the same | condensation at 10 bar, 300 kg/(m² s), 20 mm and a quality of 0.7, against Shah's correlation | 0.96 times the correlation |
-| `TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_Regions` | the 3, 4 and 5 region models with default coefficients from liquid 0.04 below saturation (in quality) to a void fraction of 0.06, with walls 4 to 20 K above saturation: 10 bar with reversed flow and two walls, 70 bar, 1 bar with laminar liquid, and the models with one surface at 2 and 155 bar | matches the equations written out outside Modelica within 0.9 %, at 155 bar within 3.2 % (steam properties of CoolProp) |
-| `TRANSFORMTest.Fluid.ClosureRelations.CriticalHeatFlux_EachSurface` | `Alphas_TwoPhase_3Region_CHFtransition` at 70 bar, 2000 kg/(m² s) and a quality of 0.7 and 0.8: a wall 1.2 K above saturation, below the critical heat flux of 267 and 197 kW/m², beside one 100 K above it, in changed order and with different areas, and a hot wall alone; the start of boiling at 1 bar | each wall has the boiling or the vapor coefficient of its own heat flux, within 0.8 % of the equations; the start of boiling within 1e-3 |
+| `TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_Regions` | the 3, 4 and 5 region models with default coefficients from liquid at a thermodynamic quality of -0.05 to a void fraction of 0.05, with walls 3 to 20 K above saturation: 10 bar with reversed flow and two walls, 70 bar, 1 bar with laminar and 10 bar with turbulent liquid in the 5 region model, and the models with one surface at 2 and 155 bar | matches the equations written out outside Modelica within 0.9 %, at 155 bar within 4 % (steam properties of CoolProp) |
+| `TRANSFORMTest.Fluid.ClosureRelations.CriticalHeatFlux_EachSurface` | `Alphas_TwoPhase_3Region_CHFtransition` at 70 bar, 2000 kg/(m² s) and a quality of 0.7 and 0.8: a wall 1.2 K above saturation, below the critical heat flux of 267 and 197 kW/m², beside one 100 K above it, in changed order and with different areas, and a hot wall alone; a wall beside a surface without area; the start of boiling at 1 bar | each wall has the boiling or the vapor coefficient of its own heat flux, within 0.8 % of the equations; the start of boiling within 1e-3 |
 | `TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay` | both time-constant models from subcooled water to superheated steam | within 4e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface` | `Alphas`, `Nus`, `Nus_SinglePhase_2Region` and `Ideal` of `DistributedPipe_1D` and `Lumped.Ideal`: air at 2 bar in three parallel pipes, turbulent, at rest and backward, with a warm and a cool wall | heat flows and Nusselt numbers by hand within 1e-5: a given coefficient or Nusselt number, 4.36 or 3.66 at rest, Dittus-Boelter in turbulent flow, and conduction through a plate outside an ideal wall |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_TurbulentCorrelations` | `Nus_DittusBoelter_Simple`, and `Nu_DittusBoelter`, `Nu_SiederTate` and `Nu_Laminar` in `Nus_SinglePhase_2Region_modelBased`: water at 20 and 25 bar with walls from 40 K cooler to 100 K warmer, forward, at rest and backward | Nusselt numbers and heat flows by the equations with IAPWS-IF97 properties within 4e-3; most of the difference is the conductivity of water, for which the two programs use different formulas |

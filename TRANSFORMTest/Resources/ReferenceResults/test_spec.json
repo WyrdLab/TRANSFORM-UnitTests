@@ -15535,7 +15535,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality",
-      "description": "x[1] to x[3]: critical quality of Biasi for boiling lengths of 0.2 to 2.2 m, relative 1e-3, x[1] and x[2] on the low and x[3] on the high quality branch; x[4], x[5]: coefficient of Alphas_TwoPhase_5Region with boiling that ends at a quality of 0.3 and of 0.9, relative 1e-4. Status: validated (reference: the published critical heat flux solved with the heat balance of the tube outside Modelica; the coefficients given for each region).",
+      "description": "x[1] to x[3]: critical quality of Biasi for boiling lengths of 0.2 to 2.2 m, relative 1e-3, x[1] and x[2] on the low and x[3] on the high quality branch; x[4], x[5]: coefficient of Alphas_TwoPhase_5Region with boiling that starts at a quality of -0.04 to 0 and ends at a quality of 0.3 and of 0.9, relative 1e-4. Status: validated (reference: the published critical heat flux solved with the heat balance of the tube outside Modelica; the coefficients given for each region).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -15618,6 +15618,24 @@
               {
                 "time": 0,
                 "value": 5000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.06,
+                "value": 11633.45294,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.07,
+                "value": 27994.09942,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.085,
+                "value": 40000.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
@@ -76194,7 +76212,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_Regions",
-      "description": "Heat transfer coefficient from liquid below saturation through the start of boiling: Alphas_TwoPhase_3Region at 10 bar with two walls (x[1], x[2]), _4Region at 70 bar (x[3]), _5Region at 1 bar with laminar liquid (x[4]), and the models with one surface at 2 and 155 bar (x[5], x[6]). Relative 2e-3 to 1e-2, 3.5e-2 at 155 bar. Status: validated (reference: the correlations of Chen and of Dittus and Boelter, 4.36 and their join, written out with CoolProp).",
+      "description": "Heat transfer coefficient from liquid through the start of boiling, at qualities of -0.04 to 0: Alphas_TwoPhase_3Region at 10 bar with two walls (x[1], x[2]), _4Region at 70 bar (x[3]), _5Region at 1 bar with laminar liquid (x[4]), and the models with one surface at 2 and 155 bar (x[5], x[6]); _5Region at 10 bar with turbulent liquid (x[7]). Relative 2e-3 to 1e-2, 4.5e-2 at 155 bar. Status: validated (reference: the correlations of Chen and of Dittus and Boelter, 4.36 and their join, written out with CoolProp).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -76204,43 +76222,43 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 4426.02,
+                "value": 4369.53,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 4608.73,
+                "time": 0.05,
+                "value": 4398.16,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 4628.4,
+                "time": 0.2,
+                "value": 5531.67,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 8916.65,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 12261.4,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 5666.44,
-                "tolerance": 0.005,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 8966.93,
+                "value": 13300.5,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 12267.5,
-                "tolerance": 0.005,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.9,
-                "value": 13300.8,
+                "value": 13300.6,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               }
@@ -76252,43 +76270,43 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 4426.02,
+                "value": 4369.53,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 4608.73,
+                "time": 0.05,
+                "value": 4398.16,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 4628.4,
+                "time": 0.2,
+                "value": 8237.28,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 20265.4,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 32253.3,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 8372.14,
-                "tolerance": 0.005,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 20316.4,
+                "value": 35998.0,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 32261.4,
-                "tolerance": 0.005,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.9,
-                "value": 36002.2,
+                "value": 35999.6,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
               }
@@ -76300,43 +76318,43 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 14579.5,
+                "value": 14505.3,
                 "tolerance": 0.01,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 14855.3,
+                "time": 0.05,
+                "value": 14542.2,
                 "tolerance": 0.01,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 14888.9,
+                "time": 0.2,
+                "value": 16735.4,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 23418.9,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 30043.3,
                 "tolerance": 0.01,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 16948.7,
-                "tolerance": 0.01,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 23502.5,
+                "value": 32104.3,
                 "tolerance": 0.01,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 30057.7,
-                "tolerance": 0.01,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.9,
-                "value": 32113.0,
+                "value": 32107.6,
                 "tolerance": 0.01,
                 "tolerance_mode": "rel"
               }
@@ -76348,42 +76366,42 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 290.268,
+                "value": 288.585,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 294.733,
+                "time": 0.05,
+                "value": 289.45,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 295.109,
+                "time": 0.2,
+                "value": 1527.43,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 5475.46,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 9422.46,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1530.45,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 5476.52,
+                "value": 10657.8,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 9422.57,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.9,
                 "value": 10657.8,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
@@ -76396,42 +76414,42 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 3389.19,
+                "value": 3305.42,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 3664.53,
+                "time": 0.05,
+                "value": 3347.59,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 3694.23,
+                "time": 0.2,
+                "value": 4763.84,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 8934.45,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 13044.5,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 4967.22,
-                "tolerance": 0.003,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 9010.27,
+                "value": 14319.0,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 13053.3,
-                "tolerance": 0.003,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.9,
                 "value": 14318.9,
                 "tolerance": 0.003,
                 "tolerance_mode": "rel"
@@ -76444,44 +76462,92 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 33070.9,
-                "tolerance": 0.035,
+                "value": 1431.97,
+                "tolerance": 0.045,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.35,
-                "value": 34480.1,
-                "tolerance": 0.035,
+                "time": 0.05,
+                "value": 1439.01,
+                "tolerance": 0.045,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.39,
-                "value": 34674.1,
-                "tolerance": 0.035,
+                "time": 0.2,
+                "value": 12268.0,
+                "tolerance": 0.045,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 46796.7,
+                "tolerance": 0.045,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 81312.7,
+                "tolerance": 0.045,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 36129.8,
-                "tolerance": 0.035,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 40607.1,
-                "tolerance": 0.035,
+                "value": 92114.4,
+                "tolerance": 0.045,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.7,
-                "value": 45062.7,
-                "tolerance": 0.035,
+                "value": 92136.0,
+                "tolerance": 0.045,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4369.53,
+                "tolerance": 0.005,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.9,
-                "value": 46402.9,
-                "tolerance": 0.035,
+                "time": 0.05,
+                "value": 4398.16,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 5008.22,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 6721.01,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 8393.58,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 8909.17,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 8909.0,
+                "tolerance": 0.005,
                 "tolerance_mode": "rel"
               }
             ]
@@ -76509,13 +76575,17 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.CriticalHeatFlux_EachSurface",
-      "description": "Alphas_TwoPhase_3Region_CHFtransition: walls below and above the critical heat flux beside each other, in changed order and with different areas (x[1] to x[4]), one wall above it (x[5]), and the start of boiling at 1 bar (x[6]). Relative 1e-2 and 2e-3. Status: validated (reference: the correlations of Chen and of Dittus and Boelter written out with CoolProp; critical heat flux from the 2006 look-up table).",
+      "description": "Alphas_TwoPhase_3Region_CHFtransition: walls below and above the critical heat flux beside each other, in changed order and with different areas (x[1] to x[4]), one wall above it (x[5]), the start of boiling at 1 bar (x[6]) and a wall beside a surface without area (x[7]). Relative 1e-2 and 2e-3. Status: validated (reference: the correlations of Chen and of Dittus and Boelter written out with CoolProp; critical heat flux from the 2006 look-up table).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -76584,33 +76654,45 @@
             "variable": "unitTests.x[6]",
             "points": [
               {
+                "time": 0.05,
+                "value": 2880.13,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
                 "time": 0.3,
-                "value": 3592.17,
+                "value": 3441.56,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 5005.6,
+                "value": 4922.38,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 0.54,
-                "value": 5304.73,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.6,
-                "value": 6304.31,
+                "time": 0.7,
+                "value": 6336.95,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 11584.3,
+                "value": 7640.58,
                 "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 105274.0,
+                "tolerance": 0.01,
                 "tolerance_mode": "rel"
               }
             ]
@@ -76638,6 +76720,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
