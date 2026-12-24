@@ -35,6 +35,9 @@ the start value of the integral part $I$ follows from $y$; `xi_start` and `xd_st
 `directActing = false`. For an error $e_0 + e_1 t$ the integral is $x = x_0 + e_0 t + e_1 t^2/2$; with `InitialOutput`,
 $x_0 = (y_{start} - y_b - K_c e_0)\,T_i/K_c$. `P_Control` and `P_Control2` are the same without the integral.
 
+The hysteresis controllers are on from the time the control error rises above `eOn` until it falls below `eOff`, and give 0 while they are off. The
+control error is $u_s - u_m$, with a negative gain $u_m - u_s$. `LimPID_HysteresisTimer` also stays off for at least `minOffTime`.
+
 With a constant inflow and the two constant drain rates of `TankLevelControl`, the level is a zigzag line between its limits.
 
 `FeedForward.getOpening_ValveIncompressible` solves $\dot m = f(y)\,A_v \sqrt{\rho\,\Delta p}$ for the opening $y$ of a valve with the characteristic $f$, where the root is regularized near zero. `getRPM_centrifugalPump` solves
@@ -45,6 +48,7 @@ $\Delta p/\rho = a q^2 + b q\,r + c\,r^2$ for the speed ratio $r$, with the volu
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Controls.LimPID_DerivativeOfMeasurement` | `LimPID` (with a positive gain and `wd = 1`, and with a negative gain), `LimPIDold`, `LimPID_Hysteresis` and `LimPID_HysteresisTimer`, all with `derMeas = true`, each in a loop with the plant $1/((10 s + 1)(2 s + 1))$; set point step and load step | the five measurements follow the loop with `Modelica.Blocks.Continuous.LimPID` (`wd = 0`): the integral of the squared differences over 80 s stays below 1e-8 |
+| `TRANSFORMTest.Controls.LimPID_Hysteresis_NegativeGain` | `LimPID_Hysteresis` with a negative and a positive gain and `LimPID_HysteresisTimer` with a negative gain, as P controllers, while the measurement swings around the set point | the times of switching and the integral of the output by hand, within 1e-5 |
 | `TRANSFORMTest.Controls.PI_PID_InitialOutput` | `PI_Control2` and `PID_Control2` (derivative of the measurement, and of the error with `directActing = false`), started at a given output, with a measurement that rises steadily | the output agrees with the solution of the equations by hand within 5e-4 |
 | `TRANSFORMTest.Controls.P_PI_TankLevel` | `P_Control`, `P_Control2` and `PI_Control` (started at an output and at an integral, both directions of action) with a set point and a measurement that both change; `TankLevelControl` on a tank through two cycles | the exact solutions above within 1e-5 |
 | `TRANSFORMTest.Controls.FeedForward_Inverse` | the opening of a linear valve while its pressure drop falls to a quarter, and of a quadratic one with a Kv value and reversed flow; the speed of a pump with four points of its head curve, and of a second one with the implicit equation | the equations above solved outside Modelica, within 1e-6; with the Kv value within 6e-4, because its definition leaves the density of the water open |
