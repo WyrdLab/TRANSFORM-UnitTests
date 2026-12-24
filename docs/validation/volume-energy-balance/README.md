@@ -2,7 +2,8 @@
 
 The lumped volumes of `Fluid.Volumes`: the volumes built on `BaseClasses.PartialVolume` (`SimpleVolume`,
 `MixingVolume`, `MoistureSeparator`, `Separator` and others), the tanks with a free surface (`ExpansionTank`,
-`ExpansionTank_1Port`, `DumpTank`), and the start values and summaries of `BoilerDrum` and `Deaerator`.
+`ExpansionTank_1Port`, `DumpTank`), and the start values and summaries of `BoilerDrum` and `Deaerator`. The energy balance with a steady option also covers the pipes, the vessels
+with a level and the pumps that hold fluid; the vapor space covers `Deaerator`, `Condenser` and `Condenser2`.
 
 ## Energy balance
 
@@ -24,19 +25,40 @@ together changes only with the flows and the heat. A medium with `singleState = 
 enthalpy; the work term is then left out as well, as in `Modelica.Fluid`. For such a liquid below a gas, the energy of
 both changes by the flow work $p\,dV$ that the medium does not contain.
 
-`DumpTank` stores energy unless `energyDynamics` and `massDynamics` are both `SteadyState`; then
+Every volume, tank and pipe stores energy unless `energyDynamics` and `massDynamics` are both `SteadyState`; then
 
 $$0 = \sum \dot m_i h_i + \dot Q$$
 
-A tank whose mass can change also stores energy with `energyDynamics = SteadyState`: a steady temperature would need an inflow at all times,
-and with heat it has no limit when the inflow goes to zero. With `massDynamics = SteadyState` the flows balance and the level follows
+This balance is right only when $\sum \dot m_i = 0$. Otherwise the energy of the fluid that stays is missing, and the temperature depends on the
+zero of enthalpy of the medium. A volume whose mass can change therefore also stores energy with `energyDynamics = SteadyState`, which only leaves
+the start temperature free: a steady temperature, $0 = \sum \dot m_i (h_i - h) + \dot Q$, would need an inflow at all times,
+with heat it has no limit when the inflow goes to zero, and it leaves out the work of compressing what the volume holds. In `DumpTank`, with `massDynamics = SteadyState` the flows balance and the level follows
 from the pressure at the outlet, so the mass can change without a flow. The balance of $h$ above holds there too and does not depend on the zero of enthalpy;
 a balance of $U$ would.
 
 Species: $m_{X} = m X$, $dm_X/dt = \sum \dot m_i X_i$, for every tank and any number of species.
 
+The balance of the species is steady only together with the balance of the mass. The balance of the trace substances can be steady alone, with
+`traceDynamics = SteadyState`; the concentration is right then only while the mass is constant.
+
+## Vapor above the liquid
+
+`Deaerator`, `Condenser` and `Condenser2` have one saturated state with the quality $x$. The volume of the liquid is
+
+$$V_l = (1 - x) m / \rho_l$$
+
+By default the vapor above it holds nothing: $m = V_l \rho$ and $U = m u$, so the content is saturated liquid. With `use_VaporMass = true` the state
+fills the vessel, $m = V \rho$, or in terms of the two phases
+
+$$m = V_l \rho_l + (V - V_l) \rho_v, \qquad U = V_l \rho_l u_l + (V - V_l) \rho_v u_v$$
+
+$V$ is the volume of the vessel, in the condensers less that of the tubes, which are taken as above the liquid. In a steady state the flows and the
+heat fix the pressure, so it is the same with both.
+
 ## Start
 
+- `Deaerator`, `Condenser` and `Condenser2` start their mass and energy at saturation at `p_start` with the liquid at `level_start`, also when the
+  dynamics leave the start free.
 - `use_T_start = true` starts from a temperature, `false` from an enthalpy. A medium whose states are pressure and
   enthalpy always starts from `h_start`, which is calculated from `T_start` unless it is given.
 - `BoilerDrum` starts with saturated liquid below and saturated vapor above the level unless enthalpies are given.
@@ -55,10 +77,13 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true` | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK |
 | `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt whose inflow changes from the top to the bottom; steady mass balance at a rising pressure and level; both steady | the balance above, solved outside Modelica: within 1e-4, enthalpy within 5e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes | the balance above, solved outside Modelica: temperatures within 1e-4, pressure of the water within 2e-3 |
+| `TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass` | pressure and level of a deaerator without and with `use_VaporMass`, the first with default dynamics, and of a condenser with it; steam flows in, liquid is drained | the balances above, solved outside Modelica: within 1e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition; a `DumpTank` with `massDynamics = SteadyState` | within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
 
-Not covered by a test: the work of a pipe whose volume changes, which the pipes do not contain.
+Not covered by a test: `Condenser2` with `use_VaporMass`; the drums, `Pressurizer_Simple` and the pumps with a steady energy balance and changing
+mass; the work of a pipe whose volume changes, which the pipes do not contain.
