@@ -8225,6 +8225,105 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow",
+      "description": "Heat flow from a pipe wall 40 K hotter than the air, flow forward (t = 0), at rest (t = 1.5 s) and backward (t = 3 s): Dittus-Boelter with an added resistance of 0.3 K/W (x[1]), zero at rest within 1e-6 W, and Gnielinski with 0.1 K/W (x[2]) with its Nusselt number (x[3]), laminar value 4.36 at rest; relative 1e-4. Status: validated (reference: the correlations and two resistances in series, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 112.6018,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 112.6018,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1.5,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 249.0933,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 26.59613,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 249.0933,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 101.0416,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 4.36,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 101.0416,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions",
       "description": "Alphas_TwoPhase_4Region with water at 70 bar. Given coefficients of 5000, 300 and 40 W/(m2.K) for boiling, post-CHF and vapor: the coefficient at void fractions of 0.92, 0.94, 0.96, 0.98 and 1 (t = 0.2 to 1 s), relative 1e-4 (x[1]). Post-CHF coefficient for a wall 250 K above (x[2]) and 20 K below saturation (x[3]), downward flow, relative 0.02. The function with given properties and downward flow (x[4]), relative 1e-5, and its status for both directions (x[5], x[6]). Status: validated (reference: mean of the coefficients on both sides of each change; Groeneveld's correlation by hand with steam properties of CoolProp).",
       "metrics": {
