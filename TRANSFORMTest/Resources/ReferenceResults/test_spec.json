@@ -33428,7 +33428,7 @@
     },
     {
       "model": "TRANSFORMTest.Units.Conversions_Mass",
-      "description": "Masses, mass flow rates, densities, concentrations and viscosities in all units, both directions, for a number from 2.5 to 3.5; relative 1e-6, which leaves room for the six digits of the pound in the library. Status: validated (reference: calculated outside Modelica from the definitions of the units).",
+      "description": "Masses, mass flow rates, densities, concentrations and viscosities in all units, both directions, for a number from 2.5 to 3.5; relative 1e-6, 3e-6 for the units with a pound, whose factor in the library has six digits. Status: validated (reference: calculated outside Modelica from the definitions of the units).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -33475,13 +33475,13 @@
               {
                 "time": 0.0,
                 "value": 5.511556555,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 7.716179176,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33493,13 +33493,13 @@
               {
                 "time": 0.0,
                 "value": 1.133980925,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 1.587573295,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33547,13 +33547,13 @@
               {
                 "time": 0.0,
                 "value": 5.511556555,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 7.716179176,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33565,13 +33565,13 @@
               {
                 "time": 0.0,
                 "value": 1.133980925,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 1.587573295,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33583,13 +33583,13 @@
               {
                 "time": 0.0,
                 "value": 330.6933933,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 462.9707506,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33601,13 +33601,13 @@
               {
                 "time": 0.0,
                 "value": 0.01889968208,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 0.02645955492,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33619,13 +33619,13 @@
               {
                 "time": 0.0,
                 "value": 19841.6036,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 27778.24504,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33637,13 +33637,13 @@
               {
                 "time": 0.0,
                 "value": 0.0003149947014,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 0.0004409925819,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33655,13 +33655,13 @@
               {
                 "time": 0.0,
                 "value": 19.8416036,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 27.77824504,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33673,13 +33673,13 @@
               {
                 "time": 0.0,
                 "value": 0.3149947014,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 0.4409925819,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33763,13 +33763,13 @@
               {
                 "time": 0.0,
                 "value": 0.1560699014,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 0.218497862,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33781,13 +33781,13 @@
               {
                 "time": 0.0,
                 "value": 40.04615843,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 56.06462181,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33907,13 +33907,13 @@
               {
                 "time": 0.0,
                 "value": 6047.720776,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 8466.809087,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -33925,13 +33925,13 @@
               {
                 "time": 0.0,
                 "value": 0.001033447183,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 0.001446826056,
-                "tolerance": 1e-06,
+                "tolerance": 3e-06,
                 "tolerance_mode": "rel"
               }
             ]
@@ -35944,6 +35944,81 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[21]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Sensors.DisplayUnits_Choices",
+      "description": "Volume flow rate in ft3/min, pressure in psi and specific entropy in cal/(g.K) on the icons of the sensors, water of constant density, relative 1e-6. Status: validated (reference: by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.256548411,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 10.64137103,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 29.00754755,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 43.51132132,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.2477462639,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.2477462639,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
           }
         ]
       }

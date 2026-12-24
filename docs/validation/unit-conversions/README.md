@@ -2,6 +2,7 @@
 
 `TRANSFORM.Units.Conversions.Functions` holds one package for each quantity. `from_X` converts a number from the unit X to the SI unit,
 `to_X` from the SI unit to X. `TRANSFORM.Units.Conversions.Models.Conversion` applies one of these functions to a signal.
+A sensor offers the functions built on `BaseClasses.to` of its quantity as the unit of its icon.
 
 ## Equations
 
@@ -37,15 +38,16 @@ All others are within 1.1e-8.
 
 ## Tests
 
-Each test converts a number that rises from 2.5 to 3.5 and compares both ends of the line, which fixes scale and offset.
+Each test of the functions converts a number that rises from 2.5 to 3.5 and compares both ends of the line, which fixes scale and offset.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Units.Conversions_Geometry` | length, area, volume, angle | the definitions, calculated outside Modelica, within 1e-6 |
 | `TRANSFORMTest.Units.Conversions_TimeAndRates` | time, angular velocity, frequency, velocity, volume flow rate, activity | the same, within 1e-6 |
-| `TRANSFORMTest.Units.Conversions_Mass` | mass, mass flow rate, density, molar concentration, dynamic viscosity | the same, within 1e-6 |
+| `TRANSFORMTest.Units.Conversions_Mass` | mass, mass flow rate, density, molar concentration, dynamic viscosity | the same, within 1e-6; units with a pound within 3e-6 |
 | `TRANSFORMTest.Units.Conversions_ForceAndEnergy` | force, pressure, energy, power | the same, within 1e-6; pound-force and megaelectronvolt within 3e-6 |
 | `TRANSFORMTest.Units.Conversions_Thermal` | temperature, temperature difference, specific heat capacity, specific energy, heat transfer coefficient, thermal conductivity; the model `Conversion` with and without an input port | the same, within 1e-6 |
 | `TRANSFORMTest.Units.Conversions_Prefixes` | the SI prefixes from yocto to yotta | the powers of ten, within 1e-6 |
+| `TRANSFORMTest.Fluid.Sensors.DisplayUnits_Choices` | the icons of three fluid sensors: volume flow rate in ft3/min, pressure in psi, specific entropy in cal/(g.K) | by hand, within 1e-6 |
 
-Every function is called in both directions. Not covered by a test: the density of the water column, which is taken as given.
+Every function is called in both directions. Not covered by a test: the density of the water column, which is taken as given, and which functions a tool offers as the unit of an icon.
