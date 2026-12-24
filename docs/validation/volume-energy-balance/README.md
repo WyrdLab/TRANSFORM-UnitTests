@@ -38,8 +38,8 @@ a balance of $U$ would.
 
 Species: $m_{X} = m X$, $dm_X/dt = \sum \dot m_i X_i$, for every tank and any number of species.
 
-The balance of the species is steady only together with the balance of the mass. The balance of the trace substances can be steady alone, with
-`traceDynamics = SteadyState`; the concentration is right then only while the mass is constant.
+The balance of the species is steady only together with the balance of the mass. The balance of the trace substances
+is steady when `traceDynamics` and `massDynamics` are both `SteadyState`, see [trace substances](../trace-substances/README.md).
 
 ## Vapor above the liquid
 

@@ -11,9 +11,12 @@ sources and decay included. It is solved for the concentration:
 
 $$m \frac{dC}{dt} + C \frac{dm}{dt} = \dot{mC}_b$$
 
-A pipe does this in each of its volumes, the boiler drum in its liquid and its vapor. With
-`traceDynamics = SteadyState`, and in a pump that holds no fluid (`V = 0`), nothing is stored and
-$\dot{mC}_b = 0$. With `massDynamics = SteadyState` as much fluid leaves as enters, but $m$ still follows the
+A pipe does this in each of its volumes, the boiler drum in its liquid and its vapor. When `traceDynamics` and
+`massDynamics` are both `SteadyState`, and in a pump that holds no fluid (`V = 0`), nothing is stored and
+$\dot{mC}_b = 0$. This balance is right only for a constant mass: with inflow $\dot m_1$ and outflow $\dot m_2$ it gives
+$C = C_{in} \dot m_1 / \dot m_2$, while a volume that fills stays between $C_{start}$ and $C_{in}$. While the mass can change, the trace substance is therefore stored
+also with `traceDynamics = SteadyState`. Solids with trace substances (`HMTransfer_1D`, `_2D`, `_3D`, `UnitVolume_wTraceMass`)
+exchange them only by diffusion, not with a mass flow, so their steady balance is right alone. With `massDynamics = SteadyState` as much fluid leaves as enters, but $m$ still follows the
 density; the balance is the same, written for the amount $m C$.
 
 - **Start value:** `C_start` (`Cs_start` in pipes) is the start value of the concentration. It is
@@ -23,7 +26,7 @@ density; the balance is the same, written for the amount $m C$.
   same start value. One exception: `DumpTank` with `massDynamics = SteadyState` and `DynamicFreeInitial` can start
   from a concentration of 0; set `traceDynamics = FixedInitial` there.
 - **States:** with a dynamic trace balance the concentration is preferred as a state. Where the balance
-  stores nothing (`traceDynamics = SteadyState`, and a pump with `massDynamics = SteadyState`) it has no
+  stores nothing (`traceDynamics` and `massDynamics = SteadyState`, and a pump with `massDynamics = SteadyState`) it has no
   derivative, so it is not asked for, and the tool takes the states of the parts that store the trace
   substances.
 - **Accuracy:** the concentration has the nominal value `min(1, Medium.C_nominal)`, which the solver
@@ -38,7 +41,9 @@ $n$ equal volumes have the exact answers
 $$\frac{C}{C_{in}} = 1 - (1 - y_0) e^{-t/\tau}, \qquad \frac{C_n}{C_{in}} = 1 - (1 - y_0) e^{-t/\tau} \sum_{k=0}^{n-1} \frac{(t/\tau)^k}{k!}, \qquad \tau = \frac{m}{\dot m}$$
 
 with $y_0 = C_{start}/C_{in}$. A volume that only fills holds what it had and what came in:
-$m C = m_0 C_{start} + (m - m_0) C_{in}$.
+$m C = m_0 C_{start} + (m - m_0) C_{in}$. With a constant inflow $\dot m_1$ and outflow $\dot m_2$
+
+$$\frac{C - C_{in}}{C_{start} - C_{in}} = \left(1 + \frac{(\dot m_1 - \dot m_2)\,t}{m_0}\right)^{-\dot m_1/(\dot m_1 - \dot m_2)}$$
 
 | Test (`TRANSFORMTest.Fluid.TraceSubstances`) | What it checks | Limit |
 | --- | --- | --- |
@@ -47,8 +52,9 @@ $m C = m_0 C_{start} + (m - m_0) C_{in}$.
 | `Trace_Filling` | `ExpansionTank`, `ExpansionTank_1Port` and `DumpTank` that fill with water, `SimpleVolume` and a closed pipe that fill with air | within 1e-5 of the exact answer, over $C_{in}$ |
 | `Trace_Filling_Deaerator` | a `Deaerator` that fills with steam | within 1e-5 of the exact answer, over $C_{in}$ |
 | `Trace_SteadyMass` | `SimpleVolume` and a pipe with `massDynamics = SteadyState`, while the water warms up and gets lighter | what they hold, within 1e-4 of what they held plus what came in less what left |
-| `Trace_SteadyBalance` | `SimpleVolume` and a pipe with `traceDynamics = SteadyState`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
-| `Trace_SteadyStates` | a `SimpleVolume` with `traceDynamics = SteadyState` and a `Pump_Controlled` holding fluid with `massDynamics = SteadyState`, each after a volume that stores two trace substances, while the temperature entering swings 330 &plusmn; 20 K | at t = 0, the start pressure and the steady balances with the flows from the start pressures, within 1e-6 (relative) |
+| `Trace_SteadyBalance` | `SimpleVolume` and a pipe with steady balances, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
+| `Trace_SteadyChangingMass` | `traceDynamics = SteadyState` with a changing mass: `SimpleVolume`, a pipe, the four base classes with a level and the three tanks, filled or emptied; at `ExpansionTank` the flow of one port reverses | within 1e-4 (relative) of the answer above, solved outside Modelica for the pipe |
+| `Trace_SteadyStates` | a `SimpleVolume` with steady balances and a `Pump_Controlled` holding fluid with `massDynamics = SteadyState`, each after a volume that stores two trace substances, while the temperature entering swings 330 &plusmn; 20 K | at t = 0, the start pressure and the concentration of the storing volume, within 1e-6 (relative) |
 | `Trace_SteadyStates_Pipe` | a pipe with steady balances before a volume that stores the trace substance, while the temperature and the concentration entering swing smoothly | at t = 0, the volume's start values, within 1e-6 (relative); the pipe within 1e-6 of the concentration entering, over $C_{in}$ |
 | `Trace_FreeStart` | start values without a fixed initial condition where the balance is written for a scaled amount: xenon-135 after a shutdown and at constant power (`FissionProducts`, `PointKinetics_L1_powerBased`), closed walls (`HMTransfer_1D`, `HMTransfer_2D`, `HMTransfer_3D`) and lumped volumes with a constant source, and with `massDynamics = SteadyState` a pipe of air, `SimpleVolume` and vessels on the four base classes with a level (air or water) | at t = 0 and later, within 1e-6 of the exact answer, the pipe and the vessels within 2e-5 (relative) |
 | `Trace_PumpNoVolume` | `Pump` with `V = 0`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
