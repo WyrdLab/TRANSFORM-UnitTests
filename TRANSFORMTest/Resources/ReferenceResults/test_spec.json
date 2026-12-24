@@ -10657,6 +10657,59 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms",
+      "description": "Point kinetics after a step of +0.0025 that comes from two feedbacks (x[1], relative 1e-5) and from an input, an absorber beside the fuel and the fission products of long operation (x[2], relative 0.005, as xenon changes a little). Fission power over that before the step. Status: validated (reference: the seven roots of the inhour equation with their amplitudes, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 1.9783964,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 5.6415931,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 1.9783964,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 5.6415931,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
     }
   ]
 }

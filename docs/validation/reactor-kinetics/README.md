@@ -50,7 +50,7 @@ The default start is the equilibrium at the start power. A product that neither 
 
 ## Absorbers beside the fuel
 
-Additional substances, such as boron in the coolant, get the same neutron flux as the fuel. The reactivity of $N$ atoms is then
+The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
 $-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N \phi$ of them are lost per second: the volume that holds them does not matter.
 
 ## Tritium from lithium
@@ -79,6 +79,9 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
+
+`TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
+long operation present: signs and reference values of these terms.
 
 Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and the reactivity of
 fission products in the `SparseMatrix` models after a power change.
