@@ -8,10 +8,10 @@ capacity and conductivity are inputs. `Resistances.Mass.Plane` is the diffusion 
 
 Wall with the thickness $\delta$, the area $A$ and the resistance $R = \delta/(\lambda A)$:
 
-$$\frac{d}{dt}\left[\rho \delta A\, c_p (T - T_{ref})\right] = \dot Q_a + \dot Q_b + \dot Q_{gen}, \qquad \dot Q_{a,b} = \frac{T_{a,b} - T}{R/2}$$
+$$\frac{d}{dt}\left[m\, c_p (T - T_{ref})\right] = \dot Q_a + \dot Q_b + \dot Q_{gen}, \qquad \dot Q_{a,b} = \frac{T_{a,b} - T}{R/2}$$
 
 With one of `exposeState_a` and `exposeState_b` true, that port is at $T$ and the other is joined to it through all of $R$; with
-both true, both ports are at $T$. Where $c_p$ is an expression of $T$, the heat capacity of the wall is the derivative of the whole bracket, not $m c_p$.
+both true, both ports are at $T$. The mass $m = \rho \delta A$ is that at the start of the run and stays fixed. Where $c_p$ is an expression of $T$, the heat capacity of the wall is the derivative of the whole bracket, not $m c_p$.
 
 Diffusion through a layer, for each substance $k$, and a slab of the thickness $L$ that starts at $c_0$ and has $c_s$ at both faces:
 
