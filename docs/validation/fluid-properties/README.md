@@ -37,7 +37,7 @@ of the first-order kinetic theory with the same data.
 | NaF-ZrF4 (59.5-40.5) | heat capacity | 0.28 cal/(g K) = 1172 J/(kg K) | ORNL/TM-2006/69, Table 4 |
 | NaF-NaBF4 (8-92) | viscosity, conductivity | $8.77 \cdot 10^{-5} \exp(2240/T)$ at 813 K; 0.40 W/(m K) at 621 °C | ORNL/TM-2006/69, Fig. 11 and Table 5 |
 | NaCl-KCl-MgCl2 (30-20-50), option 1 | density | $2226 - 0.778\, t$ | BNL-627, 420 to 610 °C |
-| KCl-MgCl2 (67-33) | conductivity | 0.40 W/(m K), constant: an estimate for 700 °C from the values of the pure salts, no measurement | ORNL/TM-2006/69, Table 6 |
+| KCl-MgCl2 (67-33) | conductivity | 0.40 W/(m K), constant: an estimate for 700 °C from the values of the pure salts; older measurements at 730-760 K are higher, 0.61-0.63 within 20 % | ORNL/TM-2006/69, Table 6 |
 | Pb-17Li | conductivity | $1.95 + 0.0195\, T$ at 743 K | Zinkle (1998) after Schulz, stated for 508 to 625 K: extrapolated |
 | Lithium (`Utilities`) | density | $278.5 - 0.04657\, T + 274.6 (1 - T/3500)^{0.467}$ | Zinkle (1998) after Ohse, 455 to 1500 K |
 | | heat capacity | $4754 - 0.925\, T + 2.91 \cdot 10^{-4}\, T^2$ | the same |
