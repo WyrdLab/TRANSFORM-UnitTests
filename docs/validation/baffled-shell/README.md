@@ -26,7 +26,7 @@ for $n_B$ baffles, with the cross flow between two baffles $\Delta p_Q$, at the 
 nozzle $\Delta p_S$. The equations of the parts are on the page of
 `Fluid.ClosureRelations.PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide`. A flow segment of the model has the share of
 $\Delta p$ that it has of the length, so the sum hardly depends on the number of volumes. The heat flow does depend on it, as in every heat exchanger divided along its length. Two factors of the method have a step at a Reynolds
-number of 100; it is joined smoothly between 80 and 120. The loss rises steadily with the flow for $\mu_w/\mu$ up to about 50, and the flow can be calculated from the loss up to about 30.
+number of 100; it is joined smoothly between 80 and 120. The loss rises steadily with the flow for $\mu_w/\mu$ up to about 50, and the flow can be calculated from the loss up to about 30, both for tube pitches of at least 1.2 tube diameters.
 
 ## Tests
 
