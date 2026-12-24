@@ -1,10 +1,13 @@
-# Boiling, critical heat flux and liquid metal correlations
+# Boiling, condensation, critical heat flux and liquid metal correlations
 
 This page covers functions of `TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions`:
 Chen's boiling coefficient (`TwoPhase.NucleateBoiling.alpha_Chen_TubeFlow`), the EPRI correlation for the
-critical heat flux (`TwoPhase.CHF.EPRI_flux`, `EPRI_quality`), and the Nusselt number of liquid metal in a
+critical heat flux (`TwoPhase.CHF.EPRI_flux`, `EPRI_quality`), the critical quality of Biasi
+(`TwoPhase.CHF.Biasi_quality`), film condensation on a plate
+(`TwoPhase.Condensation.alpha_NusseltTheory_Condensation`), and the Nusselt number of liquid metal in a
 tube (`SinglePhase.InternalFlow.Nu_LiquidMetal_Developed_Circular`) and along rod bundles
-(`SinglePhase.ExternalFlow.LiquidMetal.Nu_GraberRieger`). The two-phase region models of
+(`SinglePhase.ExternalFlow.LiquidMetal.Nu_GraberRieger`). It also covers the film state of the heat transfer
+`Models` and the regions of `Models.Alphas_TwoPhase_5Region`. The two-phase region models of
 `Fluid.ClosureRelations.HeatTransfer.Models` and `Models.Alphas_TwoPhase_5Region` use Chen's coefficient
 where the fluid boils.
 
@@ -35,6 +38,33 @@ $$q_{crit} = \frac{A F_A - x_{in}}{C F_C F_g F_{nu} + (x - x_{in})/q}, \qquad A 
 - Inputs and outputs are in SI units; the functions convert.
 - The correlation needs $x \ge x_{in}$. Below that the denominator can pass through zero, and the result is negative or very large.
 
+## Biasi: critical quality in a round tube
+
+With the pressure $p$ in bar and all else in SI units, $n = 0.4$ and
+
+$$F = 0.7249 + 0.099\, p\, e^{-0.032 p}, \qquad H = -1.159 + 0.149\, p\, e^{-0.019 p} + \frac{8.99\, p}{10 + p^2}$$
+
+the critical heat flux is the larger of
+
+$$q_1 = 15.048 \cdot 10^7 (100 D)^{-n} G^{-0.6} H (1 - x), \qquad q_2 = 2.764 \cdot 10^7 (100 D)^{-n} G^{-1/6} \left(1.468\, F\, G^{-1/6} - x\right)$$
+
+where $q_1$ decides at high and $q_2$ at low quality. `Biasi_quality` solves each together with the heat balance of a
+uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality. Tubes below 10 mm need $n = 0.6$, which
+the function does not have.
+
+## Film condensation on a vertical plate
+
+$$\alpha = 0.943 \left[\frac{g\, \rho_l (\rho_l - \rho_v)\, h'_{lv}\, \lambda_l^3}{\mu_l\, L\, (T_{sat} - T_{wall})}\right]^{1/4}, \qquad h'_{lv} = h_{lv} + 0.68\, c_{p,l} (T_{sat} - T_{wall})$$
+
+The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
+
+## Film state and regions of the heat transfer models
+
+- The models take properties at the film state: the pressure and the composition of the fluid, at the mean of its
+  temperature and that of the wall.
+- `Alphas_TwoPhase_5Region` changes from liquid to boiling at a quality of 0 and from boiling to vapor at `x_CHF`
+  (default 0.9), each within 0.02.
+
 ## Liquid metals
 
 With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
@@ -54,6 +84,9 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | the same | 11 measured critical powers of a bundle of 2 x 2 rods at 12 to 13 MPa | at the measured power the critical heat flux is 1.10 times the local one, average of the tests |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Condensation_Superheat` | film condensation of steam at 1 atm with 0 to 100 K of superheat, and with a wall 10 to 30 K below saturation | matches the equation written out outside Modelica within 1e-6 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Composition` | film state of a hydrogen-nitrogen mixture whose composition changes, of humid air, and of water | densities of the gases match the ideal gas law within 1e-4; heat capacity and density of water match CoolProp within 1e-3 |
 
 The bundle is calculated as one channel with average conditions, which shows that the units are right, not how
 accurate the correlation is. Not covered by a test: the sign of $1 - Y$ in $F_{nu}$ against the original EPRI
@@ -63,6 +96,8 @@ report, and the join near dry steam.
 
 ## References
 
+- Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. *Nuclear Engineering and Design* 388, 2022, 111631 (Biasi, equations 2 to 7).
+- Lienhard, J. H. V and Lienhard, J. H. IV. *A Heat Transfer Textbook*, 6th edition. Phlogiston Press, 2024 (condensation, equation 8.62b).
 - Chen, J. C. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow*. BNL 6672, 1962.
 - Ganesan, V., Patel, R., Hartwig, J. and Mudawar, I. *Int. J. Heat Mass Transfer* 179, 2021, 121656 (fits of $F$ and $S$).
 - Reddy, D. G. and Fighetti, C. F. *Parametric Study of CHF Data, Volume 2*. EPRI NP-2609, 1983.
