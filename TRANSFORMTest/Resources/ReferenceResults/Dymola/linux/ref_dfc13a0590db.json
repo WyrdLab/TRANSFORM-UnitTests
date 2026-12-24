@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Pipes.WallRadius_UnequalVolumes",
   "status": "active",
   "date_added": "2026-12-24T02:24:20.023957+00:00",
-  "last_updated": "2026-12-24T02:24:20.023957+00:00",
+  "last_updated": "2026-12-24T06:10:30.268106+00:00",
   "simulation": {
     "stop_time": 2000.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T02:23:38+00:00"
+    "run_started": "2026-12-24T06:10:10+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00176,
+      "cpu_time_integration": 0.0017,
       "result_points": 102,
       "accepted_steps": 147,
       "f_evaluations": 283,
@@ -43,13 +43,13 @@
       "scalar_unknowns": 2956,
       "scalar_equations": 2956,
       "original_components": 381,
-      "original_variables": 2259,
+      "original_variables": 2266,
       "original_unknowns_scalars": 2960,
       "differentiated_variables": 56,
       "original_equations": 1309,
       "nontrivial_equations": 976,
       "constants": 3062,
-      "free_parameters": 80,
+      "free_parameters": 87,
       "parameter_depending": 383,
       "outputs": 2,
       "continuous_time_states": 24,
@@ -120,18 +120,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 4.21,
-      "sim_wall": 0.06,
-      "other_wall": 0.09,
-      "total_wall": 4.36
+      "translation_wall": 3.83,
+      "sim_wall": 0.04,
+      "other_wall": 0.03,
+      "total_wall": 3.89
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0038610000628978014,
-      "min": 0.002088000066578388,
-      "max": 0.0038610000628978014
+      "final": 0.0033889999613165855,
+      "min": 0.0016880000475794077,
+      "max": 0.0033889999613165855
     },
     {
       "name": "EventCounter",
