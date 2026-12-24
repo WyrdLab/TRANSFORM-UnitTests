@@ -90,9 +90,11 @@ every flow, or a `Power.PerformanceCurve` with 0 W at zero flow) does not divide
 
 ## Shaft at rest (`Pump_wShaft`, `Pump_Mechanical`)
 
-The shaft torque is $\tau = W/\omega$. Below $\omega_s$, 1e-3 rpm, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest and
-continuous at $\omega_s$, and the characteristics are read at 1e-3 rpm, so a shaft can start from rest. With a constant torque
-$\tau_m$, an inertia $J$ and a line with inertia $L/A$ and a linear loss $R$ between the two ports of the pump,
+The shaft torque is $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest
+and continuous at $\omega_s$, so a shaft can start from rest, also while fluid flows through the pump. Below 1e-3 rpm the characteristics are read
+at 1e-3 rpm. Below $\omega_s$ the shaft gives the power $W\,(\omega/\omega_s)^2$ and the fluid still takes $W$ (or gives it up, where $W < 0$): the two
+do not balance there. In reverse flow `Pump_Mechanical` has $W > 0$, so it starts only if the motor torque is above about $W/\omega_s$. With a constant torque
+$\tau_m$, an inertia $J$ and a line with inertia $L/A$ and a linear loss $R$ between the two ports of the pump, above $\omega_s$,
 
 $$J\,\dot\omega = \tau_m - \frac{\dot m\,\Delta p(\omega, \dot m)}{\rho\,\eta\,\omega}, \qquad \frac{L}{A}\,\ddot m = \Delta p(\omega, \dot m) - R\,\dot m, \qquad \omega(0) = \dot m(0) = 0$$
 
@@ -122,6 +124,7 @@ The warning names `Pump_FourQuadrant`, whose tests cover zero flow, reverse flow
 | `TRANSFORMTest.Fluid.Machines.Pump_ZeroFlow` | three groups of two `Pump` in parallel ($n_{Parallel} = 2$) in water with a trace substance, flow imposed from the design flow to exactly zero for 10 s, then reverse: a power curve with `V = 0`, the same with `V = 1 L`, a power curve with 0 W at zero flow and `V = 0` | at zero flow, `V = 0`: the outlet enthalpy is $h_{up} + 2W/\dot m_s$, `W_lost` equals the shaft power of both pumps and the trace substance is the mean of the inflows (1 and 0), 0.5; `V = 1 L`: the held water takes the shaft power and heats; power curve with 0 W at zero flow: $\eta = 0$ |
 | `TRANSFORMTest.Fluid.Machines.Pump_wShaft_Trip` | `Pump_wShaft`, `V = 0`, constant efficiency, behind a suction line with fluid inertia, through a motor trip | the shaft coasts down to the speed at which the shutoff head equals the back pressure, and the flow decays to zero, where the shaft keeps turning; `W_lost` is 0 outside the band |
 | `TRANSFORMTest.Fluid.Machines.Pump_StartFromRest` | `Pump_wShaft` with the quadratic head curve and `Pump_Mechanical` with its default flow curve, efficiency 0.75, started from rest by 70 N m | speed, flow and torque equal to the two balances above integrated outside the library, from rest to the operating point |
+| `TRANSFORMTest.Fluid.Machines.Pump_StartInFlow` | `Pump_wShaft` and `Pump_Mechanical` with the quadratic head curves, efficiency 0.75, started from rest by 70 N m while 1 bar drives water through them, forward and in reverse, against a linear loss | speed and flow equal to the balance of the shaft integrated outside the library, from rest to the operating point |
 | `TRANSFORMTest.Fluid.Machines.Pump_SpeedToZero` | `Pump` with a power curve, `V = 0`, speed ramped to zero, flow through zero to reverse | the run passes zero flow; the outlet temperature stays finite; $W$ from the power curve passes zero in reverse flow and is 0 at zero speed |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_LockedRotor` | both turbo pumps held at zero speed, flow imposed from forward through zero to reverse | runs from the start at zero speed; the two pump models give the same pressure change and torque |
 

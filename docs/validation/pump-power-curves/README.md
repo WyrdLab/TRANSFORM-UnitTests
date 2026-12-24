@@ -39,8 +39,12 @@ $$W_{Pump} = W_n\,(1.5 - 0.5\,q), \qquad W_{Pump\_Controlled} = W_n\,(4 - q)/3$$
 
 The slope is that of $q\,h(q)$ at $q = 1$, $1 + h'(1)$: the head spline of `Pump` through $h = 2, 1, 0$ at $q = 0, 1, 1.5$ has
 $h'(1) = -1.5$, the flow spline of `Pump_Controlled` through the same points $h'(1) = -4/3$. So the efficiency
-$q\,h/(W/W_n)$ is 1 at the nominal point, 0 at zero flow and at zero head, and below 1 everywhere else. With another head
-curve the line can cross the hydraulic power; with `Head.Quadratic` the efficiency reaches 1.021 at $q = 0.91$.
+$q\,h/(W/W_n)$ is 1 at the nominal point, 0 at zero flow and at zero head, and below 1 everywhere else, for these head curves and a fluid at
+`d_nominal`. The efficiency rises above 1 in two cases:
+
+- with another head curve, whose hydraulic power the line can cross: up to 1.021 at $q = 0.91$ for `Pump` with `Head.Quadratic`, and
+  up to 1.037 at $q = 0.88$ for `Pump_Controlled` with `Flow.Quadratic`;
+- in `Pump` with a fluid denser than `d_nominal`, by the density ratio, unless `useDensityScaling = true`.
 
 A pump warns where its power characteristic gives an efficiency above 1.01 in normal running. A power of 0 W, the default of
 `Power.Constant`, is left out.
