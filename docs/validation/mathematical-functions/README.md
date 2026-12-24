@@ -74,4 +74,4 @@ period; `max_len_seq__sine_time` gives the times at which it changes, on the gri
 | `TRANSFORMTest.Math.Arrays_Spacing` | running sums, a point in a matrix, three points in a three-dimensional array, spacing with a constant ratio and with equal ring areas | by hand, within 1e-6 |
 | `TRANSFORMTest.Math.Tables_Selection` | a table read inside and outside its range, with both settings of `useBound`; places in a list, also of values that are in it, filters, differences and exchanged elements | by hand, within 1e-6 |
 
-Not covered by a test: the messages of `besselJ` for arguments that it refuses; derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than four digits.
+Not covered by a test: the messages of `besselJ` for arguments that it refuses; derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than three to six digits.
