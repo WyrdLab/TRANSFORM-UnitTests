@@ -36,6 +36,12 @@
       }
     },
     {
+      "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_baffledShell",
+      "comparison": {
+        "tolerance": 0.001
+      }
+    },
+    {
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_wallR",
       "comparison": {
         "tolerance": 0.001
