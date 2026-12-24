@@ -114,8 +114,8 @@ equation
 a sum of four cosines changes its sign, more than two periods. All three are equal to their offset until 0.3 s. x[4], x[5]: sums over the sequences of 2, 3 and 5 to 11 bits with the default generators, each divided by a power of two:
 the number of ones, and the number of ones with another one three steps later. A generator that repeats too soon changes them. x[6]: the same for ternary sequences of 4, 5 and 6 digits, with the number of values that are not zero and are followed by another such value three steps later.</p>
 <p>x[7]: integral of the signal of x[3]. x[8]: that of three such signals of seven cosines with the three sets of weights. They move when a change of level comes at another time.</p>
-<p>Status: validated (reference: division of polynomials with coefficients 0 and 1 for x[1], the recurrence modulo 3 for x[2], the sign of the sum of cosines for x[3], calculated outside Modelica; for x[4] and x[5]
+<p>Status: validated (reference: division of polynomials with coefficients 0 and 1 for x[1], the recurrence modulo 3 for x[2], the sign of the sum of cosines for x[3] and its roots for x[7] and x[8], calculated outside Modelica; for x[4] and x[5]
 the known counts of a sequence of maximum length, 2^(n-1) and 2^(n-2), and 2 of 3 values for two bits, and for x[6]
-4*3^(n-2)), except x[7] and x[8]: they follow the own grid of the block for the times of change, which differ from the changes of sign by up to two steps of the grid, and are regression-locked only.</p>
+4*3^(n-2)).</p>
 </html>"));
 end Binary_Ternary_Sequences;

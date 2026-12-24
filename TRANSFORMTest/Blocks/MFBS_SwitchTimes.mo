@@ -1,0 +1,32 @@
+within TRANSFORMTest.Blocks;
+model MFBS_SwitchTimes "Times at which multi-frequency binary sequences change their level"
+  extends TRANSFORM.Icons.Example;
+  TRANSFORM.Blocks.Noise.MFBS low(period=1, startTime=0.1) "56 changes in a period" annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
+  TRANSFORM.Blocks.Noise.MFBS high(
+    period=1,
+    startTime=0.1,
+    use_SetWeight=3) "Third set of weights, 96 changes in a period" annotation (Placement(transformation(extent={{-60,0},{-40,20}})));
+  TRANSFORM.Blocks.Noise.MFBS few(
+    period=1,
+    startTime=0.1,
+    weights={1,0.5},
+    harmonics={1,3}) "Two low frequencies, 6 changes in a period" annotation (Placement(transformation(extent={{-60,-40},{-40,-20}})));
+  TRANSFORM.Blocks.Noise.MFBS touch(
+    period=1,
+    startTime=0.1,
+    weights={1,1},
+    harmonics={0,3}) "The sum touches zero three times in a period and stays positive" annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
+  final parameter Integer nTouch=TRANSFORM.Math.cosineSum_signChanges({1,1}, {0,3}) "Changes of sign in the sum of touch";
+  Real share[3](each start=0, each fixed=true) "Time at the upper level so far; after one period its share of the period";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={low.y,high.y,few.y,touch.y + nTouch,share[1],share[2],share[3]})
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+equation
+  der(share) = {low.y,high.y,few.y};
+  annotation (experiment(StopTime=1.5, Interval=0.0002, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
+    Documentation(info="<html>
+<p>Validation test for <code>Blocks.Noise.MFBS</code> with <code>Math.max_len_seq__sine_time</code> and <code>Math.cosineSum_signChanges</code>.</p>
+<p>x[1], x[2]: level with the default harmonics and the first and third set of weights. x[3]: level with the harmonics 1 and 3 only. All are compared 0 to 0.2 ms before and after some of their changes, in the first and
+the second period of 1 s. x[4]: a sum of cosines that touches zero without a change of sign; its level, plus the number of its changes, stays at 1. x[5] to x[7]: time that the first three have spent at the upper level, which is its share of the period at 1.1 s.</p>
+<p>Status: validated (reference: roots of the sum of cosines, found outside Modelica between 400000 points in a period; those of x[3] are 1/6, 1/4, 1/3, 2/3, 3/4 and 5/6 of the period by hand).</p>
+</html>"));
+end MFBS_SwitchTimes;

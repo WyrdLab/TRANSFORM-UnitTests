@@ -12,10 +12,11 @@ model Arrays_Sequences "Evenly spaced arrays, integral of a table, parabola thro
   final parameter Real ternary[80]=TRANSFORM.Math.max_len_seq_ternary({-1,1,1,0}, {2,1,1,1}, 2) "Three levels, four digits";
   final parameter Real binary[64]=TRANSFORM.Math.max_len_seq_sine({1,0.8,-0.5}, {1,3,8}, 0.25) "Sign of a sum of cosines";
   final parameter Real switches[12]=TRANSFORM.Math.max_len_seq__sine_time({1,0.8,-0.5}, {1,3,8}, 0.4) "Times of change in binary, with another bias";
+  final parameter Real lengths[12]=TRANSFORM.Math.max_len_seq__sine_time({1,0.8,-0.5}, {1,3,8}, 0.4, false) "Lengths between these changes";
   Real correlation=sum((ternary[i] - 2)*(ternary[mod(i + 39, 80) + 1] - 2) for i in 1:80) "Of ternary with itself half a period later";
   Real h_log=TRANSFORM.Math.hypergeometric2F1(1, 1, 2, 0.6*s - 0.3) "-ln(1 - z)/z";
   Real h_atan=TRANSFORM.Math.hypergeometric2F1(0.5, 1, 1.5, -(0.7*s)^2, 40) "arctan(z)/z, more terms";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={single[1],columns[3,2],layers[2,1,2],integral,c[2],factorial,correlation,sum(binary),switches[3] + s*switches[12],h_log,h_atan})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=12, x={single[1],columns[3,2],layers[2,1,2],integral,c[2],factorial,correlation,sum(binary),switches[3] + s*switches[12],h_log,h_atan,lengths[3] + s*lengths[11]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -26,9 +27,9 @@ model Arrays_Sequences "Evenly spaced arrays, integral of a table, parabola thro
 steps. x[5]: linear coefficient of a parabola. x[6]: (q)(q + 1)(q + 2) for q from -2.5 to 2.5. x[7]: a ternary sequence of 80 values times itself
 half a period later, which is minus the number of values that are not zero. x[8]: sum of a binary sequence of 64 values. x[9]: its third time of change
 plus, multiplied by the input, its first value, with a bias of 0.4. x[10]: 2F1(1, 1; 2; z) for z from -0.3 to 0.3. x[11]: 2F1(0.5, 1; 1.5; -z^2) for z
-from 0 to 0.7, with 40 terms.</p>
+from 0 to 0.7, with 40 terms. x[12]: the length before the third change of the same sequence plus, multiplied by the input, that of the last one.</p>
 <p>Status: validated (reference: by hand; for x[7] the known properties of a sequence of maximum length, 27, 26 and 27 values of each level, the second half the
-first with the opposite sign; for x[8] and x[9] the sign of the cosine sum at 64 points, calculated outside Modelica; for x[10] and x[11] -ln(1 - z)/z and
+first with the opposite sign; for x[8] the sign of the cosine sum at 64 points and for x[9] and x[12] its roots, calculated outside Modelica; for x[10] and x[11] -ln(1 - z)/z and
 arctan(z)/z, to which the series must add up).</p>
 </html>"));
 end Arrays_Sequences;
