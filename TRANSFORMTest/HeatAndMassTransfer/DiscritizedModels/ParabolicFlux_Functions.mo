@@ -22,7 +22,7 @@ model ParabolicFlux_Functions "Parts of ParabolicFlux: moments, weights and matr
       Vb[i],
       rb[i + 1] - rb[i]) for i in 1:4};
   parameter Real w[5]=F.parabolicFluxWeights(
-      {sum(Vb[1:i - 1]) for i in 1:5},
+      {4/3*pi*(rb[i]^3 - rb[1]^3) for i in 1:5},
       Jb,
       3,
       false,
