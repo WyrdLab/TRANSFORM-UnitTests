@@ -11,7 +11,7 @@ model Battery_Sensors "Battery at its limits of power and energy, with sensors f
     chargePower_min=300,
     dischargePower_max=1500,
     dischargePower_min=200) annotation (Placement(transformation(extent={{-40,-10},{-20,10}})));
-  Modelica.Blocks.Sources.RealExpression setPoint(y=if s < 1 then 5000 elseif s < 1.5 then 800 elseif s < 2 then 250 elseif s < 3 then 1000 elseif s < 5.5 then -4000 elseif s < 6 then -150 else -900)
+  Modelica.Blocks.Sources.RealExpression setPoint(y=if s < 1 then 5000 elseif s < 1.5 then 800 elseif s < 2 then 250 elseif s < 3 then 1000 elseif s < 5.5 then -4000 elseif s < 5.75 then -150 elseif s < 6 then -250 else -900)
     "Wanted power" annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   TRANSFORM.Electrical.Sensors.PowerSensor power(redeclare function iconUnit = TRANSFORM.Units.Conversions.Functions.Power_W.to_hp)
     "Positive while the battery discharges" annotation (Placement(transformation(extent={{0,-10},{20,10}})));

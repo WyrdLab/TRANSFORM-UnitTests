@@ -51,7 +51,7 @@ molybdenum within 0.02 %.
 ## Polynomials
 
 `Media.Interfaces.Solids.Polynomials_Temp` works on $p(u) = p_1 u^{n-1} + \ldots + p_{n-1} u + p_n$: value, first and second derivative, integral between two limits, fit by least squares, and the time derivatives of
-these. `evaluateWithRange` goes on along the tangent outside a range. The time derivative of the integral counts the upper limit only.
+these. `evaluateWithRange` goes on along the tangent outside a range.
 
 ## Tests
 
@@ -62,7 +62,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range. The time d
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
-| `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
+| `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
 values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered

@@ -15,16 +15,16 @@ model Saturation_PowerLaw "Saturated states of BaseProperties2Phase, vapor press
     T=300 + 600*s,
     D_abs0={2e-10,3e-9},
     ns={1.75,2}) "Own coefficients" annotation (Placement(transformation(extent={{0,-50},{20,-30}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={water.h_lv/1e6,water.rho_lsat + water.rho_vsat,water.sigma/1e-3,water.cp_lsat + water.cp_vsat,water.mu_lsat/1e-4 + water.mu_vsat/1e-5,
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=10, x={water.h_lv/1e6,water.rho_lsat + water.rho_vsat,water.sigma/1e-3,water.cp_lsat,water.cp_vsat,water.mu_lsat/1e-4 + water.mu_vsat/1e-5,
       water.lambda_lsat + 10*water.lambda_vsat,TRANSFORM.Media.Fluids.Therminol_66.Utilities_Therminol_66.vaporPressure_T(423.15 + 200*s),record_data.D_abs[1]/1e-9,(own_data.D_abs[1] + own_data.D_abs[2])/1e-4})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the saturated states of <code>Media.BaseProperties2Phase</code>, for <code>vaporPressure_T</code> of Therminol 66 and for
 <code>Media.ClosureModels.MassDiffusionCoefficient.Models.PowerLawTemperature</code>.</p>
-<p>x[1] to x[6]: water from 5 to 125 bar: heat of vaporization in MJ/kg, sum of the densities of liquid and vapor, surface tension in 1e-3 N/m, sum of the heat capacities, viscosity of the liquid in
-1e-4 Pa.s plus that of the vapor in 1e-5 Pa.s, conductivity of the liquid plus ten times that of the vapor. x[7]: vapor pressure of Therminol 66 from 150 to 350 degC. x[8]: diffusion coefficient of tritium fluoride in
-FLiBe from 800 to 1100 K, in 1e-9 m2/s. x[9]: sum of two diffusion coefficients with own data, in 1e-4 m2/s.</p>
+<p>x[1] to x[7]: water from 5 to 125 bar: heat of vaporization in MJ/kg, sum of the densities of liquid and vapor, surface tension in 1e-3 N/m, heat capacity of the liquid and of the vapor, viscosity of the liquid in
+1e-4 Pa.s plus that of the vapor in 1e-5 Pa.s, conductivity of the liquid plus ten times that of the vapor. x[8]: vapor pressure of Therminol 66 from 150 to 350 degC. x[9]: diffusion coefficient of tritium fluoride in
+FLiBe from 800 to 1100 K, in 1e-9 m2/s. x[10]: sum of two diffusion coefficients with own data, in 1e-4 m2/s.</p>
 <p>Status: validated (reference: IAPWS formulations of CoolProp; table of the supplier of Therminol 66, 1998; the power law by hand, with the coefficients of Stempien, 2015, eq. 2.15).</p>
 </html>"));
 end Saturation_PowerLaw;

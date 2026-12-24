@@ -13,7 +13,8 @@ model Polynomials_Functions "Value, derivatives, integral and fit of polynomials
   Real dy(unit="1/s")=der(y) "Its time derivative, from evaluateWithRange_der";
   Real slope=Poly.derivativeValue(p, u) "First derivative";
   Real dslope(unit="1/s")=der(slope) "Its time derivative, from derivativeValue_der";
-  Real area=Poly.integralValue(p, u, 0.5) "Integral from 0.5";
+  Real u_low=0.5 - 0.7*(time/t_ref) "Lower limit of the integral, from 0.5 to -0.2";
+  Real area=Poly.integralValue(p, u, u_low) "Integral between two limits that change";
   Real darea(unit="1/s")=der(area) "Its time derivative, from integralValue_der";
   Real fit=Poly.evaluate(p_fit, u) "Value of the parabola";
   Real dfit(unit="1/s")=der(fit) "Its time derivative, from evaluate_der";
@@ -23,10 +24,9 @@ model Polynomials_Functions "Value, derivatives, integral and fit of polynomials
     __OpenModelica_commandLineOptions="-d=-inlineFunctions",
     Documentation(info="<html>
 <p>Validation test for the functions of <code>TRANSFORM.Media.Interfaces.Solids.Polynomials_Temp</code> with the polynomial 1.5*u^3 - 2*u^2 + 0.5*u + 3.</p>
-<p>x[1], x[2]: value and its time derivative; below -0.5 and above 1.2 the function follows straight lines. x[3], x[4]: first derivative and its time derivative. x[5], x[6]: integral from 0.5 and its time derivative.
+<p>x[1], x[2]: value and its time derivative; below -0.5 and above 1.2 the function follows straight lines. x[3], x[4]: first derivative and its time derivative. x[5], x[6]: integral between two limits that both change, and its time derivative.
 x[7], x[8]: parabola of least squares through five points and its time derivative. x[9]: integral from zero, by the coefficients of the integral, plus ten times the first derivative, by the coefficients of the
 derivative.</p>
-<p>The lower limit of the integral is constant, as <code>integralValue_der</code> assumes.</p>
 <p>Status: validated (reference: the polynomial by hand; least squares and difference quotients outside Modelica).</p>
 </html>"));
 end Polynomials_Functions;

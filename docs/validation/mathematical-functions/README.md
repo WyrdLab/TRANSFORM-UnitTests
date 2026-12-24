@@ -43,12 +43,16 @@ the similarity laws, $y = r^2 f(x/r)$.
 `hypergeometric2F1`: $\sum_{i=0}^{n} \frac{(a)_i (b)_i}{(c)_i} \frac{z^i}{i!}$, for $|z| < 1$. `integral_TrapezoidalRule`: $\sum (x_{i+1} - x_i)(y_{i+1} + y_i)/2$.
 `quadraticCoefficients`: the parabola $c_1 + c_2 x + c_3 x^2$ through three points. `linspace_1D` and its matrix forms: evenly spaced values, and the mean for one point.
 
-**Bessel and gamma functions.** `besselJ` and `besselY` are $J_k(x)$ and $Y_k(x)$, `gamma_Lanczos` is $\Gamma(z)$. With an order that is not a whole number `besselJ` sums a power series, which is accurate only for small orders and
-small arguments: up to $x$ = 3.5 for order 2.5, but not for an order of about 10 or an argument far above the order.
+**Bessel and gamma functions.** `besselJ` and `besselY` are $J_k(x)$ and $Y_k(x)$, `gamma_Lanczos` is $\Gamma(z)$. With whole orders `besselJ` uses the
+approximations and recurrences of Abramowitz and Stegun. An order $k = m + a$ with $0 < a < 1$ comes from the recurrence $J_{j-1} = \frac{2 j}{x} J_j - J_{j+1}$, which runs from high to low orders and below 0, with the scale from
+
+$$\left(\frac x2\right)^a = \sum_{n=0}^{\infty} \frac{(a + 2n)\,\Gamma(a + n)}{n!}\,J_{a+2n}(x)$$
+
+`besselI` is $I_n(x)$ by its power series.
 
 **Lists and tables.** `cumulativeSum`: running sums. `logspace`: $x_i = x_1 (x_n/x_1)^{(i-1)/(n-1)}$, and `logspace_dx` the steps between these. `radialspace`: radii with equal ring areas,
 $r_i^2 = r_1^2 + \frac{i - 1}{n - 1}(r_n^2 - r_1^2)$. `linspace_2Dcorner`: bilinear between four corners. `linspace_3Dface`: the mean of the three lines between opposite faces, and on an edge or in a corner the mean of the
-faces that meet there. `interpolate2D`: bilinear in a table. `findPlace`: the number of elements of a rising list below a value. `indexFilter`: the elements of a list that are, or are not, in a second one.
+faces that meet there. `interpolate2D`: bilinear in a table. `findPlace`: the number of elements of a rising list that are not larger than a value. `indexFilter`: the elements of a list that are, or are not, in a second one.
 `xor`: 1 where two lists of zeros and ones differ. `replaceArrayValues`: a copy with some elements exchanged.
 
 **Test sequences.** `max_len_seq`: the coefficients, modulo 2, of a division by the polynomial `generator`. With a primitive polynomial of degree $n$ the sequence has $2^n - 1$ values, of which $2^{n-1}$ are 1. `max_len_seq_ternary`: $y_i = \sum_j g_j\, y_{i-j}$ modulo 3, with -1 for 2. A generator $g$ of maximum length gives $3^n - 1$ values, of which $3^{n-1}$ are 1,
@@ -65,8 +69,9 @@ period; `max_len_seq__sine_time` gives the times at which it changes, on the gri
 | `TRANSFORMTest.Math.Arrays_Sequences` | arrays with one and several points; an integral with uneven steps; a parabola from points in mixed order; rising factorial with a change of sign; a ternary sequence of 80 values; a binary sequence of 64 values and its times of change, with a bias; `hypergeometric2F1` for a logarithm with 10 and an arc tangent with 40 terms | by hand, from the known properties of the sequences, and $-\ln(1 - z)/z$ and $\arctan(z)/z$, within 1e-6 |
 | `TRANSFORMTest.Math.SmoothMinMax_Crossing` | the six smooth forms and `clamp` for two values that cross while the width of the transition grows; the time derivative of `smoothMax_exponential`, and the same with 2000 added to both values | the equations above, calculated outside Modelica, and difference quotients, within 2e-6 |
 | `TRANSFORMTest.Math.Bessel_Gamma` | $J$ of order 0, 1, 5, -3 and 2.5, $Y$ of order 0 and 4, $\Gamma$ from -2.8 to -2.1 and from 0.2 to 6 | scipy, within 1e-6 ($J_{2.5}$ 1e-5) |
-| `TRANSFORMTest.Math.RegFun3_PerformanceCurve` | one cubic, two cubics with a line, a falling curve, the slope of the line, the time derivative; a pump curve whose speed ratio goes from 0.9 to -0.2, and its time derivative | cubics and similarity laws, calculated outside Modelica, within 1e-6; time derivative of the pump curve within 1e-4 |
+| `TRANSFORMTest.Math.Bessel_Orders` | $J$ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order, of order 5 at $10^{-22}$; $I_{200}$; $\Gamma$ from 141.5 to 170.5 and near -150 | mpmath with 60 digits, within 1e-6, the first three 1e-9 |
+| `TRANSFORMTest.Math.RegFun3_PerformanceCurve` | one cubic, two cubics with a line, a falling curve, the slope of the line, the time derivative; a pump curve whose speed ratio goes from 0.9 to -0.2, and its time derivative | cubics and similarity laws, calculated outside Modelica, within 1e-6; time derivative of the pump curve within 1e-4. The slope of the line is a choice of the function and only locked against change |
 | `TRANSFORMTest.Math.Arrays_Spacing` | running sums, a point in a matrix, three points in a three-dimensional array, spacing with a constant ratio and with equal ring areas | by hand, within 1e-6 |
-| `TRANSFORMTest.Math.Tables_Selection` | a table read inside and outside its range, with both settings of `useBound`; places in a list, filters, differences and exchanged elements | by hand, within 1e-6 |
+| `TRANSFORMTest.Math.Tables_Selection` | a table read inside and outside its range, with both settings of `useBound`; places in a list, also of values that are in it, filters, differences and exchanged elements | by hand, within 1e-6 |
 
-Not covered by a test: `besselJ` where its power series is not accurate, `findPlace` for a value equal to an element of the list; derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than four digits.
+Not covered by a test: the messages of `besselJ` for arguments that it refuses; derivatives of a step above the first; `hypergeometric2F1` with $|z|$ near 1, where its error is that of the terms left out; ternary sequences with other than four digits.

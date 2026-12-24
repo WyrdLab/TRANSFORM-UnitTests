@@ -12,10 +12,9 @@ model Bessel_Gamma "Bessel functions of the first and second kind and the gamma 
     Documentation(info="<html>
 <p>Validation test for <code>Math.besselJ</code>, <code>besselY</code> and <code>gamma_Lanczos</code>.</p>
 <p>x[1] to x[4]: Bessel function of the first kind of order 0; of order 1 with a negative argument; of order 5 with arguments below and above 5, for which the recurrence
-runs in different directions; and of order -3, with arguments from 0.5 to 9.5. x[5]: order 2.5, from the power series, up to an argument of 3.5. x[6], x[7]: second kind, orders 0 and 4.
+runs in different directions; and of order -3, with arguments from 0.5 to 9.5. x[5]: order 2.5, up to an argument of 3.5. x[6], x[7]: second kind, orders 0 and 4.
 x[8], x[9]: gamma function from -2.8 to -2.1 and from 0.2 to 6.</p>
-<p>Orders that are not whole are covered only here, for a small order and small arguments: with an order of about 10, or with an argument far above the order, the power series
-of <code>besselJ</code> is not accurate.</p>
+<p>Other orders and larger numbers are covered by <code>Bessel_Orders</code>.</p>
 <p>Status: validated (reference: the functions of scipy).</p>
 </html>"));
 end Bessel_Gamma;
