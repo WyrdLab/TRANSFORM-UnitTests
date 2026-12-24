@@ -63,7 +63,8 @@ $$f \mathrm{Re} = \frac{96}{(1+r)^2 \left(1 - \frac{192 r}{\pi^5} \sum_{n=1,3,..
 with the complete elliptic integral $E$ of the second kind; for an isosceles triangle a table over the angle between the equal sides.
 `fRe2_Turbulent_Local_Developed_Serghides` is the explicit formula of Serghides for the friction factor of Colebrook.
 In `LaminarAndQuadraticTurbulent_MSL` friction is quadratic above `Re_turbulent`, for the pressure drop from the flow and for the
-flow from the pressure drop.
+flow from the pressure drop. Its friction factor is that of an infinite Reynolds number; `LaminarTurbulent_MSLDetailed` follows the
+Reynolds number, with the equation of Swamee and Jain for the pressure drop from the flow and that of Colebrook for the flow from the pressure drop.
 
 ## Loss coefficients (`Ks_ab`, `Ks_ba`)
 

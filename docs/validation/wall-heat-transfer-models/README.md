@@ -38,8 +38,9 @@ For a gas whose temperature $T$ is far below that of the wall:
 
 $$Nu = 0.025\, Re^{0.8} Pr^{0.4} \left(\frac{T_{wall}}{T}\right)^{-0.55}$$
 
-with the properties at $T$. `Nus_McCartyWolf_Simple` uses it at every Reynolds number, `Nu_McCarthyWolf` in
-`Nus_SinglePhase_2Region_modelBased` only for turbulent flow. The factor and the exponents are inputs.
+with the properties at $T$. `Nus_McCartyWolf_Simple` uses it at every Reynolds number, the model `Nu_McCarthyWolf` in
+`Nus_SinglePhase_2Region_modelBased` only for turbulent flow. The factor and the exponents are inputs. The function
+`Nu_McCarthyWolf` in `HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions` is the same formula with a factor for the inlet, 1.06 by default.
 
 ## Four regions of a boiling channel
 
@@ -67,6 +68,7 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | `TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison` | five tube banks, three of them with pitches outside the tables, in a geometry with another characteristic dimension; both models; forward and reversed flow | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow` | heat flow with an added resistance, and Gnielinski's correlation, while the flow stops and reverses | matches within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.McCarthyWolf_HotWall` | air at 300 and 350 K with walls of 320 to 1200 K, two segments and two surfaces, three parallel pipes; both models; 30 m/s forward, through zero, to 30 m/s backward | Nusselt numbers up to 120 and heat flows from -763 to 4487 W match the formula by hand within 1e-5 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.McCarthyWolf_Coefficients` | the function `Nu_McCarthyWolf` in `HeatAndMassTransfer.ClosureRelations`: Reynolds numbers 1e4 to 2e5, wall at one to four times the gas temperature, coefficients of the source and others | the formula by hand within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change; post-CHF coefficient with walls above, below and far above saturation at 70 bar, downward flow, and with the properties of water at 5 bar; walls just below and just above saturation at 190 bar; changes of unequal width; status of the function | changes within 1e-5; coefficient within 1.4 % with the steam properties of CoolProp |
 | `TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay` | both time-constant models from subcooled water to superheated steam | within 4e-4 |
 
