@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Math.Easing_Curves",
   "status": "active",
   "date_added": "2026-12-24T08:58:16.271282+00:00",
-  "last_updated": "2026-12-24T08:58:16.271282+00:00",
+  "last_updated": "2026-12-24T09:02:29.707471+00:00",
   "simulation": {
     "stop_time": 3.6,
     "tolerance": 1e-06,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T08:57:34+00:00"
+    "run_started": "2026-12-24T09:02:17+00:00"
   },
   "statistics": {
     "simulation": {
@@ -73,10 +73,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.25,
-      "sim_wall": 0.09,
-      "other_wall": 0.01,
-      "total_wall": 2.36
+      "translation_wall": 2.94,
+      "sim_wall": 0.08,
+      "other_wall": 0.03,
+      "total_wall": 3.05
     }
   },
   "diagnostics": [

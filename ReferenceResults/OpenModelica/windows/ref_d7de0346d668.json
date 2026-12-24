@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Math.Examples.check_regRoot",
   "status": "active",
   "date_added": "2026-11-13T01:51:01.399959+00:00",
-  "last_updated": "2026-11-13T01:51:01.399959+00:00",
+  "last_updated": "2026-12-24T09:01:59.326913+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 0.0001,
@@ -23,23 +23,23 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-11-13T01:39:20+00:00"
+    "run_started": "2026-12-24T09:01:54+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.005989,
-      "backend": 0.0274628,
-      "simcode": 0.005375,
-      "templates": 0.017561,
-      "compile": 0.9289646,
-      "simulation": 0.0901472,
-      "total": 1.0759724,
-      "translation_wall": 0.99,
+      "frontend": 0.0048099,
+      "backend": 0.0243219,
+      "simcode": 0.0047869,
+      "templates": 0.0165786,
+      "compile": 1.4373332,
+      "simulation": 0.0878395,
+      "total": 1.5763638,
+      "translation_wall": 1.49,
       "sim_wall": 0.09,
-      "other_wall": 0.21,
-      "total_wall": 1.28
+      "other_wall": 0.16,
+      "total_wall": 1.74
     },
     "translation": {
       "continuous_time_states": 0
@@ -1081,7 +1081,7 @@
       "name": "unitTests.x[2]",
       "expression": "dy",
       "values": [
-        0.0,
+        5.0,
         4.999232,
         4.996928,
         4.993088,
@@ -1333,9 +1333,9 @@
         -4.993088,
         -4.996928,
         -4.999232,
-        0.0,
+        -5.0,
         -4.9999999999999805,
-        0.0,
+        5.0,
         4.999232007680039,
         4.996928015360098,
         4.993088023040156,
@@ -1590,7 +1590,7 @@
         -4.996927984639864,
         -4.999231992319922,
         -4.9999999999999805,
-        0.0
+        5.0
       ]
     }
   ]
