@@ -21,6 +21,9 @@ rest too. A smooth maximum with two continuous derivatives joins it to the equat
 other, and nothing elsewhere. The classes `Shs_SinglePhase_Overall` and `Shs_SinglePhase_2Region` for pipes in `Fluid.ClosureRelations.MassTransfer.Models` use the same
 function.
 
+In a pipe, `AlphasM` takes $\alpha_M$ and `Shs` the Sherwood number from the user, and with `Ideal` the wall has the concentration of the fluid. The concentration of the
+fluid is $C = \rho\, c/M$ for $c$ kg of a substance with the molar mass $M$ in 1 kg of fluid.
+
 ## Functions
 
 The Sherwood numbers are functions in `ClosureRelations.MassTransfer.Functions.SinglePhase`. Two of them are in no model of the library;
@@ -41,6 +44,7 @@ $$\mathrm{Sh} = \left(0.5\, \mathrm{Re}^{1/2} + 0.2\, \mathrm{Re}^{2/3}\right) \
 | `TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_Regions` | water with two substances in a pipe of three segments, laminar, in transition and turbulent with backward flow; a pipe with as many segments as substances; given Sherwood numbers with a length of their own | the equations above, calculated outside Modelica, within 1e-6; the value between the two regions is only kept from changing |
 | `TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_LongPipe` | laminar flow at $\mathrm{Re}\, \mathrm{Sc}\, d/L$ of 0.1, 1, 8 and 100 that falls to zero and is reversed, in the function and in the three models that use it | the equation of Sieder and Tate, and 3.66 where it gives less, calculated outside Modelica, within 1e-6; within 1e-3 where the two meet |
 | `TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_BedAndTransition` | the two functions of Whitaker's equations: a bed of 4 mm spheres in water with a solute, Reynolds numbers 33 to 6667, with the mass transfer coefficient that follows; a pipe at Reynolds numbers 2100 to 10000; Schmidt numbers 500, 1 and 2 | the equations above, calculated outside Modelica, within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.WallMass_GivenCoefficients` | the pipe models `AlphasM`, `Shs` and `Ideal` for one surface and `AlphasM` for several, where only one of two substances passes: water with two substances of 20 and 50 g/mol, three parallel pipes, walls richer and poorer than the water | molar and mass flow rates by hand within 1e-6 |
 
 ## References
 

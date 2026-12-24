@@ -12,6 +12,14 @@ $$\dot Q = CF\, \frac{\alpha A}{1 + \alpha A R}\, (T_{wall} - T_{fluid})$$
 
 It is zero for a coefficient of zero, with or without an added resistance.
 
+## Given coefficients, Dittus-Boelter and Sieder-Tate
+
+With a coefficient or a Nusselt number that the user gives, $\alpha = \mathrm{Nu}\, \lambda/D$, or 4.36 (`Nu_Laminar`) in laminar flow and in turbulent flow
+
+$$Nu = 0.023\, Re^{0.8} Pr^{0.4} \quad \text{(Dittus and Boelter)}, \qquad Nu = 0.027\, Re^{0.8} Pr^{1/3} \left(\frac{\mu}{\mu_{wall}}\right)^{0.14} \quad \text{(Sieder and Tate)}$$
+
+with the factors and exponents as inputs and the size of the Reynolds number in both flow directions. In the `Ideal` models the wall has the temperature of the fluid.
+
 ## Tube banks in cross flow (Grimison)
 
 $$Nu = \frac{\alpha D}{\lambda} = 1.13\, C_1 C_2 \left(\frac{\rho\, v_{max} D}{\mu}\right)^m Pr^{1/3}$$
@@ -101,6 +109,8 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | the same | the 4 region model after dryout at 70, 100 and 150 bar, against the look-up table for film boiling | 1.11, 1.00 and 1.29 times the table |
 | the same | condensation at 10 bar, 300 kg/(m² s), 20 mm and a quality of 0.7, against Shah's correlation | 0.96 times the correlation |
 | `TRANSFORMTest.Fluid.ClosureRelations.BubbleTransport_TimeDelay` | both time-constant models from subcooled water to superheated steam | within 4e-4 |
+| `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_OneSurface` | `Alphas`, `Nus`, `Nus_SinglePhase_2Region` and `Ideal` of `DistributedPipe_1D` and `Lumped.Ideal`: air at 2 bar in three parallel pipes, turbulent, at rest and backward, with a warm and a cool wall | heat flows and Nusselt numbers by hand within 1e-5: a given coefficient or Nusselt number, 4.36 or 3.66 at rest, Dittus-Boelter in turbulent flow, and conduction through a plate outside an ideal wall |
+| `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_TurbulentCorrelations` | `Nus_DittusBoelter_Simple`, and `Nu_DittusBoelter`, `Nu_SiederTate` and `Nu_Laminar` in `Nus_SinglePhase_2Region_modelBased`: water at 20 and 25 bar with walls from 40 K cooler to 100 K warmer, forward, at rest and backward | Nusselt numbers and heat flows by the equations with IAPWS-IF97 properties within 4e-3; most of the difference is the conductivity of water, for which the two programs use different formulas |
 
 Not covered by a test: the message for tubes that touch, the vapor value of `Alphas_TwoPhase_3Region_CHFtransition`, and the quality at which a real channel changes from post-CHF to vapor.
 

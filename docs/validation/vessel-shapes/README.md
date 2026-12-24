@@ -1,4 +1,4 @@
-# Vessel shapes with hemispherical caps
+# Vessel shapes: cylinders and hemispherical caps
 
 `Traditional` (cylinder between two caps), `Traditional_topcap` (cylinder with an upper cap) and
 `Integral` (two cylinders with an upper cap) turn the liquid volume of a vessel into its level and
@@ -21,6 +21,12 @@ and the level is $r - z(V_c - V)$. The liquid surface in a cap is $\pi (r^2 - z^
 of an upper cap $2 \pi r z$. A liquid volume larger than the vessel, or below 0 in `Traditional`, stops
 the run with a message.
 
+In a horizontal cylinder of the length $L$ (`Cylinder_wInternalPipe`) the liquid up to the level $z$ is a segment of the circle:
+
+$$V = L \left(r^2 \arccos\frac{r - z}{r} - (r - z) \sqrt{z (2 r - z)}\right)$$
+
+The liquid surface is $2 L \sqrt{z (2 r - z)}$ and the wetted wall $2 r L \arccos\frac{r - z}{r}$ plus two segments at the ends.
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -28,5 +34,6 @@ the run with a message.
 | `TRANSFORMTest.Fluid.Volumes.DrumCaps_EmptyAndFull` | the three shapes of both packages, filled from empty to full; caps and cylinders have different radii, one cap only 4 cm | level, liquid surface and wetted wall agree with the volume of a spherical cap, solved for the level by bisection, within 1e-5 m and m2 |
 | `TRANSFORMTest.Fluid.Volumes.IntegralDrum_UnequalHeights` | `Integral` with a lower cylinder whose height differs from its radius | areas and volume in the cap agree with the geometry of a sphere |
 | `TRANSFORM.Fluid.Volumes.Examples.Pressurizer_Test`, `Pressurizer_withWall_Test` | the shapes inside a pressurizer | compared with their baselines |
+| `TRANSFORMTest.Fluid.Volumes.Geometry_Cylinders` | `SimpleCylinder` of both packages, and `Cylinder_wInternalPipe`, a horizontal vessel of 1.6 x 2 m with 50 tubes, while the liquid grows from 1 to 3 m³ | level, wetted wall, dry wall, liquid surface, vapor volume and area of the tubes by the equations above, solved for the level by bisection, within 1e-6 |
 
 Not covered by a test: a pressurizer whose level passes through the end of a cap while it runs.

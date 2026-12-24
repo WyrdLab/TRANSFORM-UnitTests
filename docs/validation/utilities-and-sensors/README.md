@@ -24,6 +24,8 @@
   or $T_b - T_a$ with `refPort_a = false`. All these differences may be negative.
 - `TRANSFORM.PeriodicTable.CalculateMolarMass_MoleFractionBased` gives $\sum_i x_i M_i$, with the molar masses $M_i$ from the chemical formulas and the atomic
   weights. The fractions $x_i$ must add up to 1 within $10^{-10}$.
+- A two port sensor of `TRANSFORM.Fluid.Sensors` shows the fluid that passes; within `m_flow_small` of zero flow it goes over from one side to the other with the cubic
+  $\frac{y_a + y_b}{2} + \frac{y_a - y_b}{4} (3 x - x^3)$, $x = \dot m/\dot m_{small}$. A one port sensor shows the mixture of all fluid that arrives at its connection.
 
 ## Tests
 
@@ -38,8 +40,10 @@
 | `TRANSFORMTest.Utilities.Visualizers.Traces_Points` | a graph of 11 points that begins below its scale, a graph and a map of 8 points from 0.3 s to 1 s, a trace of 11 points; during and after the time of the curve | sum of the points, each times its place, by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.PrintToFile_Lines` | a line every 0.3 s with an output point every 0.25 s, read back from the file during the run | number of all lines, sums of their times and values by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.Checks_Strings` | a check that begins late and one with a threshold, which must not stop the run; four choices of the outer delimiter and a single string | the run reaches its end; strings by hand |
+| `TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces` | water with two trace substances, 350 K forward and 420 K backward: `PressureTemperatureTwoPort`, `SpecificEnthalpyTwoPort`, `SpecificEntropyTwoPort`, `TraceSubstancesTwoPort`, `TraceSubstancesTwoPort_multi` with a wide `m_flow_small`, `RelativePressure`, `Density`, `SpecificEnthalpy` | the state of the boundary the water comes from, IAPWS-IF97 outside Modelica, within 1e-5 to 2e-4; the cubic between both sides in the band of small flow within 1e-5 |
+| `TRANSFORMTest.Fluid.Sensors.Sensors_GasMixture` | a flue gas of six components that joins another stream, forward and backward: `MassFlowRate`, `MassFractionsTwoPort_multi`, and at the junction `MassFractions`, `Density`, `PressureTemperature` | balances of mass, substances and energy and the ideal gas law by hand within 1e-5 |
 
 The two tests of `RelativeTemperature` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
-Not covered by a test: that `AssertInequality` stops a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.
+Not covered by a test: that `AssertInequality` stops a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, a one port sensor at zero flow, and how the maps and graphs look on the screen.
