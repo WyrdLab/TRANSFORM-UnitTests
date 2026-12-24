@@ -101,8 +101,8 @@ Decay heat after the fissions, from the record and from the standard:
 | 1e5 s | 0.2402 | 0.2579 | 0.934 | 0.975 | 0.2428 | 0.2496 | 0.954 | 0.948 |
 | 1e6 s | 0.1496 | 0.1606 | 0.518 | 0.557 | 0.1506 | 0.1616 | 0.514 | 0.516 |
 
-Between these times the largest deviation is 7.4 % after a pulse and about 8 % after operation for 10,000 s to three years. At 1e7 s the record is 15 to 28 % too low after a pulse or
-long operation. The calorimeter measurements in the same report, after 20,000 s of operation, are met within about 7 % for U-235 from 10 s and for Pu-239 from 20 s to 40,000 s; near 1e5 s the record is 7 to 9 % low.
+Between these times the largest deviation is 7.4 % after a pulse. After operation for a limited time it is larger: up to 9 % until 1e5 s and up to 15 % at 1e6 s, on the high side, after one to
+four months and after three to twenty years. At 1e7 s the record is between 41 % too low and 21 % too high, depending on the time of operation. The calorimeter measurements in the same report, after 20,000 s of operation, are met within about 7 % for U-235 from 10 s and for Pu-239 from 20 s to 40,000 s; near 1e5 s the record is 7 to 9 % low.
 The standard itself is up to 7 % below those of Pu-239.
 
 ## Absorbers beside the fuel
