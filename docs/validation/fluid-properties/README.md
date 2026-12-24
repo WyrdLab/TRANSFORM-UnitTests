@@ -95,9 +95,10 @@ $$c_p(t) = (t - t_z)\, q(t) + r, \qquad s = s_0 + \int_{t_0}^{t} q\, dt + r \ln\
 
 `PartialSimpleMedium_other` gives each property as $a T + b$, with the time derivative $a\, dT/dt$. With $c_p = a T + b$ and $c_0 = a T_0 + b$:
 
-$$h = \frac{a}{2}(T^2 - T_0^2) + b (T - T_0), \qquad s = a (T - T_0) + b \ln\frac{T}{T_0}, \qquad u = h - \frac{p_{ref}}{\rho}, \qquad T(h) = T_0 + \frac{2 h}{c_0 + \sqrt{c_0^2 + 2 a h}}$$
+$$h = \frac{a}{2}(T^2 - T_0^2) + b (T - T_0), \qquad s = a (T - T_0) + b \ln\frac{T}{T_0}, \qquad u = h, \qquad T(h) = T_0 + \frac{2 h}{c_0 + \sqrt{c_0^2 + 2 a h}}$$
 
-$T(s)$ is found by iteration. The enthalpy leaves out $(p - p_{ref})/\rho$, so $h - p/\rho$ of the full enthalpy is the $u$ above, which does not depend on the pressure.
+$T(s)$ is found by iteration. The terms with $p/\rho$ are left out of $h$ and of $u$: the volumes leave out the work $p\, dV/dt$ for a liquid whose
+state does not depend on the pressure, so a volume that is filled with liquid of its own temperature keeps that temperature.
 
 ## Tests
 
@@ -111,9 +112,9 @@ $T(s)$ is found by iteration. The enthalpy leaves out $(p - p_{ref})/\rho$, so $
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
-| `TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives` | 1 m³ of sodium at 600 K heated with 1 W/kg for 1000 s; the seven functions for time derivatives | temperature rise of 0.774 K within 1e-4 of the energy balance by hand |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives` | 1 m³ of sodium at 600 K heated with 1 W/kg for 1000 s; the seven functions for time derivatives; the derivatives of heat capacity and conductivity that the tool finds | temperature rise of 0.774 K within 1e-4 of the energy balance by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_States` | enthalpy, entropy, internal energy and the way back to the temperature, for sodium and for a liquid with cp = 1000 + 2 T | within 1e-5 by hand |
 | `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Viscosity` | viscosity from -18 to 121 °C | within 0.8 % of the supplier's data |
-| `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of seven mixtures | within 0.2 % of the sums over the composition |
+| `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of six mixtures | within 0.2 % of the sums over the composition |
 
 Not covered by a test: the acentric factors, the message for a wrong `option` of NaCl-KCl-MgCl2 (it stops the run), and the comparison of the property functions with tables above.

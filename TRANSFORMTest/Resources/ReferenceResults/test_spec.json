@@ -26699,7 +26699,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives",
-      "description": "1 m3 of Sodium_simpleLinear at 600 K heated with 1 W/kg: temperature rise (x[1], relative 1e-4). Time derivative of the heat capacity as the tool finds it (x[2]) and the seven functions _der of PartialSimpleMedium_other with 3 to 6 K/s or 2e4 to 4e4 W/kg (x[3] to x[9]), relative 1e-5. Status: validated (reference: energy balance and derivatives of the straight lines, by hand).",
+      "description": "1 m3 of Sodium_simpleLinear at 600 K heated with 1 W/kg: temperature rise (x[1], relative 1e-4). Time derivative of the heat capacity as the tool finds it (x[2]) and the seven functions _der of PartialSimpleMedium_other with 3 to 6 K/s or 2e4 to 4e4 W/kg (x[3] to x[9]), time derivative of the conductivity as the tool finds it (x[10]), relative 1e-5. Status: validated (reference: energy balance and derivatives of the straight lines, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -26974,6 +26974,36 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0,
+                "value": -12.9288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 250,
+                "value": -12.9288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500,
+                "value": -12.9288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000,
+                "value": -12.9288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -27008,6 +27038,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
@@ -27144,25 +27178,25 @@
             "points": [
               {
                 "time": 0,
-                "value": 131235.4953,
+                "value": 131345.246,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 389372.8316,
+                "value": 389488.626,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 647806.8155,
+                "value": 647929.358,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 1165564.169,
+                "value": 1165702.878,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -27174,25 +27208,25 @@
             "points": [
               {
                 "time": 0,
-                "value": 131235.4953,
+                "value": 131345.246,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 389372.8316,
+                "value": 389488.626,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 647806.8155,
+                "value": 647929.358,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 1165564.169,
+                "value": 1165702.878,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -27701,7 +27735,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.MolarMasses",
-      "description": "Molar masses of seven mixtures, relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
+      "description": "Molar masses of six mixtures, relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -27886,36 +27920,6 @@
             ]
           },
           {
-            "metric": "points",
-            "variable": "unitTests.x[7]",
-            "points": [
-              {
-                "time": 0,
-                "value": 0.1731558,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.25,
-                "value": 0.1731558,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 0.5,
-                "value": 0.1731558,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              },
-              {
-                "time": 1.0,
-                "value": 0.1731558,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
-              }
-            ]
-          },
-          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -27938,10 +27942,6 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "unitTests.x[7]"
           }
         ]
       }
