@@ -72595,8 +72595,8 @@
       }
     },
     {
-      "model": "TRANSFORMTest.Controls.LimPID_Hysteresis_NegativeGain",
-      "description": "On-off P controllers with a swinging measurement: integral of the output with a negative gain, LimPID_Hysteresis (x[1]) and LimPID_HysteresisTimer (x[2]), and with a positive gain (x[3]); output of the controller of x[2] (x[4]). Relative 1e-5. Status: validated (reference: the times of switching and the integrals of the sine between them, by hand).",
+      "model": "TRANSFORMTest.Controls.LimPID_Hysteresis_Direction",
+      "description": "On-off P controllers with a swinging measurement: integral of the output with directActing = false, LimPID_Hysteresis (x[1]) and LimPID_HysteresisTimer (x[2]), and with directActing = true (x[3]); output of the controller of x[2] (x[4]). Relative 1e-5. Status: validated (reference: the times of switching and the integrals of the sine between them, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -72691,6 +72691,127 @@
               {
                 "time": 25.0,
                 "value": 0.9,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Controls.LimPID_Hysteresis_NegativeOutput",
+      "description": "Two volumes kept near a set point by on-off P controllers with a negative gain and a negative output: temperature and output with LimPID_Hysteresis (x[1], x[2]) and with LimPID_HysteresisTimer (x[3], x[4]). Temperatures relative 1e-6, outputs 1e-5. Status: validated (reference: the heat balances integrated outside Modelica between the times of switching).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1100.0,
+                "value": 309.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3000.0,
+                "value": 314.2085545,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6000.0,
+                "value": 308.0000635,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1100.0,
+                "value": -1.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3000.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6000.0,
+                "value": -1.999936469,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1100.0,
+                "value": 308.2652632,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3000.0,
+                "value": 314.2082263,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6000.0,
+                "value": 308.0000635,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1100.0,
+                "value": -1.73473676,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3000.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6000.0,
+                "value": -1.99993647,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }

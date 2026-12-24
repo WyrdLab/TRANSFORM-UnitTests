@@ -1,12 +1,12 @@
 within TRANSFORMTest.Controls;
-model LimPID_Hysteresis_NegativeGain "On-off PID controllers for a device that lowers the measurement"
+model LimPID_Hysteresis_Direction "On-off PID controllers for a device that lowers the measurement"
   extends TRANSFORM.Icons.Example;
   import Modelica.Blocks.Types.SimpleController;
   parameter SI.Time period=10 "Period of the measurement";
   Real e=0.3 + 2*sin(2*Modelica.Constants.pi*time/period) "Measurement less set point";
-  TRANSFORM.Controls.LimPID_Hysteresis cooling(controllerType=SimpleController.P, k=-3, yMax=50, eOn=1.2, eOff=-0.4)
+  TRANSFORM.Controls.LimPID_Hysteresis cooling(controllerType=SimpleController.P, k=3, directActing=false, yMax=50, eOn=1.2, eOff=-0.4)
     annotation (Placement(transformation(extent={{-10,40},{10,60}})));
-  TRANSFORM.Controls.LimPID_HysteresisTimer cooling_timer(controllerType=SimpleController.P, k=-3, yMax=50, eOn=1.2, eOff=-0.4, minOffTime=5.4)
+  TRANSFORM.Controls.LimPID_HysteresisTimer cooling_timer(controllerType=SimpleController.P, k=3, directActing=false, yMax=50, eOn=1.2, eOff=-0.4, minOffTime=5.4)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   TRANSFORM.Controls.LimPID_Hysteresis heating(controllerType=SimpleController.P, k=2, yMax=50, eOn=1.2, eOff=-0.4)
     "On while the measurement is below the set point"
@@ -30,8 +30,8 @@ equation
     Documentation(info="<html>
 <p>Validation test for the switching of <code>LimPID_Hysteresis</code> and <code>LimPID_HysteresisTimer</code>: a measurement that swings around the set point, from 1.7 below to 2.3
 above it, in 10 s.</p>
-<p>x[1]: integral of the output of a P controller with a negative gain, such as for a cooler, which is on from 1.2 above the set point until the measurement is 0.4 below it. x[2]: the same with at least 5.4 s
-off, which delays every start. x[3]: the integral of a controller with a positive gain, on from 1.2 below the set point until 0.4 above it. x[4]: output of the controller of x[2].</p>
+<p>x[1]: integral of the output of a P controller with <code>directActing = false</code>, as for a cooler, which is on from 1.2 above the set point until the measurement is 0.4 below it. x[2]: the same with at least 5.4 s
+off, which delays every start. x[3]: the integral of a controller with <code>directActing = true</code>, on from 1.2 below the set point until 0.4 above it. x[4]: output of the controller of x[2].</p>
 <p>Status: validated (reference: the times of switching and the integrals of the sine between them, by hand).</p>
 </html>"));
-end LimPID_Hysteresis_NegativeGain;
+end LimPID_Hysteresis_Direction;
