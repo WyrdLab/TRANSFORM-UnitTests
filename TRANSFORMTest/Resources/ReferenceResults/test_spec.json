@@ -38531,7 +38531,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpSets_SemiscaleLOFT",
-      "description": "Pump sets Semiscale and LOFT in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-51 and 2-54, 2-56 and 2-59).",
+      "description": "Pump sets Semiscale and LOFT in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of selected corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-51 and 2-54, 2-56 and 2-59).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -39544,7 +39544,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpSets_BinghamWestinghouse",
-      "description": "Pump sets Bingham and Westinghouse in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-61 and 2-63, 2-65 and 2-67; Bingham's head at zero flow in reverse rotation, 0 there and -0.1 in the tables, is not compared).",
+      "description": "Pump sets Bingham and Westinghouse in the Suter form and as homologous curves, relative head and torque; speed and flow once around all four quadrants, density 1.25 times the rated one. Within 0.005 (head) and 0.008 (torque) of selected corner points of the published curves, rated point within 1e-5. Status: validated (reference: TRACE V5.0 User's Manual, Volume 2, Figs. 2-61 and 2-63, 2-65 and 2-67; Bingham's head at zero flow in reverse rotation, 0 there and -0.1 in the tables, is not compared).",
       "metrics": {
         "combinator": "and",
         "children": [
