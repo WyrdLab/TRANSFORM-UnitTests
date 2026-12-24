@@ -46,7 +46,8 @@ in 3.12 m³ with $\Sigma_f$ = 10 1/m:
 | 8.9 h after shutdown, near the maximum | 0 | 1.4181e22 | -0.04924 |
 | 56 h after shutdown | 0 | 1.197e21 | -0.00416 |
 
-The default start is the equilibrium at the start power. A product that neither decays nor absorbs neutrons has none, and starts from 0.
+The default start is the equilibrium at the start power. A product that neither decays nor absorbs neutrons has none, and starts from 0. That the start values hold without a
+fixed initial condition is checked by [`Trace_FreeStart`](../trace-substances/README.md).
 
 ## Absorbers beside the fuel
 

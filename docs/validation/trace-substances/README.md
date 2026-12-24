@@ -16,9 +16,11 @@ A pipe does this in each of its volumes, the boiler drum in its liquid and its v
 $\dot{mC}_b = 0$. With `massDynamics = SteadyState` as much fluid leaves as enters, but $m$ still follows the
 density; the balance is the same, written for the amount $m C$.
 
-- **Start value:** `C_start` (`Cs_start` in pipes) is the start value of the concentration. With a
-  dynamic mass balance it is used also when no initial condition is fixed (`DynamicFreeInitial`, the
-  default).
+- **Start value:** `C_start` (`Cs_start` in pipes) is the start value of the concentration. It is
+  used also when no initial condition is fixed (`DynamicFreeInitial`, the default). Where the balance is
+  written for an amount over a nominal value (a pipe with `massDynamics = SteadyState`, fission products in the
+  fuel, solids with trace substances) a tool can take this scaled amount as state, so it has the
+  same start value.
 - **States:** with a dynamic trace balance the concentration is preferred as a state. Where the balance
   stores nothing (`traceDynamics = SteadyState`, and a pump with `massDynamics = SteadyState`) it has no
   derivative, so it is not asked for, and the tool takes the states of the parts that store the trace
@@ -47,6 +49,7 @@ $m C = m_0 C_{start} + (m - m_0) C_{in}$.
 | `Trace_SteadyBalance` | `SimpleVolume` and a pipe with `traceDynamics = SteadyState`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
 | `Trace_SteadyStates` | a `SimpleVolume` with `traceDynamics = SteadyState` and a `Pump_Controlled` holding fluid with `massDynamics = SteadyState`, each after a volume that stores two trace substances, while the temperature entering swings 330 &plusmn; 20 K | at t = 0, the start pressure and the steady balances with the flows from the start pressures, within 1e-6 (relative) |
 | `Trace_SteadyStates_Pipe` | a pipe with steady balances before a volume that stores the trace substance, while the temperature and the concentration entering swing smoothly | at t = 0, the volume's start values, within 1e-6 (relative); the pipe within 1e-6 of the concentration entering, over $C_{in}$ |
+| `Trace_FreeStart` | start values without a fixed initial condition where the balance is written for a scaled amount: xenon-135 after a shutdown and at constant power (`FissionProducts`, `PointKinetics_L1_powerBased`), closed walls (`HMTransfer_1D`, `HMTransfer_2D`, `HMTransfer_3D`) and lumped volumes with a constant source, a pipe of air with `massDynamics = SteadyState` | at t = 0 and later, within 1e-6 of the exact answer, the pipe within 2e-5 (relative) |
 | `Trace_PumpNoVolume` | `Pump` with `V = 0`, while the concentration entering ramps up | within 1e-6 of the one entering, over $C_{in}$ |
 
 `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
