@@ -53,6 +53,18 @@ The density is the one the model finds with its void fraction, which is the $\rh
 
 ![Friction of water at 70 bar against the quality, and the pressure drop of the test pipes](two-phase-friction.svg)
 
+## Friction functions
+
+`fRe2_Laminar_Local_Developed_MultipleShapes` gives $f \mathrm{Re}^2$ of laminar flow in sections of several shapes. $f \mathrm{Re}$ is constant:
+64 for a circle; for a rectangle with the ratio $r$ of the short to the long side, and for an ellipse with the ratio $r$ of its axes,
+
+$$f \mathrm{Re} = \frac{96}{(1+r)^2 \left(1 - \frac{192 r}{\pi^5} \sum_{n=1,3,...} \frac{\tanh(n \pi / 2r)}{n^5}\right)}, \qquad f \mathrm{Re} = 8 (1 + r^2) \left(\frac{\pi}{E(1 - r^2)}\right)^2$$
+
+with the complete elliptic integral $E$ of the second kind; for an isosceles triangle a table over the angle between the equal sides.
+`fRe2_Turbulent_Local_Developed_Serghides` is the explicit formula of Serghides for the friction factor of Colebrook.
+In `LaminarAndQuadraticTurbulent_MSL` friction is quadratic above `Re_turbulent`, for the pressure drop from the flow and for the
+flow from the pressure drop.
+
 ## Loss coefficients (`Ks_ab`, `Ks_ba`)
 
 Every flow segment $i$ can have a loss coefficient for each direction, zero by default. Its pressure drop
@@ -85,6 +97,8 @@ tolerance (1e-5 or less).
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_NaturalCirculation` | the same loop with 40 volumes per pipe and the mean-property setting given in the test itself. Tracks the loop flow, the riser top and downcomer bottom temperatures and the riser bottom pressure | runs to 1000 s through both stagnations and the reversal; loop flow 0.0230 kg/s with the riser heated (300 s), -0.0226 kg/s with the downcomer heated (700 s); Dymola and OpenModelica agree within a normalised RMS difference of 1.6e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseForced` | `TwoPhase_Developed_2Region_NumStable` with mean properties in two heated vertical pipes (2 m, 1 cm, 10 and 20 volumes), water at 70 bar entering 19 K subcooled; the heat ramps to 15 kW, so the upper part boils, then the flow falls from 0.05 to 0.02 kg/s. Tracks the inlet pressure and outlet density of each pipe | pressure drop over the pipe 15.2 kPa subcooled (100 s), 5.9 kPa at the end; outlet density falls from 775 to 208 kg/m³ with boiling and to 79 kg/m³ at the low flow; the 10- and 20-volume pipes differ by at most 0.34 kPa and 1.0 kg/m³; Dymola and OpenModelica agree within 8e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_DynamicMomentum` | `SinglePhase_Developed_2Region_NumStable` with mean properties, dynamic momentum and `from_dp = false` (pressure difference computed from the flow) in two heated vertical pipes (2 m, 1 cm, 5 and 10 volumes), water at 5 bar entering at 300 K; the heat ramps to 5 kW, then the flow falls from 0.05 to 0.02 kg/s. Tracks the inlet pressure and the pressure of a middle volume of each pipe | pressure drop over the pipe 21.06 kPa cold (5 s), 20.90 kPa heated (45 s), 19.53 kPa at the low flow (100 s); the 5- and 10-volume pipes differ by at most 19 Pa; Dymola and OpenModelica agree within 6e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_SectionShapes` | $f \mathrm{Re}$ of a rectangle and an ellipse from 1:1 to 8:1 and of a triangle from 10 to 90 deg; `dp_DP` with `Re_turbulent` = 2300 in 10 m of a 50 mm pipe, forward and backward | rectangle 56.91 to 82.34 and ellipse 64 to 76.58 within 1e-4 of the exact values; triangle 49.90, 53.23, 53.16 and 52.56 at 10, 50, 70 and 90 deg within 3e-3 of finite elements; the pressure drops match the quadratic law from a Reynolds number of 3056 on within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_Serghides` | relative roughness of 0, 1e-4 and 1e-2, Reynolds number from 1e4 to 1e7 | within 1e-4 of Colebrook's equation solved by iteration |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL` | the same two pipes with `SinglePhase_Turbulent_MSL`, mean properties and steady momentum (`from_dp = true`). Tracks the same pressures | pressure drop 20.56 kPa cold, 20.47 kPa heated, 19.43 kPa at the low flow; the 5- and 10-volume pipes differ by at most 20 Pa; Dymola and OpenModelica agree within 5e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseAlternate` | `TwoPhase_Developed_2Region_NumStable_alternate` with mean properties in the pipes of `UpstreamScheme_TwoPhaseForced` at 10 bar, entering at 440 K (13 K subcooled). Tracks the inlet pressure and outlet density of each pipe | pressure drop 18.9 kPa subcooled (100 s), 16.5 kPa boiling (500 s), 7.3 kPa at the low flow (1000 s), outlet density 901, 41 and 14.8 kg/m³; the 10- and 20-volume pipes differ by at most 0.5 kPa at these times; regression-locked only |
 | `TRANSFORMTest.Fluid.ClosureRelations.TwoPhaseFriction_Homogeneous` | the friction functions of `TwoPhase_Developed_2Region_NumStable_alternate` for a quality of 0 to 1, forward and reversed, pressure drop from flow and flow from pressure drop; the model in a pipe at 70 bar with boiling water in reversed flow and with superheated steam and mean properties, 1000 kg/(m²·s) in 12 mm | the functions match the equations written out outside Modelica within 1e-7; the pipes give 11.5 and 34.8 kPa per metre, within 1 % of the hand calculation with other water properties (CoolProp) |
