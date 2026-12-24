@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.MolarMasses",
   "status": "active",
   "date_added": "2026-12-24T08:44:19.141438+00:00",
-  "last_updated": "2026-12-24T08:44:19.141438+00:00",
+  "last_updated": "2026-12-24T08:50:55.018972+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T08:43:34+00:00"
+    "run_started": "2026-12-24T08:50:38+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0,
+      "cpu_time_integration": 0.001,
       "result_points": 12,
       "accepted_steps": 14,
       "f_evaluations": 14,
@@ -40,14 +40,14 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 32,
-      "scalar_equations": 32,
+      "scalar_unknowns": 28,
+      "scalar_equations": 28,
       "original_components": 2,
       "original_variables": 16,
-      "original_unknowns_scalars": 32,
+      "original_unknowns_scalars": 28,
       "original_equations": 5,
       "nontrivial_equations": 5,
-      "constants": 34,
+      "constants": 30,
       "free_parameters": 4,
       "parameter_depending": 1,
       "outputs": 2,
@@ -72,17 +72,17 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.5,
+      "translation_wall": 2.39,
       "sim_wall": 0.06,
-      "other_wall": 0.05,
-      "total_wall": 2.61
+      "other_wall": 0.0,
+      "total_wall": 2.45
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
       "final": 0.0010000000474974513,
-      "min": 0.0010000000474974513,
+      "min": 0.0,
       "max": 0.0010000000474974513
     },
     {
@@ -92,7 +92,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 7,
+  "n_vars": 6,
   "time": [
     0.0,
     0.100000001,
@@ -220,25 +220,6 @@
         0.0908000022,
         0.0908000022,
         0.0908000022
-      ]
-    },
-    {
-      "index": 7,
-      "name": "unitTests.x[7]",
-      "expression": "PbLi.molarMass(PbLi.setState_pT(1e5, T))",
-      "values": [
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002,
-        0.173160002
       ]
     }
   ]
