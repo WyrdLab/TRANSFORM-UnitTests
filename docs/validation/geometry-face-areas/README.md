@@ -24,19 +24,27 @@ pole (+z), from 0 to `angle_phi`. A volume spans $[r_1, r_2] \times [\theta_1, \
 | Face at constant $\varphi$ | piece of a cone | $\frac{1}{2}(r_2^2 - r_1^2)\,(\theta_2 - \theta_1)\,\sin\varphi$ |
 
 The cone face uses the face's own angle $\varphi$, not the volume's centre. At a pole ($\varphi = 0$
-or $\pi$) the cone face has no area, just as a face on a rod's axis has none; keep a state there
-(`exposeState_a* = true`, the default); with a heat flow set there instead, the model cannot be solved.
+or $\pi$) the cone face has no area. The geometry gives it $10^{-12}$ in place of $\sin\varphi$: practically no heat
+passes, but a port there still gets a temperature.
 
 ## Rings
 
 In every shape that is divided in $\theta$, a line of volumes around the axis is closed if its angles add up to $2\pi$
-within $10^{-9}$ rad: the last sector is then the neighbor of the first, and `port_a*` has to be connected to `port_b*`
-of that dimension. Heat put into one sector of a ring of $n$ sectors runs both ways around. With $a$ steps to the cooled
+within $10^{-6}$ rad: the last sector is then the neighbor of the first, and `port_a*` has to be connected to `port_b*`
+of that dimension. With sectors of lengths $l_1$ to $l_n$, the steps across the seam depend on the exposed states:
+
+| State exposed at | Steps across the seam |
+| --- | --- |
+| `port_a` or `port_b` | one, from sector $n$ to sector 1, $(l_n + l_1)/2$ |
+| none | two in series, $l_n/2$ to the port and $l_1/2$ from it |
+| both | none: sectors $n$ and 1 have one temperature, that of the seam, and the steps to their neighbors start there, $l_1 + l_2/2$ and $l_n + l_{n-1}/2$ |
+
+Heat put into one sector of a ring of $n$ equal sectors runs both ways around. With $a$ steps to the cooled
 sector on one side and $n - a$ on the other, each of resistance $R$, the part $(n - a)/n$ takes the first way, and the
 temperature difference is $\dot Q R\, a (n - a)/n$.
 
-A whole line from pole to pole counts as closed too. No heat passes a pole, where the face has no area; closed means that the end volumes
-get no half length up to a face there.
+A line from pole to pole ($\varphi$ from 0 to $\pi$) counts as closed too, but it has no seam. No heat passes a pole, whatever
+is connected there, and all steps go from center to center, also with states exposed at the poles.
 
 ## Cylinder
 
@@ -63,9 +71,11 @@ Windows.
 | --- | --- | --- |
 | `FaceAreas_Sphere` | every volume and face of six sphere geometries (1-D, 2-D, 3-D) against the formulas above, on uneven edges and a partial sphere | exact (tracked value 1 = no error) |
 | `FaceAreas_Cylinder` | the same for six cylinder geometries | exact |
-| `Sphere_3D_UnequalCounts` | `Sphere_3D` with 4 x 3 x 2 volumes, and a thin shell of 1 x 8 x 6 | exact areas; shell decay 93 % of exact on that coarse mesh |
-| `ShellConduction_2D` | heat moving along a thin insulated shell: a pattern $\cos\varphi$ (or $\sin\varphi\cos\theta$) fades as $e^{-2\lambda t/(\rho c_p r^2)}$ | `Sphere_2D_r_phi`, 30 volumes: 99.8 % of the exact rate; `Sphere_2D_theta_phi`, 8 x 8: 96 % (the error of the coarse mesh; an independent calculation of the same scheme gives the same, and 98.4 % at 16 x 16) |
-| `ClosedRings` | rings of 6, 12, 13 and 24 sectors, heated in one and cooled in the opposite sector; which lines are closed in the other cylinder and sphere shapes | temperatures and the split of the heat as the resistances in parallel, within 1e-6; all rings closed, no line from pole to pole |
+| `Sphere_3D_UnequalCounts` | `Sphere_3D` with 4 x 3 x 2 volumes, and a thin shell of 1 x 8 x 6 | exact areas; shell decay 96 % of exact on that coarse mesh |
+| `ShellConduction_2D` | heat moving along a thin insulated shell: a pattern $\cos\varphi$ (or $\sin\varphi\cos\theta$) fades as $e^{-2\lambda t/(\rho c_p r^2)}$ | `Sphere_2D_r_phi`, 30 volumes: 99.8 % of the exact rate; `Sphere_2D_theta_phi`, 8 x 8: 96 % (the error of the coarse mesh; an independent calculation of the same scheme gives the same, and 99.0 % at 16 x 16) |
+| `ClosedRings` | rings of 6, 12, 13 and 24 sectors, heated in one and cooled in the opposite sector; which lines are closed in the other cylinder and sphere shapes | temperatures and the split of the heat as the resistances in parallel, within 1e-6; all rings and all lines from pole to pole closed |
+| `ClosedRings_States` | rings of five unequal sectors in `Conduction_2D` (around the axis in either dimension) and `Conduction_3D`, with each choice of the exposed states | temperatures as the resistances in parallel, within 1e-6 |
+| `Shell_Poles` | a shell of six volumes from pole to pole: states at one pole, both or none, poles connected with each other, one pole held at 300 K; `ParabolicFlux` with the poles connected and with states at both | the same amplitude in all cases, within 1e-4 of an independent calculation of the scheme (95 % of the exact rate); `ParabolicFlux` within 2e-3 of the exact decay |
 | `Plane_SideAreas` | side areas of `Plane_1D` and `Plane_2D` | exact |
 
 Library examples that also check these classes: `ClosureRelations.Geometry.Models.Examples.Sphere_1D_r`,

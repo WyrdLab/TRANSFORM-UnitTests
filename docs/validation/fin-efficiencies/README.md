@@ -28,7 +28,7 @@ All in `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency`.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `FinEfficiency_ZeroCoefficient` | all fins while the coefficient falls from 400 W/(m² K) to 0 and stays there | the formulas written out outside Modelica, and 1 without heat transfer, within 1e-6 |
+| `FinEfficiency_ZeroCoefficient` | all fins while the coefficient falls from 400 W/(m² K) by ten powers of ten and then to 0, with points on both sides of the values where the models go over to the limit | the formulas written out outside Modelica, and 1 without heat transfer, within 1e-6; $(1 - \eta)/(mL)^2$ of the triangular fin within 1e-3 |
 | `FinEfficiency_PinFin`, `FinEfficiency_BesselFins` | efficiency and surface of the round pin, the cone, the triangular and the annular fin at one state | compared with their baselines |
 
 Not covered by a test: `use_NonDimensional = true`.

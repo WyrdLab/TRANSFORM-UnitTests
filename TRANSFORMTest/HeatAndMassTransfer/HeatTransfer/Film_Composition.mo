@@ -11,37 +11,38 @@ model Film_Composition "The film at a wall has the composition of the fluid: hyd
   end H2N2;
   package Air = Modelica.Media.Air.MoistAir;
   package Water = Modelica.Media.Water.StandardWater;
-  model Wall "Gas or liquid along a wall that is 100 K, or 20 K, warmer"
+  model Wall "Two segments of gas or liquid along a warmer wall"
     replaceable package Medium = Modelica.Media.Water.StandardWater constrainedby Modelica.Media.Interfaces.PartialMedium;
-    input Medium.ThermodynamicState state;
-    input SI.Temperature T_wall;
+    input Medium.ThermodynamicState states[2];
+    input SI.Temperature Ts_wall[2];
     TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Nus_SinglePhase_2Region h(
       redeclare package Medium = Medium,
-      nHT=1,
-      states={state},
-      Ts_wall={T_wall},
-      Ts_fluid={Medium.temperature(state)},
-      vs={10},
-      dimensions={0.02},
-      crossAreas={3.1416e-4},
-      dlengths={1},
-      roughnesses={1e-5});
+      nHT=2,
+      states=states,
+      Ts_wall=Ts_wall,
+      Ts_fluid={Medium.temperature(states[1]),Medium.temperature(states[2])},
+      vs={10,10},
+      dimensions={0.02,0.02},
+      crossAreas={3.1416e-4,3.1416e-4},
+      dlengths={1,1},
+      roughnesses={1e-5,1e-5});
   end Wall;
-  Real X_H2=0.1 + 0.8*time "Mass fraction of hydrogen";
-  Real X_steam=0.005 + 0.02*time "Mass fraction of steam in the air";
-  Wall gas(redeclare package Medium = H2N2, state=H2N2.setState_pTX(2e5, 300, {X_H2,1 - X_H2}), T_wall=400);
-  Wall air(redeclare package Medium = Air, state=Air.setState_pTX(1e5, 330, {X_steam,1 - X_steam}), T_wall=350);
-  Wall water(redeclare package Medium = Water, state=Water.setState_pT(5e5, 300), T_wall=320 + 20*time);
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={gas.h.mediums_film[1].d,gas.h.mediums_film[1].cp,air.h.mediums_film[1].d,water.h.mediums_film[1].d,
-        gas.h.alphas[1]})
+  Real X_H2=0.1 + 0.8*time "Mass fraction of hydrogen in the first segment";
+  Real X_steam=0.005 + 0.02*time "Mass fraction of steam in the air of the first segment";
+  Wall gas(redeclare package Medium = H2N2, states={H2N2.setState_pTX(2e5, 300, {X_H2,1 - X_H2}),H2N2.setState_pTX(5e5, 340, {0.2,0.8})}, Ts_wall={400,440});
+  Wall air(redeclare package Medium = Air, states={Air.setState_pTX(1e5, 330, {X_steam,1 - X_steam}),Air.setState_pTX(3e5, 330, {0.02,0.98})}, Ts_wall={350,370});
+  Wall water(redeclare package Medium = Water, states={Water.setState_pT(5e5, 300),Water.setState_pT(150e5, 400)}, Ts_wall={320,500});
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={gas.h.mediums_film[1].d,gas.h.mediums_film[1].cp,gas.h.mediums_film[2].d,gas.h.mediums_film[2].cp,
+        air.h.mediums_film[1].d,air.h.mediums_film[2].d,water.h.mediums_film[1].d,water.h.mediums_film[2].d,gas.h.alphas[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.02, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the film state of the heat transfer models of <code>HeatAndMassTransfer</code>: the pressure and composition of the fluid at the
-mean of its temperature and that of the wall. The hydrogen in the gas rises from 0.1 to 0.9, the steam in the air from 0.005 to 0.025 kg/kg.</p>
-<p>x[1], x[2]: density and heat capacity of the gas film at 350 K. x[3]: density of the air film at 340 K. x[4]: density of a film of water, a
-fluid of one substance. x[5]: heat transfer coefficient of the gas.</p>
-<p>Status: validated (reference: x[1] and x[3] ideal gas law, x[2] ideal gas heat capacities and x[4] density from CoolProp; x[5] is compared
+mean of its temperature and that of the wall. Each fluid has two segments of different pressure, temperature and composition. In the first, the
+hydrogen in the gas rises from 0.1 to 0.9, the steam in the air from 0.005 to 0.025 kg/kg.</p>
+<p>x[1], x[2]: density and heat capacity of the gas film in the first segment, x[3], x[4]: in the second. x[5], x[6]: density of the air film in the
+two segments. x[7], x[8]: density of a film of water, a fluid of one substance. x[9]: heat transfer coefficient of the gas in the first segment.</p>
+<p>Status: validated (reference: densities of the gases from the ideal gas law, heat capacities and density of water from CoolProp; x[9] is compared
 with its baseline).</p>
 </html>"));
 end Film_Composition;

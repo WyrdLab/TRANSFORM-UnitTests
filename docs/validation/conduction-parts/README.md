@@ -20,16 +20,10 @@ area. With $w_{ij}$ the part of zone $i$ that lies on wall area $j$, so that $\s
 
 $$T_i = \sum_j w_{ij} T_j, \qquad \dot Q_j = -\sum_i w_{ij} \dot Q_i$$
 
-A zone sees the mean temperature of the wall it covers, and its heat goes into the wall areas by the same parts, so the
-sum of all heat flows is zero for any numbers of zones and wall areas.
-
-Limits: the $w_{ij}$ come from `TRANSFORM.Math.meanFactor`. They are the overlap only
-
-- with at most as many zones as wall areas, if no wall area contains more than one border between zones;
-- with more zones than wall areas, if no zone contains more than one border between wall areas, and none lies across
-  the border of two wall areas of different size.
-
-Otherwise the heat is still conserved but spread differently, and the run can stop with an index outside its array.
+A zone sees the mean temperature of the wall it covers, and its heat goes into the wall areas by the same parts. The sum
+of all heat flows is zero only if the parts of every zone add up to 1. The parts come from `TRANSFORM.Math.meanFactor`.
+The model checks that they do, and that the parts of all zones on a wall area add up to the size of that area,
+$\sum_i w_{ij} A_i = B_j$, both within $10^{-6}$; if not, the run stops with a message. A zone without area is left out.
 
 ## End faces of the cylinder
 
@@ -52,7 +46,7 @@ All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `OhmicHeat_2D3D` | a bar divided 4, 4 x 2 and 4 x 2 x 3, and a disk with the current along its radius | $\rho_e L/A$ within 1e-6; $\rho_e \ln(r_2/r_1)/(2 \pi b)$ within 5e-4 with ten volumes |
+| `OhmicHeat_2D3D` | a bar divided 4, 4 x 2 and 4 x 2 x 3, a disk with the current along its radius, and the same disk divided 2 x 3 x 2 | $\rho_e L/A$ within 1e-6; $\rho_e \ln(r_2/r_1)/(2 \pi b)$ within 5e-4 with ten volumes; with two volumes the sum of the two resistances within 1e-6 |
 | `VariableArea_Balance` | two zones with a moving border over four wall areas, and four zones over two | heat flows as solved by overlap outside Modelica, within 1e-6 |
 | `ClassicalCylinder_EndFaces` | node areas, heat through an end face of a rod and a ring, average temperatures | values by hand within 1e-6 |
 | `ClassicalCylinder_VariableConductivity` | `Cylinder_FD` with stainless steel, 80 kW/m³, and the exact solution in the library example `Cylinder_NodeCentered_2O_vs_Analytic_1Dradial` | exact solution within 1e-6; `Cylinder_FD` with 20 nodes agrees with it within 1e-3 |
