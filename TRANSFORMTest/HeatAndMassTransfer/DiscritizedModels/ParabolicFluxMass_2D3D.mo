@@ -1,13 +1,14 @@
 within TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels;
 model ParabolicFluxMass_2D3D "Trace substances in cylinders divided in two and three dimensions with ParabolicFluxMass, exact in each direction"
   extends TRANSFORM.Icons.Example;
+  constant Modelica.Units.SI.Time tau=1 "Time in which the concentration rises by 1 mol/m3";
   package Mat = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_8000_cp_500;
   package Geo = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
   package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
   package MBC = TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass;
   package Diff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models;
   import Modelica.Fluid.Types.Dynamics;
-  SI.Concentration C_a=1 + time "Concentration at the first face, substance 1";
+  SI.Concentration C_a=1 + time/tau "Concentration at the first face, substance 1";
   Real n_ppp=1e-6*(1 + time) "Source of both substances per unit volume [mol/(m3.s)]";
   // Thick layer without a source, flow along the radius (dimension 1)
   DM.HMTransfer_2D radial2(nC=2, traceDynamics=Dynamics.SteadyState,
