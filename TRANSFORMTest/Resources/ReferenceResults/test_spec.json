@@ -25353,7 +25353,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.MassTransfer.Sherwood_BedAndTransition",
-      "description": "Sherwood numbers of a packed bed of spheres and of a pipe between laminar and turbulent flow. x[1], x[2]: Sherwood number and mass transfer coefficient of a bed with water and a solute, x[3]: bed with Schmidt number 1, x[4], x[5]: pipe with Schmidt numbers 500 and 2 (relative 1e-5). Status: bed validated (reference: Whitaker's equation as given by Sassanis et al., 2020, by hand); pipe compared with the published equation by hand, coefficients from secondary sources.",
+      "description": "Sherwood numbers of a packed bed of spheres and of a pipe between laminar and turbulent flow. x[1], x[2]: Sherwood number and mass transfer coefficient of a bed with water and a solute, x[3]: bed with Schmidt number 1, x[4], x[5]: pipe with Schmidt numbers 500 and 2 (relative 1e-5). Status: bed validated (reference: Whitaker's equation as given by Sassanis et al., 2021, by hand); pipe compared with the written equation by hand, coefficients not compared with the original paper.",
       "metrics": {
         "combinator": "and",
         "children": [

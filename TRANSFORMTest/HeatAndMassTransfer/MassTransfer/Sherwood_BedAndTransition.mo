@@ -25,7 +25,7 @@ Water with a solute (Schmidt number 500) flows through a bed of spheres of 4 mm 
 and through a pipe at Reynolds numbers from 2100 to 10000.</p>
 <p>x[1]: Sherwood number of the bed. x[2]: mass transfer coefficient that follows from it. x[3]: bed with a Schmidt number of 1.
 x[4], x[5]: pipe with a Schmidt number of 500 and of 2.</p>
-<p>Status: bed validated (reference: Whitaker's equation as given by Sassanis et al., Chemical Engineering Journal, 2020, by hand). Pipe
-compared with the published equation by hand; its coefficients were taken from secondary sources, not from the original paper.</p>
+<p>Status: bed validated (reference: Whitaker's equation as given by Sassanis et al., Chemical Engineering Journal 417, 2021, by hand). Pipe
+compared with the written equation by hand; its coefficients were not compared with the original paper.</p>
 </html>"));
 end Sherwood_BedAndTransition;

@@ -22,7 +22,7 @@ The Sherwood numbers are functions in `ClosureRelations.MassTransfer.Functions.S
 both are equations of Whitaker for heat transfer with the Schmidt number in place of the Prandtl number:
 
 - `Sh_Transition_Local_Developed_Circular_Whitaker`, developed flow in a pipe at Reynolds numbers of 2030 to 10000:
-  $\mathrm{Sh} = 0.015\, \mathrm{Re}^{0.83}\, \mathrm{Sc}^{0.42}$
+  $\mathrm{Sh} = 0.015\, \mathrm{Re}^{0.83}\, \mathrm{Sc}^{0.42}$ (the coefficients were not compared with the original paper)
 - `Sh_Overall_Local_Developed_Sphere_Stempien`, a packed bed of spheres of diameter $d$ with the void fraction $\varepsilon$ and the
   superficial velocity $v$ at Reynolds numbers of 22 to 8000:
 
@@ -39,5 +39,5 @@ $$\mathrm{Sh} = \left(0.5\, \mathrm{Re}^{1/2} + 0.2\, \mathrm{Re}^{2/3}\right) \
 ## References
 
 - Whitaker, S. *Forced convection heat transfer correlations for flow in pipes, past flat plates, single cylinders, single spheres, and for flow in packed beds and tube bundles*. AIChE Journal 18, 361-371, 1972. https://doi.org/10.1002/aic.690180219
-- Sassanis, V., Gamet, L., Rolland, M., Ma, R. and Pozzobon, V. Chemical Engineering Journal, 2020. https://doi.org/10.1016/j.cej.2020.128009 (table 3: Whitaker's equation for a packed bed, with its definitions).
+- Sassanis, V., Gamet, L., Rolland, M., Ma, R. and Pozzobon, V. Chemical Engineering Journal 417, 128009, 2021. https://doi.org/10.1016/j.cej.2020.128009 (table 3: Whitaker's equation for a packed bed, with its definitions).
 - Stempien, J. D. PhD thesis, Massachusetts Institute of Technology, 2015. http://hdl.handle.net/1721.1/103727 (source of the forms with the Schmidt number).
