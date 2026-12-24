@@ -1,0 +1,160 @@
+{
+  "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.OhmicHeat_2D3D",
+  "status": "active",
+  "date_added": "2026-12-24T02:36:24.772432+00:00",
+  "last_updated": "2026-12-24T02:36:24.772432+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T02:35:15+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.44765599599999994,
+      "backend": 2.337171078,
+      "simcode": 0.28123379800000003,
+      "templates": 1.078209269,
+      "compile": 2.080638548,
+      "simulation": 0.092912667,
+      "total": 6.317980012,
+      "translation_wall": 6.22,
+      "sim_wall": 0.09,
+      "other_wall": 0.34,
+      "total_wall": 6.66
+    },
+    "translation": {
+      "continuous_time_states": 68
+    }
+  },
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "sum(bar1.internalHeatModel.Q_flows)",
+      "values": [
+        0.02125,
+        0.025712500000000006,
+        0.0306,
+        0.0359125,
+        0.04165,
+        0.0478125,
+        0.0544,
+        0.0614125,
+        0.06885,
+        0.0767125,
+        0.085,
+        0.085
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "sum(bar2.internalHeatModel.Q_flows)",
+      "values": [
+        0.021249999999999998,
+        0.025712500000000003,
+        0.030599999999999995,
+        0.03591250000000001,
+        0.04165,
+        0.047812499999999994,
+        0.0544,
+        0.061412499999999995,
+        0.06884999999999998,
+        0.0767125,
+        0.08499999999999999,
+        0.08499999999999999
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "sum(bar3.internalHeatModel.Q_flows)",
+      "values": [
+        0.021249999999999995,
+        0.025712500000000003,
+        0.03059999999999998,
+        0.03591249999999998,
+        0.041650000000000006,
+        0.04781249999999999,
+        0.0544,
+        0.06141249999999999,
+        0.06885000000000004,
+        0.07671249999999998,
+        0.08499999999999998,
+        0.08499999999999998
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "sum(disk.internalHeatModel.Q_flows)",
+      "values": [
+        0.0005484418591349737,
+        0.0006636146495533181,
+        0.0007897562771543619,
+        0.0009268667419381055,
+        0.0010749460439045484,
+        0.0012339941830536905,
+        0.0014040111593855323,
+        0.0015849969729000738,
+        0.0017769516235973145,
+        0.001979875111477255,
+        0.0021937674365398946,
+        0.0021937674365398946
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "sum(disk3.internalHeatModel.Q_flows)",
+      "values": [
+        0.0005465927338509537,
+        0.0006613772079596542,
+        0.0007870935367453732,
+        0.0009237417202081116,
+        0.001071321758347869,
+        0.001229833651164646,
+        0.0013992773986584417,
+        0.001579653000829256,
+        0.0017709604576770898,
+        0.0019731997692019427,
+        0.0021863709354038147,
+        0.0021863709354038147
+      ]
+    }
+  ]
+}

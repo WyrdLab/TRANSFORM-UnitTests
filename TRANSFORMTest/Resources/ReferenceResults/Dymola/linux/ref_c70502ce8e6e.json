@@ -1,0 +1,208 @@
+{
+  "model_id": "TRANSFORMTest.HeatAndMassTransfer.Geometry.Plane_SideAreas",
+  "status": "active",
+  "date_added": "2026-12-24T02:37:47.793570+00:00",
+  "last_updated": "2026-12-24T02:37:47.793570+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T02:36:35+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.000109,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 188,
+      "scalar_equations": 188,
+      "original_components": 4,
+      "original_variables": 72,
+      "original_unknowns_scalars": 188,
+      "original_equations": 45,
+      "nontrivial_equations": 39,
+      "constants": 93,
+      "free_parameters": 4,
+      "parameter_depending": 9,
+      "outputs": 2,
+      "time_varying_variables": 74,
+      "alias_variables": 32,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 3.04,
+      "sim_wall": 0.07,
+      "other_wall": 0.14,
+      "total_wall": 3.25
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0003380000125616789,
+      "min": 0.00022600000374950469,
+      "max": 0.0003380000125616789
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "sum(g1.surfaceAreas_2a)",
+      "values": [
+        0.300000012,
+        0.330000013,
+        0.360000014,
+        0.389999986,
+        0.419999987,
+        0.449999988,
+        0.479999989,
+        0.50999999,
+        0.540000021,
+        0.569999993,
+        0.600000024,
+        0.600000024
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "sum(g1.surfaceAreas_2b)",
+      "values": [
+        0.300000012,
+        0.330000013,
+        0.360000014,
+        0.389999986,
+        0.419999987,
+        0.449999988,
+        0.479999989,
+        0.50999999,
+        0.540000021,
+        0.569999993,
+        0.600000024,
+        0.600000024
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "sum(g1.surfaceAreas_3a)",
+      "values": [
+        0.200000003,
+        0.219999999,
+        0.239999995,
+        0.25999999,
+        0.280000001,
+        0.300000012,
+        0.319999993,
+        0.340000004,
+        0.360000014,
+        0.379999995,
+        0.400000006,
+        0.400000006
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "sum(g1.surfaceAreas_3b)",
+      "values": [
+        0.200000003,
+        0.219999999,
+        0.239999995,
+        0.25999999,
+        0.280000001,
+        0.300000012,
+        0.319999993,
+        0.340000004,
+        0.360000014,
+        0.379999995,
+        0.400000006,
+        0.400000006
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "sum(g2.surfaceAreas_3a)",
+      "values": [
+        0.200000003,
+        0.219999999,
+        0.239999995,
+        0.25999999,
+        0.280000001,
+        0.300000012,
+        0.319999993,
+        0.340000004,
+        0.360000014,
+        0.379999995,
+        0.400000006,
+        0.400000006
+      ]
+    }
+  ]
+}
