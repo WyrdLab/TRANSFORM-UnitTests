@@ -59,6 +59,20 @@ A volume spans $[r_1, r_2] \times [\theta_1, \theta_2] \times [z_1, z_2]$.
 | Face at constant $\theta$ | rectangle | $(r_2 - r_1)\,(z_2 - z_1)$ |
 | Face at constant $z$ | sector of an annulus | $\frac{1}{2}(r_2^2 - r_1^2)\,(\theta_2 - \theta_1)$ |
 
+## Distances between the faces
+
+The conduction models divide by the distance between the two faces of a volume (`dlengths_*`), and between two volumes by the
+mean of theirs. With the middle radius $r_m$ and the middle angle $\varphi_m$ of the volume:
+
+| Direction | Cylinder | Sphere |
+| --- | --- | --- |
+| along $r$ | $r_2 - r_1$ | $r_2 - r_1$ |
+| along $\theta$ | $r_m (\theta_2 - \theta_1)$ | $r_m \sin\varphi_m\, (\theta_2 - \theta_1)$ |
+| along $\varphi$ | | $r_m (\varphi_2 - \varphi_1)$ |
+| along $z$ | $z_2 - z_1$ | |
+
+Without sizes given for each volume, a shape divides its radius, angles and length into equal parts.
+
 ## Plane
 
 The sides across which a plane wall is not divided are side 2 (at constant $y$, area $dx\,dz$) and side 3 (at constant
@@ -79,6 +93,9 @@ Windows.
 | `ClosedRings_States` | rings of five unequal sectors in `Conduction_2D` (around the axis in either dimension) and `Conduction_3D` (in each dimension), with each choice of the exposed states | temperatures as the resistances in parallel, within 1e-6 |
 | `Shell_Poles` | a shell of six volumes from pole to pole: states at one pole, both or none, poles connected with each other, one pole held at 300 K; the states at both poles and at none also in `Sphere_2D_theta_phi` and `Sphere_3D`; `ParabolicFlux` with the poles connected, with states at both, with a first volume of 0.001 rad, and with the pattern $(3\cos^2\varphi - 1)/2$ on four volumes | the same amplitude in all cases, within 1e-4 of an independent calculation of the scheme (95 % of the exact rate); `ParabolicFlux` within 2e-3 of the exact decay, with the last pattern within 1e-2 of an independent calculation (95 % of the exact rate) |
 | `Plane_SideAreas` | side areas of `Plane_1D` and `Plane_2D` | exact |
+| `Distances_Cylinder` | the distances of `Cylinder_1D_theta`, `Cylinder_2D_r_theta` and `Cylinder_2D_theta_z` with 5, 4 x 3 and 6 x 2 equal volumes, while a sector grows from 1 to 2.5 rad and its outer radius from 0.5 to 0.8 m | by hand within 1e-6 |
+| `Cylinder_3D_Sizes` | volumes, faces and distances of `Cylinder_3D` with 3 x 2 x 4 unequal volumes whose height doubles | by hand within 1e-6 |
+| `Distances_Sphere` | the distances of `Sphere_1D_theta`, `Sphere_2D_r_theta`, `Sphere_2D_r_phi`, `Sphere_2D_theta_phi` and `Sphere_3D` with 5, 4 x 3, 2 x 5, 6 x 2 and 3 x 2 x 4 equal volumes, while a part of a shell grows around the axis and from the pole | by hand within 1e-6 |
 
 Library examples that also check these classes: `ClosureRelations.Geometry.Models.Examples.Sphere_1D_r`,
 and `ExamplesFrom_NellisAndKlein.Example_1_8_1_PipeInARoof.part_b_CalculateHeatLoss`, a fin of

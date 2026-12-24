@@ -6,7 +6,7 @@ critical heat flux (`TwoPhase.CHF.EPRI_flux`, `EPRI_quality`), the critical qual
 (`TwoPhase.CHF.Biasi_quality`) and of Kon'kov (`TwoPhase.CHF.Konkov_quality`), film condensation on a plate
 (`TwoPhase.Condensation.alpha_NusseltTheory_Condensation`), and the Nusselt number of liquid metal in a
 tube (`SinglePhase.InternalFlow.Nu_LiquidMetal_Developed_Circular`) and along rod bundles
-(`SinglePhase.ExternalFlow.LiquidMetal.Nu_GraberRieger`). It also covers the film state of the heat transfer
+(`SinglePhase.ExternalFlow.LiquidMetal`). It also covers the film state of the heat transfer
 `Models` and the regions of `Models.Alphas_TwoPhase_5Region`. The two-phase region models of
 `Fluid.ClosureRelations.HeatTransfer.Models` and `Models.Alphas_TwoPhase_5Region` use Chen's coefficient
 where the fluid boils.
@@ -119,6 +119,9 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | Tube, constant wall temperature (Seban and Shimazaki) | $5 + 0.025\, Pe^{0.8}$ |
 | Tube, constant heat flux (Lyon) | $7 + 0.025\, Pe^{0.8}$ |
 | Rod bundle (Graber and Rieger) | $0.25 + 6.2\, P/D + (0.032\, P/D - 0.007)\, Pe^{0.8 - 0.024 P/D}$ |
+| Rod bundle (Borishanskii, `Nu_Borishanskii`), the second term above $Pe$ = 200 | $24.15\, \log_{10}(-8.12 + 12.76\, P/D - 3.65\, (P/D)^2) + 0.0174\, (1 - e^{-6 (P/D - 1)}) (Pe - 200)^{0.9}$ |
+| Rod bundle (Kazimi and Carelli, `Nu_FFTF`) | $4 + 0.16\, (P/D)^5 + 0.33\, (P/D)^{3.8} (Pe/100)^{0.86}$ |
+| Rod bundle (Schad, `Nu_modifiedSchad`), $Pe$ at least 150 | $4.496\, (-16.15 + 24.96\, P/D - 8.55\, (P/D)^2) (Pe/150)^{0.3}$ |
 
 ## Tests
 
@@ -128,6 +131,7 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.EPRI_CriticalHeatFlux` | critical heat flux and quality with all factors off and on, 0.5 to 2 MW/m², and with all factors off down to 0.05 MW/m² | matches the correlation written out outside Modelica within 1e-5 |
 | the same | 11 measured critical powers of a bundle of 2 x 2 rods at 12 to 13 MPa | at the measured power the critical heat flux is 1.10 times the local one, average of the tests |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_RodBundles` | `Nu_Borishanskii`, `Nu_FFTF` and `Nu_modifiedSchad` at Peclet numbers of 50 to 1000 and pitch-to-diameter ratios of 1.12 to 1.42 | matches the equations written out outside Modelica within 1e-6 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides; `Alphas_TwoPhase_5Region` with constant coefficients and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov` | `Konkov_quality` from 5 to 195 bar with 200 kW/m² and with the default heat flux, reversed flow | matches the correlation written out outside Modelica within 1e-4 |

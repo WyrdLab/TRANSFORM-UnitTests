@@ -19,7 +19,8 @@ equation
   connect(plane.port_b, bulk.port);
   annotation (experiment(StopTime=100, __Dymola_NumberOfIntervals=100),
     Documentation(info="<html>
-<p>Regression test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.SemiInfinitePlane</code>
+<p>Test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.SemiInfinitePlane</code>
 from the instant the surface temperature steps: the heat flow rate must start finite.</p>
+<p>Status: validated at 50 and 100 s (reference: heat flux of a semi-infinite solid after a step of its surface temperature).</p>
 </html>"));
 end SemiInfinitePlane_Start;

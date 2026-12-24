@@ -40,6 +40,23 @@ $$\int_{T_s}^{T(r)} \lambda\, dT = \frac{\dot q\, (r_o^2 - r^2)}{4}$$
 
 For a conductivity that is linear in temperature the integral is $\lambda((T + T_s)/2)\,(T - T_s)$.
 
+## Conduction in one direction
+
+The methods `NodeCentered_1DRadial`, `AxVolCentered_1DRadial`, `NodeCentered_1DAxial` and `AxVolCentered_1DAxial` of `Cylinder_FD` leave out one of the two directions. With a uniform source the
+temperature between the nodes is a parabola, which they give exactly on even spacing. A rod cooled at its surface with the coefficient $\alpha$, and a rod between the end temperatures $T_0$ and $T_1$:
+
+$$T(r) = T_f + \frac{\dot q r_o}{2 \alpha} + \frac{\dot q (r_o^2 - r^2)}{4 \lambda}, \qquad T(z) = T_0 + (T_1 - T_0) \frac{z}{L} + \frac{\dot q}{2 \lambda} z (L - z)$$
+
+In the `AxVolCentered` methods the first and the last node lie at the centers of the end volumes, and $z$ and $L$ count from there. `Convection_FD` is $\dot Q_i = \alpha_i A_i (T_i - T_{f,i})$ at each node.
+
+## Between a cylinder and a pipe
+
+- `AxialPowToNodeVolHeat_2DCyl` gives a node the mean of the volumetric heat of the two sections beside it, and an end node that of its only section. An end node stands for half a section, so the
+  heat of all nodes is the power of all sections.
+- `NodeToVolumeHeatPort` puts pipe volume $i$ at the mean temperature of the nodes $i$ and $i+1$ and gives it half of the heat of each, but all the heat of an end node. The missing equation is that the first
+  node gives half of the heat of the first volume, which holds for an even heat flux; nothing similar is set at the last node.
+- `ScalePower` multiplies the heat of one element by the number of elements at the same temperatures, and can reverse the order of the nodes.
+
 ## Tests
 
 All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
@@ -50,3 +67,6 @@ All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
 | `VariableArea_Balance` | two zones with a moving border over four wall areas, and four zones over two | heat flows as solved by overlap outside Modelica, within 1e-6 |
 | `ClassicalCylinder_EndFaces` | node areas, heat through an end face of a rod and a ring, average temperatures | values by hand within 1e-6 |
 | `ClassicalCylinder_VariableConductivity` | `Cylinder_FD` with stainless steel, 80 kW/m³, and the exact solution in the library example `Cylinder_NodeCentered_2O_vs_Analytic_1Dradial` | exact solution within 1e-6; `Cylinder_FD` with 20 nodes agrees with it within 1e-3 |
+| `ClassicalCylinder_SteadyMethods` | the four 1-D methods with 3 to 9 nodes in the direction of the heat, 0 to 8 MW/m³, and `Convection_FD` with a coefficient and a fluid temperature that differ with the height | the parabolas above within 1e-6 |
+| `ClassicalCylinder_TransientMethods` | the four 1-D methods while tubes cool from the surface, with 5 and 20 nodes, and while a cosine along the axis fades, with 4 and 16 nodes | the balances of the nodes solved outside Modelica within 1e-5; the inner surface of the tubes is within 0.4 K of the exact solution with 5 nodes and within 0.02 K with 20, of a fall of up to 142 K |
+| `Classical_Interfaces` | `AxialPowToNodeVolHeat_2DCyl`, `NodeToVolumeHeatPort` between resistances, and `ScalePower` in both orders | mean values and heat balances by hand within 1e-6 |

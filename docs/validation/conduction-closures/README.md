@@ -4,6 +4,8 @@
 replaceable models in `HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_1/2/3` close their balances: the flow
 between neighboring volumes and the source in each volume.
 
+`ModelicaMethod.Conduction_12D` and `Conduction_123D` are older models of the same kind, built from lumped volumes and plane resistances.
+
 ## Flow between volumes
 
 `ForwardDifference_1O` and `ForwardDifferenceMass_1O`, the defaults, take one step from node $i$ to node $i+1$ with the
@@ -12,6 +14,9 @@ area $A$ of the face between them and the distance $l$ between them:
 $$\dot Q = \frac{\lambda_i + \lambda_{i+1}}{2}\, A\, \frac{T_i - T_{i+1}}{l}, \qquad
 \dot n = \frac{D_i + D_{i+1}}{2}\, A\, \frac{C_i - C_{i+1}}{l}$$
 
+`BackwardDifference_1O` and `BackwardDifferenceMass_1O` are the same step, written from node $i$ to node $i-1$. The `ModelicaMethod` models
+take the conductivity at the mean temperature of the two nodes.
+
 This is exact in a flat wall without a source, and an approximation in a cylinder or a sphere. `ParabolicFlux` and
 `ParabolicFluxMass` let the flow vary inside the volumes and take the state of a volume as its average. They are exact in
 steady state for
@@ -19,6 +24,28 @@ steady state for
 - a cylinder layer without a source, $\dot n = 2\pi D L\, (C_a - C_b)/\ln(r_o/r_i)$, or its part of an arc, and
 - a path of constant area and length $S$ with a uniform source $g$ per volume,
   $C(s) = C_a + (C_b - C_a)\, s/S + \frac{g}{2D}\, s\,(S - s)$, averaged over each volume.
+
+The parts of `ParabolicFlux` work on a line of volumes. With the volume $v$ below a position, the part $f$ of a volume below it and the heat flow
+$\dot Q(v)$, a parabola through the flows $\dot Q_q$ at up to three faces, a step across a face takes the temperature difference
+
+$$\lambda (T_{before} - T_{after}) = \int_{before} f\, \frac{\dot Q}{A}\, dx + \int_{after} (1 - f)\, \frac{\dot Q}{A}\, dx = \sum_q w_q \dot Q_q$$
+
+`fluxMoments` gives the integrals of $f^k/A$, `parabolicFluxWeights` the weights $w_q$ of one step, and `parabolicFluxMatrix` the inverse of the matrix of all
+weights. `ParabolicFluxLine` finds the matrix once and scales each step with its resistance when the geometry changes.
+
+## A profile that fades
+
+In a bar of the length $L$ without heat through its ends, half a period of a cosine keeps its shape while it fades. On $n$ equal volumes of the width $h = L/n$
+
+$$T_i - \bar T = \hat T \cos\frac{\pi (i - 1/2)}{n}\; e^{-a \mu^2 t}, \qquad \mu = \frac{2}{h} \sin\frac{\pi h}{2 L}$$
+
+with $a = \lambda/(\rho c_p)$, or $a = D$ for a substance. For many volumes $\mu$ becomes $\pi/L$, the exact solution. In two and three dimensions the cosines are multiplied and the
+$\mu^2$ of the directions added.
+
+## Diffusion coefficients
+
+`Dimensions_1.ArrheniusMassDiffusionCoefficient` gives $D = A\, e^{-(E_a/(R T))^\beta}$ for each volume and substance, `GenericMassDiffusionCoefficient` given values. `HMTransfer_1D` takes the models of
+`Media.ClosureModels.MassDiffusionCoefficient` instead ([henrys-law](../henrys-law/README.md)).
 
 ## Sources
 
@@ -48,3 +75,7 @@ All in `TRANSFORMTest.HeatAndMassTransfer`.
 | `DiscritizedModels.ParabolicFluxMass_Shell` | `ParabolicFluxMass` in 1-D, three choices of the exposed states | the exact flow through the layer |
 | `DiscritizedModels.ParabolicFlux_*` | `ParabolicFlux`: layers, heated bodies, a power step, a moving wall, the axis of a rod | exact solutions; the power step against 60 volumes with `ForwardDifference_1O` |
 | `nParallel_Generation` | the volumetric sources of heat and trace substances with `nParallel` above 1 | see [parallel-components](../parallel-components/README.md) |
+| `DiscritizedModels.BackwardDifference_HeatAndMass` | `BackwardDifference_1O` and `BackwardDifferenceMass_1O`: fading profiles of temperature and two substances along an arc of 4 and 16 volumes; steady shells of stainless steel, whose conductivity rises with temperature | the solution on the grid within 1e-5; the heat through a sphere is 2.7 % low with 3 layers and 0.05 % low with 24 |
+| `DiscritizedModels.ModelicaMethod_Conduction` | `ModelicaMethod.Conduction_12D` and `Conduction_123D`: fading profiles in a plate of 4 x 3 and 8 x 6 volumes and a block of 3 x 2 x 4 and 4 x 4 x 6; three parallel steel walls with layers of unequal thickness and a state at one face | the solution on the grid, and the integral of the conductivity, within 1e-5 |
+| `DiscritizedModels.ParabolicFlux_Functions` | `fluxMoments`, `parabolicFluxWeights`, `parabolicFluxMatrix` and `ParabolicFluxLine` by themselves, for a ball and tubes with layers of unequal thickness | the integrals above, by numerical integration outside Modelica, within 1e-5 |
+| `DiscritizedModels.DiffusionCoefficients_Volumes` | `ArrheniusMassDiffusionCoefficient` with $\beta$ of 1 and 2 at 700 to 1200 K, and `GenericMassDiffusionCoefficient` | by hand within 1e-6 |
