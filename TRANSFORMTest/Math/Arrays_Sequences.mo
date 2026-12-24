@@ -1,5 +1,5 @@
 within TRANSFORMTest.Math;
-model Arrays_Sequences "Evenly spaced arrays, integral of a table, parabola through three points, rising factorial and test sequences"
+model Arrays_Sequences "Evenly spaced arrays, integral of a table, parabola through three points, rising factorial, hypergeometric function and test sequences"
   extends TRANSFORM.Icons.Example;
   parameter SI.Time t_ref=1 "Unit of time";
   Real s=time/t_ref "Input, from 0 to 1";
@@ -11,20 +11,24 @@ model Arrays_Sequences "Evenly spaced arrays, integral of a table, parabola thro
   Real factorial=TRANSFORM.Math.pochhammer(-2.5 + 5*s, 3) "Rising factorial, with a zero and a sign change";
   final parameter Real ternary[80]=TRANSFORM.Math.max_len_seq_ternary({-1,1,1,0}, {2,1,1,1}, 2) "Three levels, four digits";
   final parameter Real binary[64]=TRANSFORM.Math.max_len_seq_sine({1,0.8,-0.5}, {1,3,8}, 0.25) "Sign of a sum of cosines";
-  final parameter Real switches[12]=TRANSFORM.Math.max_len_seq__sine_time({1,0.8,-0.5}, {1,3,8}, 0.25) "Times of change in binary";
+  final parameter Real switches[12]=TRANSFORM.Math.max_len_seq__sine_time({1,0.8,-0.5}, {1,3,8}, 0.4) "Times of change in binary, with another bias";
   Real correlation=sum((ternary[i] - 2)*(ternary[mod(i + 39, 80) + 1] - 2) for i in 1:80) "Of ternary with itself half a period later";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={single[1],columns[3,2],layers[2,1,2],integral,c[2],factorial,correlation,sum(binary),switches[3] + s*switches[12]})
+  Real h_log=TRANSFORM.Math.hypergeometric2F1(1, 1, 2, 0.6*s - 0.3) "-ln(1 - z)/z";
+  Real h_atan=TRANSFORM.Math.hypergeometric2F1(0.5, 1, 1.5, -(0.7*s)^2, 40) "arctan(z)/z, more terms";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={single[1],columns[3,2],layers[2,1,2],integral,c[2],factorial,correlation,sum(binary),switches[3] + s*switches[12],h_log,h_atan})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Math.linspace_1D</code>, <code>linspaceRepeat_1D</code>, <code>linspaceRepeat_1D_multi</code>,
 <code>integral_TrapezoidalRule</code>, <code>quadraticCoefficients</code>, <code>pochhammer</code>, <code>max_len_seq_ternary</code>,
-<code>max_len_seq_sine</code> and <code>max_len_seq__sine_time</code>.</p>
+<code>max_len_seq_sine</code>, <code>max_len_seq__sine_time</code> and <code>hypergeometric2F1</code>.</p>
 <p>x[1]: the mean as the only point. x[2]: a point of the second column. x[3]: a point of a matrix of lines. x[4]: integral over a table with uneven
 steps. x[5]: linear coefficient of a parabola. x[6]: (q)(q + 1)(q + 2) for q from -2.5 to 2.5. x[7]: a ternary sequence of 80 values times itself
 half a period later, which is minus the number of values that are not zero. x[8]: sum of a binary sequence of 64 values. x[9]: its third time of change
-plus, multiplied by the input, its first value.</p>
+plus, multiplied by the input, its first value, with a bias of 0.4. x[10]: 2F1(1, 1; 2; z) for z from -0.3 to 0.3. x[11]: 2F1(0.5, 1; 1.5; -z^2) for z
+from 0 to 0.7, with 40 terms.</p>
 <p>Status: validated (reference: by hand; for x[7] the known properties of a sequence of maximum length, 27, 26 and 27 values of each level, the second half the
-first with the opposite sign; for x[8] and x[9] the sign of the cosine sum at 64 points, calculated outside Modelica).</p>
+first with the opposite sign; for x[8] and x[9] the sign of the cosine sum at 64 points, calculated outside Modelica; for x[10] and x[11] -ln(1 - z)/z and
+arctan(z)/z, to which the series must add up).</p>
 </html>"));
 end Arrays_Sequences;

@@ -23,10 +23,9 @@ model Interpolation_Regularization "Powers with a cubic near zero, Hermite splin
     Documentation(info="<html>
 <p>Validation test for <code>Math.regRoot_cinterp</code>, <code>regExponent_cinterp</code>, their derivative functions, <code>cubicHermiteSpline</code>,
 <code>cspline</code> and <code>arrheniusEquation</code>. The argument goes from -1 to 1.</p>
-<p>x[1], x[2]: square root with a cubic within 0.3 of zero, and its time derivative. x[3], x[4]: the same for the power 0.7. x[5]: power 2. x[6]: one cubic
+<p>x[1], x[2]: square root with a cubic within 0.3 of zero, and its time derivative, also at zero. x[3], x[4]: the same for the power 0.7. x[5]: power 2. x[6]: one cubic
 whose points are given from right to left. x[7], x[8]: <code>cspline</code> through four points, extended by lines, and its time derivative.
 x[9]: rate at 300 to 800 K with the exponent 2.</p>
-<p>The derivative of x[1] exactly at zero is not checked.</p>
 <p>Status: validated (reference: the powers and the cubics with their end values and slopes, calculated outside Modelica).</p>
 </html>"));
 end Interpolation_Regularization;

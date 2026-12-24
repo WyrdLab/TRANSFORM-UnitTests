@@ -9,7 +9,9 @@
 - The other displays of `TRANSFORM.Utilities.Visualizers` show a value at its fraction of an axis, $(u - u_{min})/(u_{max} - u_{min})$ (`Outputs.Bar`, `PolyLine`, `SpatialPlot`,
   `SpatialPlot2`), as a number (`displayReal`) or as the color in row $1 + \lfloor (n - 1)(u - u_{min})/(u_{max} - u_{min}) \rfloor$ of a map of $n$ colors (`IconColorMap_1D`), where a value outside the
   range takes the color of the nearer end.
-- `TRANSFORM.Utilities.printToFile` adds the line "time,value" to a file at each output point that is a whole multiple of `dtime`.
+- `DynamicGraph` and the traces of `PlotMap_2D_withTrace` and `PlotMap_2D_2points_withTrace` have points at $t_{start} + (i - 1)\,\Delta t$ up to $t_{end}$. Point $i$ holds the value of its time;
+  points whose time has not come hold the value at the last one. The solver stops at every point, so these three take more steps and move the results of a model within its tolerance; the other displays do not.
+- `TRANSFORM.Utilities.printToFile` adds the line "time,value" to a file at time 0 and every `dtime` after it.
 - `TRANSFORM.Utilities.Diagnostics.AssertInequality` stops the run unless $u_1 > u_2 -$ `threshold`, from `startTime` after the start on. `Strings.concatenate` joins strings with a delimiter between
   them and, if chosen, at one or both ends.
 - `TRANSFORM.Utilities.CharacteristicNumbers.GrashofNumber_buoyancy` is
@@ -33,10 +35,11 @@
 | `TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs` | water of 290 to 330 K beside water of 310 K, both directions of the difference (see below) | by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.MolarMass_Mixtures` | seven gases, in equal parts at the start, and a salt of LiF, NaF and KF; sums that are not exactly 1 as rounded numbers | standard atomic weights by hand within 1e-4 |
 | `TRANSFORMTest.Utilities.Visualizers.Displays_Values` | two bars, two numbers, curves with one and two pairs of axes, a gray that follows a value and one above its range, two dots with their own axes | by hand within 1e-6 |
-| `TRANSFORMTest.Utilities.PrintToFile_Lines` | a line every 2 s, read back from the file during the run | number of lines, their times and values by hand |
+| `TRANSFORMTest.Utilities.Visualizers.Traces_Points` | a graph of 11 points that begins below its scale, a graph and a map of 8 points from 0.3 s to 1 s, a trace of 11 points; during and after the time of the curve | sum of the points, each times its place, by hand within 1e-6 |
+| `TRANSFORMTest.Utilities.PrintToFile_Lines` | a line every 0.3 s with an output point every 0.25 s, read back from the file during the run | number of all lines, sums of their times and values by hand within 1e-6 |
 | `TRANSFORMTest.Utilities.Checks_Strings` | a check that begins late and one with a threshold, which must not stop the run; four choices of the outer delimiter and a single string | the run reaches its end; strings by hand |
 
 The two tests of `RelativeTemperature` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
-Not covered by a test: that `AssertInequality` stops a run, the graph and the traces over time (`DynamicGraph`, `PlotMap_2D_withTrace`, `PlotMap_2D_2points_withTrace`), a run that starts before time 0, the message for a substance that the medium does not have, and how the maps look on the screen.
+Not covered by a test: that `AssertInequality` stops a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.

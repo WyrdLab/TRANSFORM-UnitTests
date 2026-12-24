@@ -3,8 +3,8 @@
 This page covers the log mean temperature difference that `TRANSFORM.HeatExchangers` uses
 (`Utilities.Functions.logMean`, `Utilities.Functions.LMTD`, `UAdT_lm` and the exchangers `LMTD_HX_*`),
 the effectiveness of a shell and tube exchanger with several shell passes
-(`EffectivenessNTU_Relations.ShellAndTube`), and counter flow with equal heat capacity rates
-(`EffectivenessNTU_Relations.ConcentricTube`).
+(`EffectivenessNTU_Relations.ShellAndTube`), counter flow with equal heat capacity rates
+(`EffectivenessNTU_Relations.ConcentricTube`), and all arrangements when one fluid boils or condenses.
 
 ## Equations
 
@@ -28,9 +28,12 @@ For $C_r = 1$ this is 0/0; the limit is $\varepsilon = n\varepsilon_1/(1 + (n - 
 `ConcentricTube` in counter flow $\varepsilon = NTU/(1 + NTU)$. Both use the limit from $C_r = 1 - 10^{-6}$, so
 that rates equal only up to rounding are handled too.
 
-For a fluid that boils or condenses $C_r = 0$, and every arrangement has $\varepsilon = 1 - e^{-NTU}$. `PartialMethod`, the base of the relations, goes over to it below $C_r = 0.01$.
+For a fluid that boils or condenses $C_r = 0$, and every arrangement has $\varepsilon = 1 - e^{-NTU}$. Below $C_r = 0.01$ `PartialMethod`, the base of the relations, blends the formula of the arrangement with this limit;
+at $C_r = 0$ the result is the mean of both, so the formula itself must tend to the limit.
 In cross flow with one stream mixed (`Crossflow`), $\varepsilon = (1 - e^{-C_r (1 - e^{-NTU})})/C_r$ if the larger rate is mixed and
-$\varepsilon = 1 - e^{-(1 - e^{-C_r NTU})/C_r}$ if the smaller one is.
+$\varepsilon = 1 - e^{-(1 - e^{-C_r NTU})/C_r}$ if the smaller one is. With both unmixed it is
+$\varepsilon = 1 - \exp\left(NTU^{0.22} (e^{-C_r NTU^{0.78}} - 1)/C_r\right)$. All of these are 0/0 at $C_r = 0$; `Crossflow` uses at least $C_r = 10^{-6}$ in them, where they are at the limit
+within a relative 1e-6 up to $NTU$ = 4.
 
 ## Tests
 
@@ -42,9 +45,9 @@ $\varepsilon = 1 - e^{-(1 - e^{-C_r NTU})/C_r}$ if the smaller one is.
 | `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, and `LMTD` with unequal ones | the log mean is that difference, or the log mean by hand, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.ShellAndTube_ShellPasses` | two and three shell passes, $C_r$ 0.7 and 1 (also up to rounding), NTU 0.3 to 5, and NTU from the effectiveness | matches the temperature equations of one shell with two tube passes, solved outside Modelica, with the shells joined in counter flow, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.ConcentricTube_EqualRates` | counter flow with heat capacity rates equal up to rounding, both directions | matches $NTU/(1 + NTU)$ and its inverse within 1e-5 |
-| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0.02$, each stream mixed once | matches $1 - e^{-NTU}$ and its inverse, and the heat balance of the cross flow integrated outside Modelica, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0$ in all its forms, once from an infinite rate, and with $C_r = 0.02$, each stream mixed once | matches $1 - e^{-NTU}$ and its inverse, and the heat balance of the cross flow integrated outside Modelica, within 1e-6 (cross flow with $C_r = 0$: 1e-5) |
 | `HeatExchangers.Examples.IncroperaAndDeWitt.Example_11_1_*`, `TRANSFORMTest.HeatExchangers.LMTD_HX_parallelFlow` | the exchangers with unequal end differences, counter and parallel flow | match the book's answers and the exact parallel-flow solution |
 
-Not covered by a test: cross flow with $C_r = 0$, more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
+Not covered by a test: cross flow with both streams unmixed at $C_r > 0$, more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
 
 ![Left: the log mean against the second difference with the first held at 20 K and at -20 K; right: effectiveness against NTU for one, two and three shell passes with the reference points](figure.svg)
