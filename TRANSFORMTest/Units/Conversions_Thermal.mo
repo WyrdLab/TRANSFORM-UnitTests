@@ -3,7 +3,7 @@ model Conversions_Thermal "Temperatures, temperature differences and thermal pro
   extends TRANSFORM.Icons.Example;
   import C = TRANSFORM.Units.Conversions.Functions;
   parameter SI.Time t_ref=1 "Unit of time";
-  Real u=2.5 + time/t_ref "Value to convert, from 2.5 to 3.5";
+  Real u=300 + 100*time/t_ref "Value to convert, from 300 to 400";
   TRANSFORM.Units.Conversions.Models.Conversion toF(redeclare function convert = C.Temperature_K.to_degF, k=2)
     annotation (Placement(transformation(extent={{0,0},{20,20}})));
   TRANSFORM.Units.Conversions.Models.Conversion fromC(use_port=false, val=u, redeclare function convert = C.Temperature_K.from_degC, k=-0.5)

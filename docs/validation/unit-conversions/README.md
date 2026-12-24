@@ -28,8 +28,8 @@ The offset is zero except for temperatures in degrees Celsius and Fahrenheit. Al
 | year | 365 days |
 | degree Celsius, Fahrenheit, Rankine | 0 degC = 32 degF = 273.15 K; 1 degF = 1 degR = 5/9 K |
 
-Compared with the NIST Guide for the Use of the International System of Units (Special Publication 811, appendix B), the scales of
-24 units agree in all seven digits printed there.
+Compared with the NIST Guide for the Use of the International System of Units (Special Publication 811, appendix B), the scales that
+follow from these definitions agree for 24 units in all seven digits printed there.
 
 Some scales in the library are rounded. The relative differences from the definitions are 2.1e-6 for the megaelectronvolt, 1.2e-6 for the
 pound-force, 8.2e-7 for the pound and everything per or with it (mass, mass flow rate, density, viscosity), 4.7e-7 for the gallon as a volume,
@@ -38,7 +38,7 @@ All others are within 1.1e-8.
 
 ## Tests
 
-Each test of the functions converts a number that rises from 2.5 to 3.5 and compares both ends of the line, which fixes scale and offset.
+Each test of the functions converts a number that rises from 2.5 to 3.5, or from 300 to 400 for temperatures and thermal properties, and compares both ends of the line, which fixes scale and offset.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
