@@ -29,21 +29,21 @@ $$\bar\rho_i = \tfrac12(\rho_i + \rho_{i+1}), \qquad \bar\mu_i = \tfrac12(\mu_i 
 $$p_i - p_{i+1} = \Delta p_{fric}(\dot m_i;\ \bar\rho_i,\ \bar\mu_i) + g\,\Delta z_i\,\bar\rho_i$$
 
 The pressure difference is then a smooth function of the flow through zero, with no switch and no
-band; use it for natural circulation and for low or reversing flow with a static head. In
-`TwoPhase_Developed_2Region_NumStable_alternate` the mean is that of the mixture viscosities of the two volumes (below).
+band; use it for natural circulation and for low or reversing flow with a static head. In both
+two-phase models the mean is that of the mixture viscosities of the two volumes (below).
 The simplified branch of the start-up homotopy is the same in both settings. `allowFlowReversal` does
 not change the choice.
 
 ## Two-phase friction
 
 Both two-phase models use the homogeneous model: the friction of a single phase with the density and viscosity of the
-mixture. They differ in the viscosity for a quality $0 < x < 1$: `TwoPhase_Developed_2Region_NumStable` takes the one the
-medium gives for the mixture, `TwoPhase_Developed_2Region_NumStable_alternate` that of
-`Functions.Utilities.homogeneousViscosity`:
+mixture. For a quality $0 < x < 1$ the viscosity is that of `Functions.Utilities.homogeneousViscosity` (the form of McAdams, in Collier and Thome, *Convective Boiling and Condensation*, Chapter 2), and
+`TwoPhase_Developed_2Region_NumStable_alternate` gives the same results as `TwoPhase_Developed_2Region_NumStable`:
 
 $$\frac{1}{\rho} = \frac{x}{\rho_v} + \frac{1-x}{\rho_l}, \qquad \frac{1}{\mu} = \frac{x}{\mu_v} + \frac{1-x}{\mu_l}$$
 
-The friction joins that of the liquid at $x = 0$ and of the steam at $x = 1$ without a step. For turbulent flow in a smooth
+The friction joins that of the liquid at $x = 0$ and of the steam at $x = 1$ without a step; its slope changes there, as that of the density does.
+Outside the two-phase region the viscosity is that of the medium. For turbulent flow in a smooth
 pipe (friction factor $\sim Re^{-1/4}$) it is the friction of the whole flow as liquid times the multiplier of the homogeneous model
 (`TwoPhaseFrictionMultiplier`):
 
@@ -105,6 +105,7 @@ tolerance (1e-5 or less).
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL` | the same two pipes with `SinglePhase_Turbulent_MSL`, mean properties and steady momentum (`from_dp = true`). Tracks the same pressures | pressure drop 20.56 kPa cold, 20.47 kPa heated, 19.43 kPa at the low flow; the 5- and 10-volume pipes differ by at most 20 Pa; Dymola and OpenModelica agree within 5e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseAlternate` | `TwoPhase_Developed_2Region_NumStable_alternate` with mean properties in the pipes of `UpstreamScheme_TwoPhaseForced` at 10 bar, entering at 440 K (13 K subcooled). Tracks the inlet pressure and outlet density of each pipe | pressure drop 18.9 kPa subcooled (100 s), 16.5 kPa boiling (500 s), 7.3 kPa at the low flow (1000 s), outlet density 901, 41 and 14.8 kg/m³; the 10- and 20-volume pipes differ by at most 0.5 kPa at these times; regression-locked only |
 | `TRANSFORMTest.Fluid.ClosureRelations.TwoPhaseFriction_Homogeneous` | the friction functions of `TwoPhase_Developed_2Region_NumStable_alternate` for a quality of 0 to 1, forward and reversed, pressure drop from flow and flow from pressure drop; the model in a pipe at 70 bar with boiling water in reversed flow and with superheated steam and mean properties, 1000 kg/(m²·s) in 12 mm | the functions match the equations written out outside Modelica within 1e-7; the pipes give 11.5 and 34.8 kPa per metre, within 1 % of the hand calculation with other water properties (CoolProp) |
+| `TRANSFORMTest.Fluid.ClosureRelations.TwoPhaseFriction_StartOfBoiling` | `TwoPhase_Developed_2Region_NumStable` between two states with a given pressure drop: 1 bar, 500 Pa in 0.8 m of a 12 mm pipe from liquid to a quality of 0.02; 70 bar, reversed flow, mean properties, 2 kPa in 1.3 m of a 9 mm pipe from liquid to superheated steam | flow rate within 3e-4 and Reynolds number within 4e-3 of Colebrook's friction factor with the density and viscosity above and the water properties of CoolProp |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Law` | water pipes at 3 kg/s each way: four whose coefficients add up to 20 (a to b) and 50 (b to a), on every segment, on one segment of 4 parallel pipes, with a two-phase flow model, and in `GenericPipe`; one that widens and fills with hot water after the reversal; and 1 mm channels with 1e-4 kg/s each | the minor loss is within 0.1 % of $\sum K\,\dot m^2/(2\rho A^2)$ in both directions, within 5 Pa in the widening pipe and within 1.5 Pa in the channels (the smoothing may add 1.25 Pa in both) |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_SteadyStart` | two water pipes with coefficients 50 and 80 on each of 11 segments between two pressures, with steady and dynamic momentum, started in steady state; then the pressures swap and the flow reverses | flow at the start and after the reversal within 0.3 % of a hand calculation with the Colebrook friction factor |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Rest` | two wide pipes (0.3 m), one with air and one with water, with coefficients 2 and 5 on every segment; the flow goes forward, reverses and comes to rest | the solvers reach the end, where the flow is zero; the minor loss exceeds the hand formula by at most the 1.25 Pa the smoothing may add |

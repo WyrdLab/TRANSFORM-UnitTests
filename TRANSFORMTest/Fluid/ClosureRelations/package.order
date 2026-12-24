@@ -8,12 +8,15 @@ ReynoldsRelation_RoundTrip
 ReynoldsRelation_Pipe
 LumpedRadiation
 TwoPhaseFriction_Homogeneous
+TwoPhaseFriction_StartOfBoiling
 PhaseSeparation_BubblesAndDrops
 PhaseSeparation_BubbleRelease
 TubeBank_Grimison
 WallHeat_ZeroFlow
 PostCHF_FourRegions
 Dryout_Regions
+BoilingStart_Regions
+CriticalHeatFlux_EachSurface
 BubbleTransport_TimeDelay
 Friction_SectionShapes
 Friction_Serghides
