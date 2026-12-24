@@ -49,6 +49,22 @@ in 3.12 m³ with $\Sigma_f$ = 10 1/m:
 The default start is the equilibrium at the start power. A product that neither decays nor absorbs neutrons has none, and starts from 0. That the start values hold without a
 fixed initial condition is checked by [`Trace_FreeStart`](../trace-substances/README.md).
 
+In `fissionProducts_cut6_U235_Pu239` a share $b$ = 0.165 of the iodine decays by way of xenon-135m (ENDF/B-VIII.0). Its source gives cumulative yields $Y$, which contain
+the decay of the parents, so the record has the direct yields
+
+$$\gamma_{\mathrm{Xem}} = Y_{\mathrm{Xem}} - b\,Y_{\mathrm{I}}, \qquad \gamma_{\mathrm{Xe}} = Y_{\mathrm{Xe}} - Y_{\mathrm{I}} - \gamma_{\mathrm{Xem}}$$
+
+At steady power fission and decay then feed xenon-135 with its cumulative yield:
+
+$$N_{\mathrm{Xem}} = \frac{Y_{\mathrm{Xem}} F}{\lambda_{\mathrm{Xem}}}, \qquad N_{\mathrm{Xe}} = \frac{Y_{\mathrm{Xe}} F}{\lambda_{\mathrm{Xe}} + \sigma_{\mathrm{Xe}} \phi}$$
+
+| Atoms per 100 fissions | $Y_{\mathrm{I}}$ | $Y_{\mathrm{Xem}}$ | $Y_{\mathrm{Xe}}$ |
+| --- | --- | --- | --- |
+| U-235, thermal | 6.39 | 1.22 | 6.61 |
+| Pu-239, thermal | 6.33 | 1.78 | 7.36 |
+| U-235, fast | 6.01 | 1.23 | 6.32 |
+| Pu-239, fast | 6.24 | 1.97 | 7.5 |
+
 ## Absorbers beside the fuel
 
 The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
@@ -121,6 +137,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | --- | --- | --- |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
@@ -140,5 +157,5 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
 long operation present: signs and reference values of these terms.
 
-Not covered by a test: the decay heat groups `Data_DH`, the yields and decay energies of the longer fission product records, and in the `SparseMatrix` models
+Not covered by a test: the decay heat groups `Data_DH`, the decay energies of the longer fission product records and their yields except those of iodine and xenon in `fissionProducts_cut6_U235_Pu239`, and in the `SparseMatrix` models
 more than one fissile isotope.
