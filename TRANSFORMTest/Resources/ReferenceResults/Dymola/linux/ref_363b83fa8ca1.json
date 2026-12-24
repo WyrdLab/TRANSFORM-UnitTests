@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start",
   "status": "active",
   "date_added": "2026-11-18T03:59:15.073371+00:00",
-  "last_updated": "2026-11-18T13:38:55.776648+00:00",
+  "last_updated": "2026-12-24T16:34:20.239407+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.0001,
@@ -23,13 +23,13 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-11-18T13:38:38+00:00"
+    "run_started": "2026-12-24T16:33:20+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000336,
+      "cpu_time_integration": 0.00036,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -43,12 +43,12 @@
       "scalar_unknowns": 27,
       "scalar_equations": 27,
       "original_components": 5,
-      "original_variables": 37,
+      "original_variables": 38,
       "original_unknowns_scalars": 27,
       "original_equations": 20,
       "nontrivial_equations": 15,
       "constants": 17,
-      "free_parameters": 8,
+      "free_parameters": 9,
       "parameter_depending": 1,
       "outputs": 2,
       "time_varying_variables": 4,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 1.96,
-      "sim_wall": 0.02,
-      "other_wall": 0.05,
-      "total_wall": 2.04
+      "translation_wall": 2.32,
+      "sim_wall": 0.03,
+      "other_wall": 0.07,
+      "total_wall": 2.42
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00041199999395757914,
-      "min": 7.400000322377309e-05,
-      "max": 0.00041199999395757914
+      "final": 0.00046499999007210135,
+      "min": 0.00010299999848939478,
+      "max": 0.00046499999007210135
     },
     {
       "name": "EventCounter",

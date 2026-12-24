@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Defaults",
   "status": "active",
   "date_added": "2026-11-18T13:37:28.838523+00:00",
-  "last_updated": "2026-11-18T13:55:50.864977+00:00",
+  "last_updated": "2026-12-24T16:34:20.211021+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -23,13 +23,13 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-11-18T13:55:44+00:00"
+    "run_started": "2026-12-24T16:33:20+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00155,
+      "cpu_time_integration": 0.0016,
       "result_points": 502,
       "accepted_steps": 19,
       "f_evaluations": 19,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 292,
-      "scalar_equations": 292,
-      "original_components": 39,
-      "original_variables": 310,
-      "original_unknowns_scalars": 292,
-      "original_equations": 216,
-      "nontrivial_equations": 173,
-      "constants": 217,
-      "free_parameters": 10,
-      "parameter_depending": 61,
+      "scalar_unknowns": 307,
+      "scalar_equations": 307,
+      "original_components": 42,
+      "original_variables": 323,
+      "original_unknowns_scalars": 307,
+      "original_equations": 222,
+      "nontrivial_equations": 179,
+      "constants": 229,
+      "free_parameters": 11,
+      "parameter_depending": 67,
       "outputs": 2,
       "time_varying_variables": 1,
-      "alias_variables": 55,
+      "alias_variables": 52,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.55,
-      "sim_wall": 0.02,
-      "other_wall": 0.02,
-      "total_wall": 2.6
+      "translation_wall": 2.88,
+      "sim_wall": 0.03,
+      "other_wall": 0.05,
+      "total_wall": 2.96
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0017849999712780118,
-      "min": 0.00023099999816622585,
-      "max": 0.0017849999712780118
+      "final": 0.001917000045068562,
+      "min": 0.0003110000106971711,
+      "max": 0.001917000045068562
     },
     {
       "name": "EventCounter",

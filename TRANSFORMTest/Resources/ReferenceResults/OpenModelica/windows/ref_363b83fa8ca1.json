@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start",
   "status": "active",
   "date_added": "2026-12-08T14:03:55.810282+00:00",
-  "last_updated": "2026-12-08T14:03:55.810282+00:00",
+  "last_updated": "2026-12-24T16:31:44.317845+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.0001,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-08T14:03:28+00:00"
+    "run_started": "2026-12-24T16:31:01+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0046557,
-      "backend": 0.0051539,
-      "simcode": 0.0011057,
-      "templates": 0.0098547,
-      "compile": 0.8252798,
-      "simulation": 0.0703041,
-      "total": 0.9168017,
-      "translation_wall": 0.85,
-      "sim_wall": 0.07,
-      "other_wall": 0.04,
-      "total_wall": 0.95
+      "frontend": 0.0087408,
+      "backend": 0.0079862,
+      "simcode": 0.0017355,
+      "templates": 0.0122376,
+      "compile": 1.3326418,
+      "simulation": 0.0766875,
+      "total": 1.4406236,
+      "translation_wall": 1.36,
+      "sim_wall": 0.08,
+      "other_wall": 0.23,
+      "total_wall": 1.67
     },
     "translation": {
       "continuous_time_states": 0

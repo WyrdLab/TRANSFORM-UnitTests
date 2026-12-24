@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start",
   "status": "active",
   "date_added": "2026-11-18T04:00:00.308067+00:00",
-  "last_updated": "2026-11-18T13:39:44.411373+00:00",
+  "last_updated": "2026-12-24T16:34:21.114373+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.0001,
@@ -23,9 +23,9 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-11-18T13:39:22+00:00"
+    "run_started": "2026-12-24T16:33:18+00:00"
   },
   "statistics": {
     "simulation": {
@@ -43,12 +43,12 @@
       "scalar_unknowns": 27,
       "scalar_equations": 27,
       "original_components": 5,
-      "original_variables": 37,
+      "original_variables": 38,
       "original_unknowns_scalars": 27,
       "original_equations": 20,
       "nontrivial_equations": 15,
       "constants": 17,
-      "free_parameters": 8,
+      "free_parameters": 9,
       "parameter_depending": 1,
       "outputs": 2,
       "time_varying_variables": 4,
@@ -73,10 +73,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.0,
-      "sim_wall": 0.09,
-      "other_wall": 0.05,
-      "total_wall": 2.14
+      "translation_wall": 2.19,
+      "sim_wall": 0.06,
+      "other_wall": 0.06,
+      "total_wall": 2.31
     }
   },
   "diagnostics": [
