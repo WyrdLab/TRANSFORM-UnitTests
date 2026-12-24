@@ -74630,7 +74630,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_WorkedExamples",
-      "description": "EffectivenessNTU_HX with textbook exchangers of known area: heat flow rate and cold outlet of a double pipe in counter flow (x[1], x[2]; the book: 80 degC), outlets of one shell pass with eight tube passes (x[3], x[4]; the book, from a chart: 66.7 and 88.9 degC), heat flow rate and gas outlet in cross flow with both streams unmixed (x[5], x[6]). Relative 1e-6. Status: validated (reference: temperature equations of the streams solved outside Modelica; x[5] and x[6] the formula of the book, within 1.1 % of the temperature field).",
+      "description": "EffectivenessNTU_HX with textbook exchangers of known area: heat flow rate and cold outlet of a double pipe in counter flow (x[1], x[2]; the book: 80 degC), outlets of one shell pass with eight tube passes (x[3], x[4]; by the relation of two passes, as the class uses it for every even number; the book, from a chart: 66.7 and 88.9 degC), heat flow rate and gas outlet in cross flow with both streams unmixed (x[5], x[6]). Relative 1e-6. Status: validated (reference: temperature equations of the streams solved outside Modelica, for x[3] and x[4] with two tube passes; x[5] and x[6] the formula of the book, within 1.1 % of the temperature field).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -75064,7 +75064,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_RestAndReversal",
-      "description": "EffectivenessNTU_HX with streams that stop at 1 s and reverse: heat flow rate and outlet temperature of the oil in counter flow (x[1], x[2]), of the water as the hot side (x[3], x[4]); heat flow rate with both streams reversed (x[5]), in parallel flow (x[6]), with one shell pass, at rest until 1.1 s (x[7]), with inlets of which the other becomes the hotter one (x[8]), and into evaporating wet steam (x[9]). Relative 1e-6, x[9] 1e-4. Status: validated (reference: temperature equations of the streams in the actual direction solved outside Modelica; x[9] exponential approach to the saturation temperature).",
+      "description": "EffectivenessNTU_HX with streams that stop at 1 s and reverse: heat flow rate and outlet temperature of the oil, from the enthalpy at its port, in counter flow (x[1], x[2]), of the water as the hot side (x[3], x[4]); heat flow rate with both streams reversed (x[5]), in parallel flow (x[6]), with one shell pass, at rest until 1.1 s (x[7]), with inlets of which the other becomes the hotter one (x[8]), and into evaporating wet steam (x[9]). Relative 1e-6, x[9] 1e-4. Status: validated (reference: temperature equations of the streams in the actual direction solved outside Modelica; x[9] exponential approach to the saturation temperature).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -75652,7 +75652,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Reversal",
-      "description": "A linear resistance on PartialResistance_wHeat whose flow stops at 1 s and reverses: temperature of the leaving water with heat generated (x[1]), with heat taken away through the heat port (x[2]) and without heat (x[3]); enthalpy flow rate that the two boundaries receive (x[4]) and source pressure (x[5]) of the first; temperature of the leaving water with 0.3 W in 1e-5 kg/s and the default m_flow_small (x[6]). Relative 1e-6. Status: validated (reference: energy balance of the passing water, by hand).",
+      "description": "A linear resistance on PartialResistance_wHeat whose flow stops at 1 s and reverses: temperature of the leaving water with heat generated (x[1]), with heat taken away through the heat port (x[2]) and without heat (x[3]); enthalpy flow rate that the two boundaries receive (x[4]) and source pressure (x[5]) of the first; temperature of the leaving water with 0.3 W in 1e-5 kg/s and the default m_flow_small (x[6]), and with a wall of 350 K at the heat port through 100 W/K, water arriving with 300 K at port a and with 370 K at port b (x[7]). Relative 1e-6. Status: validated (reference: energy balance of the passing water, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -75945,6 +75945,54 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 305.9751434,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 311.9502868,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.96,
+                "value": 323.9005736,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 323.9005736,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.04,
+                "value": 360.4397706,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 365.2198853,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 367.6099426,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -75967,6 +76015,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }

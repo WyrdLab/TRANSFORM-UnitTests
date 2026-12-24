@@ -51,14 +51,16 @@ model EffectivenessNTU_HX_RestAndReversal "Effectiveness-NTU exchanger with stre
   Exchanger_T shell(m_flow_1=0.2*(max(s, 0) + min(s + 0.1, 0)), redeclare model EffectivenessNTU = Relations.ShellAndTube) "One shell pass, the oil stops, rests for 0.1 s and reverses";
   Exchanger_T equalInlets(T_a1=350, T_a2=355 - 20*s, hx(UA=700)) "Counter flow, the water at the inlet becomes hotter than the oil";
   Evaporator evaporator(T_a1=420, T_b2=350, hx(UA=400 - 100*s)) "Counter flow, wet steam at 1 bar evaporates further";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={counter.hx.Q_flow,counter.hx.T_out_1,hot2.hx.Q_flow,hot2.hx.T_out_2,both.hx.Q_flow,parallel.hx.Q_flow,
+  SI.Temperature T_oil=Oil.temperature_phX(1e5, if counter.hx.m_flow_1 >= 0 then counter.hx.port_b1.h_outflow else counter.hx.port_a1.h_outflow, Oil.X_default) "Oil that leaves counter, from the enthalpy at its port";
+  SI.Temperature T_water=Water.temperature_phX(1e5, if hot2.hx.m_flow_2 >= 0 then hot2.hx.port_b2.h_outflow else hot2.hx.port_a2.h_outflow, Water.X_default) "Water that leaves hot2, from the enthalpy at its port";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={counter.hx.Q_flow,T_oil,hot2.hx.Q_flow,T_water,both.hx.Q_flow,parallel.hx.Q_flow,
         shell.hx.Q_flow,equalInlets.hx.Q_flow,evaporator.hx.Q_flow})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=2, Interval=0.02, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>EffectivenessNTU_HX</code> at rest, in reversed flow, at equal inlet temperatures and with a fluid that evaporates. The flows that change pass zero at 1 s.
 The fluid that arrives has another temperature at port b than at port a.</p>
-<p>x[1], x[2]: heat flow rate and outlet temperature of the oil in counter flow, which becomes parallel flow when the oil reverses. x[3], x[4]: the same for the water as the hot side,
+<p>x[1], x[2]: heat flow rate and outlet temperature of the oil in counter flow, which becomes parallel flow when the oil reverses; the temperature is that of the enthalpy at the port where the oil leaves. x[3], x[4]: the same for the water as the hot side,
 which stops and reverses. x[5]: heat flow rate with both streams reversed, still counter flow. x[6]: heat flow rate in parallel flow, which becomes counter flow. x[7]: with one shell pass,
 for which the direction makes no difference; here the oil rests until 1.1 s. x[8]: heat flow rate with inlets of which first the oil and then the water is the hotter one. x[9]: heat flow rate into wet steam at 1 bar.</p>
 <p>Status: validated (reference: x[1] to x[8] the temperature equations of the streams along the exchanger in the actual direction, solved outside Modelica; x[9] the exponential approach of the

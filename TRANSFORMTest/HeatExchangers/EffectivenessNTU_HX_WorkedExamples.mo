@@ -59,8 +59,9 @@ model EffectivenessNTU_HX_WorkedExamples "Three textbook exchangers with a known
 <p>Validation test for <code>EffectivenessNTU_HX</code> with textbook exchangers of known area. The values do not change in time.</p>
 <p>x[1], x[2]: heat flow rate and outlet temperature of the cold water of a double pipe exchanger in counter flow [Cengel, Example 11-8; the book gives the 108 m of tube
 for an outlet at 80 &deg;C]. x[3], x[4]: outlet temperatures of the water and of the oil of an exchanger with one shell pass and eight tube passes [Cengel, Example 11-9; the book reads an
-effectiveness of 0.47 from a chart and finds 66.7 and 88.9 &deg;C]. x[5], x[6]: heat flow rate and outlet temperature of the gas in a cross flow exchanger with the data of [Incropera, Example 11.4].</p>
-<p>Status: validated (reference: x[1] to x[4] the temperature equations of the streams along the exchanger, solved outside Modelica; x[5] and x[6] the formula of the book for both
+effectiveness of 0.47 from a chart and finds 66.7 and 88.9 &deg;C]. The relation is that of two tube passes, which is used for every even number; the temperature equations with
+eight passes give a water outlet that is 0.02 K lower and an oil outlet that is 0.03 K higher. x[5], x[6]: heat flow rate and outlet temperature of the gas in a cross flow exchanger with the data of [Incropera, Example 11.4].</p>
+<p>Status: validated (reference: x[1] to x[4] the temperature equations of the streams along the exchanger, solved outside Modelica, for x[3] and x[4] with two tube passes; x[5] and x[6] the formula of the book for both
 streams unmixed, which is within 1.1 % of the temperature field of the two streams, calculated outside Modelica).</p>
 <h4>References</h4>
 <p>[Cengel] Cengel, Y. A. <i>Heat and Mass Transfer: A Practical Approach</i>, chapter 11.</p>
