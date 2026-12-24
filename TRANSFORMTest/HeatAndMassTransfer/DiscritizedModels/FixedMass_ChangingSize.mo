@@ -65,9 +65,20 @@ model FixedMass_ChangingSize "Heated walls whose size changes in time keep their
     Q_gen=Q,
     energyDynamics=Dynamics.FixedInitial,
     T_start=600) annotation (Placement(transformation(extent={{40,-20},{60,0}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={sum(wall_1D.ms .* wall_1D.materials.T)/sum(wall_1D.ms),sum(wall_2D.ms .* wall_2D.materials.T)/sum(wall_2D.ms),
-        sum(wall_3D.ms .* wall_3D.materials.T)/sum(wall_3D.ms),wall_trace.Cs[2, 1],volume_withMedia.material.T,volume.T,simpleWall.material.T,simpleWall_noMedia.T})
+  DM.ClassicalMethod.Cylinder_FD rod_FD(
+    redeclare package Material = Mat,
+    nR=3,
+    nZ=3,
+    r_outer=sqrt(r_o^2 - 0.05^2),
+    length=1,
+    use_q_ppp=true,
+    energyDynamics=Dynamics.FixedInitial,
+    Tref=600) "Solid rod with the volume V" annotation (Placement(transformation(extent={{-80,-80},{-60,-60}})));
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={sum(wall_1D.ms .* wall_1D.materials.T)/sum(wall_1D.ms),sum(wall_2D.ms .* wall_2D.materials.T)/sum(wall_2D.ms),
+        sum(wall_3D.ms .* wall_3D.materials.T)/sum(wall_3D.ms),wall_trace.Cs[2, 1],volume_withMedia.material.T,volume.T,simpleWall.material.T,simpleWall_noMedia.T,rod_FD.solutionMethod.Ts[2, 2]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
+equation
+  rod_FD.q_ppp_input = fill(Q/V, 3, 3);
   annotation (experiment(StopTime=1, Interval=0.05, Tolerance=1e-07, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for walls whose geometry changes in time. Insulated steel cylinders at 600 K, 1 m long, inner radius 50 mm, get 1 MW each while the outer
@@ -75,7 +86,8 @@ radius goes from 60 mm to 63, 57 and back to 60 mm. The material stays, so the t
 compressing the wall does not change it. The moles of a trace substance stay too, so its concentration follows the volume.</p>
 <p>x[1] to x[3]: average temperature of <code>Conduction_1D</code>, <code>Conduction_2D</code> and <code>Conduction_3D</code>. x[4]: concentration in
 <code>HMTransfer_1D</code>, 2 mol/m3 at the start. x[5] to x[8]: temperature of <code>UnitVolume_withMedia</code> (steel with a density that falls with
-temperature), <code>UnitVolume</code>, <code>SimpleWall_Cylinder</code> and <code>SimpleWall_noMedia</code>.</p>
+temperature), <code>UnitVolume</code>, <code>SimpleWall_Cylinder</code> and <code>SimpleWall_noMedia</code>. x[9]: temperature of a solid rod of the
+same volume in <code>Cylinder_FD</code>.</p>
 <p>Status: validated (reference: heat and mole balance of a fixed mass by hand).</p>
 </html>"));
 end FixedMass_ChangingSize;
