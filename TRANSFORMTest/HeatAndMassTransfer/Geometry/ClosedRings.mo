@@ -22,26 +22,33 @@ model ClosedRings "Rings of 6, 12, 13 and 24 sectors are closed: heat runs both 
     connect(ring.port_a1, ring.port_b1);
     connect(sink.port, ring.port_external[nSink]);
   end Ring;
+  model Shapes "All shapes divided around the axis or from pole to pole: how many of their lines of volumes are closed"
+    parameter SI.Angle angle_theta=2*Modelica.Constants.pi "Angle around the axis";
+    parameter SI.Angle angle_phi=Modelica.Constants.pi "Angle from the pole";
+    Geo.Cylinder_1D_theta c_theta(nTheta=12, angle_theta=angle_theta);
+    Geo.Cylinder_2D_r_theta c_r_theta(nR=2, nTheta=12, angle_theta=angle_theta);
+    Geo.Cylinder_2D_theta_z c_theta_z(nTheta=12, nZ=2, angle_theta=angle_theta);
+    Geo.Cylinder_3D c_3D(nR=2, nTheta=12, nZ=2, angle_theta=angle_theta);
+    Geo.Sphere_1D_theta s_theta(nTheta=12, angle_theta=angle_theta);
+    Geo.Sphere_2D_r_theta s_r_theta(nR=2, nTheta=12, angle_theta=angle_theta);
+    Geo.Sphere_2D_theta_phi s_theta_phi(nTheta=12, nPhi=6, angle_theta=angle_theta, angle_phi=angle_phi);
+    Geo.Sphere_2D_r_phi s_r_phi(nR=2, nPhi=6, angle_phi=angle_phi);
+    Geo.Sphere_3D s_3D(nR=2, nTheta=12, nPhi=6, angle_theta=angle_theta, angle_phi=angle_phi);
+    Real nRings=count({c_theta.closedDim_1}) + count(c_r_theta.closedDim_2) + count(c_theta_z.closedDim_1) + sum(count(c_3D.closedDim_2[i, :]) for i in 1:2)
+       + count({s_theta.closedDim_1}) + count(s_r_theta.closedDim_2) + count(s_theta_phi.closedDim_1) + sum(count(s_3D.closedDim_2[i, :]) for i in 1:2)
+      "Closed lines around the axis: 1 + 2 + 2 + 4 for the cylinders, 1 + 2 + 6 + 12 for the spheres";
+    Real nPoles=count(s_r_phi.closedDim_2) + count(s_theta_phi.closedDim_2) + sum(count(s_3D.closedDim_3[i, :]) for i in 1:2)
+      "Closed lines from pole to pole: 2 + 12 + 24";
+  end Shapes;
   SI.HeatFlowRate Q=100*(1 + time) "Heat into sector 1 of each ring";
   Ring ring6(n=6, nSink=4, Q=Q);
   Ring ring12(n=12, nSink=7, Q=Q);
   Ring ring13(n=13, nSink=7, Q=Q);
   Ring ring24(n=24, nSink=13, Q=Q);
-  // The other shapes, whole circles and spheres: how many of their lines of volumes are closed
-  Geo.Cylinder_2D_r_theta c_r_theta(nR=2, nTheta=12);
-  Geo.Cylinder_2D_theta_z c_theta_z(nTheta=12, nZ=2);
-  Geo.Cylinder_3D c_3D(nR=2, nTheta=12, nZ=2);
-  Geo.Sphere_1D_theta s_theta(nTheta=12);
-  Geo.Sphere_2D_r_theta s_r_theta(nR=2, nTheta=12);
-  Geo.Sphere_2D_theta_phi s_theta_phi(nTheta=12, nPhi=6);
-  Geo.Sphere_2D_r_phi s_r_phi(nR=2, nPhi=6);
-  Geo.Sphere_3D s_3D(nR=2, nTheta=12, nPhi=6);
-  Real nRings=count(c_r_theta.closedDim_2) + count(c_theta_z.closedDim_1) + sum(count(c_3D.closedDim_2[i, :]) for i in 1:2)
-     + count({s_theta.closedDim_1}) + count(s_r_theta.closedDim_2) + count(s_theta_phi.closedDim_1) + sum(count(s_3D.closedDim_2[i, :]) for i in 1:2)
-    "Closed lines around the axis: 2 + 2 + 4 for the cylinders, 1 + 2 + 6 + 12 for the spheres";
-  Real nPoles=count(s_r_phi.closedDim_2) + count(s_theta_phi.closedDim_2) + sum(count(s_3D.closedDim_3[i, :]) for i in 1:2)
-    "Closed lines from pole to pole: 2 + 12 + 24";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={ring6.dT,ring12.dT,ring13.dT,ring24.dT,ring12.share,ring13.share,nRings,nPoles})
+  Shapes whole "Whole circles and spheres";
+  Shapes typed(angle_theta=6.2831853, angle_phi=3.1415927) "The same with angles as a user types them";
+  Shapes short(angle_theta=2*Modelica.Constants.pi - 1e-5, angle_phi=Modelica.Constants.pi - 1e-5) "Not quite closed";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=10, x={ring6.dT,ring12.dT,ring13.dT,ring24.dT,ring12.share,ring13.share,whole.nRings,whole.nPoles,typed.nRings + typed.nPoles,68 - short.nRings - short.nPoles})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 protected
   function count "Number of true elements"
@@ -56,8 +63,9 @@ protected
 numbers. Four steady rings in one dimension are heated in sector 1 with 100 to 200 W and cooled at 300 K on the opposite side, sector 7 of 13
 in the odd one.</p>
 <p>x[1] to x[4]: heated above cooled sector for 6, 12, 13 and 24 sectors. x[5], x[6]: part of the heat that runs from sector 1 to sector 2, for
-12 and 13 sectors: 1/2 and 7/13. x[7]: number of closed lines around the axis in the 2-D and 3-D cylinders and the spheres. x[8]: number
-of closed lines from pole to pole in the spheres, with 6 volumes each.</p>
+12 and 13 sectors: 1/2 and 7/13. x[7]: number of closed lines around the axis in all cylinders and spheres, 30. x[8]: number
+of closed lines from pole to pole in the spheres, with 6 volumes each, 38. x[9]: both together for angles typed as 6.2831853 and 3.1415927,
+which must count as whole. x[10]: number of open lines for angles 1e-5 rad short, which must all be open.</p>
 <p>Status: validated (reference: two thermal resistances in parallel, by hand).</p>
 </html>"));
 end ClosedRings;

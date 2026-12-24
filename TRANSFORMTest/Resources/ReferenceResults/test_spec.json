@@ -14256,7 +14256,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.ClosedRings",
-      "description": "Whole circles divided into 6, 12, 13 and 24 sectors must be closed. x[1] to x[4]: heated above cooled sector, x[5], x[6]: part of the heat that runs one way around for 12 and 13 sectors, x[7]: closed lines around the axis in the other cylinder and sphere shapes, x[8]: closed lines from pole to pole in the spheres, 6 volumes each; all relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
+      "description": "Whole circles divided into 6, 12, 13 and 24 sectors must be closed. x[1] to x[4]: heated above cooled sector, x[5], x[6]: part of the heat that runs one way around for 12 and 13 sectors, x[7]: closed lines around the axis in all cylinder and sphere shapes, x[8]: closed lines from pole to pole in the spheres, 6 volumes each, x[9]: all closed lines with angles typed with eight digits, x[10]: all open lines with angles 1e-5 rad short; all relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -14374,13 +14374,13 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 29.0,
+                "value": 30.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 29.0,
+                "value": 30.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -14399,6 +14399,42 @@
               {
                 "time": 1.0,
                 "value": 38.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 68.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 68.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 68.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 68.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -14435,6 +14471,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
@@ -16184,7 +16228,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.ClosedRings_States",
-      "description": "Closed rings of five unequal sectors in 2-D and 3-D, heated in one and cooled in another sector: temperature difference with the state exposed at the first port, at the last, at none and at both, x[1] to x[4] mean of two 2-D rings, x[5] to x[8] 3-D, relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
+      "description": "Closed rings of five unequal sectors in 2-D and 3-D, heated in one and cooled in another sector: temperature difference with the state exposed at the first port, at the last, at none and at both, x[1] to x[4] mean of two 2-D rings, x[5] to x[8] mean of three 3-D rings with the sectors along dimension 1, 2 and 3, relative 1e-6. Status: validated (reference: two thermal resistances in parallel, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -16369,7 +16413,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.Shell_Poles",
-      "description": "A temperature pattern that fades on a thin spherical shell must not depend on what is exposed or connected at the poles. x[1] to x[5]: amplitude with the state at the first pole, at both, at none, with the poles connected and with one pole held at 300 K, relative 1e-4; x[6], x[7]: ParabolicFlux with the poles connected and with states at both, relative 2e-3. Status: validated (reference: the same finite volume scheme solved outside Modelica; the exact rate of decay for ParabolicFlux).",
+      "description": "A temperature pattern that fades on a thin spherical shell must not depend on what is exposed or connected at the poles. x[1] to x[5]: amplitude with the state at the first pole, at both, at none, with the poles connected and with one pole held at 300 K, relative 1e-4; x[6], x[7]: ParabolicFlux with the poles connected and with states at both, relative 2e-3; x[8]: ParabolicFlux with four volumes and a pattern that uses the end volumes, relative 1e-2; x[9]: ParabolicFlux with a very thin first volume and the poles connected, relative 2e-3; x[10] to x[13]: states at both poles and at none in Sphere_2D_theta_phi and Sphere_3D, relative 1e-4. Status: validated (reference: the same finite volume schemes solved outside Modelica; the exact rate of decay for x[6], x[7] and x[9]).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -16542,6 +16586,150 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 100.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 23.93500911,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 5.728846612,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 100.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 60.61512223,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 36.74193043,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 34.15063509,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 21.17316781,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 13.12722395,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 34.15063509,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 21.17316781,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 13.12722395,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 34.15063509,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 21.17316781,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 13.12722395,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 34.15063509,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20000.0,
+                "value": 21.17316781,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40000.0,
+                "value": 13.12722395,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -16568,6 +16756,30 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[11]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[12]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[13]"
           }
         ]
       }
