@@ -1,0 +1,198 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.MolarMasses",
+  "status": "active",
+  "date_added": "2026-12-24T08:43:45.744250+00:00",
+  "last_updated": "2026-12-24T08:43:45.744250+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T08:43:36+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.02067706,
+      "backend": 0.014117245,
+      "simcode": 0.002283942,
+      "templates": 0.007788225,
+      "compile": 0.525246192,
+      "simulation": 0.015205876,
+      "total": 0.5854910870000001,
+      "translation_wall": 0.57,
+      "sim_wall": 0.02,
+      "other_wall": 0.21,
+      "total_wall": 0.79
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 7,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "Glycol.molarMass(Glycol.setState_pT(1e5, 300))",
+      "values": [
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279,
+        0.0279
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "Fuel.molarMass(Fuel.setState_pT(1e5, T))",
+      "values": [
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647,
+        0.0647
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "Msre.molarMass(Msre.setState_pT(1e5, T))",
+      "values": [
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422,
+        0.0422
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "FLiBe.molarMass(FLiBe.setState_pT(1e5, T))",
+      "values": [
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033,
+        0.033
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "NaK.molarMass(NaK.setState_pT(1e5, T))",
+      "values": [
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339,
+        0.0339
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "Solar.molarMass(Solar.setState_pT(1e5, 700))",
+      "values": [
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908,
+        0.0908
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "PbLi.molarMass(PbLi.setState_pT(1e5, T))",
+      "values": [
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316,
+        0.17316
+      ]
+    }
+  ]
+}
