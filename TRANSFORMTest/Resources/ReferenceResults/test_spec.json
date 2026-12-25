@@ -97203,6 +97203,99 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.Friction_DefaultFlowModel",
+      "description": "Pressure drop of GenericPipe_MultiTransferSurface with its default flow model, horizontal, 4 volumes (x[1]) and 7 volumes with the pressure states inside only (x[2]): laminar (Reynolds number 955) forward and backward, relative 1e-3; turbulent (6,400, 19,000, 64,000 and back 19,000), relative 1e-3. Status: validated (reference: friction factor of Hagen and Poiseuille, and of Colebrook, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 9.0,
+                "value": 38.36654,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.0,
+                "value": -38.36654,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 29.0,
+                "value": 927.17188,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 39.0,
+                "value": 6564.30803,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 49.0,
+                "value": 61064.23066,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 59.0,
+                "value": -6564.30803,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 9.0,
+                "value": 38.36654,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.0,
+                "value": -38.36654,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 29.0,
+                "value": 927.17188,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 39.0,
+                "value": 6564.30803,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 49.0,
+                "value": 61064.23066,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 59.0,
+                "value": -6564.30803,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
