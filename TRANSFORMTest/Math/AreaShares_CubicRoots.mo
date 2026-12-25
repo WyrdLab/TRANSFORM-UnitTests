@@ -12,8 +12,9 @@ model AreaShares_CubicRoots
   Real[3] re_flat "Real parts of the roots of x^3 + 1e-6*x + k";
   Real[3] re_near "Real parts of the roots of x^3 + 2e-5*x + k";
   Real[3] real_pair "Real roots of (x + 13*k)*(x^2 - 13*k*x + 155*k^2), 999 for a complex one";
-  Real re_bound=TRANSFORM.Math.cubicRoots_SingleReal(1, 0, -7*k^2, 6*k^3, 2*k, 3*k) "Root of (x - 2*k)*(x - k)*(x + 3*k) at the lower bound of the interval";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=12, x={f[2, 1],f[3, 2],sum(f[:, 1]),fA[2, 1],max(re_even),sum(re_even) - max(re_even) - min(re_even),max(re_equal),min(re_equal),min(re_flat),min(re_near),min(real_pair),re_bound})
+  Real re_bound=TRANSFORM.Math.cubicRoots_SingleReal(1, 0, -7*k^2, 6*k^3, 2*k, Modelica.Constants.inf) "Root of (x - 2*k)*(x - k)*(x + 3*k) at the lower bound of an interval without upper limit";
+  Real re_single=TRANSFORM.Math.cubicRoots_SingleReal(1, -500*k, 1, -500*k, 300, 3000) "Real root of (x - 500*k)*(x^2 + 1); the two others are complex";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=13, x={f[2, 1],f[3, 2],sum(f[:, 1]),fA[2, 1],max(re_even),sum(re_even) - max(re_even) - min(re_even),max(re_equal),min(re_equal),min(re_flat),min(re_near),min(real_pair),re_bound,re_single})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   (fA,f) = TRANSFORM.Math.meanFactor({0.5*a,0.5*a,1 - a}, fixed);
@@ -30,7 +31,7 @@ that at first two variable areas lie in one fixed area, and at the start and the
 x[3]: sum of the shares of the first fixed area, 1. x[4]: share of the second variable area in the first fixed one.</p>
 <p>Roots: x[5], x[6]: largest and middle root of a cubic with the roots 10, 20 and 30, which double at half time. x[7], x[8]: largest and smallest root of
 <code>(x - 2)^3</code>, also doubled. x[9]: the real root of <code>x^3 + 1e-6*x + 1</code>, with 2 instead of 1 in the second half. x[10]: the same with <code>2e-5*x</code>. x[11]: the real root of
-<code>(x + 13)*(x^2 - 13*x + 155)</code>, which has two complex ones, doubled in the second half. x[12]: the root 2 of <code>(x - 2)*(x - 1)*(x + 3)</code> searched for between 2 and 3, also doubled.</p>
+<code>(x + 13)*(x^2 - 13*x + 155)</code>, which has two complex ones, doubled in the second half. x[12]: the root 2 of <code>(x - 2)*(x - 1)*(x + 3)</code> searched for from 2 upwards, also doubled. x[13]: the only real root of <code>(x - 500)*(x^2 + 1)</code> between 300 and 3000, also doubled.</p>
 <p>Status: validated (reference: overlap of the areas and factored cubics, by hand).</p>
 </html>"));
 end AreaShares_CubicRoots;

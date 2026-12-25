@@ -10945,7 +10945,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.AreaShares_CubicRoots",
-      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9 (1e-8 for the moving area at 0.75 s); largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), and a root at the bound of the interval that is searched (x[12]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
+      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9 (1e-8 for the moving area at 0.75 s); largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), and a root at the bound of the interval that is searched (x[12]), and the only real root between two bounds (x[13]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -11232,6 +11232,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 500.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1000.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -11278,6 +11296,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[12]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[13]"
           }
         ]
       }

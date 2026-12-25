@@ -31,7 +31,7 @@ except that it is also 2 for three equal ones.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Math.AreaShares_CubicRoots` | three areas whose limits move over three fixed ones, areas of size 0 included; cubics with evenly spaced roots, with three equal roots, with a very small linear term, with one real and two complex roots, and with a root at the limit of the search | shares agree with the overlap by hand within 1e-9, roots with the factored cubics within 1e-6 |
+| `TRANSFORMTest.Math.AreaShares_CubicRoots` | three areas whose limits move over three fixed ones, areas of size 0 included; cubics with evenly spaced roots, with three equal roots, with a very small linear term, with one real and two complex roots, and with a root at the limit of the search or with only one real root between its limits | shares agree with the overlap by hand within 1e-9, roots with the factored cubics within 1e-6 |
 | `TRANSFORM.Math.Examples.check_variableFactor`, `check_meanFactor` | six pairs of divisions, more fixed and more variable areas | equal to the shares by hand |
 | `TRANSFORM.Math.Examples.check_cubicRoots` | a cubic with one real and two complex roots | compared with its baseline |
 
