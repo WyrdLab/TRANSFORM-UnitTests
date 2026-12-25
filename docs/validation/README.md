@@ -7,6 +7,9 @@ library's CHANGELOG and pull requests.
 Each page cites the tests that check it by name. When the code changes, those tests show whether the
 page still holds.
 
+How close the library comes to seven published experiments is summed up on
+[one page](experiments/README.md).
+
 | Page | Library classes | Tests |
 | --- | --- | --- |
 | [Adsorber beds with decay](adsorber-beds/README.md) | `Fluid.TraceComponents.TraceDecayAdsorberBed`, `TraceDecayAdsorberBed_sparseMatrix` | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayChain`, `AdsorberBeds_HeatBalance`, `AdsorberBeds_DecayEnergies` |
@@ -74,6 +77,10 @@ page still holds.
 | [Experiment: rod bundle cooled by steam alone](experiments/rod-bundle-steam/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, `Nus_SinglePhase_2Region` | `TRANSFORMTest.Experiments.RodBundle_SteamCooling` |
 | [Experiment: rod bundle after dryout](experiments/rod-bundle-film-boiling/README.md) | `Alphas_TwoPhase_4Region`, `Alphas_TwoPhase_5Region`, `alpha_Groeneveld` | `TRANSFORMTest.Experiments.RodBundle_FilmBoiling` |
 | [Experiment: deuterium through a palladium membrane](experiments/deuterium-palladium/README.md) | `HeatAndMassTransfer.Resistances.Mass.SolubilityInterface`, `DiscritizedModels.HMTransfer_1D` | `TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium` |
+| [Experiment: pressurizer, water pushed in and drawn off](experiments/pressurizer/README.md) | `Fluid.Volumes.Pressurizer` | `TRANSFORMTest.Experiments.Pressurizer_Surge` |
+| [Experiment: molten salt reactor, delayed neutrons that drift](experiments/molten-salt-pump/README.md) | `Nuclear.ReactorKinetics.PointKinetics_L1_atomBased_external`, trace substances in `Fluid.Pipes.GenericPipe_MultiTransferSurface` | `TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop` |
+| [Experiment: two coupled loops driven by heat](experiments/coupled-loops/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, `HeatExchangers.GenericDistributed_HX`, `ShellAndTubeHX` | `TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation` |
+| [Experiment: steam bubbles in water that is too cold to boil](experiments/subcooled-boiling/README.md) | `alphaV_Homogeneous_wSlipRatio`, `Fluid.Pipes.GenericPipe_MultiTransferSurface` | `TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.

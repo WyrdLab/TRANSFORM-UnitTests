@@ -16,6 +16,8 @@ model Pressurizer_Surge "Water pushed into, and drawn from, a small tank of stea
     parameter SI.CoefficientOfHeatTransfer alpha_wall "Heat transfer coefficient between steam and wall";
     parameter SI.Time tau=1 "Time in which steam bubbles leave the water, and drops the steam";
     parameter SI.Area A=0.25*Modelica.Constants.pi*D^2 "Cross section";
+    parameter SI.Area A_wall=1 "Area of the modeled piece of wall; it gets the heat per area of the whole wall";
+    parameter SI.Length w=1 "Width of that piece";
     parameter SI.MassFlowRate m_flow=A*(level_end - level_start)*Medium.density_pT(p_start, T_surge - 0.5)/(t_end - t_start) "Surge flow that gives the measured change of the level";
     SI.Pressure p=vessel.p "Pressure";
     SI.Length level=vessel.level "Water level";
@@ -35,11 +37,11 @@ model Pressurizer_Surge "Water pushed into, and drawn from, a small tank of stea
       Vfrac_liquid_start=level_start/H) "Water and steam" annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
     TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_1D wall(
       redeclare package Material = TRANSFORM.Media.Solids.SS304,
-      redeclare model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=10, length_x=s_wall, length_y=1, length_z=1),
+      redeclare model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=10, length_x=s_wall, length_y=A_wall/w, length_z=w),
       energyDynamics=Dynamics.FixedInitial,
       T_a1_start=Medium.saturationTemperature(p_start)) "One square meter of the wall in the steam, insulated outside" annotation (Placement(transformation(extent={{60,-10},{80,10}})));
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Adiabatic outside annotation (Placement(transformation(extent={{100,-10},{90,10}})));
-    TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.HeatFlow toWall(use_port=true, Q_flow_ext=-(vessel.heatPort_WV.Q_flow + lid.Q_flow_ext)/(vessel.A_surfaceWV + A)) annotation (Placement(transformation(extent={{36,-10},{56,10}})));
+    TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.HeatFlow toWall(use_port=true, Q_flow_ext=-(vessel.heatPort_WV.Q_flow + lid.Q_flow_ext)*A_wall/(vessel.A_surfaceWV + A)) annotation (Placement(transformation(extent={{36,-10},{56,10}})));
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature innerSide[2](each use_port=true, T_ext={wall.port_a1.T,vessel.T_liquid});
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.HeatFlow lid(use_port=true, Q_flow_ext=alpha_wall*A*(wall.port_a1.T - vessel.T_vapor)) "The flat lid is steel in the steam too; SimpleCylinder counts the side only";
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Adiabatic heater;

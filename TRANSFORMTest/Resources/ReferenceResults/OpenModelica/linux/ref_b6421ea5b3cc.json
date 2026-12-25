@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium",
   "status": "active",
   "date_added": "2026-12-25T18:20:25.233969+00:00",
-  "last_updated": "2026-12-25T18:20:25.233969+00:00",
+  "last_updated": "2026-12-25T19:22:51.371949+00:00",
   "simulation": {
     "stop_time": 12.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-25T18:18:39+00:00"
+    "run_started": "2026-12-25T19:22:01+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.22917651399999994,
-      "backend": 0.966606696,
-      "simcode": 0.149514956,
-      "templates": 0.86942076,
-      "compile": 1.107339173,
-      "simulation": 0.07521881500000001,
-      "total": 3.397423854,
-      "translation_wall": 3.32,
+      "frontend": 0.25142599,
+      "backend": 0.8491877059999999,
+      "simcode": 0.11767695900000001,
+      "templates": 1.019083908,
+      "compile": 1.053397196,
+      "simulation": 0.07918251799999998,
+      "total": 3.370092614,
+      "translation_wall": 3.29,
       "sim_wall": 0.08,
-      "other_wall": 0.26,
-      "total_wall": 3.66
+      "other_wall": 0.19,
+      "total_wall": 3.56
     },
     "translation": {
       "continuous_time_states": 0

@@ -6,6 +6,7 @@ model PalladiumMembrane_Deuterium "Deuterium passes through thin hot palladium: 
     parameter SI.Temperature T "Temperature of the membrane";
     parameter SI.Length L "Thickness of the membrane";
     parameter SI.Area A=1.8e-4 "Area of the membrane";
+    parameter SI.Length w=1 "Width of the modeled plane; only the area counts";
     parameter SI.VolumeFlowRate V_flow=0.1 "Pumping speed of the chamber behind the membrane";
     parameter SI.Temperature T_gas=300 "Temperature of the gas in the chamber";
     parameter SI.Pressure ps[:] "Measured: pressure of deuterium before the membrane";
@@ -32,7 +33,7 @@ model PalladiumMembrane_Deuterium "Deuterium passes through thin hot palladium: 
       each energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
       each T_a1_start=T,
       redeclare each package Material = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_8000_cp_500,
-      redeclare each model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=5, length_x=L, length_y=A, length_z=1),
+      redeclare each model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=5, length_x=L, length_y=A/w, length_z=w),
       redeclare each model DiffusionCoeff = TRANSFORM.Media.ClosureModels.MassDiffusionCoefficient.Models.ArrheniusEquation (
           use_RecordData=false, D_ab0=D0, Ea=T_D*R)) "Palladium";
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature heater[2,2](each T=T);
