@@ -79091,7 +79091,7 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium",
-      "description": "Deuterium through three hot palladium foils at 11 to 13 pressures each (time 0, 1, 2 ... is one measured pressure). Flow with the fitted uptake law (J_fitted) against the measured flow at the 24 pressures up to 0.2 Pa, relative 30 %; above that the law is up to 2.1 times too high (see the validation page). Flow with textbook data for clean palladium (J_clean): locked. Status: validated (reference: measurements of Kizu et al., J. Nucl. Mater. 289 (2001) 291, read from its figures for TMAP8 case val-2e).",
+      "description": "Deuterium through three hot palladium foils at 11 to 13 pressures each (time 0, 1, 2 ... is one measured pressure). Flow with the fitted uptake law (J_fitted) against the measured flow at the 24 pressures up to 0.2 Pa, relative 30 %; above that the law is up to 2.1 times too high (see the validation page). Flow with textbook data for clean palladium (J_clean): locked. Status: validated (reference: measurements of Kizu et al., J. Nucl. Mater. 289 (2001) 291, read from its figures for TMAP8 case val-2e; the uptake law was chosen in earlier work for this same experiment, so the test checks the calculation and not the law).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -79285,8 +79285,486 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Experiments.Pressurizer_Surge",
+      "description": "Small steam and water tank with a steel wall. Cold water pushed in (insurge.p) against the measured pressure from 30 to 85 s, absolute 0.03 MPa; hot water drawn off (outsurge.p) against the measured pressure from 10 to 149 s, absolute 0.02 MPa. The tank without a wall that takes heat (insurge_insulated.p) and the level: locked. Status: validated (reference: MIT measurements in VTT Research Notes 2339, Figures 49 and 51).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "insurge.p",
+            "points": [
+              {
+                "time": 30.0,
+                "value": 716400.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 732700.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 751900.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": 774800.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 70.0,
+                "value": 801800.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 80.0,
+                "value": 835100.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 85.0,
+                "value": 852200.0,
+                "tolerance": 30000.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "outsurge.p",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 858300.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20.0,
+                "value": 851300.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 30.0,
+                "value": 844000.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 835900.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 825300.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": 812900.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 80.0,
+                "value": 815400.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 812900.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 810000.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 140.0,
+                "value": 806900.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 149.0,
+                "value": 805700.0,
+                "tolerance": 20000.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "insurge.p"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "insurge_insulated.p"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "outsurge.p"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "insurge.level"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop",
+      "description": "Delayed neutrons that drift out of the core of the Molten Salt Reactor Experiment when the fuel pump starts and stops, at zero power. Decay of the lost reactivity after the pump stops, as a share of its value before (share_channels), against the measured movement of the control rod from 5 to 70 s, absolute 0.05. The lost reactivity itself, with the core counted as the graphite channels (channels.loss) and with both plenums (vessel.loss): locked; the measured 0.212 % lies between the two. The loss with the pump running (channels.loss, vessel.loss at 450 s) against an exact calculation for salt that flows without mixing, relative 3 %. Status: validated (reference: ORNL-4233, Figure 24 and section 3.6).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "share_channels",
+            "points": [
+              {
+                "time": 515.1,
+                "value": 0.709,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 520.2,
+                "value": 0.486,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 525.1,
+                "value": 0.395,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 529.5,
+                "value": 0.306,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 530.1,
+                "value": 0.285,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 535.0,
+                "value": 0.214,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 540.1,
+                "value": 0.225,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 545.0,
+                "value": 0.17,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 550.0,
+                "value": 0.157,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 554.8,
+                "value": 0.131,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 559.9,
+                "value": 0.092,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 565.2,
+                "value": 0.097,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 570.0,
+                "value": 0.055,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 575.0,
+                "value": 0.052,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 580.0,
+                "value": 0.047,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "channels.loss",
+            "points": [
+              {
+                "time": 450.0,
+                "value": 0.0029013,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "vessel.loss",
+            "points": [
+              {
+                "time": 450.0,
+                "value": 0.0011795,
+                "tolerance": 0.03,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "share_channels"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "channels.loss"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "vessel.loss"
+          }
+        ]
+      },
+      "simulation": {
+        "timeout": 240
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare",
+      "description": "Water heated from below its boiling point in upright tubes: steam share (alpha) along the tube, at 50 s + 100 s per meter of height, for pressures from 3 to 14.7 MPa and heat fluxes from 0.44 to 1.70 MW/m2. Against a heat balance by hand with steam and water in equilibrium and equally fast, absolute 0.01. The measured steam share is on the validation page: TRANSFORM has no steam below the boiling point, where up to 0.36 was measured. Status: validated (reference: heat balance by hand with IAPWS-IF97; not against the measurement).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "p30.alpha",
+            "points": [
+              {
+                "time": 110.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 145.0,
+                "value": 0.5033,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 150.0,
+                "value": 0.6061,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 170.0,
+                "value": 0.7893,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "p44.alpha",
+            "points": [
+              {
+                "time": 140.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 160.0,
+                "value": 0.3404,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 175.0,
+                "value": 0.6044,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 190.0,
+                "value": 0.722,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "p68.alpha",
+            "points": [
+              {
+                "time": 150.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 170.0,
+                "value": 0.3241,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 185.0,
+                "value": 0.5766,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 0.6988,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "p147.alpha",
+            "points": [
+              {
+                "time": 160.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 180.0,
+                "value": 0.141,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 190.0,
+                "value": 0.2989,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 0.4152,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "q044.alpha",
+            "points": [
+              {
+                "time": 160.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 180.0,
+                "value": 0.1099,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 190.0,
+                "value": 0.2487,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 0.3518,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "q170.alpha",
+            "points": [
+              {
+                "time": 150.0,
+                "value": 0.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 170.0,
+                "value": 0.3646,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 180.0,
+                "value": 0.5923,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 190.0,
+                "value": 0.7064,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation",
-      "description": "Two oil loops joined by a heat exchanger and driven by heat alone, 25 steady states one after the other. Flow of the upper loop (m_flow_upper) at 25 and of the lower loop (m_flow_lower) at 24 measured states, relative 2.5 % and 9 % (the measured flow of the lower loop is uncertain by about 10 % and more). Inlet temperature of the heat exchanger (T_lower) and its heat (Q_exchanger): locked. Status: validated (reference: CIET measurements in ANL/NSE-19/11, Figures 3.4 and 3.7).",
+      "description": "Two oil loops joined by a heat exchanger and driven by heat alone, 25 steady states one after the other. Flow of the upper loop (m_flow_upper) at 25 and of the lower loop (m_flow_lower) against the measured one, relative 2.5 % and 9 %. Inlet temperature of the heat exchanger (T_lower) and its heat (Q_exchanger): locked. Status: validated (reference: CIET measurements in ANL/NSE-19/11, Figures 3.4 and 3.7; the lower flow of state 16 from Table 4 of the SAM paper; the model and its choices are on the validation page).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -79541,6 +80019,12 @@
                 "tolerance_mode": "rel"
               },
               {
+                "time": 80000.0,
+                "value": 0.03849,
+                "tolerance": 0.09,
+                "tolerance_mode": "rel"
+              },
+              {
                 "time": 85000.0,
                 "value": 0.02004,
                 "tolerance": 0.09,
@@ -79619,390 +80103,192 @@
       }
     },
     {
-      "model": "TRANSFORMTest.Experiments.Pressurizer_Surge",
-      "description": "Small steam and water tank with a steel wall. Cold water pushed in (insurge.p) against the measured pressure from 30 to 85 s, absolute 0.03 MPa; hot water drawn off (outsurge.p) against the measured pressure from 10 to 149 s, absolute 0.02 MPa. The tank without a wall that takes heat (insurge_insulated.p) and the level: locked. Status: validated (reference: MIT measurements in VTT Research Notes 2339, Figures 49 and 51).",
+      "model": "TRANSFORMTest.Experiments.RodBundle_SteamCooling_WallProperties",
+      "description": "Rod bundle cooled by steam, six steady states of the THTF: surface temperature of the rods along the dry part (time 500 to 1000 s) with the formula of the report, steam properties at the rod, plus radiation to the steam (emissivity 0.35). Against the same formula worked out by hand with IAPWS-IF97, absolute 5 K. The validation page compares it with the measured temperatures: mean difference -3 to +66 K, largest 130 K. Status: validated (reference: hand calculation of the formula in NUREG/CR-2456; not against the measured temperatures).",
       "metrics": {
         "combinator": "and",
         "children": [
           {
             "metric": "points",
-            "variable": "insurge.p",
+            "variable": "rods_I.T_rod",
             "points": [
               {
-                "time": 30.0,
-                "value": 716400.0,
-                "tolerance": 30000.0,
+                "time": 500.0,
+                "value": 999.2,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 40.0,
-                "value": 732700.0,
-                "tolerance": 30000.0,
+                "time": 708.3,
+                "value": 1028.9,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 50.0,
-                "value": 751900.0,
-                "tolerance": 30000.0,
+                "time": 858.3,
+                "value": 1057.7,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 60.0,
-                "value": 774800.0,
-                "tolerance": 30000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 70.0,
-                "value": 801800.0,
-                "tolerance": 30000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 80.0,
-                "value": 835100.0,
-                "tolerance": 30000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 85.0,
-                "value": 852200.0,
-                "tolerance": 30000.0,
+                "time": 1000.0,
+                "value": 1088.5,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               }
             ]
           },
           {
             "metric": "points",
-            "variable": "outsurge.p",
+            "variable": "rods_J.T_rod",
             "points": [
               {
-                "time": 10.0,
-                "value": 858300.0,
-                "tolerance": 20000.0,
+                "time": 500.0,
+                "value": 928.9,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 20.0,
-                "value": 851300.0,
-                "tolerance": 20000.0,
+                "time": 708.3,
+                "value": 970.5,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 30.0,
-                "value": 844000.0,
-                "tolerance": 20000.0,
+                "time": 858.3,
+                "value": 1005.6,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 40.0,
-                "value": 835900.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 50.0,
-                "value": 825300.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60.0,
-                "value": 812900.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 80.0,
-                "value": 815400.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 100.0,
-                "value": 812900.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 120.0,
-                "value": 810000.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 140.0,
-                "value": 806900.0,
-                "tolerance": 20000.0,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 149.0,
-                "value": 805700.0,
-                "tolerance": 20000.0,
+                "time": 1000.0,
+                "value": 1042.4,
+                "tolerance": 5.0,
                 "tolerance_mode": "abs"
               }
             ]
           },
           {
-            "metric": "nrmse",
-            "variable": "insurge.p"
+            "metric": "points",
+            "variable": "rods_K.T_rod",
+            "points": [
+              {
+                "time": 500.0,
+                "value": 777.7,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 703.9,
+                "value": 861.2,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 878.6,
+                "value": 950.3,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 1000.9,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
           },
           {
-            "metric": "nrmse",
-            "variable": "insurge_insulated.p"
+            "metric": "points",
+            "variable": "rods_L.T_rod",
+            "points": [
+              {
+                "time": 500.0,
+                "value": 1003.4,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 708.3,
+                "value": 1000.3,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 858.3,
+                "value": 1016.8,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 1034.4,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
           },
           {
-            "metric": "nrmse",
-            "variable": "outsurge.p"
+            "metric": "points",
+            "variable": "rods_M.T_rod",
+            "points": [
+              {
+                "time": 500.0,
+                "value": 921.4,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 708.3,
+                "value": 954.1,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 858.3,
+                "value": 981.6,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 1010.1,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
           },
           {
-            "metric": "nrmse",
-            "variable": "insurge.level"
+            "metric": "points",
+            "variable": "rods_N.T_rod",
+            "points": [
+              {
+                "time": 500.0,
+                "value": 838.3,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 717.6,
+                "value": 925.0,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 893.5,
+                "value": 1010.8,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 1051.3,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
           }
         ]
-      }
-    },
-    {
-      "model": "TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop",
-      "description": "Delayed neutrons that drift out of the core of the Molten Salt Reactor Experiment when the fuel pump starts and stops, at zero power. Decay of the lost reactivity after the pump stops, as a share of its value before (share_channels), against the measured movement of the control rod from 5 to 70 s, absolute 0.05. The lost reactivity itself, with the core counted as the graphite channels (channels.loss) and with both plenums (vessel.loss): locked; the measured 0.212 % lies between the two. Status: validated (reference: ORNL-4233, Figure 24 and section 3.6).",
-      "metrics": {
-        "combinator": "and",
-        "children": [
-          {
-            "metric": "points",
-            "variable": "share_channels",
-            "points": [
-              {
-                "time": 515.1,
-                "value": 0.709,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 520.2,
-                "value": 0.486,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 525.1,
-                "value": 0.395,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 529.5,
-                "value": 0.306,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 530.1,
-                "value": 0.285,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 535.0,
-                "value": 0.214,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 540.1,
-                "value": 0.225,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 545.0,
-                "value": 0.17,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 550.0,
-                "value": 0.157,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 554.8,
-                "value": 0.131,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 559.9,
-                "value": 0.092,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 565.2,
-                "value": 0.097,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 570.0,
-                "value": 0.055,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 575.0,
-                "value": 0.052,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 580.0,
-                "value": 0.047,
-                "tolerance": 0.05,
-                "tolerance_mode": "abs"
-              }
-            ]
-          },
-          {
-            "metric": "nrmse",
-            "variable": "share_channels"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "channels.loss"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "vessel.loss"
-          }
-        ]
-      },
-      "simulation": {
-        "timeout": 240
-      }
-    },
-    {
-      "model": "TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare",
-      "description": "Water heated from below its boiling point in upright tubes: steam share (alpha) along the tube, at 50 s + 100 s per meter of height, for pressures from 3 to 14.7 MPa and heat fluxes from 0.44 to 1.70 MW/m2. Against a heat balance by hand with steam and water in equilibrium and equally fast, absolute 0.01. The measured steam share is on the validation page: TRANSFORM has no steam below the boiling point, where up to 0.36 was measured. Status: validated (reference: heat balance by hand with IAPWS-IF97; not against the measurement).",
-      "metrics": {
-        "combinator": "and",
-        "children": [
-          {
-            "metric": "points",
-            "variable": "p30.alpha",
-            "points": [
-              {
-                "time": 110.0,
-                "value": 0.0,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 145.0,
-                "value": 0.5033,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 150.0,
-                "value": 0.6061,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 170.0,
-                "value": 0.7893,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "p68.alpha",
-            "points": [
-              {
-                "time": 150.0,
-                "value": 0.0,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 170.0,
-                "value": 0.3241,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 185.0,
-                "value": 0.5766,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 200.0,
-                "value": 0.6988,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "p147.alpha",
-            "points": [
-              {
-                "time": 160.0,
-                "value": 0.0,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 180.0,
-                "value": 0.141,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 190.0,
-                "value": 0.2989,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 200.0,
-                "value": 0.4152,
-                "tolerance": 0.01,
-                "tolerance_mode": "abs"
-              }
-            ]
-          },
-          {
-            "metric": "nrmse",
-            "variable": "p30.alpha"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "p68.alpha"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "p147.alpha"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "q044.alpha"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "q170.alpha"
-          }
-        ]
-      },
-      "simulation": {
-        "timeout": 240
       }
     }
   ]

@@ -71,7 +71,7 @@ model CoupledLoops_NaturalCirculation "Two oil loops, one above the other, drive
     "Annulus of the heater" annotation (Placement(transformation(extent={{-10,-10},{10,10}}, rotation=90, origin={80,-50})));
   Run hotLower(redeclare package Medium = Medium, iVs={1}, z_a=1.92405, z_tank=1.92405, exposeState_b=true, runs=[0.479425,0.479425; 1.2827,1.2827; 0.2413,0.18415; 0.37465,0; 0.2159,-0.17145; 0.55245,-0.55245], n=nRun, Q=-Q_loss*3.146425/L_lower, T_a_start=T_hot_start, m_flow_a_start=m_flow_start)
     "From the heater up to the heat exchanger" annotation (Placement(transformation(extent={{50,-10},{30,10}})));
-  Run coldLower(redeclare package Medium = Medium, z_a=1.958975, z_tank=1.92405, exposeState_b=true, runs=[0.4191,-0.4191; 1.05215,-1.05215; 0.487725,-0.487725; 0.33655,0; 0.219075,0.1143; 0.272415,-0.1143], n=nRun, Q=-Q_loss*3.974465/L_lower, T_a_start=T_cold_start, m_flow_a_start=m_flow_start)
+  Run coldLower(redeclare package Medium = Medium, z_a=1.958975, z_tank=1.92405, exposeState_b=true, runs=[0.4191,-0.4191; 1.05215,-1.05215; 0.487725,-0.487725; 0.33655,0; 0.219075,0.1143; 0.272415,-0.1143], n=nRun, Q=-Q_loss*2.787015/L_lower, T_a_start=T_cold_start, m_flow_a_start=m_flow_start)
     "From the heat exchanger down to the heater" annotation (Placement(transformation(extent={{10,-90},{30,-70}})));
   Run hotUpper(redeclare package Medium = Medium, z_a=3.330575, z_tank=6.7992625, exposeState_b=true, runs=[0.473075,0.473075; 0.238125,0.193675; 3.0099,3.0099; 0.55245,0; 1.148475,0; 0.2079625,-0.2079625], n=nRun, UA=UA_insulation, T_room=T_room, T_a_start=T_upper_start, m_flow_a_start=m_flow_start)
     "From the heat exchanger up to the middle of the cooler" annotation (Placement(transformation(extent={{-30,60},{-50,80}})));
@@ -102,7 +102,7 @@ model CoupledLoops_NaturalCirculation "Two oil loops, one above the other, drive
   inner TRANSFORM.Fluid.SystemTF systemTF annotation (Placement(transformation(extent={{80,80},{100,100}})));
 protected
   parameter Real r=6.097763e-4/(12*1.100345693e-4) "Flow area of the pipe over that of the 12 tubes of the cooler, whose velocity its loss formula uses";
-  parameter SI.Length L_lower=1.92405 + 3.146425 + 3.974465 "Length of the lower loop without the heat exchanger";
+  parameter SI.Length L_lower=1.92405 + 3.146425 + 2.787015 "Length of the lower loop without the heat exchanger";
 equation
   connect(heater.port_b, hotLower.port_a);
   connect(hotLower.port_b, lossHotLower.port_a);
