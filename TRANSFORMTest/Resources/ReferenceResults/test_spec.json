@@ -80296,6 +80296,72 @@
       "simulation": {
         "timeout": 240
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.Refinement_HotWall",
+      "description": "Outlet temperature of GenericPipe_MultiTransferSurface with a wall of constant temperature, less the exact solution of the energy equation, with 5, 10, 20 and 40 volumes (x[1] to x[4]): the error must be that of fully mixed volumes in a row, absolute 1e-3 K. x[5]: observed order of convergence from 20 to 40 volumes, 0.9 to 1.1. Status: validated (reference: exact solution of the energy equation).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": -2.77358,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": -1.44411,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": -0.73741,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": -0.37268,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[5]",
+            "min_value": 0.9,
+            "max_value": 1.1,
+            "window": {
+              "start": 400
+            }
+          }
+        ]
+      }
     }
   ]
 }
