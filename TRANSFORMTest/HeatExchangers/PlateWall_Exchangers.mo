@@ -5,10 +5,10 @@ model PlateWall_Exchangers
   import G = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.HeatExchanger;
   Layouts_Exchanger base(
     alpha_tube=3000,
-    alpha_shell=2000,
+    alpha_shell=4000,
     m_flow=0.1,
     T_start_tube=300,
-    hx(redeclare package Material_tubeWall = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_7990_cp_500, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
+    hx(shell(heatTransfer(CF=0.5)), redeclare package Material_tubeWall = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_7990_cp_500, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
     redeclare model Geometry = G.CompactPlateHX (
         plateStructure="Shell-Tube-Shell",
         height_tube=0.004,
@@ -19,11 +19,11 @@ model PlateWall_Exchangers
         nV=3,
         nR=2));
   Layouts_Exchanger_withMass withMass(
-    alpha_tube=3000,
+    alpha_tube=6000,
     alpha_shell=2000,
     m_flow=0.1,
     T_start_tube=300,
-    hx(redeclare package Material_wall = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_7990_cp_500, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
+    hx(tube(heatTransfer(CF=0.5)), redeclare package Material_wall = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_7990_cp_500, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
     redeclare model Geometry = G.CompactPlateHX (
         plateStructure="Shell-Tube-Shell",
         height_tube=0.004,
@@ -34,11 +34,11 @@ model PlateWall_Exchangers
         nV=3,
         nR=2));
   Layouts_Exchanger_Rwall Rwall(
-    alpha_tube=3000,
-    alpha_shell=2000,
+    alpha_tube=6000,
+    alpha_shell=4000,
     m_flow=0.1,
     T_start_tube=300,
-    hx(redeclare package Material_tubeWall = TRANSFORM.Media.Solids.SS316, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
+    hx(tube(heatTransfer(CF=0.5)), shell(heatTransfer(CF=0.5)), redeclare package Material_tubeWall = TRANSFORM.Media.Solids.SS316, energyDynamics=fill(Modelica.Fluid.Types.Dynamics.FixedInitial, 3), nParallel=2),
     redeclare model Geometry = G.CompactPlateHX (
         plateStructure="Shell-Tube-Shell",
         height_tube=0.004,
@@ -57,7 +57,8 @@ model PlateWall_Exchangers
     Documentation(info="<html>
 <p>Validation test for the flat wall of <code>GenericDistributed_HX</code>, <code>GenericDistributed_HX_withMass</code> and
 <code>GenericDistributed_HX_Rwall</code>: plate channels ordered Shell-Tube-Shell, plates of 0.5 mm, 3000 W/(m2.K) in the tube and 2000 W/(m2.K)
-in the shell channels, two exchangers in parallel, everything at 300 K at the start.</p>
+in the shell channels, two exchangers in parallel, everything at 300 K at the start.
+Some of these coefficients are given as twice the value with a correction factor <code>CF</code> of 0.5.</p>
 <p>x[1] to x[3]: heat flow of the three models. x[4], x[5]: heat stored in the wall since the start, first and second model. x[6] to x[8]: sum of
 the three resistances in <code>summary</code>. x[9]: conductivity of the wall in the first volume of the third model, stainless steel.</p>
 <p>Status: validated (reference: heat balance by hand with four plates of 0.1 m x 0.5 m).</p>

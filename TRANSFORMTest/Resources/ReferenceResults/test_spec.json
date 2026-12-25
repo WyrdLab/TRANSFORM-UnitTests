@@ -6437,7 +6437,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.PlateWall_Exchangers",
-      "description": "Flat wall between plate channels (Shell-Tube-Shell, 0.5 mm, 3000 and 2000 W/(m2.K)) in GenericDistributed_HX, _withMass and _Rwall, two exchangers in parallel. Heat flow of the three (x[1..3]) and heat stored in the wall since the start of the first two (x[4], x[5]), sum of the three resistances in summary of each (x[6..8]), at the end, relative 0.002; conductivity of the steel wall in the first volume of _Rwall (x[9]), relative 0.001. Status: validated (reference: heat balance by hand with four plates of 0.1 m x 0.5 m).",
+      "description": "Flat wall between plate channels (Shell-Tube-Shell, 0.5 mm, 3000 and 2000 W/(m2.K), partly given with a correction factor CF) in GenericDistributed_HX, _withMass and _Rwall, two exchangers in parallel. Heat flow of the three (x[1..3]) and heat stored in the wall since the start of the first two (x[4], x[5]), sum of the three resistances in summary of each (x[6..8]), at the end, relative 0.002; conductivity of the steel wall in the first volume of _Rwall (x[9]), relative 0.001. Status: validated (reference: heat balance by hand with four plates of 0.1 m x 0.5 m).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -10945,7 +10945,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.AreaShares_CubicRoots",
-      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9 (1e-8 for the moving area at 0.75 s); largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
+      "description": "Two divisions of the same area, a fixed one and one that moves with time: shares of two fixed areas (x[1], x[2]), their sum over a fixed area (x[3]) and the share of a variable area (x[4]), absolute 1e-9 (1e-8 for the moving area at 0.75 s); largest and middle root of a cubic with evenly spaced roots (x[5], x[6]), largest and smallest of three equal roots (x[7], x[8]) the real root of cubics with a very small linear term (x[9], x[10]) and of one with two complex roots (x[11]), and a root at the bound of the interval that is searched (x[12]), relative 1e-6. Status: validated (reference: overlap of the areas and factored cubics, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -11214,6 +11214,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 2.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 4.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -11256,6 +11274,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[11]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[12]"
           }
         ]
       }
@@ -12816,7 +12838,7 @@
     },
     {
       "model": "TRANSFORMTest.Blocks.EasingRamp_Sizes",
-      "description": "EasingRamp with heights from 1e-6 to 1e5 in 2 to 10 s, up and down (x[1] to x[6]), and with use_RampSlope (x[7]), divided by the height, absolute 1e-6. Status: validated (reference: circle arcs and the line that touches both, by hand).",
+      "description": "EasingRamp with heights from 1e-6 to 1e5 in 2 to 10 s, up and down (x[1] to x[6]), and with use_RampSlope (x[7]), divided by the height, and with a curvature that leaves only two arcs (x[8]), absolute 1e-6. Status: validated (reference: circle arcs and the line that touches both, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -13073,6 +13095,42 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 1.5,
+                "value": -0.7965393455,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -1.249383211,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": -2.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 9.0,
+                "value": -3.750616789,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 11.0,
+                "value": -4.330711744,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -13099,6 +13157,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
@@ -15535,7 +15597,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality",
-      "description": "x[1] to x[3]: critical quality of Biasi for boiling lengths of 0.2 to 2.2 m, relative 1e-3, x[1] and x[2] on the low and x[3] on the high quality branch; x[4], x[5]: coefficient of Alphas_TwoPhase_5Region with boiling that starts at a quality of -0.04 to 0 and ends at a quality of 0.3 and of 0.9, relative 1e-4. Status: validated (reference: the published critical heat flux solved with the heat balance of the tube outside Modelica; the coefficients given for each region).",
+      "description": "x[1] to x[3]: critical quality of Biasi for boiling lengths of 0.2 to 2.2 m, relative 1e-3, x[1] and x[2] on the low and x[3] on the high quality branch; x[6]: the same at 200 kg/(m2.s), where the high quality branch holds alone, relative 1e-3; x[4], x[5]: coefficient of Alphas_TwoPhase_5Region with boiling that starts at a quality of -0.04 to 0 and ends at a quality of 0.3 and of 0.9, relative 1e-4. Status: validated (reference: the published critical heat flux solved with the heat balance of the tube outside Modelica; the coefficients given for each region).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -15732,6 +15794,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.8630723071,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.9386788541,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9604931279,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -15750,6 +15836,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
@@ -69678,7 +69768,7 @@
     },
     {
       "model": "TRANSFORMTest.Blocks.MFBS_SwitchTimes",
-      "description": "Level of MFBS within 0.2 ms before and after some of its changes, in two periods of 1 s, with the default harmonics and the first (x[1]) and third (x[2]) set of weights and with the harmonics 1 and 3 (x[3]); level plus number of changes where the sum of cosines only touches zero (x[4]); time at the upper level of the first three (x[5] to x[7]); number of changes and length of the shortest level for a sum with pairs of very close changes (x[8], x[9]). Absolute 1e-6, x[8] relative 1e-6, x[9] relative 1e-5. Status: validated (reference: roots of the sum of cosines, found outside Modelica; quadratic equation for x[8] and x[9]).",
+      "description": "Level of MFBS within 0.2 ms before and after some of its changes, in two periods of 1 s, with the default harmonics and the first (x[1]) and third (x[2]) set of weights and with the harmonics 1 and 3 (x[3]); level plus number of changes where the sum of cosines only touches zero (x[4]); time at the upper level of the first three (x[5] to x[7]); number of changes and length of the shortest level for a sum with pairs of very close changes (x[8], x[9]); first change of a sum that is flat there (x[10], within 1e-3). Absolute 1e-6, x[8] relative 1e-6, x[9] relative 1e-5. Status: validated (reference: roots of the sum of cosines, found outside Modelica; quadratic equation for x[8] and x[9]).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -71519,6 +71609,18 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.25,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -71553,6 +71655,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
