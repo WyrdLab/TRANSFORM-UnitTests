@@ -64,7 +64,7 @@ the critical heat flux is the larger of
 $$q_1 = 15.048 \cdot 10^7 (100 D)^{-n} G^{-0.6} H (1 - x), \qquad q_2 = 2.764 \cdot 10^7 (100 D)^{-n} G^{-1/6} \left(1.468\, F\, G^{-1/6} - x\right)$$
 
 where $q_1$ decides at high and $q_2$ at low quality. `Biasi_quality` solves each together with the heat balance of a
-uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality. Tubes below 10 mm need $n = 0.6$, which
+uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality, but below 300 kg/(m² s) that of $q_1$ alone. Tubes below 10 mm need $n = 0.6$, which
 the function does not have.
 
 ## Kon'kov: quality at dryout in a round tube
