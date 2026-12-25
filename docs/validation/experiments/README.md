@@ -1,0 +1,41 @@
+# TRANSFORM against published experiments
+
+Seven published experiments, rebuilt with the library and compared with what was measured. Each page says what was done, how close TRANSFORM comes, and what that means for your own model.
+
+**The short version:** the flow of two oil loops driven by heat comes out within 9 %; a water loop agrees too, but its thermometers were too coarse for a close check. The pressure of a small pressurizer follows the measurement within a sixth of its rise while water flows, and within a third afterwards. Delayed neutrons that drift are off by a third to a half in size, because the kinetics model
+does not weight where a neutron is born, but the change over time after a pump stop is right. **Three things work only with the right choice** (steam at low flow in a rod bundle, rods after dryout, a pressurizer), and **two effects are missing**: bubbles in water that is
+still too cold to boil, and probably slow uptake of gas at a metal surface.
+
+| Experiment | How close | Verdict |
+| --- | --- | --- |
+| [Water loop driven by heat](water-loop/README.md) | temperature rise within 1.2 K in 49 states; the rise is only 0.6 to 6.5 K, and the thermometers were good to 1.1 K | ✅ agrees, but the test is coarse |
+| [Two coupled oil loops driven by heat](coupled-loops/README.md) | upper flow within 1.7 %, lower flow within 8.5 %, in 25 states; other data for the oil move the result by 2 % | ✅ agrees |
+| [Pressurizer: water pushed in and drawn off](pressurizer/README.md) | within 0.024 MPa of a rise of 0.153, and 0.007 MPa of a fall of 0.052, while water flows; later up to 0.045 MPa | ✅ agrees, **if** the wall can take heat and the exchange at the water surface is off |
+| [Molten salt reactor: delayed neutrons that drift](molten-salt-pump/README.md) | lost reactivity 0.28 % or 0.12 %, depending on what counts as core; measured 0.21 %. The decay after a pump stop agrees; after a start the model is seconds too fast | 🟡 brackets the measurement |
+| [Rod bundle cooled by steam alone](rod-bundle-steam/README.md) | standard choice: within about 130 K at higher flow, 255 to 620 K too hot at low flow. Formula of the report with radiation switched on: within 130 K at all flows | 🟡 use the formula on the page |
+| [Rod bundle after dryout](rod-bundle-film-boiling/README.md) | up to a steam quality of 0.9: 4-region model 63 to 107 % of the measured coefficient; 5-region model 1.4 to 2.8 times at all qualities | 🟡 use the 4-region model and set where dryout is |
+| [Steam bubbles in water that is too cold to boil](subcooled-boiling/README.md) | no steam where 16 to 38 % was measured; well into boiling within 0.17, typically 0.08 | 🔴 effect is missing |
+| [Deuterium through a palladium membrane](deuterium-palladium/README.md) | same as the code TMAP8 with the same uptake law; with textbook data 3 to 8 times too high in the range of the data, up to 90 times below it | 🔴 probably the speed of the surface is missing |
+
+The rod bundle counts as one experiment with two kinds of test, so there are eight pages.
+
+## What to take from this for a model
+
+| If your model has | then |
+| --- | --- |
+| natural circulation | expect the flow within about 5 to 10 %, once the pressure losses of the fittings are right. Check which flow area each loss coefficient belongs to, and compare the viscosity of your fluid with a second source |
+| a pressurizer or another tank with steam above water | connect the wall in the steam to a wall with heat capacity |
+| liquid fuel that circulates | give the kinetics model the moderated core only; the lost reactivity is then about a third too high |
+| steam between rods, above all at a Reynolds number below about 4000 | use the formula with the steam properties at the rod, set `lambda` too, and switch on `use_RadHT`. Below a Reynolds number at the rod of 2000 it is outside its published range, though it came close here |
+| tubes or rods after dryout | use `Alphas_TwoPhase_4Region`, and set `x_CHF` to the steam quality at dryout less `dx_CHF` |
+| boiling where the first bubbles matter | the library is not enough yet |
+| thin metal walls in hydrogen, deuterium or tritium at low pressure | expect a flow that is far too high |
+
+## How the comparison was made
+
+- **Published data only.** Every page names its report. Where a value was read from a figure, the page says so.
+- **Nothing was fitted here to the measurement that is compared.** One curve on the palladium page uses an uptake law that others had fitted to that experiment; the page says so. Where a model takes a measured value as input (a loss coefficient, a heat loss, a rod temperature, an uptake law), the page lists it.
+- **An independent calculation.** The flow loops, the drifting neutrons, the steam share and the membrane were also calculated by hand or in a short script, and TRANSFORM agrees with that.
+- **An independent check.** Every page was checked by a separate review (an AI session that had not written it) and corrected. It recalculated the tables from the results and compared the inputs with the reports. Two things it could not check: values read from pictures, and the original papers behind the palladium and boiling data, which are used here as others quote them.
+- **They stay checked.** Each experiment is a test in `TRANSFORMTest.Experiments`, run in Dymola and OpenModelica on Linux and Windows. A change of the library that moves a result shows up there.
+  Not every test claims agreement with the measurement: its description says what it is checked against.
