@@ -31,3 +31,4 @@ stores and releases energy as its pressure changes.
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Heat` | six adiabatic horizontal water pipes with loss coefficients: the four placements of the port states, two volumes, a single coefficient at an inner segment and at a port segment, flow from `port_b` to `port_a`, and `GenericPipe` | outlet minus inlet enthalpy is zero within 0.1 J/kg in steady flow, in Dymola and OpenModelica |
+| `TRANSFORMTest.Fluid.Pipes.Refinement_HotWall` | water at 0.1 kg/s in a pipe of 20 mm and 10 m past a wall of constant temperature, with 5, 10, 20 and 40 volumes | outlet temperature within 0.001 K of the exact solution of as many mixed volumes in a row; order of convergence to the exact solution of the pipe between 0.9 and 1.1 |
