@@ -78379,6 +78379,715 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.WaterLoop_HHHC",
+      "description": "Water driven by heat alone around a glass loop with horizontal heater and horizontal cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "dT",
+            "points": [
+              {
+                "time": 3900.0,
+                "value": 0.57,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7900.0,
+                "value": 1.8,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 11900.0,
+                "value": 2.08,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 15900.0,
+                "value": 2.8,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 19900.0,
+                "value": 2.91,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 23900.0,
+                "value": 1.87,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "dT"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "m_flow"
+          }
+        ]
+      },
+      "simulation": {
+        "timeout": 120
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.WaterLoop_HHVC",
+      "description": "Water driven by heat alone around a glass loop with horizontal heater and vertical cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "dT",
+            "points": [
+              {
+                "time": 3900.0,
+                "value": 1.44,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7900.0,
+                "value": 1.9,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 11900.0,
+                "value": 2.41,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 15900.0,
+                "value": 2.78,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 19900.0,
+                "value": 3.05,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 23900.0,
+                "value": 2.88,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "dT"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "m_flow"
+          }
+        ]
+      },
+      "simulation": {
+        "timeout": 120
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.WaterLoop_VHHC",
+      "description": "Water driven by heat alone around a glass loop with vertical heater and horizontal cooler: temperature rise over the heater (dT) in 19 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "dT",
+            "points": [
+              {
+                "time": 3900.0,
+                "value": 1.67,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7900.0,
+                "value": 2.02,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 11900.0,
+                "value": 1.32,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 15900.0,
+                "value": 2.7,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 19900.0,
+                "value": 3.3,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 23900.0,
+                "value": 3.08,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 27900.0,
+                "value": 4.1,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 31900.0,
+                "value": 3.12,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 35900.0,
+                "value": 3.98,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 39900.0,
+                "value": 3.72,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 43900.0,
+                "value": 3.87,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 47900.0,
+                "value": 3.86,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 51900.0,
+                "value": 3.9,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 55900.0,
+                "value": 3.54,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 59900.0,
+                "value": 4.7,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 63900.0,
+                "value": 4.61,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 67900.0,
+                "value": 4.75,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 71900.0,
+                "value": 4.39,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 75900.0,
+                "value": 4.59,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "dT"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "m_flow"
+          }
+        ]
+      },
+      "simulation": {
+        "timeout": 240
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.WaterLoop_VHVC",
+      "description": "Water driven by heat alone around a glass loop with vertical heater and vertical cooler: temperature rise over the heater (dT) in 18 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "dT",
+            "points": [
+              {
+                "time": 3900.0,
+                "value": 2.0,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7900.0,
+                "value": 1.75,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 11900.0,
+                "value": 3.5,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 15900.0,
+                "value": 2.74,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 19900.0,
+                "value": 4.0,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 23900.0,
+                "value": 4.37,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 27900.0,
+                "value": 4.16,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 31900.0,
+                "value": 4.75,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 35900.0,
+                "value": 5.065,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 39900.0,
+                "value": 4.953,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 43900.0,
+                "value": 4.25,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 47900.0,
+                "value": 4.64,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 51900.0,
+                "value": 5.47,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 55900.0,
+                "value": 5.22,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 59900.0,
+                "value": 5.49,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 63900.0,
+                "value": 6.23,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 67900.0,
+                "value": 5.68,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 71900.0,
+                "value": 6.47,
+                "tolerance": 1.2,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "dT"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "m_flow"
+          }
+        ]
+      },
+      "simulation": {
+        "timeout": 240
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.RodBundle_SteamCooling",
+      "description": "Steam cools the dry upper part of a rod bundle, six steady states of the THTF: rod surface temperature along the dry part (time 500 to 1000 s is the way from its lower to its upper end). The validation page compares it with the measured temperatures: within 133 K at the four higher steam flows, up to 618 K too high at the two lowest. Status: regression-locked only.",
+      "variables": [
+        "test_I.T_rod",
+        "test_J.T_rod",
+        "test_K.T_rod",
+        "test_L.T_rod",
+        "test_M.T_rod",
+        "test_N.T_rod"
+      ]
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.RodBundle_FilmBoiling",
+      "description": "Rods after dryout cooled by steam with drops, 26 levels of 17 steady tests of the THTF, one level per second, wall at the measured temperature. The coefficient of Alphas_TwoPhase_5Region (alpha_5Region) and, below a steam quality of 0.9, that of Alphas_TwoPhase_4Region (alpha_4Region) against the values that the report calculates with the same two formulas, relative 5 % (its steam properties differ). The surface temperatures (T_4Region, T_5Region) are locked; the validation page compares them with the measured ones. Status: validated (reference: NUREG/CR-2435, Appendix D, columns HDR and HG59).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "alpha_5Region",
+            "points": [
+              {
+                "time": 0.5,
+                "value": 4578,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 5681,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 6777,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 3489,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 4351,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 5247,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 4705,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.5,
+                "value": 5665,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 8.5,
+                "value": 6577,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.5,
+                "value": 3177,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.5,
+                "value": 2253,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.5,
+                "value": 3068,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.5,
+                "value": 5127,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 13.5,
+                "value": 6170,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.5,
+                "value": 7160,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.5,
+                "value": 1462,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 16.5,
+                "value": 3642,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 17.5,
+                "value": 4224,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 18.5,
+                "value": 4892,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.5,
+                "value": 4479,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.5,
+                "value": 5181,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 21.5,
+                "value": 2115,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 22.5,
+                "value": 2359,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 23.5,
+                "value": 2604,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 24.5,
+                "value": 3055,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.5,
+                "value": 2405,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "alpha_4Region",
+            "points": [
+              {
+                "time": 0.5,
+                "value": 1874,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 2265,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 2612,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 1280,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 1713,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 1961,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 1865,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.5,
+                "value": 2173,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.5,
+                "value": 909,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.5,
+                "value": 1264,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.5,
+                "value": 2077,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 13.5,
+                "value": 2456,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.5,
+                "value": 2818,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.5,
+                "value": 679,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 16.5,
+                "value": 1644,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 17.5,
+                "value": 1950,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 19.5,
+                "value": 2203,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.5,
+                "value": 2398,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 21.5,
+                "value": 940,
+                "tolerance": 0.05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "T_4Region"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "T_5Region"
+          }
+        ]
+      }
     }
   ]
 }

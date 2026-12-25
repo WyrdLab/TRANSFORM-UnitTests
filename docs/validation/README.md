@@ -70,6 +70,9 @@ page still holds.
 | [Radiation in the lumped heat transfer models](lumped-wall-radiation/README.md) | `Fluid.ClosureRelations.HeatTransfer.Models.Lumped`: `Alphas`, `Nus`, `Nus_SinglePhase_2Region` with `use_RadHT = true` | `TRANSFORMTest.Fluid.ClosureRelations.LumpedRadiation` |
 | [Reynolds relation friction](reynolds-relation/README.md) | `Fluid.ClosureRelations.PressureLoss.Functions.TubesAndConduits.SinglePhase.LaminarTurbulent_ReynoldsRelation`, `Models.DistributedPipe_1D.SinglePhase_ReynoldsRelation_NumStable` | `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_RoundTrip`, `ReynoldsRelation_Pipe` |
 | [Baffled shell side by the Bell-Delaware method](baffled-shell/README.md) | `BaffledShell_BellDelaware` (heat transfer and flow model), `Nu_BellDelaware_BaffledShell`, `PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide` | `TRANSFORMTest.HeatExchangers.BaffledShell_WorkedExamples`, `BaffledShell_Losses`, `BaffledShell_FlowModel`, `BaffledShell_Volumes` |
+| [Experiment: water loop driven by heat](experiments/water-loop/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, natural circulation | `TRANSFORMTest.Experiments.WaterLoop_HHHC`, `WaterLoop_HHVC`, `WaterLoop_VHHC`, `WaterLoop_VHVC` |
+| [Experiment: rod bundle cooled by steam alone](experiments/rod-bundle-steam/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, `Nus_SinglePhase_2Region` | `TRANSFORMTest.Experiments.RodBundle_SteamCooling` |
+| [Experiment: rod bundle after dryout](experiments/rod-bundle-film-boiling/README.md) | `Alphas_TwoPhase_4Region`, `Alphas_TwoPhase_5Region`, `alpha_Groeneveld` | `TRANSFORMTest.Experiments.RodBundle_FilmBoiling` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.
