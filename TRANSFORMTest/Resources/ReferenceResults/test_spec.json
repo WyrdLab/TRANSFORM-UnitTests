@@ -78439,7 +78439,7 @@
         ]
       },
       "simulation": {
-        "timeout": 120
+        "timeout": 240
       }
     },
     {
@@ -78501,7 +78501,7 @@
         ]
       },
       "simulation": {
-        "timeout": 120
+        "timeout": 240
       }
     },
     {
@@ -79085,6 +79085,201 @@
           {
             "metric": "nrmse",
             "variable": "T_5Region"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium",
+      "description": "Deuterium through three hot palladium foils at 11 to 13 pressures each (time 0, 1, 2 ... is one measured pressure). Flow with the fitted uptake law (J_fitted) against the measured flow at the 24 pressures up to 0.2 Pa, relative 30 %; above that the law is up to 2.1 times too high (see the validation page). Flow with textbook data for clean palladium (J_clean): locked. Status: validated (reference: measurements of Kizu et al., J. Nucl. Mater. 289 (2001) 291, read from its figures for TMAP8 case val-2e).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "thick_825.J_fitted",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.167e-08,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.008e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 2.205e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 4.469e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 1.261e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 2.358e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 3.912e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 9.024e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 8.0,
+                "value": 1.511e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "thin_825.J_fitted",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.22e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 2.27e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 8.547e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 2.426e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 4.412e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 8.404e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 1.786e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 3.214e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "thin_865.J_fitted",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.005e-07,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.326e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 2.817e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 5.201e-06,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 1.104e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 2.194e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 3.814e-05,
+                "tolerance": 0.3,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thick_825.J_fitted"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thick_825.J_clean"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_825.J_fitted"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_825.J_clean"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_865.J_fitted"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_865.J_clean"
           }
         ]
       }

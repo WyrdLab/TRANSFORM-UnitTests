@@ -17,15 +17,15 @@ partial model PartialWaterLoop "Rectangular glass loop in which water is driven 
   final parameter SI.TemperatureDifference dT_start=Qs[1]/(4180*m_flow_start) "Start value of the rise over the heater";
   parameter SI.Time ramp=1000 "Time from one steady state to the next";
   final parameter Integer nQ=size(Qs, 1) "Number of steady states";
-  Integer i(start=1, fixed=true) "Number of the present steady state";
-  Real s=if i == 1 then 1 else min(1, (time - (i - 1)*period)/ramp) "Way from the previous steady state to this one";
-  SI.Power Q=Qs[max(1, i - 1)] + s*(Qs[i] - Qs[max(1, i - 1)]) "Heater power";
-  SI.Temperature Tm_set=Tms[max(1, i - 1)] + s*(Tms[i] - Tms[max(1, i - 1)]) "Mean temperature to be reached";
+  Real s[nQ - 1]={noEvent(max(0, min(1, (time - k*period)/ramp))) for k in 1:nQ - 1}
+    "Way from each steady state to the next. Without events: a restart of the solver can fail here, because water is hardly compressible";
+  SI.Power Q=Qs[1] + sum((Qs[k + 1] - Qs[k])*s[k] for k in 1:nQ - 1) "Heater power";
+  SI.Temperature Tm_set=Tms[1] + sum((Tms[k + 1] - Tms[k])*s[k] for k in 1:nQ - 1) "Mean temperature to be reached";
   SI.Temperature Tm=sum({heater.Vs*heater.mediums.T,hotLeg.Vs*hotLeg.mediums.T,cooler.Vs*cooler.mediums.T,coldLeg.Vs*coldLeg.mediums.T})
       /(sum(heater.Vs) + sum(hotLeg.Vs) + sum(cooler.Vs) + sum(coldLeg.Vs)) "Mean temperature of the loop";
   SI.Power Q_cooler=Q + 20*(Tm - Tm_set) "Heat taken out: settles where the mean temperature is the measured one";
   SI.TemperatureDifference dT=hotLeg.mediums[1].T - coldLeg.mediums[coldLeg.nV].T "Temperature rise over the heater";
-  SI.TemperatureDifference dT_measured=dTs[i] "Measured rise over the heater";
+  SI.TemperatureDifference dT_measured=dTs[1] + sum((dTs[k + 1] - dTs[k])*s[k] for k in 1:nQ - 1) "Measured rise over the heater";
   SI.MassFlowRate m_flow=heater.port_a.m_flow "Flow rate around the loop";
   LoopPipe heater(
     D=D, runs={heater_run}, n=nRun, Q=Q,
@@ -75,10 +75,6 @@ protected
       p_a_start=101325,
       p_b_start=101325);
   end LoopPipe;
-algorithm
-  when sample(period, period) then
-    i := min(pre(i) + 1, nQ);
-  end when;
 equation
   connect(heater.port_b, hotLeg.port_a) annotation (Line(points={{-60,10},{-60,60},{-10,60}}, color={0,127,255}));
   connect(hotLeg.port_b, cooler.port_a) annotation (Line(points={{10,60},{60,60},{60,10}}, color={0,127,255}));

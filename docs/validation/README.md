@@ -73,6 +73,7 @@ page still holds.
 | [Experiment: water loop driven by heat](experiments/water-loop/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, natural circulation | `TRANSFORMTest.Experiments.WaterLoop_HHHC`, `WaterLoop_HHVC`, `WaterLoop_VHHC`, `WaterLoop_VHVC` |
 | [Experiment: rod bundle cooled by steam alone](experiments/rod-bundle-steam/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, `Nus_SinglePhase_2Region` | `TRANSFORMTest.Experiments.RodBundle_SteamCooling` |
 | [Experiment: rod bundle after dryout](experiments/rod-bundle-film-boiling/README.md) | `Alphas_TwoPhase_4Region`, `Alphas_TwoPhase_5Region`, `alpha_Groeneveld` | `TRANSFORMTest.Experiments.RodBundle_FilmBoiling` |
+| [Experiment: deuterium through a palladium membrane](experiments/deuterium-palladium/README.md) | `HeatAndMassTransfer.Resistances.Mass.SolubilityInterface`, `DiscritizedModels.HMTransfer_1D` | `TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.
