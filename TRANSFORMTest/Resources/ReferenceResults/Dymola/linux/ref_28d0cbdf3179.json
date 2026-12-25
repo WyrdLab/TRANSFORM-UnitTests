@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop",
   "status": "active",
   "date_added": "2026-12-25T19:14:24.932189+00:00",
-  "last_updated": "2026-12-25T19:14:24.932189+00:00",
+  "last_updated": "2026-12-25T19:52:20.912416+00:00",
   "simulation": {
     "stop_time": 580.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-25T19:13:48+00:00"
+    "run_started": "2026-12-25T19:51:21+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 3.21,
+      "cpu_time_integration": 3.22,
       "result_points": 1187,
       "accepted_steps": 1846,
       "f_evaluations": 3765,
@@ -525,18 +525,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 9.6,
+      "translation_wall": 9.96,
       "sim_wall": 3.53,
-      "other_wall": 0.18,
-      "total_wall": 13.3
+      "other_wall": 0.17,
+      "total_wall": 13.65
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 3.2237420082092285,
-      "min": 0.00924300029873848,
-      "max": 3.2237420082092285
+      "final": 3.2255420684814453,
+      "min": 0.009317000396549702,
+      "max": 3.2255420684814453
     },
     {
       "name": "EventCounter",

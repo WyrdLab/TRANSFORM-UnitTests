@@ -41,37 +41,53 @@ Rod temperature, TRANSFORM minus measurement:
 
 The calculated steam temperature stays within 20 K of the value that the report obtains from its own heat balance.
 
-Three effects explain the differences:
+What explains the differences:
 
 - **Radiation.** At these temperatures the rods also radiate heat to the steam. By the report's estimate that is 10 to 25 % of the heat at the
-  highest flows and up to 65 % at the lowest. TRANSFORM's pipe models leave it out.
-- **Low flow.** Below a Reynolds number of 2300 the standard choice assumes calm flow in a round tube. In the bundle the
-  steam still mixes, and the measured coefficient is 3 to 8 times higher.
-- **Spacer grids.** A grid stirs the steam. The rods are 50 to 120 K cooler right behind it (at 3.34 m) than just before. TRANSFORM has no
-  grid effect. In test L, near the saturation temperature, the coefficient is also up to 60 % too high, because Dittus-Boelter takes all properties at the
+  highest flows and up to 65 % at the lowest. The pipe models of TRANSFORM leave it out unless `use_RadHT` is switched on.
+- **Low flow.** Below a Reynolds number of 2300 the standard choice assumes calm flow in a round tube. Without the radiation, the measured coefficient is still 3.4 to 5.5 times that in test N,
+  and 1.0 to 2.0 times in test K. The report takes mixed convection as the most likely cause, but does not prove it.
+- **Spacer grids.** A grid stirs the steam. At the four higher flows the rods are 50 to 120 K cooler right behind it (at 3.34 m) than just before; at the two lowest flows the grid shows almost no effect.
+  TRANSFORM has no grid effect.
+- **Properties.** In test L, near the saturation temperature, the coefficient is also up to 60 % too high, because Dittus-Boelter takes all properties at the
   steam temperature and ignores the much hotter steam at the rod.
+
+In tests K and N, the top three and two levels of the report are not used here. With them, the smallest differences would be about 15 K smaller.
 
 ## What to use instead
 
 The report recommends a formula with the steam properties at the rod temperature (index w), to which the radiation is added:
 
-$$Nu_w = 0.021\,Re_w^{0.8}\,Pr_w^{0.4}, \qquad Re_w = \frac{G D_h}{\mu_w}\,\frac{\rho_w}{\rho}$$
+$$Nu_w = 0.021\,Re_w^{0.8}\,Pr_w^{0.4}, \qquad Re_w = \frac{G D_h}{\mu_w}\,\frac{\rho_w}{\rho}, \qquad \alpha = \frac{Nu_w\,\lambda_w}{D_h}$$
 
-Worked out by hand with the radiation of the report, it gives:
+In `Nus_SinglePhase_2Region`, set **all** of these:
+
+| Parameter | Value |
+| --- | --- |
+| `Nus_turb` and `Nus_lam` | $Nu_w$ |
+| `lambda` | the conductivity at the rod temperature, $\lambda_w$. The default is the one of the steam between the rods; with it the rods come out about 180 K hotter at the highest flows |
+| `use_RadHT` | `true` |
+| `epsilon` | 0.35, which gives the whole radiation that the report calculates for these tests: to the steam, and to the unheated rods. For the steam alone it would be 0.29 to 0.33 |
+
+TRANSFORM then gives, with the steam temperature of the report:
 
 | Test | I | L | J | M | N | K |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mean difference | +64 K | +61 K | +17 K | +37 K | +70 K | −2 K |
-| Largest | 128 K | 143 K | 70 K | 83 K | 140 K | 20 K |
+| $Re_w$, thousands | 5.4 to 6.5 | 4.2 to 5.9 | 2.8 to 3.1 | 2.7 to 3.1 | 1.1 to 1.3 | 0.9 to 1.0 |
+| Mean difference | +55 K | +59 K | +14 K | +38 K | +66 K | −3 K |
+| Lowest to highest | +25 to +112 K | +13 to +130 K | −16 to +61 K | −7 to +78 K | +40 to +117 K | −19 to +16 K |
 
-It is on the safe side (rods too hot) and holds at low flow too. In TRANSFORM, enter it as `Nus_turb` and `Nus_lam` of `Nus_SinglePhase_2Region`. There is
-no ready-made model for it, and none for the radiation to steam.
+- **Its range:** the report recommends the formula for $Re_w$ from 2000 to 10 000. Below 2000 (tests N and K) it gives no best formula and advises $Nu_w = 4\,Pr_w^{0.4}$ as a
+  cautious choice. That the formula also comes close in N and K is an observation on these two tests, not a rule.
+- **Not always on the safe side:** in J, M and K, some rods are up to 19 K hotter than calculated.
+- `TRANSFORMTest.Experiments.RodBundle_SteamCooling_WallProperties` shows how to write it.
 
 ## Tests
 
 | Test | What it checks |
 | --- | --- |
 | `TRANSFORMTest.Experiments.RodBundle_SteamCooling` | the rod temperature along the dry part of all six states stays as calculated here. It locks the result and does not claim agreement with the measurement |
+| `TRANSFORMTest.Experiments.RodBundle_SteamCooling_WallProperties` | the rod temperature with the formula above against the same formula worked out by hand, within 5 K |
 
 ## References
 

@@ -2,7 +2,8 @@
 
 **In short:** heated water rises, cooled water sinks, and the loop flows without a pump. TRANSFORM
 calculates how much the water warms up in the heater within 1.2 K of the measured value in all 49 steady
-states. The thermometers were good to 1.1 K each, so the experiment cannot tell the two apart.
+states. The thermometers were good to 1.1 K each, and the rise itself is only 0.6 to 6.5 K. So the test shows that nothing is badly wrong,
+**but it cannot confirm the flow to a few percent**.
 
 ![Four layouts of the loop, and the temperature rise over the heater against the heater power, measured and calculated](figure.svg)
 
@@ -13,8 +14,8 @@ Bhabha Atomic Research Centre in India. A wire around the tube heats the water, 
 the cooler at the top or in the right leg, which gives four layouts. For each one the report
 lists the heater power, the mean temperature of the loop and the temperature rise over the heater, from 55 to 1015 W.
 
-Such a loop is a strict test of a pipe model. Nothing sets the flow: it follows from the small difference in
-weight between the warm and the cold side, about 10 Pa, against friction and bends.
+Nothing sets the flow in such a loop: it follows from the small difference in weight between the warm and the cold side, 6 to 44 Pa,
+against friction and bends.
 
 ## The model
 
@@ -38,14 +39,15 @@ The dimensions are those of Table 12 of the report. No value was fitted to the m
 | vertical, horizontal | 19 | +0.27 K | 0.61 K | +1.11 K |
 | vertical, vertical | 18 | -0.03 K | 0.51 K | -1.00 K |
 
-The difference is TRANSFORM minus measurement. In the laminar range the model also agrees within 3 % with a hand calculation from the formula for laminar flow in a round tube.
+The difference is TRANSFORM minus measurement. Compared with the measured rise itself it is 24 % (root mean square), and up to 90 % for the smallest rises. In the laminar range the model also agrees within 3 % with a hand calculation from the formula for laminar flow in a round tube.
 
-**Above about 500 W** TRANSFORM is mostly on the high side, by up to 1.1 K. The water is then at 50 to 70 °C, and the
+**Above about 500 W** TRANSFORM is high in 20 of 23 states, by up to 1.1 K. The water is then at 50 to 70 °C, and the
 heat that the loop loses to the room is not in the model, because the report does not give it. It would make the measured rise smaller. Whether it explains the
 difference is not shown.
 
 ## What this comparison does not show
 
+- Whether the friction is right in detail. A calculation with laminar friction alone, without any turbulence, done by hand, also stays within 1.2 K in all 49 states.
 - The volumes are not infinitely small. With 10 instead of 5 per run, the first result changes by 0.002 K with a horizontal heater and
   cooler, and rises from 2.32 to 2.35 K with both vertical (about 2.39 K for very fine volumes). That is small against the thermometers.
 - The report also lists flow rates, but they are not a second measurement: they were calculated from the power and the

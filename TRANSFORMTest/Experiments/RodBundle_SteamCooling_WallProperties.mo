@@ -15,7 +15,7 @@ protected
     parameter SI.Length z[:] "Levels";
     parameter SI.Temperature Ts_vapor[size(z, 1)] "Steam temperature";
     parameter SI.HeatFlux q_rods[size(z, 1)] "Heat flux of the rods";
-    parameter SI.Emissivity epsilon=0.35 "Gives the radiation to the steam that the report calculates for these tests";
+    parameter SI.Emissivity epsilon=0.35 "Gives the radiation that the report calculates for these tests, to the steam and to the unheated rods";
     parameter SI.Area A=0.183960/29.7614 "Flow area";
     parameter SI.Length D_h=0.0123 "Hydraulic diameter";
     input Real x "Place along the dry part, 0 to 1";

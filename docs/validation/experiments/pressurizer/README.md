@@ -1,7 +1,8 @@
 # Pressurizer: water pushed in and drawn off
 
 **In short:** `Fluid.Volumes.Pressurizer` follows the pressure of a small steam and water tank to within 0.024 MPa while cold water is pushed in, and
-to within 0.007 MPa while hot water is drawn off, without any fitted number. For that, **the steel wall must be able to take heat from the steam, and the exchange
+to within 0.007 MPa while hot water is drawn off, without any fitted number. For comparison: the measured pressure changes by 0.153 and 0.052 MPa in that time.
+After the flow has stopped, the difference grows to 0.045 and 0.015 MPa. For that, **the steel wall must be able to take heat from the steam, and the exchange
 between steam and water surface must be off when cold water enters from below.** Either one done differently gives a completely wrong pressure.
 
 ![Pressure over time in both tests, measured and calculated](figure.svg)
@@ -41,6 +42,7 @@ The report states 0.35 kg/s for the water drawn off. That does not fit its own l
 - **The wall decides.** Steam condenses on the steel and gives it heat. Without that the pressure would go to 2.3 MPa.
 - **After the flow has stopped** the measured pressure keeps falling, and the calculated one levels out. The model has no heat loss to the room and no heat
   flow along the wall to the cold water.
+- **The reading of the figure** is a source of error of its own: a table of the report gives 0.817 MPa at the end of the second test, its figure 0.806 MPa.
 - **For comparison:** two established plant codes, APROS and TRACE, reach 0.834 and 0.809 MPa in the first test.
 
 How much the assumptions matter for the highest pressure in the first test:
@@ -49,7 +51,7 @@ How much the assumptions matter for the highest pressure in the first test:
 | --- | --- |
 | Steam to wall 5 000 or 20 000 instead of 10 000 W/(m² K) | 0.890 or 0.869 MPa |
 | Levels of the report's table (0.35 to 0.86 m) instead of its figure | 0.896 MPa |
-| Steam to water surface switched on with the values of the library example `Pressurizer_withWall_Test` | falls to 0.06 MPa |
+| Steam to water surface switched on with the values of the library example `Pressurizer_withWall_Test` | falls to 0.055 MPa |
 
 ## What this means for a model
 
@@ -62,7 +64,7 @@ How much the assumptions matter for the highest pressure in the first test:
 
 | Test | What it checks |
 | --- | --- |
-| `TRANSFORMTest.Experiments.Pressurizer_Surge` | both pressures against the measured curves, within 0.03 MPa while water enters and 0.02 MPa while and after it is drawn off; everything stays as calculated here |
+| `TRANSFORMTest.Experiments.Pressurizer_Surge` | both pressures against the measured curves, within 0.03 MPa while water enters and 0.02 MPa while and after it is drawn off (the time after water has entered is not checked against the measurement); everything stays as calculated here |
 
 ## References
 

@@ -1,9 +1,9 @@
 # Deuterium through a palladium membrane
 
 **In short:** TRANSFORM's parts for uptake and diffusion calculate the same as TMAP8, a code made for this purpose. With the uptake law fitted in earlier work,
-the flow is within 30 % of the measurement up to 0.2 Pa and up to 2.1 times too high at 3.4 Pa. **With textbook data for clean palladium it is 3 to 90
-times too high**, because TRANSFORM assumes that gas and metal are always in equilibrium at the surface. For thin metal in a gas at low pressure that does not
-hold.
+the flow is within 30 % of the measurement up to 0.2 Pa and up to 2.1 times too high at 3.4 Pa. **With textbook data for clean palladium it is 3 to 8
+times too high at the pressures for which the data were measured, and up to 90 times below them.** TRANSFORM assumes that gas and metal are always in equilibrium at the surface. For
+thin metal at low pressure that probably does not hold.
 
 ![Deuterium flow over the pressure for three membranes, measured and calculated](figure.svg)
 
@@ -26,7 +26,7 @@ It is calculated twice, with two sets of data for the uptake:
 | Curve | Exponent $n$ | Data |
 | --- | --- | --- |
 | Fitted uptake | 0.9297 | the values that the validation of TMAP7 and TMAP8 uses for this experiment. They were chosen to match it, so this curve is no prediction |
-| Clean palladium | 0.5 (Sieverts' law) | permeability $2.20\cdot10^{-7}\,e^{-1885/T}$ mol/(m s Pa$^{0.5}$) for hydrogen, divided by $\sqrt 2$ for deuterium. It was measured between 300 and 709 K, so it is extrapolated here |
+| Clean palladium | 0.5 (Sieverts' law) | permeability $2.20\cdot10^{-7}\,e^{-1885/T}$ mol/(m s Pa$^{0.5}$) for hydrogen, divided by $\sqrt 2$ for deuterium. It was measured between 300 and 709 K and at 0.04 to 7 Pa, so it is extrapolated here in temperature, and in pressure for the lowest points |
 
 In a steady state only the product of diffusion coefficient and solubility counts, so the diffusion coefficient is the same for both.
 
@@ -40,12 +40,12 @@ Calculated flow over measured flow:
 | 25 µm, 825 K | 0.73 to 0.94 | 1.74 | 32 % (31 %) | 3.1 to 53 |
 | 25 µm, 865 K | 0.91 to 1.22 | 2.06 | 48 % (48 %) | 2.7 to 37 |
 
-- **The calculation is right.** At the 14 pressures of the published TMAP8 results, the same equations give the same flow within 0.01 %. TRANSFORM solves them
-  to the last digit shown in the table.
+- **The calculation is right.** At the 14 pressures of the published TMAP8 results, the formula for steady diffusion gives the same flow within 0.01 %, and TRANSFORM
+  agrees with that formula just as well.
 - **The assumption at the surface is not.** With equilibrium at clean surfaces the flow would rise with the square root of the pressure.
-  Measured, it rises almost in proportion to the pressure at first. That is the usual sign that gas molecules split up or recombine too slowly at the surface.
+  Measured, it rises almost in proportion to the pressure at first. The usual explanation is that gas molecules split up or recombine too slowly at the surface.
 - **One observation does not fit that explanation:** the thinner foil lets through about twice as much, which is what diffusion alone would give. Whether the
-  two foils had different surfaces is not known.
+  two foils had different surfaces is not known, so the cause stays open.
 
 ## What this means for a model
 

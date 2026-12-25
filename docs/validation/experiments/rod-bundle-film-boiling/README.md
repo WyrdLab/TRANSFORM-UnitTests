@@ -2,8 +2,10 @@
 
 **In short:** when the water film on a hot rod has dried out, only steam with drops cools it, and the rod gets several hundred kelvin hotter.
 Up to a steam quality of 0.9, `Alphas_TwoPhase_4Region`, which uses Groeneveld's formula there, gives 63 to 107 % of the measured
-heat transfer coefficient. `Alphas_TwoPhase_5Region` gives 1.4 to 2.7 times the measured one, so its rods are 100 to 245 K too cold. **For
-rods or tubes after dryout, use the 4-region model.**
+heat transfer coefficient. `Alphas_TwoPhase_5Region` gives 1.4 to 2.8 times the measured one, so its rods are 100 to 245 K too cold. **For
+rods or tubes after dryout, use the 4-region model, and set its `x_CHF` to the steam quality at which the rods dry out, less `dx_CHF` (0.1).** The change to the dryout formula is spread over
+`x_CHF` ± `dx_CHF`, so with the dryout quality itself, 8 of the 26 levels would still come out 240 to 400 K too cold. The default of `x_CHF` is made for other conditions: here it would keep
+14 of the 26 levels partly in boiling, with rods 200 to 430 K too cold.
 
 ![Calculated over measured heat transfer coefficient, and calculated against measured rod temperature](figure.svg)
 
@@ -14,13 +16,14 @@ pressurized water reactor. Water flowed upwards, and the power was raised until 
 steady states at 4.4 to 13.4 MPa.
 
 This page uses 26 levels from 17 of the 22 tests: 226 to 806 kg/(m² s), a steam quality of 0.47 to 0.99 and 330 to 950 kW/m². Each value is the
-mean of the 8 to 50 dry rods with a thermometer at that level. The other levels are left out because the printed tables could not be read
+mean of the 8 to 50 dry rods whose printed values could be read at that level. Compared with the means that the report gives, it is up to 17 K off. The other levels are left out because the printed tables could not be read
 reliably, or because fewer than eight dry rods were measured there. Rods at one level differ: their temperatures typically spread over 50 to 200 K.
 
 ## The model
 
 | Part | How it is calculated |
 | --- | --- |
+| Dryout | `x_CHF` = 0.2, below every measured quality, so that all levels count as dried out |
 | Given | pressure, mass flux, heat flux, steam quality (from the heat balance of the report) and measured surface temperature |
 | `Alphas_TwoPhase_4Region` | Groeneveld's formula up to a quality of 0.9; from 0.9 to 1 it changes gradually to Dittus-Boelter for steam |
 | `Alphas_TwoPhase_5Region` | Dittus-Boelter for steam at the speed of the mixture, known as Dougall-Rohsenow |
