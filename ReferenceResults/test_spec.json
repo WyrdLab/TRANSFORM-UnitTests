@@ -36,6 +36,12 @@
       }
     },
     {
+      "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_baffledShell",
+      "comparison": {
+        "tolerance": 0.001
+      }
+    },
+    {
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_wallR",
       "comparison": {
         "tolerance": 0.001
@@ -530,7 +536,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "values checked against easings.net's published formulas (I083)"
+        "description": "values checked against easings.net's published formulas"
       }
     },
     {
@@ -544,7 +550,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails",
         "tolerance": 1e-05
       }
     },
@@ -559,7 +565,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails (I083)",
+        "description": "easings.net within 0.2 %, smooth start; tolerance 1e-5 so that a returned jump fails",
         "tolerance": 1e-05
       }
     },
@@ -574,7 +580,7 @@
         "dy_easeInOut"
       ],
       "comparison": {
-        "description": "values checked against easings.net's published formulas (I083)"
+        "description": "values checked against easings.net's published formulas"
       }
     },
     {
@@ -1445,7 +1451,7 @@
         "lambda[1]"
       ],
       "comparison": {
-        "description": "regression lock; 500 degC only, where Fink and Leibowitz, ANL/RE-95/2 agree within its stated uncertainty; the example's 900 and 1350 degC points are above sodium's boiling point at 1 bar, so their liquid values are not tracked (I086)"
+        "description": "regression lock; 500 degC only, where Fink and Leibowitz, ANL/RE-95/2 agree within its stated uncertainty; the example's 900 and 1350 degC points are above sodium's boiling point at 1 bar, so their liquid values are not tracked"
       }
     },
     {
@@ -2412,18 +2418,135 @@
       }
     },
     {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems_old.Problem_10",
+      "model": "TRANSFORM.Fluid.Pipes.Examples.SpeciesTransportProgressionProblems.Problem_10",
       "variables": [
         "C_i[1,5]",
         "C_i[1,7]",
         "C_i[1,8]",
         "C_i[1,9]"
       ],
-      "comparison": {
-        "description": "regression lock, checked: C_i[1,5], [1,7], [1,8], [1,9] (U-237, U-239, Pu-239, Np-239) agree within 1e-5 relative with an independent matrix exponential of the model's decay matrix and C_i_analytical[1,8] within 5e-8; the decay chain also agrees with the Bateman formula at 4320 s. 4.8e-6 of the C_i difference is the water density (the water starts 23 mK above the 293.15 K start value). The half-lives of those four nuclides implied by the model's constants match the IAEA LiveChart ground-state data: U-239, Np-239, Pu-239 within 5e-5, U-237 within 3e-4. The other five species change by less than 1e-8 relative and are not tracked, nor is any other closed form. Zero flow, one cell: advection is not exercised. Solver tolerance 1e-6: at the default 1e-4 the tools differ by 1.7e-4 (NRMSE)"
+      "description": "Decay chain of nine uranium, neptunium and plutonium isotopes in one volume without flow: U-237, U-239, Pu-239 and Np-239, within 2e-5 (relative) of the matrix exponential of the decay chain. Their half-lives in the example match the IAEA LiveChart within 3e-4. The other five species change by less than 1e-8 and are not tracked. Status: validated (reference: Bateman equations).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "C_i[1,5]",
+            "points": [
+              {
+                "time": 864.0,
+                "value": 99.8973663044,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160.0,
+                "value": 99.7436132337,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4320.0,
+                "value": 99.4878838092,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "C_i[1,7]",
+            "points": [
+              {
+                "time": 864.0,
+                "value": 65.3362169114,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160.0,
+                "value": 34.5052327341,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4320.0,
+                "value": 11.9061108603,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "C_i[1,8]",
+            "points": [
+              {
+                "time": 864.0,
+                "value": 100.348319878,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160.0,
+                "value": 101.014871299,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4320.0,
+                "value": 102.317541498,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "C_i[1,9]",
+            "points": [
+              {
+                "time": 864.0,
+                "value": 134.315463131,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160.0,
+                "value": 164.479895769,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4320.0,
+                "value": 185.776347244,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "C_i[1,5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "C_i[1,7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "C_i[1,8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "C_i[1,9]"
+          }
+        ]
       },
       "simulation": {
-        "tolerance": 1e-06
+        "stop_time": 4320,
+        "number_of_intervals": 6000,
+        "tolerance": 1e-08
       }
     }
   ]

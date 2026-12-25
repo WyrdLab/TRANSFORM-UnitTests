@@ -1,0 +1,217 @@
+{
+  "model_id": "TRANSFORMTest.HeatAndMassTransfer.BoundaryConditions.ParallelCounter_HeatAndMass",
+  "status": "active",
+  "date_added": "2026-12-24T05:57:09.167875+00:00",
+  "last_updated": "2026-12-24T05:57:09.167875+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T05:56:48+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.01628958,
+      "backend": 0.078203516,
+      "simcode": 0.004067038,
+      "templates": 0.014542473,
+      "compile": 0.45643437400000003,
+      "simulation": 0.020919271,
+      "total": 0.590606855,
+      "translation_wall": 0.57,
+      "sim_wall": 0.02,
+      "other_wall": 0.26,
+      "total_wall": 0.85
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 8,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "source.port[1].C[1]",
+      "values": [
+        6.02,
+        6.122,
+        6.224,
+        6.326,
+        6.428,
+        6.53,
+        6.632,
+        6.734,
+        6.835999999999999,
+        6.938000000000001,
+        7.04,
+        7.04
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "source.port[3].C[2]",
+      "values": [
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28,
+        9.28
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "sink.port[3].n_flow[1]",
+      "values": [
+        0.0002,
+        0.00022,
+        0.00023999999999999998,
+        0.00026000000000000003,
+        0.00028,
+        0.00030000000000000003,
+        0.00032,
+        0.00033999999999999997,
+        0.00036,
+        0.00038,
+        0.0004,
+        0.0004
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "sourceFixed.port[2].C[1] + 10*sourceFixed.port[1].C[2] + 100*sinkFixed.port[2].n_flow[1]",
+      "values": [
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0,
+        53.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "heater.port[1].T",
+      "values": [
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0,
+        360.0
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "heater.port[2].T",
+      "values": [
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0,
+        320.0
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cooler.port[2].Q_flow",
+      "values": [
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "share.port_n",
+      "values": [
+        1.5,
+        1.6500000000000001,
+        1.7999999999999998,
+        1.9500000000000002,
+        2.0999999999999996,
+        2.25,
+        2.4000000000000004,
+        2.55,
+        2.7,
+        2.8499999999999996,
+        3.0,
+        3.0
+      ]
+    }
+  ]
+}

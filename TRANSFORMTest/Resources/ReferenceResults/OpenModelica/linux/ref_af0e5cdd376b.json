@@ -1,0 +1,122 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Sensors.DisplayUnits_Choices",
+  "status": "active",
+  "date_added": "2026-12-24T09:35:19.821450+00:00",
+  "last_updated": "2026-12-24T09:35:19.821450+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T09:35:11+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.049625429000000006,
+      "backend": 0.018251452,
+      "simcode": 0.004265853,
+      "templates": 0.02589754,
+      "compile": 0.517874303,
+      "simulation": 0.016115111,
+      "total": 0.632175785,
+      "translation_wall": 0.62,
+      "sim_wall": 0.02,
+      "other_wall": 0.28,
+      "total_wall": 0.91
+    },
+    "translation": {
+      "continuous_time_states": 0
+    }
+  },
+  "n_vars": 3,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "volumeFlow.y",
+      "values": [
+        4.25654841126596,
+        4.895030672955854,
+        5.5335129346457474,
+        6.171995196335642,
+        6.810477458025536,
+        7.448959719715431,
+        8.087441981405323,
+        8.72592424309522,
+        9.364406504785112,
+        10.002888766475007,
+        10.641371028164901,
+        10.641371028164901
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "pressure.y",
+      "values": [
+        29.00754760144363,
+        30.457924981515813,
+        31.908302361587992,
+        33.358679741660175,
+        34.80905712173236,
+        36.259434501804535,
+        37.70981188187672,
+        39.1601892619489,
+        40.610566642021084,
+        42.06094402209326,
+        43.51132140216544,
+        43.51132140216544
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "entropy.y",
+      "values": [
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302,
+        0.24774637108470302
+      ]
+    }
+  ]
+}

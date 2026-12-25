@@ -1,0 +1,683 @@
+{
+  "model_id": "TRANSFORMTest.Units.Conversions_Thermal",
+  "status": "active",
+  "date_added": "2026-12-24T09:35:32.226577+00:00",
+  "last_updated": "2026-12-24T09:38:43.739671+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T09:38:38+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.000118,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 133,
+      "scalar_equations": 133,
+      "original_components": 5,
+      "original_variables": 31,
+      "original_unknowns_scalars": 133,
+      "original_equations": 16,
+      "nontrivial_equations": 13,
+      "constants": 99,
+      "free_parameters": 8,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 20,
+      "alias_variables": 19,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 2.2,
+      "sim_wall": 0.03,
+      "other_wall": 0.03,
+      "total_wall": 2.26
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0003209999995306134,
+      "min": 0.00019999999494757503,
+      "max": 0.0003209999995306134
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 30,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "C.Temperature_K.to_K(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "C.Temperature_K.from_K(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "C.Temperature_K.to_degC(u)",
+      "values": [
+        26.8500004,
+        36.8499985,
+        46.8499985,
+        56.8499985,
+        66.8499985,
+        76.8499985,
+        86.8499985,
+        96.8499985,
+        106.849998,
+        116.849998,
+        126.849998,
+        126.849998
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "C.Temperature_K.from_degC(u)",
+      "values": [
+        573.150024,
+        583.150024,
+        593.150024,
+        603.150024,
+        613.150024,
+        623.150024,
+        633.150024,
+        643.150024,
+        653.150024,
+        663.150024,
+        673.150024,
+        673.150024
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "C.Temperature_K.to_degR(u)",
+      "values": [
+        540.0,
+        558.0,
+        576.0,
+        594.0,
+        612.0,
+        630.0,
+        648.0,
+        666.0,
+        684.0,
+        702.0,
+        720.0,
+        720.0
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "C.Temperature_K.from_degR(u)",
+      "values": [
+        166.666672,
+        172.222229,
+        177.777771,
+        183.333328,
+        188.888885,
+        194.444443,
+        200.0,
+        205.555557,
+        211.111115,
+        216.666672,
+        222.222229,
+        222.222229
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "C.Temperature_K.to_degF(u)",
+      "values": [
+        80.3300018,
+        98.3300018,
+        116.330002,
+        134.330002,
+        152.330002,
+        170.330002,
+        188.330002,
+        206.330002,
+        224.330002,
+        242.330002,
+        260.329987,
+        260.329987
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "C.Temperature_K.from_degF(u)",
+      "values": [
+        422.038879,
+        427.594452,
+        433.149994,
+        438.705566,
+        444.261108,
+        449.816681,
+        455.372223,
+        460.927765,
+        466.483337,
+        472.038879,
+        477.594452,
+        477.594452
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "C.TemperatureDifference_dK.to_degCorK_diff(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "C.TemperatureDifference_dK.from_degCorK_diff(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 11,
+      "name": "unitTests.x[11]",
+      "expression": "C.TemperatureDifference_dK.to_degForR_diff(u)",
+      "values": [
+        540.0,
+        558.0,
+        576.0,
+        594.0,
+        612.0,
+        630.0,
+        648.0,
+        666.0,
+        684.0,
+        702.0,
+        720.0,
+        720.0
+      ]
+    },
+    {
+      "index": 12,
+      "name": "unitTests.x[12]",
+      "expression": "C.TemperatureDifference_dK.from_degForR_diff(u)",
+      "values": [
+        166.666672,
+        172.222229,
+        177.777771,
+        183.333328,
+        188.888885,
+        194.444443,
+        200.0,
+        205.555557,
+        211.111115,
+        216.666672,
+        222.222229,
+        222.222229
+      ]
+    },
+    {
+      "index": 13,
+      "name": "unitTests.x[13]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.to_J_kgK(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 14,
+      "name": "unitTests.x[14]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.from_J_kgK(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 15,
+      "name": "unitTests.x[15]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.to_btu_lbdegF(u)",
+      "values": [
+        0.0716537982,
+        0.0740422606,
+        0.0764307231,
+        0.078819178,
+        0.0812076405,
+        0.0835961029,
+        0.0859845579,
+        0.0883730203,
+        0.0907614827,
+        0.0931499377,
+        0.0955384001,
+        0.0955384001
+      ]
+    },
+    {
+      "index": 16,
+      "name": "unitTests.x[16]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.from_btu_lbdegF(u)",
+      "values": [
+        1256039.5,
+        1297907.5,
+        1339775.38,
+        1381643.38,
+        1423511.38,
+        1465379.38,
+        1507247.38,
+        1549115.38,
+        1590983.25,
+        1632851.25,
+        1674719.25,
+        1674719.25
+      ]
+    },
+    {
+      "index": 17,
+      "name": "unitTests.x[17]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.to_cal_gK(u)",
+      "values": [
+        0.0716537982,
+        0.0740422606,
+        0.0764307231,
+        0.078819178,
+        0.0812076405,
+        0.0835961029,
+        0.0859845579,
+        0.0883730203,
+        0.0907614827,
+        0.0931499377,
+        0.0955384001,
+        0.0955384001
+      ]
+    },
+    {
+      "index": 18,
+      "name": "unitTests.x[18]",
+      "expression": "C.SpecificHeatAndEntropy_J_kgK.from_cal_gK(u)",
+      "values": [
+        1256039.5,
+        1297907.5,
+        1339775.38,
+        1381643.38,
+        1423511.38,
+        1465379.38,
+        1507247.38,
+        1549115.38,
+        1590983.25,
+        1632851.25,
+        1674719.25,
+        1674719.25
+      ]
+    },
+    {
+      "index": 19,
+      "name": "unitTests.x[19]",
+      "expression": "C.SpecificEnergy_J_kg.to_J_kg(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 20,
+      "name": "unitTests.x[20]",
+      "expression": "C.SpecificEnergy_J_kg.from_J_kg(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 21,
+      "name": "unitTests.x[21]",
+      "expression": "C.CoefficientOfHeatTransfer_W_m2K.to_W_m2K(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 22,
+      "name": "unitTests.x[22]",
+      "expression": "C.CoefficientOfHeatTransfer_W_m2K.from_W_m2K(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 23,
+      "name": "unitTests.x[23]",
+      "expression": "C.CoefficientOfHeatTransfer_W_m2K.to_btu_hrft2degF(u)",
+      "values": [
+        52.8330536,
+        54.5941582,
+        56.3552589,
+        58.1163597,
+        59.8774605,
+        61.6385651,
+        63.3996658,
+        65.1607666,
+        66.9218674,
+        68.6829681,
+        70.4440765,
+        70.4440765
+      ]
+    },
+    {
+      "index": 24,
+      "name": "unitTests.x[24]",
+      "expression": "C.CoefficientOfHeatTransfer_W_m2K.from_btu_hrft2degF(u)",
+      "values": [
+        1703.479,
+        1760.2616,
+        1817.04431,
+        1873.8269,
+        1930.6095,
+        1987.39221,
+        2044.1748,
+        2100.95752,
+        2157.73999,
+        2214.52271,
+        2271.30542,
+        2271.30542
+      ]
+    },
+    {
+      "index": 25,
+      "name": "unitTests.x[25]",
+      "expression": "C.ThermalConductivity_W_mK.to_W_mK(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 26,
+      "name": "unitTests.x[26]",
+      "expression": "C.ThermalConductivity_W_mK.from_W_mK(u)",
+      "values": [
+        300.0,
+        310.0,
+        320.0,
+        330.0,
+        340.0,
+        350.0,
+        360.0,
+        370.0,
+        380.0,
+        390.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 27,
+      "name": "unitTests.x[27]",
+      "expression": "C.ThermalConductivity_W_mK.to_btu_hrftdegF(u)",
+      "values": [
+        173.336792,
+        179.114685,
+        184.892578,
+        190.670471,
+        196.448364,
+        202.226257,
+        208.00415,
+        213.782043,
+        219.559937,
+        225.33783,
+        231.115723,
+        231.115723
+      ]
+    },
+    {
+      "index": 28,
+      "name": "unitTests.x[28]",
+      "expression": "C.ThermalConductivity_W_mK.from_btu_hrftdegF(u)",
+      "values": [
+        519.220398,
+        536.527771,
+        553.835083,
+        571.142456,
+        588.449768,
+        605.757141,
+        623.064453,
+        640.371826,
+        657.679199,
+        674.986511,
+        692.293884,
+        692.293884
+      ]
+    },
+    {
+      "index": 29,
+      "name": "unitTests.x[29]",
+      "expression": "toF.y",
+      "values": [
+        160.660004,
+        196.660004,
+        232.660004,
+        268.660004,
+        304.660004,
+        340.660004,
+        376.660004,
+        412.660004,
+        448.660004,
+        484.660004,
+        520.659973,
+        520.659973
+      ]
+    },
+    {
+      "index": 30,
+      "name": "unitTests.x[30]",
+      "expression": "fromC.y",
+      "values": [
+        -286.575012,
+        -291.575012,
+        -296.575012,
+        -301.575012,
+        -306.575012,
+        -311.575012,
+        -316.575012,
+        -321.575012,
+        -326.575012,
+        -331.575012,
+        -336.575012,
+        -336.575012
+      ]
+    }
+  ]
+}

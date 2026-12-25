@@ -1,7 +1,7 @@
-# Turbine energy balance (PartialTurbine)
+# Turbine energy balance and flow (PartialTurbine, SteamTurbine)
 
-`TRANSFORM.Fluid.Machines.BaseClasses.PartialTurbine` is the base of `Turbine_SinglePhase_Stodola`,
-`Turbine_SinglePhase` and `Turbine_SinglePhase_Mechanical`. It has the ports, the shaft and the energy
+`TRANSFORM.Fluid.Machines.BaseClasses.PartialTurbine` is the base of `Turbine_SinglePhase_Stodola`
+and of the obsolete `Turbine_SinglePhase` and `Turbine_SinglePhase_Mechanical`. It has the ports, the shaft and the energy
 balance, with the isentropic efficiency `eta_is` and the mechanical efficiency `eta_mech` as inputs; the
 class that extends it adds one more equation, in `Turbine_SinglePhase_Stodola` for the flow rate.
 
@@ -21,14 +21,35 @@ shaft would still give only $\eta_{mech}$ times what the fluid takes. For an ide
 
 $$T_{out} = T_{in}\left(1 - \eta_{is}\left(1 - (p_{out}/p_{in})^{R/c_p}\right)\right)$$
 
+Flow of `Turbine_SinglePhase_Stodola` and `SteamTurbine`, with the admission $a$ (`partialArc`):
+
+$$\dot m = K_t\, a \sqrt{p_{in}\, \rho_{in}} \sqrt{1 - (p_{out}/p_{in})^2}$$
+
+$K_t$ follows from the nominal point, so that `m_flow_nominal` flows at the nominal pressures, the
+admission `partialArc_nominal` and the nominal inlet density. That density is the one at `T_a_start`, or
+at `h_a_start` with `use_T_start = false`, unless `T_nominal` or `d_nominal` is set. With
+`use_Stodola = false` the flow is
+
+$$\dot m = \dot m_{nom} \frac{a}{a_{nom}} \frac{p_{in}}{p_{in,nom}}$$
+
+The isentropic efficiency of `SteamTurbine` comes from one of three models in `BaseClasses.WetSteamEfficiency`: `eta_Constant`,
+`eta_Variable` (`eta_nominal` times an input) or Baumann's rule with the factor $\alpha$ and the steam quality $x$ at both ends,
+held between 0 and 1:
+
+$$\eta_{is} = \eta_{nom} \left(1 - \alpha \left(1 - \frac{x_{in} + x_{out}}{2}\right)\right)$$
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.Turbine_MechanicalEfficiency` | `Turbine_SinglePhase_Stodola` with $\eta_{is} = 0.8$; air with constant $c_p$ from 10 bar and 580 K; outlet pressure ramped from 5 to 2 bar while $\eta_{mech}$ ramps from 1 to 0.8; shaft at a fixed speed | the shaft power equals $\eta_{mech}$ times $\dot m\,c_p\,(T_{in} - T_{out})$ from the formula above, within rounding (389 kW from the gas, 311 kW at the shaft at the end) |
 | `TRANSFORMTest.Fluid.Machines.StodolaTurbines_Nominal` | the flow of `Turbine_SinglePhase_Stodola` at its nominal point | within 1e-9 of the nominal flow |
+| `TRANSFORMTest.Fluid.Machines.StodolaTurbines_PartialArc` | both classes with `partialArc_nominal` = 0.5 at their nominal pressures, with and without Stodola's law, the admission raised from 0.5 to 0.8; one with a given `Kt_constant` | 70 and 112 kg/s of steam, 20 and 32 kg/s of air, the nominal flow times $a/a_{nom}$, within 1e-5; with `Kt_constant` the flow of the law by hand within 5e-4 |
+| `TRANSFORMTest.Fluid.Machines.StodolaTurbines_EnthalpyStart` | both classes with `use_T_start = false` at their nominal point: superheated and wet steam, air; one with its own `T_nominal` | the nominal flow within 1e-5; with its own `T_nominal`, the nominal flow times the square root of the density ratio, within 1e-3 |
+| `TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies` | the three efficiency models in `SteamTurbine` from 60 to 8 bar, the inlet steam from 37 % of moisture to superheated | with $\eta_{nom}$ = 0.88 and $\alpha$ = 0.8 the efficiency rises from 0.6248 to 0.8596; efficiency and outlet enthalpy by hand with the steam properties of CoolProp within 2e-4 |
+| `TRANSFORMTest.Fluid.Machines.MultiStageTurbine_OffDesign` | `MultiStageTurbine` with two stages sized for 60, 15 and 1 bar, run from 45 bar and 680 K to 1.5 bar, with 8 and then 3 kg/s of steam taken between the stages | flows, pressure and temperature of the tap, outlet enthalpy and shaft power (20.0 and 21.1 MW) by the law above for both stages, solved outside Modelica with IAPWS-IF97, within 1e-4 |
 
 Not covered by a test: reverse flow, a medium whose $c_p$ varies, `Turbine_SinglePhase` and
-`Turbine_SinglePhase_Mechanical` (under construction).
+`Turbine_SinglePhase_Mechanical` (obsolete).
 
 ![Left: the power the gas gives up, eta_mech times that, and the power at the shaft. Right: eta_mech](figure.svg)

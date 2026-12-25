@@ -3,8 +3,9 @@
 This page covers the log mean temperature difference that `TRANSFORM.HeatExchangers` uses
 (`Utilities.Functions.logMean`, `Utilities.Functions.LMTD`, `UAdT_lm` and the exchangers `LMTD_HX_*`),
 the effectiveness of a shell and tube exchanger with several shell passes
-(`EffectivenessNTU_Relations.ShellAndTube`), and counter flow with equal heat capacity rates
-(`EffectivenessNTU_Relations.ConcentricTube`).
+(`EffectivenessNTU_Relations.ShellAndTube`), counter flow with equal heat capacity rates
+(`EffectivenessNTU_Relations.ConcentricTube`), all arrangements when one fluid boils or condenses, and the
+steady exchanger built on these relations (`EffectivenessNTU_HX`).
 
 ## Equations
 
@@ -24,9 +25,35 @@ $$\varepsilon_1 = \frac{2}{1 + C_r + \sqrt{1 + C_r^2}\,\dfrac{1 + e^{-NTU_1\sqrt
 
 $$\varepsilon = \frac{F - 1}{F - C_r}, \qquad F = \left(\frac{1 - \varepsilon_1 C_r}{1 - \varepsilon_1}\right)^n$$
 
+The formula for $\varepsilon_1$ is exact for two tube passes and is used for every even number. More passes give slightly less heat: for the exchanger of Example 11-9 below, eight passes give 38,364 W and two give 38,380 W.
+
 For $C_r = 1$ this is 0/0; the limit is $\varepsilon = n\varepsilon_1/(1 + (n - 1)\varepsilon_1)$, and for
 `ConcentricTube` in counter flow $\varepsilon = NTU/(1 + NTU)$. Both use the limit from $C_r = 1 - 10^{-6}$, so
 that rates equal only up to rounding are handled too.
+
+For a fluid that boils or condenses $C_r = 0$, and every arrangement has $\varepsilon = 1 - e^{-NTU}$. Below $C_r = 0.01$ `PartialMethod`, the base of the relations, blends the formula of the arrangement with this limit;
+at $C_r = 0$ the result is the mean of both, so the formula itself must tend to the limit.
+In cross flow with one stream mixed (`Crossflow`), $\varepsilon = (1 - e^{-C_r (1 - e^{-NTU})})/C_r$ if the larger rate is mixed and
+$\varepsilon = 1 - e^{-(1 - e^{-C_r NTU})/C_r}$ if the smaller one is. With both unmixed it is
+$\varepsilon = 1 - \exp\left(NTU^{0.22} (e^{-C_r NTU^{0.78}} - 1)/C_r\right)$. All of these are 0/0 at $C_r = 0$; `Crossflow` uses at least $C_r = 10^{-6}$ in them, where they are at the limit
+within a relative 1e-6 up to $NTU$ = 4.
+
+`LMTD_HX_A` finds the area for a given heat flow from $UA = A/(1/\alpha_1 + 1/\alpha_2)$. `Sizing.Sizing_EffectivenessNTU` solves
+
+$$Q = C_1 (T_{1,in} - T_{1,out}) = C_2 (T_{2,out} - T_{2,in}) = \varepsilon\, C_{min} (T_{1,in} - T_{2,in}), \qquad NTU = \frac{UA}{C_{min}}$$
+
+for the outlet temperatures of a known exchanger (`Option1`) or for its area (`Option2`); this is for stream 1 as the hot one. If stream 2 is, with `hotStream1 = false`, the streams change places. The difference of the outlet temperatures is $1 - \varepsilon (1 + C_r)$ times that of the inlets, so it is never larger in size. An assertion checks this and that the difference of the inlets, hot minus cold, is not negative.
+For $\varepsilon (1 + C_r) > 1$ it has the other sign: the hot stream leaves colder than the cold one leaves.
+
+`EffectivenessNTU_HX` is a steady exchanger with fluid ports. For each side $C = |\dot m| c_p$, with $c_p$ of the arriving fluid unless another value is given, and
+
+$$NTU = \frac{UA}{C_{min}}, \qquad Q = \varepsilon\left(NTU, \tfrac{C_{min}}{C_{max}}\right) C_{min} (T_{1,in} - T_{2,in}), \qquad h_{out} = h_{in} \mp \frac{Q}{|\dot m|}$$
+
+- With $c_p$ at the inlets everything follows from the inlets without iteration. For the stream with the smaller rate $Q/|\dot m|$ is $\varepsilon c_p (T_{1,in} - T_{2,in})$, so that nothing is divided by its flow and it may come to rest: $Q$ is then 0.
+- The inlet is the port at which the fluid arrives. If one of the two streams reverses, counter flow becomes parallel flow and the reverse; cross flow and one shell pass keep their relation.
+- A fluid that boils or condenses from inlet to outlet is given a very large $c_p$, so that $C_r = 0$. If the mean heat capacity between inlet and outlet, $\Delta h/\Delta T$, is more than about a factor of 2 from the one used, a warning says that the method does not hold, for example because the fluid starts to boil inside.
+
+For two streams the reference of the tests is the solution of $C_1 T_1' = -UA (T_1 - T_2)$, $\pm C_2 T_2' = UA (T_1 - T_2)$ along the exchanger; a shell with two tube passes has three such equations, and in cross flow each strip of the unmixed stream has its own.
 
 ## Tests
 
@@ -38,8 +65,15 @@ that rates equal only up to rounding are handled too.
 | `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, and `LMTD` with unequal ones | the log mean is that difference, or the log mean by hand, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.ShellAndTube_ShellPasses` | two and three shell passes, $C_r$ 0.7 and 1 (also up to rounding), NTU 0.3 to 5, and NTU from the effectiveness | matches the temperature equations of one shell with two tube passes, solved outside Modelica, with the shells joined in counter flow, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.ConcentricTube_EqualRates` | counter flow with heat capacity rates equal up to rounding, both directions | matches $NTU/(1 + NTU)$ and its inverse within 1e-5 |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0$ in all its forms, once from an infinite rate, and with $C_r = 0.02$, each stream mixed once | matches $1 - e^{-NTU}$ and its inverse, and the heat balance of the cross flow integrated outside Modelica, within 1e-6 (cross flow with $C_r = 0$: 1e-5) |
 | `HeatExchangers.Examples.IncroperaAndDeWitt.Example_11_1_*`, `TRANSFORMTest.HeatExchangers.LMTD_HX_parallelFlow` | the exchangers with unequal end differences, counter and parallel flow | match the book's answers and the exact parallel-flow solution |
+| `TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance` | `LMTD_HX_A` in counter flow with unequal coefficients, 8 to 17 kW; `LMTD_HX_UA` in parallel flow with side 2 as the hot side; `Sizing_EffectivenessNTU` with a known area in counter flow, where $\varepsilon (1 + C_r)$ = 0.77, and with known temperatures in parallel flow | matches the temperature equations of both streams along the exchanger, integrated outside Modelica, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures` | `Sizing_EffectivenessNTU` in counter flow with a known area and $\varepsilon (1 + C_r)$ = 1.04; stream 2 as the hot one (`hotStream1 = false`) with given inlets, with given outlets and with four given temperatures | matches the same equations within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_WorkedExamples` | `EffectivenessNTU_HX` with three textbook exchangers of known area: a double pipe in counter flow (Cengel, Example 11-8; the book: 80 °C at the outlet), one shell pass with eight tube passes (Example 11-9; the book, with an effectiveness from a chart: 66.7 and 88.9 °C) and cross flow with both streams unmixed (data of Incropera, Example 11.4) | 79.8 °C; 65.9 and 89.9 °C; effectiveness 0.845; matches the temperature equations (those of two tube passes for Example 11-9; eight passes give 0.02 K less at the water outlet and 0.03 K more at the oil outlet), or the formula for cross flow, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_Arrangements` | counter flow with the hot fluid on either side, parallel flow, one and two shell passes and cross flow in its three forms, while the rates change places ($C_r$ from 0.6 through 1 to 0.63, NTU 1.4 to 2.3; with a mixed stream $C_r$ 0.3 to 0.8) | matches the temperature equations of the streams, solved outside Modelica, within 1e-6. The formula for both streams unmixed is an approximation: a temperature field on a grid gives up to 1 % less or 0.6 % more |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_RestAndReversal` | one stream stops and reverses, on either side, in counter and parallel flow and with one shell pass; both reversed; the other fluid becomes the hotter one; wet steam that evaporates | zero at rest and at equal inlets; heat flow and the temperature from the enthalpy at the port where the fluid leaves match the temperature equations of the actual direction within 1e-6; the wet steam within 1e-4 |
+| `HeatExchangers.Examples.EffectivenessNTU_HX_Test` | the oil cooler of Incropera, Example 11.1, with a rising oil flow, by `EffectivenessNTU_HX` and `LMTD_HX_Q` | both give the same heat flow rate; at the start 8523 W and 60.0 and 40.2 °C (the book: 8524 W, 60 and 40.2 °C) |
 
-Not covered by a test: more than two tube passes in a shell, and flow that reverses in the `LMTD_HX_*` models.
+Not covered by a test: the warning for a fluid that boils or condenses in a part of the exchanger, more than two tube passes in a shell, one reversed stream with several shell passes, and flow that reverses in the `LMTD_HX_*` models.
 
 ![Left: the log mean against the second difference with the first held at 20 K and at -20 K; right: effectiveness against NTU for one, two and three shell passes with the reference points](figure.svg)

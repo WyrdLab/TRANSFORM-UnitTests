@@ -77,9 +77,22 @@ model FaceAreas_Sphere
     + sum(abs(g3.crossAreas_3[i, j, k] - (re3[i + 1]^2 - re3[i]^2)/2*dt[j]*sin(pe[k])) for i in 1:3, j in 1:3, k in 1:4)/sum((re3[i + 1]^2 - re3[i]^2)/2*dt[j]*sin(pe[k]) for i in 1:3, j in 1:3, k in 1:4)
     "Sphere_3D";
 
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={y_1D_r,y_1D_theta,y_2D_r_theta,y_2D_r_phi,y_2D_theta_phi,y_3D})
+  model CutFaces "Two faces at constant theta of the shapes not split in theta, as part of the full circle pi*(r_outer^2 - r_inner^2)"
+    parameter Modelica.Units.SI.Angle angle "Angle around the axis";
+    constant Modelica.Units.SI.Length r_inner=0.2 "Inner radius";
+    constant Modelica.Units.SI.Length r_outer=1 "Outer radius";
+    Geo.Sphere_1D_r r(nR=2, r_inner=r_inner, r_outer=r_outer, angle_theta=angle);
+    Geo.Sphere_2D_r_phi r_phi(nR=2, nPhi=3, r_inner=r_inner, r_outer=r_outer, angle_theta=angle);
+    Real A[2]={sum(r.surfaceAreas_2a) + sum(r.surfaceAreas_2b),sum(r_phi.surfaceAreas_3a) + sum(r_phi.surfaceAreas_3b)}/(Modelica.Constants.pi*(r_outer^2 - r_inner^2));
+  end CutFaces;
+  CutFaces typed(angle=6.2831853) "Whole circle with the angle as a user types it: no cut";
+  CutFaces short(angle=2*Modelica.Constants.pi - 1e-5) "Not quite closed: cut";
+  Real y_cut = 1 + sum(abs(typed.A[i]) for i in 1:2) + sum(abs(short.A[i] - 1) for i in 1:2) "Faces at the cut";
+
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={y_1D_r,y_1D_theta,y_2D_r_theta,y_2D_r_phi,y_2D_theta_phi,y_3D,y_cut})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1), Documentation(info="<html>
-<p>Each sphere geometry, with uneven radial cells and a partial ring and cap, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error.</p>
+<p>Each sphere geometry, with uneven radial cells and a partial ring and cap, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error. The last value is for shapes that are not divided around the axis: the faces at the cut have no area for a whole circle, also with an angle typed as 6.2831853, and their full area 1e-5 rad short of it.</p>
+<p>Status: validated (reference: the closed forms).</p>
 </html>"));
 end FaceAreas_Sphere;

@@ -57,5 +57,6 @@ equation
     Documentation(info="<html>
 <p>Regression test for the default areas of <code>TRANSFORM.HeatAndMassTransfer.Resistances</code>
 <code>Heat.ConvectionMedia</code>, <code>Heat.ConvectionMedia_singleNode</code> and <code>Mass.ConvectionMedia</code>.</p>
+<p>Status: x[1] to x[4] validated (reference: wetted area times coefficient times difference, by hand); x[5] regression-locked only.</p>
 </html>"));
 end ConvectionMedia_Defaults;

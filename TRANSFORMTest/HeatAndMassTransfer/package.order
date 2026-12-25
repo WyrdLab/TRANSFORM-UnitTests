@@ -1,6 +1,11 @@
+BoundaryConditions
 DiscritizedModels
 FinEfficiency
 Geometry
 HeatTransfer
+MassTransfer
 Resistances
 nParallel_Generation
+Sensors_HeatAndTemperature
+LumpedWall_GivenProperties
+LumpedSolids_VariableHeatCapacity

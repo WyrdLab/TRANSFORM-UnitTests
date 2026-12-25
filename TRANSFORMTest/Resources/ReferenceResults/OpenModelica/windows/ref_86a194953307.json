@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.PumpCurve_Options",
   "status": "active",
   "date_added": "2026-12-08T15:50:58.735163+00:00",
-  "last_updated": "2026-12-08T16:04:01.424519+00:00",
+  "last_updated": "2026-12-24T19:30:26.831624+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-08T16:03:52+00:00"
+    "run_started": "2026-12-24T19:30:06+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0495736,
-      "backend": 0.1454367,
-      "simcode": 0.0165465,
-      "templates": 0.0486523,
-      "compile": 1.2799164,
-      "simulation": 0.0899971,
-      "total": 1.6305429,
-      "translation_wall": 1.54,
-      "sim_wall": 0.09,
-      "other_wall": 0.15,
-      "total_wall": 1.78
+      "frontend": 0.083921,
+      "backend": 0.1238113,
+      "simcode": 0.0172189,
+      "templates": 0.0445573,
+      "compile": 3.3412062,
+      "simulation": 0.1163597,
+      "total": 3.7278683,
+      "translation_wall": 3.61,
+      "sim_wall": 0.12,
+      "other_wall": 0.29,
+      "total_wall": 4.02
     },
     "translation": {
       "continuous_time_states": 0

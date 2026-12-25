@@ -1,0 +1,195 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Machines.TurboPump_DefaultSpeed",
+  "status": "active",
+  "date_added": "2026-12-24T13:22:31.567809+00:00",
+  "last_updated": "2026-12-24T13:22:31.567809+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-24T13:22:19+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.000733,
+      "result_points": 12,
+      "accepted_steps": 28,
+      "f_evaluations": 28,
+      "jacobian_evaluations": 26,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 302,
+      "scalar_equations": 302,
+      "original_components": 73,
+      "original_variables": 835,
+      "original_unknowns_scalars": 302,
+      "differentiated_variables": 4,
+      "original_equations": 316,
+      "nontrivial_equations": 275,
+      "constants": 318,
+      "free_parameters": 803,
+      "parameter_depending": 921,
+      "outputs": 2,
+      "continuous_time_states": 2,
+      "time_varying_variables": 95,
+      "alias_variables": 105,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
+      "state_names": [
+        "speedH.phi",
+        "speedS.phi"
+      ]
+    },
+    "timing": {
+      "translation_wall": 5.09,
+      "sim_wall": 0.04,
+      "other_wall": 0.05,
+      "total_wall": 5.18
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0026199999265372753,
+      "min": 0.001879999996162951,
+      "max": 0.0026199999265372753
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 4,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "pumpS.port_b.p - pumpS.port_a.p",
+      "values": [
+        146999.891,
+        168749.875,
+        191999.859,
+        216749.844,
+        242999.828,
+        270749.812,
+        299999.781,
+        330749.75,
+        362999.719,
+        396749.719,
+        431999.688,
+        431999.688
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "pumpH.port_b.p - pumpH.port_a.p",
+      "values": [
+        146999.906,
+        168749.891,
+        191999.875,
+        216749.859,
+        242999.844,
+        270749.812,
+        299999.812,
+        330749.781,
+        362999.75,
+        396749.75,
+        431999.719,
+        431999.719
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "pumpS.shaft.tau",
+      "values": [
+        63.0523071,
+        72.3814774,
+        82.3540344,
+        92.969986,
+        104.229324,
+        116.132057,
+        128.678177,
+        141.867691,
+        155.700592,
+        170.176895,
+        185.296585,
+        185.296585
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "pumpH.shaft.tau",
+      "values": [
+        63.0523109,
+        72.3814774,
+        82.3540421,
+        92.969986,
+        104.229332,
+        116.132065,
+        128.678192,
+        141.867706,
+        155.700607,
+        170.176895,
+        185.296585,
+        185.296585
+      ]
+    }
+  ]
+}

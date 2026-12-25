@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Water",
   "status": "active",
   "date_added": "2026-11-18T13:39:07.686825+00:00",
-  "last_updated": "2026-11-18T13:39:07.686825+00:00",
+  "last_updated": "2026-12-24T16:31:41.102281+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -23,23 +23,23 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-11-18T13:38:58+00:00"
+    "run_started": "2026-12-24T16:31:03+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.052869415,
-      "backend": 0.090904172,
-      "simcode": 0.006344196000000001,
-      "templates": 0.069481613,
-      "compile": 1.30899391,
-      "simulation": 0.02513342,
-      "total": 1.553808898,
-      "translation_wall": 1.53,
+      "frontend": 0.08465839800000001,
+      "backend": 0.067315975,
+      "simcode": 0.007641661,
+      "templates": 0.06978783200000001,
+      "compile": 2.461564325,
+      "simulation": 0.029618066000000002,
+      "total": 2.720679216,
+      "translation_wall": 2.69,
       "sim_wall": 0.03,
-      "other_wall": 0.03,
-      "total_wall": 1.58
+      "other_wall": 0.05,
+      "total_wall": 2.77
     },
     "translation": {
       "continuous_time_states": 0

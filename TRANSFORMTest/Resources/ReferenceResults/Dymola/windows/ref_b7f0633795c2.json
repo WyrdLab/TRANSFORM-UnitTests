@@ -1,0 +1,246 @@
+{
+  "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.TotalHeat_UnequalVolumes",
+  "status": "active",
+  "date_added": "2026-12-24T06:09:07.189126+00:00",
+  "last_updated": "2026-12-24T06:09:07.189126+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-24T06:08:42+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.001,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 3128,
+      "scalar_equations": 3128,
+      "original_components": 452,
+      "original_variables": 1229,
+      "original_unknowns_scalars": 3128,
+      "original_equations": 680,
+      "nontrivial_equations": 486,
+      "constants": 1479,
+      "free_parameters": 39,
+      "parameter_depending": 573,
+      "outputs": 2,
+      "time_varying_variables": 232,
+      "alias_variables": 1163,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 2.23,
+      "sim_wall": 0.11,
+      "other_wall": 0.06,
+      "total_wall": 2.41
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.008999999612569809,
+      "min": 0.007000000216066837,
+      "max": 0.008999999612569809
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 7,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "tube1.materials[1].T",
+      "values": [
+        304.608856,
+        305.069763,
+        305.53064,
+        305.991516,
+        306.452393,
+        306.9133,
+        307.374176,
+        307.835052,
+        308.295959,
+        308.756836,
+        309.217712,
+        309.217712
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "tube2.materials[1, 1].T",
+      "values": [
+        309.217712,
+        310.139496,
+        311.061279,
+        311.983032,
+        312.904816,
+        313.826599,
+        314.748352,
+        315.670135,
+        316.591888,
+        317.513672,
+        318.435455,
+        318.435455
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "tube2.materials[1, 2].T",
+      "values": [
+        303.072571,
+        303.379822,
+        303.687103,
+        303.994354,
+        304.301605,
+        304.608856,
+        304.916107,
+        305.223389,
+        305.53064,
+        305.837891,
+        306.145142,
+        306.145142
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "tube3.materials[1, 2, 1].T",
+      "values": [
+        309.217712,
+        310.139496,
+        311.061279,
+        311.983032,
+        312.904816,
+        313.826599,
+        314.748352,
+        315.670135,
+        316.591888,
+        317.513672,
+        318.435455,
+        318.435455
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "tube3.materials[2, 3, 2].T",
+      "values": [
+        302.409424,
+        302.65036,
+        302.891327,
+        303.132263,
+        303.373199,
+        303.614136,
+        303.855072,
+        304.096039,
+        304.336975,
+        304.577911,
+        304.818848,
+        304.818848
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "-sum(tube3.port_b1.Q_flow)",
+      "values": [
+        1200.0,
+        1320.0,
+        1440.0,
+        1560.0,
+        1680.0,
+        1800.0,
+        1920.0,
+        2040.0,
+        2160.0,
+        2280.0,
+        2400.0,
+        2400.0
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "even.materials[1].T",
+      "values": [
+        303.420715,
+        303.762787,
+        304.104858,
+        304.44693,
+        304.789001,
+        305.131104,
+        305.473175,
+        305.815247,
+        306.157318,
+        306.49939,
+        306.841461,
+        306.841461
+      ]
+    }
+  ]
+}

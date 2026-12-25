@@ -67,7 +67,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 <input id="nv" type="range" min="4" max="60" step="2" value="30">
 <p class="small" style="margin:0">Decay rate, model ÷ exact</p>
 <p class="big" id="rate">99.8 %</p>
-<p class="small">Measured in Dymola and OpenModelica by <code>ShellConduction_2D</code>: 99.8 % with 30 volumes in <code>Sphere_2D_r_phi</code>, 96 % with 8 × 8 in <code>Sphere_2D_theta_phi</code>. <code>Sphere_3D_UnequalCounts</code>: 93 % with 8 × 6. The rest is the coarse mesh and shrinks as volumes are added.</p>
+<p class="small">Measured in Dymola and OpenModelica by <code>ShellConduction_2D</code>: 99.8 % with 30 volumes in <code>Sphere_2D_r_phi</code>, 96 % with 8 × 8 in <code>Sphere_2D_theta_phi</code>. <code>Sphere_3D_UnequalCounts</code>: 96 % with 8 × 6. The rest is the coarse mesh and shrinks as volumes are added.</p>
 </div>
 <div>
 <svg id="globe" viewBox="0 0 240 228" role="img" aria-label="Thin shell, warm on top and cold below, evening out" style="max-width:260px;margin:0 auto"></svg>
@@ -97,7 +97,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:ro
 <tr><th>Test (TRANSFORMTest.HeatAndMassTransfer.Geometry)</th><th>Checks</th><th>Result</th></tr>
 <tr><td><code>FaceAreas_Sphere</code></td><td>every volume and face of six sphere geometries (1-D, 2-D, 3-D), uneven edges, partial sphere</td><td>exact</td></tr>
 <tr><td><code>FaceAreas_Cylinder</code></td><td>the same for six cylinder geometries</td><td>exact</td></tr>
-<tr><td><code>Sphere_3D_UnequalCounts</code></td><td><code>Sphere_3D</code> with 4 × 3 × 2 volumes; a thin shell of 1 × 8 × 6</td><td>exact areas; 93 % decay rate</td></tr>
+<tr><td><code>Sphere_3D_UnequalCounts</code></td><td><code>Sphere_3D</code> with 4 × 3 × 2 volumes; a thin shell of 1 × 8 × 6</td><td>exact areas; 96 % decay rate</td></tr>
 <tr><td><code>ShellConduction_2D</code></td><td>thin shells in <code>Sphere_2D_r_phi</code> and <code>Sphere_2D_theta_phi</code></td><td>99.8 % and 96 % of the exact rate</td></tr>
 </table></div>
 <p class="small" style="margin-top:10px">All run in Dymola and OpenModelica on Linux and Windows.</p>

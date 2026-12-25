@@ -37,13 +37,13 @@ model Trace_SteadyStates
     p_start=1.3e5,
     T_start=330,
     C_start={0.5*C_in,0.5*C_in}) annotation (Placement(transformation(extent={{-30,20},{-10,40}})));
-  TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res1(redeclare package Medium = Medium, R=1e4)
-    annotation (Placement(transformation(extent={{0,20},{20,40}})));
   TRANSFORM.Fluid.Volumes.SimpleVolume volSteady(
     redeclare package Medium = Medium,
     redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=0.01),
+    energyDynamics=Dynamics.SteadyState,
+    massDynamics=Dynamics.SteadyState,
     traceDynamics=Dynamics.SteadyState,
-    p_start=1.05e5,
+    p_start=1.3e5,
     T_start=330,
     C_start={C_in,C_in}) annotation (Placement(transformation(extent={{30,20},{50,40}})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance res2(redeclare package Medium = Medium, R=1e4)
@@ -98,24 +98,22 @@ equation
   connect(pump.port_b, res6.port_a) annotation (Line(points={{50,-70},{63,-70}}, color={0,127,255}));
   connect(res6.port_b, sink.ports[2]) annotation (Line(points={{77,-70},{86,-70},{86,0.5},{90,0.5}}, color={0,127,255}));
   connect(source1.ports[1], volDynamic.port_a) annotation (Line(points={{-40,30},{-26,30}}, color={0,127,255}));
-  connect(volDynamic.port_b, res1.port_a) annotation (Line(points={{-14,30},{3,30}}, color={0,127,255}));
-  connect(res1.port_b, volSteady.port_a) annotation (Line(points={{17,30},{34,30}}, color={0,127,255}));
+  connect(volDynamic.port_b, volSteady.port_a) annotation (Line(points={{-14,30},{34,30}}, color={0,127,255}));
   connect(volSteady.port_b, res2.port_a) annotation (Line(points={{46,30},{63,30}}, color={0,127,255}));
   connect(res2.port_b, sink.ports[1]) annotation (Line(points={{77,30},{86,30},{86,-0.5},{90,-0.5}}, color={0,127,255}));
   annotation (experiment(StopTime=60, Interval=0.1, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     __OpenModelica_simulationFlags(noHomotopyOnFirstTry="()"),
     Documentation(info="<html>
 <p>Regression test for the state choice next to a trace balance that stores nothing: a fluid volume with
-<code>traceDynamics = SteadyState</code> and a pump with <code>massDynamics = SteadyState</code>. Their
+steady balances and a pump with <code>massDynamics = SteadyState</code>. Their
 concentrations have no derivative, so they are not states; the tool takes the states of the fluid and of the volumes
 that store the trace substances. Water with two trace substances A and B enters each line at 1 kg/s; its temperature
 swings 330 &plusmn; 20 K, A steps from 1 to 2 C_in at 10 s and B from 1 to 0.5 C_in at 30 s. Upper line: a volume
-that stores the trace substances (starting at 1.3 bar, 0.5 C_in), then one with a steady trace balance (starting at
-1.05 bar). Lower line: the same storing volume, then a pump that holds fluid with a steady mass balance. The resistances pass <code>m_flow = dp/R</code>.</p>
-<p>x[1]: pressure of the steady-trace volume; at t = 0 it is its start value, 1.05 bar. x[2], x[3]: its
-concentrations of A and B, over C_in; at t = 0 the volume passes on what enters it, so x[2] = x[3] =
-(2.5 kg/s / 0.5 kg/s) &middot; 0.5 = 2.5, with the flows from the start pressures. x[4]: concentration of A in the pump,
-over C_in; at t = 0 it is what enters it, the storing volume's 0.5. The pipe is in Trace_SteadyStates_Pipe.</p>
-<p>Status: validated (reference: the start values and the steady trace balances at t = 0).</p>
+that stores the trace substances (starting at 1.3 bar, 0.5 C_in), then one with steady balances, connected directly. Lower
+line: the same storing volume, then a pump that holds fluid with a steady mass balance. The resistances pass <code>m_flow = dp/R</code>.</p>
+<p>x[1]: pressure of the steady volume, that of the storing volume; at t = 0 its start value, 1.3 bar. x[2], x[3]: its
+concentrations of A and B, over C_in; the volume passes on what enters it, at t = 0 the storing volume's 0.5. x[4]: concentration of A
+in the pump, over C_in; at t = 0 it is what enters it, the storing volume's 0.5. The pipe is in Trace_SteadyStates_Pipe.</p>
+<p>Status: validated (reference: the start values and the steady balances at t = 0).</p>
 </html>"));
 end Trace_SteadyStates;

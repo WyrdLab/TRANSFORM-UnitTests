@@ -1,0 +1,219 @@
+# Reactor kinetics, fission products and fuel pins
+
+`TRANSFORM.Nuclear.ReactorKinetics.PointKinetics_L1_powerBased` balances the precursors itself, `PointKinetics_L1_atomBased_external` leaves
+them to the fluid volumes. `Reactivity.FissionProducts` and `Reactivity.FissionProducts_externalBalance_withTritium` give the amounts or
+sources of fission products and tritium, and their reactivity. `CoreSubchannels` puts the kinetics together with coolant channels and the pins of
+`FuelModels`. The models of `SparseMatrix` do the same with one list of isotopes that contains the fuel.
+
+## Point kinetics
+
+With the fission power $Q$, the reactivity $\rho$, the generation time $\Lambda$ and precursor groups with the fractions $\beta_j$ and decay
+constants $\lambda_j$:
+
+$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \sum_j \lambda_j C_j, \qquad \frac{dC_j}{dt} = \frac{\beta_j}{\Lambda}\,Q - \lambda_j C_j$$
+
+After a step of $\rho$ from a steady state the power is a sum of exponentials,
+
+$$\frac{Q}{Q_0} = \sum_{k=1}^{7} A_k e^{\omega_k t}, \qquad A_k = \frac{\Lambda + \sum_j \frac{\beta_j}{\omega_k + \lambda_j}}{\Lambda + \sum_j \frac{\beta_j \lambda_j}{(\omega_k + \lambda_j)^2}}$$
+
+where the $\omega_k$ are the roots of the inhour equation. Its usual form needs $\beta = \sum_j \beta_j$. The six fractions of the TRACE default
+add up to 0.999999 $\beta$, so the reference uses the form
+
+$$\rho = \beta + \omega \Lambda - \sum_j \frac{\beta_j \lambda_j}{\omega + \lambda_j}$$
+
+| $Q/Q_0$ | 1 s | 10 s |
+| --- | --- | --- |
+| $\rho$ = +0.0025 | 1.978396 | 5.641593 |
+| $\rho$ = -0.005 | 0.494811 | 0.289385 |
+
+## Xenon
+
+With the fission rate $F = Q/w_f$ and the neutron flux $\phi = F/(\Sigma_f V)$, where $V$ is the volume of the fuel:
+
+$$\frac{dN_{\mathrm{Te}}}{dt} = \gamma_{\mathrm{Te}} F - \lambda_{\mathrm{Te}} N_{\mathrm{Te}}, \qquad
+\frac{dN_{\mathrm{I}}}{dt} = \lambda_{\mathrm{Te}} N_{\mathrm{Te}} - \lambda_{\mathrm{I}} N_{\mathrm{I}}, \qquad
+\frac{dN_{\mathrm{Xe}}}{dt} = \gamma_{\mathrm{Xe}} F + \lambda_{\mathrm{I}} N_{\mathrm{I}} - (\lambda_{\mathrm{Xe}} + \sigma_{\mathrm{Xe}} \phi)\,N_{\mathrm{Xe}}$$
+
+The reactivity of an absorber is its absorption over the neutrons from fission, $\rho_i = -\sigma_i N_i/(\bar\nu\,\Sigma_f V)$. In several volumes
+that of each volume counts with its share of the power. At constant power the chain is linear; the reference is its matrix exponential. For 800 MW
+in 3.12 m³ with $\Sigma_f$ = 10 1/m:
+
+| Time | Power | Xe-135, atoms | Reactivity |
+| --- | --- | --- | --- |
+| long operation | 100 % | 6.971e21 | -0.02421 |
+| 3.9 h after the fall to 50 %, near the maximum | 50 % | 1.0384e22 | -0.03606 |
+| 71 h after it | 50 % | 6.386e21 | -0.02218 |
+| 8.9 h after shutdown, near the maximum | 0 | 1.4181e22 | -0.04924 |
+| 56 h after shutdown | 0 | 1.197e21 | -0.00416 |
+
+The default start is the equilibrium at the start power. A product that neither decays nor absorbs neutrons has none, and starts from 0. That the start values hold without a
+fixed initial condition is checked by [`Trace_FreeStart`](../trace-substances/README.md).
+
+In `fissionProducts_cut6_U235_Pu239` a share $b$ = 0.165 of the iodine decays by way of xenon-135m (ENDF/B-VIII.0). Its source gives cumulative yields $Y$, which contain
+the decay of the parents, so the record has the direct yields
+
+$$\gamma_{\mathrm{Xem}} = Y_{\mathrm{Xem}} - b\,Y_{\mathrm{I}}, \qquad \gamma_{\mathrm{Xe}} = Y_{\mathrm{Xe}} - Y_{\mathrm{I}} - \gamma_{\mathrm{Xem}}$$
+
+At steady power fission and decay then feed xenon-135 with its cumulative yield:
+
+$$N_{\mathrm{Xem}} = \frac{Y_{\mathrm{Xem}} F}{\lambda_{\mathrm{Xem}}}, \qquad N_{\mathrm{Xe}} = \frac{Y_{\mathrm{Xe}} F}{\lambda_{\mathrm{Xe}} + \sigma_{\mathrm{Xe}} \phi}$$
+
+| Atoms per 100 fissions | $Y_{\mathrm{I}}$ | $Y_{\mathrm{Xem}}$ | $Y_{\mathrm{Xe}}$ |
+| --- | --- | --- | --- |
+| U-235, thermal | 6.39 | 1.22 | 6.61 |
+| Pu-239, thermal | 6.33 | 1.78 | 7.36 |
+| U-235, fast | 6.01 | 1.23 | 6.32 |
+| Pu-239, fast | 6.24 | 1.97 | 7.5 |
+
+## Decay heat of the lumped fission products
+
+`fissionProducts_cut6_U235_Pu239` holds tritium, iodine-135, xenon-135 and xenon-135m, and three kinds of lumped products (gases Kr and Xe, noble metals Zn to Se and
+Nb to Te, others) with six groups each. A group $j$ of the yield $y_j$ decays once, into a stable atom of its kind, and releases $E_j$. After a pulse and after operation for
+the time $T$ at one fission per second its power is
+
+$$p_j(t) = y_j E_j \lambda_j e^{-\lambda_j t}, \qquad P_j(t, T) = y_j E_j \left(1 - e^{-\lambda_j T}\right) e^{-\lambda_j t}$$
+
+The reference is the standard ANSI/ANS-5.1-1979 without neutron absorption. It has the same form with 23 terms,
+$f(t) = \sum_i \alpha_i e^{-\lambda_i t}$ and $F(t, T) = \sum_i (\alpha_i/\lambda_i)(1 - e^{-\lambda_i T})\, e^{-\lambda_i t}$, with the parameters for thermal fission of U-235 and Pu-239 in the
+report LA-7452-MS (NUREG/CR-0349, 1978), Tables XI and XII.
+
+The groups are a fit in these steps:
+
+1. The heat of every kind of element over time comes from the independent yields and the decay data of ENDF/B-VIII.0 (all products, matrix exponential). This sum
+   is between 8 % below and 1 % above the standard from 1 s to 1e6 s after a pulse, and 2 % below it in long operation.
+2. The shares of the kinds from this sum, times the standard less the heat of the four single nuclides, are the curves to fit. For fast fission the standard is multiplied by the
+   ratio of fast (0.5 MeV) to thermal fission from ENDF/B-VIII.0.
+3. The 18 decay constants and the $y_j E_j \ge 0$ make the largest relative deviation of the total from $f(t)$ and from $F(t, T)$, with $T$ of one month, one year and without end, as
+   small as possible from 1 s to 1e6 s, with a bound on the deviation of each kind. U-235 and Pu-239 share the decay constants and energies and differ in the yields.
+4. $E_j$ is 5.5 MeV for the gases, 7 MeV for the noble metals and 8 MeV for the others, so that no more atoms decay than the fission makes. The stable groups get the rest of the two atoms.
+5. The share of the electrons in $E_j$ is fitted to that of the sum in step 1.
+
+Decay heat after the fissions, from the record and from the standard:
+
+| $t$ | U-235, pulse, $t\,p$ in MeV | standard | U-235, long operation, MeV | standard | Pu-239, pulse, $t\,p$ in MeV | standard | Pu-239, long operation, MeV | standard |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 s |  |  | 13.186 | 13.183 |  |  | 10.894 | 10.932 |
+| 1 s | 0.7152 | 0.7123 | 12.376 | 12.318 | 0.4926 | 0.5286 | 10.339 | 10.275 |
+| 10 s | 1.4298 | 1.5121 | 9.468 | 9.499 | 1.0806 | 1.1027 | 8.265 | 8.249 |
+| 100 s | 1.3738 | 1.2947 | 6.120 | 6.204 | 1.0199 | 1.0804 | 5.740 | 5.691 |
+| 1000 s | 0.9098 | 0.9588 | 3.741 | 3.801 | 0.9713 | 0.9505 | 3.518 | 3.522 |
+| 1e4 s | 0.5543 | 0.5897 | 1.868 | 1.914 | 0.4739 | 0.4790 | 1.744 | 1.733 |
+| 1e5 s | 0.2402 | 0.2579 | 0.934 | 0.975 | 0.2428 | 0.2496 | 0.954 | 0.948 |
+| 1e6 s | 0.1496 | 0.1606 | 0.518 | 0.557 | 0.1506 | 0.1616 | 0.514 | 0.516 |
+
+Between these times the largest deviation is 7.4 % after a pulse. After operation for a limited time it is larger: up to 9 % until 1e5 s and up to 15 % at 1e6 s, on the high side, after one to
+four months and after three to twenty years. At 1e7 s the record is between 41 % too low and 21 % too high, depending on the time of operation. The calorimeter measurements in the same report, after 20,000 s of operation, are met within about 7 % for U-235 from 10 s and for Pu-239 from 20 s to 40,000 s; near 1e5 s the record is 7 to 9 % low.
+The standard itself is up to 7 % below those of Pu-239.
+
+## Absorbers beside the fuel
+
+The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
+$-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N \phi$ of them are lost per second: the volume that holds them does not matter.
+
+## Tritium from lithium
+
+A contributor is lost at the rate $(\sigma_A + \sigma_T)\,\phi N$, and $\sigma_T \phi N$ of it becomes tritium. For Li-6 in FLiBe,
+$\sigma_T$ = 148.026 b and $\sigma_A$ = 0.006 b, so each lithium atom that is lost makes practically one tritium atom.
+
+In `Reactivity.TraceSubstances` the volumes are independent: the flux is $\phi_i = Q_i/(w_f \Sigma_f V_i)$, and the reactivity of a volume, $-\sigma N_i/(\bar\nu\,\Sigma_f V_i)$, is
+that of a core that is everywhere like it.
+
+## Isotope lists (SparseMatrix)
+
+The flux follows from the atoms $N_f$ of the fissile isotopes instead of a macroscopic cross-section. With the share $s_i$ of the power in the volume $i$:
+
+$$\phi_i = \frac{s_i Q}{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}, \qquad \rho_{ij} = -\frac{\phi_i\,\sigma_j N_{ij}}{\sum_m \phi_m\,\nu \sigma_f N_{f,m}}$$
+
+The reactivity is the number of neutrons that an isotope absorbs in a volume per fission neutron of all volumes. With $w_c = 0$ and one fissile isotope it is
+$-s_i\,\sigma_j N_{ij}/(\nu\,\sigma_f N_{f,i})$.
+
+The power $Q$ contains the energy $w_{c,j}$ of every neutron that the isotope $j$ absorbs; it is 0 in the data of the library. The decay heat is $\sum_j w_j \lambda_j N_{ij}$, once with the energies that stay near and once with those
+of the gamma rays. While power and fuel are constant, the balances are linear, and the reference is their matrix exponential. Fuel that is consumed falls by $\sigma_a/\sigma_f$ atoms per fission.
+
+An isotope that `use_noGen` holds constant has no balance, so it starts at `mCs_start` also where the others start in steady state, $0 = \sum_k a_{jk} N_k$.
+
+`PointKinetics_L1_atomBased_external_sparseMatrix` balances the fission power,
+
+$$\frac{dQ}{dt} = \frac{\rho - \beta}{\Lambda}\,Q + \frac{W}{\Lambda} \left(\sum_{ij} \lambda_j C_{ij} + S\right), \qquad
+\frac{dC_{ij}}{dt} = \beta_j\,\frac{s_i Q}{W_i} - \lambda_j C_{ij}$$
+
+with the precursor atoms $C_{ij}$ and an external source of $S$ neutrons per second. $W_i$ is the energy that the volume $i$ releases per fission neutron, and $W$ that of all volumes:
+
+$$W_i = \frac{w_f \sigma_f N_{f,i} + \sum_j w_{c,j} \sigma_j N_{ij}}{\nu\,\sigma_f N_{f,i}}, \qquad \frac{1}{W} = \sum_i \frac{s_i}{W_i}$$
+
+This follows from the balance of the neutrons. The volume $i$ makes $\nu \phi_i \sigma_f N_{f,i} = s_i Q/W_i$ of them per second, of which the share $\beta_j$ comes from the precursor group $j$. All volumes make
+$P = Q/W$ per second, and with the generation time $\Lambda$ there are $\Lambda P$ neutrons, so $\Lambda\,dP/dt = (\rho - \beta) P + \sum \lambda_j C_{ij} + S$. The model takes $W$ as constant in $dP/dt$, because
+the amounts of the isotopes change slowly.
+
+The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than 0.1 %. In a chain each pass can settle one more product, so it may make one pass more than there are
+products. The amounts at equilibrium are $N_1 = y F/(\lambda_1 + \sigma_1 \phi)$ and $N_j = \lambda_{j-1} N_{j-1}/(\lambda_j + \sigma_j \phi)$.
+
+## Channels of a square lattice
+
+With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius $r$, `SquareSubChannel` has
+
+| Channel | Flow area | Wetted perimeter | Pins |
+| --- | --- | --- | --- |
+| center | $p^2 - \pi r^2$ | $2 \pi r$ | 1 |
+| edge | $p\,g - \pi r^2/2$ | $\pi r + p$ | 1/2 |
+| corner | $g^2 - \pi r^2/4$ | $\pi r/2 + 2 g$ | 1/4 |
+
+The channels of a box with $n \times n$ pins add up to the box without its pins.
+
+## Fuel assembly in a duct
+
+`Assembly` has the area and perimeter of the empty duct of the width $w$ over the flats, $A = w^2$ and $U = 4 w$ for a square, $A = \frac{\sqrt 3}{2} w^2$ and $U = 2 \sqrt 3\,w$ for a hexagon, and in it $n$ fuel pins with a wire of the
+diameter $d_w$ and $m$ other pins, all of the radius $r$:
+
+$$A_{flow} = A - \pi r^2 (n + m) - \frac{\pi}{4} d_w^2\,n, \qquad U_{wet} = U + 2 \pi r (n + m) + \pi d_w\,n$$
+
+Only the fuel pins are heated.
+
+## Dose
+
+The dose rate of a particle beam in a thin layer is $\dot D = -\frac{dE}{dx}\,\frac{\phi}{d}$ with the energy change per length $dE/dx < 0$ and the density $d$. An emitter in tissue with the activity $A$ per mass gives $\dot D = A \bar E$ with the mean energy $\bar E$ of its particles. A small source of gamma rays with
+the activity $C$ and the energy $E$ per decay gives $\dot D = C E\,(\mu_{en}/\rho)/(4 \pi r^2)$ at the distance $r$.
+
+## Fuel pins
+
+The heat $q'''$ is uniform over the cross-section of the pellet, and each axial volume makes the power it is given, whatever its height. The temperature rise over
+a hollow pellet without heat flow at its inner wall $r_i$ is
+
+$$T(r_i) - T(r_o) = \frac{q'''}{4k}\left(r_o^2 - r_i^2 - 2 r_i^2 \ln\frac{r_o}{r_i}\right)$$
+
+and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power per length $q'$.
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups` | decay heat of `fissionProducts_cut6_U235_Pu239` in `FissionProducts_withDecayHeat` after long operation and after a pulse, for thermal fission of U-235 and Pu-239 and a mixture with fast fission; near part; number of atoms | the standard within 8 %, at the end of long operation within 1 %; two atoms and the tritium per fission within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
+| `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_SteadyStart` | Te-135, I-135 and Xe-135 that start in steady state with a constant amount of U-235, then a fall of the power from 30 to 12 MW | matrix exponential within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume, so that the shares of power and of fission neutrons differ | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; the second with the fuel first and the products in reverse order, and with the products in their order and the fuel last | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources` | data records: delayed neutrons after a fission burst for both sets of six groups, half-lives of H-3, Te-135, I-135, Xe-135, He-6 and Sb-125, energy of the electrons and gamma rays per decay of H-3, Te-135, I-135 and Xe-135 in three records, decay heat of eleven groups | groups within 0.2 % of ENDF/B-VII.0 and Keepin, half-lives within 1 % of ENSDF, energies and the half-life of Sb-125 within 0.2 % of ENDF/B-VIII.0; the decay heat is only locked against change |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower` | the examples `Regions_1_Test`, `Regions_2_Test` and `Regions_3_Test`: a steady start at nominal power (1 MW, 1 GW, 1 GW), for which the reactivity is found, and a control rod of 0.001 from 100 to 250 s | nominal power until 100 s, and for the last two at 1000 s, within 1e-5; the first at 101 and 102 s within 1e-3 of the kinetics without feedback; water temperature by the energy balance with IF97 within 1e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
+| `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
+| `TRANSFORMTest.Nuclear.Assembly_PowerProfile` | a square duct that grows and a hexagonal one with wire wrap and pins that grow, both with some pins without fuel; `GenericPowerProfile` | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_SparseAndDense` | `PointKinetics_L1_powerBased_sparseMatrix` that solves for the power, and `PointKinetics_L1_powerBased` with the same fuel, after a step of reactivity: xenon, a feedback, a neutron source, decay heat, changed $\beta$ and $\Lambda$; `FissionProducts_withDecayHeat` with two changed energies | the balances integrated separately, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
+
+`TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
+long operation present: signs and reference values of these terms.
+
+Not covered by a test: the decay heat groups `Data_DH`, the decay energies and yields of `fissionProducts_91_U235_Pu239`, and in the `SparseMatrix` models
+more than one fissile isotope.

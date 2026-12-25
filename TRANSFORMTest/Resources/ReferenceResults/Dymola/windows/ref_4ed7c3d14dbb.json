@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Water",
   "status": "active",
   "date_added": "2026-11-18T13:39:44.404371+00:00",
-  "last_updated": "2026-11-18T13:39:44.404371+00:00",
+  "last_updated": "2026-12-24T16:34:21.107853+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -23,9 +23,9 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-11-18T13:39:22+00:00"
+    "run_started": "2026-12-24T16:33:18+00:00"
   },
   "statistics": {
     "simulation": {
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 116,
-      "scalar_equations": 116,
-      "original_components": 15,
-      "original_variables": 126,
-      "original_unknowns_scalars": 116,
-      "original_equations": 81,
-      "nontrivial_equations": 60,
-      "constants": 58,
-      "free_parameters": 6,
-      "parameter_depending": 32,
+      "scalar_unknowns": 122,
+      "scalar_equations": 122,
+      "original_components": 16,
+      "original_variables": 133,
+      "original_unknowns_scalars": 122,
+      "original_equations": 83,
+      "nontrivial_equations": 62,
+      "constants": 61,
+      "free_parameters": 7,
+      "parameter_depending": 34,
       "outputs": 2,
       "time_varying_variables": 1,
-      "alias_variables": 37,
+      "alias_variables": 38,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,10 +73,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.25,
-      "sim_wall": 0.08,
-      "other_wall": 0.03,
-      "total_wall": 2.36
+      "translation_wall": 2.72,
+      "sim_wall": 0.06,
+      "other_wall": 0.08,
+      "total_wall": 2.86
     }
   },
   "diagnostics": [

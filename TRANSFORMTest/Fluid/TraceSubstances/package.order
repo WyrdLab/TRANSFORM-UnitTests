@@ -4,8 +4,14 @@ Trace_Filling
 Trace_Filling_Deaerator
 Trace_SteadyMass
 Trace_SteadyBalance
+Trace_SteadyChangingMass
 Trace_SteadyStates
 Trace_SteadyStates_Pipe
 Trace_PumpNoVolume
 AdsorberBeds_DecayChain
 AdsorberBeds_HeatBalance
+AdsorberBeds_DecayEnergies
+Trace_FreeStart
+Separators_Fractions
+Separators_StoppedFlow
+Separators_StoppedCarrier

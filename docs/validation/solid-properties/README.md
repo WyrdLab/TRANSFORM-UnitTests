@@ -1,0 +1,69 @@
+# Properties of solids and molar masses of the elements
+
+This page covers the solids in `TRANSFORM.Media.Solids` whose density $d$, heat capacity $c_p$, conductivity $\lambda$ and
+enthalpy $h$ were compared with published values, and the molar masses in `TRANSFORM.PeriodicTable`. The formulas are on the
+help page of each material.
+
+## Enthalpy
+
+The conduction models store energy as mass times enthalpy. The enthalpy must therefore be the integral of the heat capacity:
+
+$$h(T) = \int_{T_\mathrm{ref}}^{T} c_p(T')\, \mathrm{d}T'$$
+
+The tests check this for the materials listed as "enthalpy" below. The integrals are calculated by hand with Simpson's rule from the published heat capacity.
+
+## Metals and alloys
+
+| Material | Property | Reference | Range | Difference |
+| --- | --- | --- | --- | --- |
+| SS304, SS316 | conductivity | AK Steel, 16.2 W/(m K) at 100 °C and 21.4 at 500 °C | 100 to 500 °C | none |
+| SS304_TRACE, SS316_TRACE | density, conductivity | ANL-75-55 | 400 to 1000 K | none, same equations |
+| AlloyN, Hastelloy_N_Haynes | conductivity | Haynes International, brochure H-2052 | 200 to 700 °C | within 3 % |
+| AlloyN | heat capacity | Georgia Institute of Technology, measurements | 400 to 700 °C | within 5 % |
+| ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
+| HT9 | conductivity | Leibowitz and Blomquist 1988, Eq. 6 below 1027 K, Eq. 7 above 1050 K | 400 to 1200 K | none, same equations, joined smoothly between |
+| Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
+| Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
+| Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
+| Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
+| Sodium | density, heat capacity | IAEA-THPH, Table 3.14 at 943 K | constant | none |
+
+## Fuel, graphite and insulation
+
+| Material | Property | Reference | Range | Difference |
+| --- | --- | --- | --- | --- |
+| UO2, 5 % porosity | density, heat capacity, conductivity, enthalpy | ORNL/TM-2000/351, Eqs. 4.1, 4.2 and 6.2 | 500 to 1500 K | none, same equations |
+| UC | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.80 to 2.84 | 400 to 1500 K | none, same equations |
+| UN | density at 1000 K, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.70 to 2.74 | 400 to 1500 K | none, same equations |
+| Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
+| FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
+| FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
+| YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
+| Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
+| Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
+| Zirconium hydride | density | IAEA-THPH, Table 4.2 | room temperature | within 0.5 % |
+
+## Elements
+
+The molar masses of 20 elements agree with *Atomic Weights and Isotopic Compositions* of NIST within 0.01 %, lithium and
+molybdenum within 0.02 %.
+
+## Polynomials
+
+`Media.Interfaces.Solids.Polynomials_Temp` works on $p(u) = p_1 u^{n-1} + \ldots + p_{n-1} u + p_n$: value, first and second derivative, integral between two limits, fit by least squares, and the time derivatives of
+these. `evaluateWithRange` goes on along the tangent outside a range.
+
+## Tests
+
+| Test | Checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
+| `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
+| `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
+
+Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
+values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
+by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina.

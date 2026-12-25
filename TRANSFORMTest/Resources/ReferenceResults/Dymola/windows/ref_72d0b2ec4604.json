@@ -1,0 +1,227 @@
+{
+  "model_id": "TRANSFORMTest.Media.Fluids.TableBased_MolarMass",
+  "status": "active",
+  "date_added": "2026-12-24T18:45:06.644440+00:00",
+  "last_updated": "2026-12-24T18:45:06.644440+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-24T18:44:30+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.001,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 58,
+      "scalar_equations": 58,
+      "original_components": 7,
+      "original_variables": 53,
+      "original_unknowns_scalars": 58,
+      "original_equations": 40,
+      "nontrivial_equations": 28,
+      "constants": 40,
+      "free_parameters": 5,
+      "parameter_depending": 1,
+      "outputs": 2,
+      "time_varying_variables": 20,
+      "alias_variables": 5,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 3.12,
+      "sim_wall": 0.11,
+      "other_wall": 0.06,
+      "total_wall": 3.3
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.003000000026077032,
+      "min": 0.0010000000474974513,
+      "max": 0.003000000026077032
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "amount*Na.molarMass(na.state)",
+      "values": [
+        0.0459795371,
+        0.0528764687,
+        0.0597734004,
+        0.0666703284,
+        0.0735672638,
+        0.0804641917,
+        0.0873611197,
+        0.0942580551,
+        0.101154983,
+        0.108051918,
+        0.114948846,
+        0.114948846
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "amount*Li.molarMass(li.state)",
+      "values": [
+        0.013882,
+        0.0159642994,
+        0.0180466007,
+        0.0201289002,
+        0.0222111996,
+        0.0242935009,
+        0.0263758004,
+        0.0284580998,
+        0.0305403993,
+        0.0326226987,
+        0.0347050019,
+        0.0347050019
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "amount*Therminol.molarMass(Therminol.setState_pT(1.5e5, T))",
+      "values": [
+        0.504000008,
+        0.579599977,
+        0.655200005,
+        0.730799973,
+        0.806400001,
+        0.882000029,
+        0.957599998,
+        1.03320003,
+        1.10880005,
+        1.18439996,
+        1.25999999,
+        1.25999999
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "amount*na.MM",
+      "values": [
+        0.0459795371,
+        0.0528764687,
+        0.0597734004,
+        0.0666703284,
+        0.0735672638,
+        0.0804641917,
+        0.0873611197,
+        0.0942580551,
+        0.101154983,
+        0.108051918,
+        0.114948846,
+        0.114948846
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "amount*li.R_s",
+      "values": [
+        2395.75342,
+        2755.11646,
+        3114.47949,
+        3473.84253,
+        3833.20557,
+        4192.56885,
+        4551.93164,
+        4911.29492,
+        5270.65771,
+        5630.021,
+        5989.38379,
+        5989.38379
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "amount*(1 + sum(Na.massFraction(na.state)) + sum(Li.massFraction(li.state)) + sum(Oil.massFraction(oil)))",
+      "values": [
+        2.0,
+        2.29999995,
+        2.5999999,
+        2.9000001,
+        3.20000005,
+        3.5,
+        3.79999995,
+        4.0999999,
+        4.4000001,
+        4.69999981,
+        5.0,
+        5.0
+      ]
+    }
+  ]
+}

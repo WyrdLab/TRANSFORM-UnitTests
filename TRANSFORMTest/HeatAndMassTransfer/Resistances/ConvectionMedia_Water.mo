@@ -36,5 +36,6 @@ equation
 <p>Regression test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.ConvectionMedia_singleNode</code>
 with water and only the mass flow rate given, and for
 <code>ConvectionMediaSimple</code> with water.</p>
+<p>Status: x[3] validated (reference: coefficient times area times temperature difference, by hand); x[1], x[2] regression-locked only.</p>
 </html>"));
 end ConvectionMedia_Water;

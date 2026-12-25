@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SemiInfinitePlane_Start",
   "status": "active",
   "date_added": "2026-11-18T03:59:22.668717+00:00",
-  "last_updated": "2026-11-18T13:39:07.691582+00:00",
+  "last_updated": "2026-12-24T16:31:41.104222+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.0001,
@@ -23,23 +23,23 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-11-18T13:38:58+00:00"
+    "run_started": "2026-12-24T16:31:03+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.003988218,
-      "backend": 0.003012606,
-      "simcode": 0.000737288,
-      "templates": 0.004444908,
-      "compile": 0.29220566000000003,
-      "simulation": 0.012277129000000001,
-      "total": 0.316751536,
-      "translation_wall": 0.3,
+      "frontend": 0.0038255480000000002,
+      "backend": 0.002648114,
+      "simcode": 0.0007370380000000001,
+      "templates": 0.005051213000000001,
+      "compile": 0.347643635,
+      "simulation": 0.014513655,
+      "total": 0.37451135900000004,
+      "translation_wall": 0.36,
       "sim_wall": 0.01,
-      "other_wall": 0.03,
-      "total_wall": 0.35
+      "other_wall": 0.04,
+      "total_wall": 0.42
     },
     "translation": {
       "continuous_time_states": 0

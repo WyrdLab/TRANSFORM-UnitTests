@@ -6,7 +6,8 @@ the fluid and the outside. This page covers the heat that passes through it.
 ## Equations
 
 With the wall temperature $T_w$, its heat capacity $C_w$ (`d_wall*cp_wall` times the volume of the wall), the inner area
-$A_i$ and the outer area $A_o$:
+$A_i$ and the outer area $A_o$, for a cylinder of the length $L$ with shell and flat ends of the thickness $s$
+$A_o = 2 \pi r_o (L + 2 s) + 2 \pi r_o^2$:
 
 $$C_w \frac{dT_w}{dt} = -Q_i - Q_o, \qquad Q_o = \alpha_o A_o (T_w - T_{ext})$$
 
@@ -26,7 +27,7 @@ With `d_wall` or `cp_wall` at zero, their default, the wall stores no heat.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Volumes.Deaerator_WallHeat` | a closed deaerator, half full of water at 5 bar, with a wall 0.1 m thick at 480 K and cold air outside, for 10000 s | the temperatures of water and wall and the level match the two balances above, solved with other water properties (CoolProp), within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Deaerator_WallHeat` | a closed deaerator, half full of water at 5 bar, with a wall 0.1 m thick at 480 K and cold air outside, for 10000 s | the temperatures of water and wall and the level match the two balances above, solved with other water properties (IAPWS-95 from CoolProp; with IAPWS-IF97 the wall ends 0.015 K higher), within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_WallLoss` | a closed drum whose wall exchanges heat with the outside only | the wall temperature and the heat loss follow exponential cooling with $\alpha_o A_o / C_w$ within 1e-5, and the liquid keeps its temperature |
 
 Not covered by a test: the heat between the drum's wall and its two regions, and wall heat with flow through the ports.

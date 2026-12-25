@@ -1,0 +1,117 @@
+# Volumes and tanks: energy balance, start and separation
+
+The lumped volumes of `Fluid.Volumes`: the volumes built on `BaseClasses.PartialVolume` (`SimpleVolume`,
+`MixingVolume`, `MoistureSeparator`, `Separator` and others), the tanks with a free surface (`ExpansionTank`,
+`ExpansionTank_1Port`, `DumpTank`), `Condenserold`, `Deaeratorold`, and the start values and summaries of `BoilerDrum` and `Deaerator`. The energy balance with a steady option also covers the pipes, the vessels
+with a level and the pumps that hold fluid; the vapor space covers `Deaerator`, `Condenser` and `Condenser2`.
+
+## Energy balance
+
+For a volume $V$ with the mass $m$ and the internal energy $U = m u$:
+
+$$\frac{dm}{dt} = \sum \dot m_i, \qquad \frac{dU}{dt} = \sum \dot m_i h_i + \dot Q - p \frac{dV}{dt}$$
+
+The last term is the work the fluid does when its volume changes. In a tank, $V = V_0 + A\,L$ follows from the level $L$
+and $p$ is the pressure at the surface; in the other volumes $V$ is given and $p$ is the pressure in the volume. With
+$H = U + pV$ the balance of a tank is
+
+$$m \frac{dh}{dt} = \sum \dot m_i (h_i - h) + \dot Q + V \frac{dp}{dt}$$
+
+so at constant surface pressure the enthalpy changes only with the heat and with the enthalpy of the inflow. A closed
+volume without heat follows $p\,dV = -dU$, a change of state at constant entropy.
+
+A gas space above a tank has the volume $V_{vessel} - V$ and exchanges the opposite work, so the energy of liquid and gas
+together changes only with the flows and the heat. A medium with `singleState = true` leaves $p/\rho$ out of its internal energy or its
+enthalpy; the work term is then left out as well, as in `Modelica.Fluid`. For such a liquid below a gas, the energy of
+both changes by the flow work $p\,dV$ that the medium does not contain.
+
+Every volume, tank and pipe stores energy unless `energyDynamics` and `massDynamics` are both `SteadyState`; then
+
+$$0 = \sum \dot m_i h_i + \dot Q$$
+
+This balance is right only when $\sum \dot m_i = 0$. Otherwise the energy of the fluid that stays is missing, and the temperature depends on the
+zero of enthalpy of the medium. A volume whose mass can change therefore also stores energy with `energyDynamics = SteadyState`, which only leaves
+the start temperature free: a steady temperature, $0 = \sum \dot m_i (h_i - h) + \dot Q$, would need an inflow at all times,
+with heat it has no limit when the inflow goes to zero, and it leaves out the work of compressing what the volume holds. In `DumpTank`, with `massDynamics = SteadyState` the flows balance and the level follows
+from the pressure at the outlet, so the mass can change without a flow. The balance of $h$ above holds there too and does not depend on the zero of enthalpy;
+a balance of $U$ would.
+
+Species: $m_{X} = m X$, $dm_X/dt = \sum \dot m_i X_i$, for every tank and any number of species.
+
+The balance of the species is steady only together with the balance of the mass; where `substanceDynamics` can be set alone, in the base class
+`PartialTwoVolume_wlevel`, a volume whose mass can change stores the species also with `SteadyState`. The balance of the trace substances
+is steady when `traceDynamics` and `massDynamics` are both `SteadyState`, see [trace substances](../trace-substances/README.md).
+
+## Vapor above the liquid
+
+`Deaerator`, `Condenser` and `Condenser2` have one saturated state with the quality $x$. The volume of the liquid is
+
+$$V_l = (1 - x) m / \rho_l$$
+
+By default the vapor above it holds nothing: $m = V_l \rho$ and $U = m u$, so the content is saturated liquid. With `use_VaporMass = true` the state
+fills the vessel, $m = V \rho$, or in terms of the two phases
+
+$$m = V_l \rho_l + (V - V_l) \rho_v, \qquad U = V_l \rho_l u_l + (V - V_l) \rho_v u_v$$
+
+$V$ is the volume of the vessel, in the condensers less that of the tubes, which are taken as above the liquid. In a steady state the flows and the
+heat fix the pressure, so it is the same with both.
+
+`IdealCondenser` holds saturated liquid and saturated vapor at a given pressure $p$ in a fixed volume $V$. With the enthalpies $h_l$ and $h_v$ of both, $h_{in}$ of the steam and the flow $\dot m_{out}$ of the drain:
+
+$$U = V_l \rho_l h_l + (V - V_l) \rho_v h_v - p V, \qquad \frac{dV_l}{dt} = \frac{\dot m_{in} - \dot m_{out}}{\rho_l - \rho_v}, \qquad Q = \frac{dU}{dt} - \dot m_{in} h_{in} + \dot m_{out} h_l$$
+
+The enthalpy of the steam enters $Q$ at once and does not change the energy that is stored.
+
+## Vessels with built-in dimensions
+
+`Deaeratorold` is a cylinder with the radius $r$ and the length $L$. Its state always fills the whole vessel, $V = \pi r^2 L$. The level $l$ counts from the centerline and the pressure at the drain is that at the bottom, lying and standing
+
+$$V_l = L \left( r^2 \arccos\frac{-l}{r} + l \sqrt{r^2 - l^2} \right), \quad p_{drain} = p + \rho_l g (l + r), \qquad V_l = \pi r^2 \left(l + \frac{L}{2}\right), \quad p_{drain} = p + \rho_l g \left(l + \frac{L}{2}\right)$$
+
+
+`Condenserold` is a cylinder above a hotwell of the volume $V_h$ and the area $A_h$. Its state too always fills the whole vessel, $V = V_h + \pi D^2 L/4$, with the balances of mass and energy above. Below the top of the hotwell the level is
+$l = (V_l - V_h)/A_h$, negative. Above it, in a standing shell $l = 4 (V_l - V_h)/(\pi D^2)$, and in a lying one with the radius $r = D/2$
+
+$$V_l = V_h + L \left( r^2 \arccos\frac{r - l}{r} - (r - l)\sqrt{2 r l - l^2} \right), \qquad p_{drain} = p + \rho_l g \left(l + \frac{V_h}{A_h}\right)$$
+
+The coolant stores nothing. It has the logarithmic mean temperature difference $\Delta T_{lm}$ to the mean temperature $T_w$ of the tube wall. With half the resistance of the wall $R_w$ on each side
+
+$$Q_c = \frac{\Delta T_{lm}}{R_w/2 + 1/(\alpha_i A_i)} = \dot m_c (h_{out} - h_{in}), \qquad C_w \frac{dT_w}{dt} = \frac{T - T_w}{R_w/2 + 1/(\alpha_o A_o)} - Q_c$$
+
+$\alpha_o$ is given; $\alpha_i$ is that of turbulent flow in a smooth pipe (VDI Heat Atlas) at the mean of the temperatures of the coolant and the inner surface.
+
+## Start
+
+- `Deaerator`, `Condenser` and `Condenser2` start their mass and energy at saturation at `p_start` with the liquid at `level_start`, also when the
+  dynamics leave the start free.
+- `use_T_start = true` starts from a temperature, `false` from an enthalpy. A medium whose states are pressure and
+  enthalpy always starts from `h_start`, which is calculated from `T_start` unless it is given.
+- `BoilerDrum` starts with saturated liquid below and saturated vapor above the level unless enthalpies are given.
+
+## Separators
+
+With the steam quality $x$ of the volume, the flow at `port_Liquid` is the fraction `eta_sep` of the liquid in all that
+flows in:
+
+$$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
+
+## Tests
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true` | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK |
+| `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt whose inflow changes from the top to the bottom; steady mass balance at a rising pressure and level; both steady | the balance above, solved outside Modelica: within 1e-4, enthalpy within 5e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes, heated air in a vessel on `PartialVolume_wlevel`; `substanceDynamics = SteadyState` in `PartialTwoVolume_wlevel`, filled with moister air | the balances above, solved outside Modelica: temperatures and mass fraction within 1e-4, pressure of the water within 2e-3 |
+| `TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass` | pressure and level of a deaerator without and with `use_VaporMass`, the first with default dynamics, and of a condenser with it; steam flows in, liquid is drained | the balances above, solved outside Modelica: within 1e-3 |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition; a `DumpTank` with `massDynamics = SteadyState` | within 1e-5 |
+| `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
+| `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s; superheated steam that gets hotter (2.7 to 3.1 MJ/kg) enters a vapor space of 480 m³ | liquid volume, heat flow rate, mass, internal energy and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5, internal energy within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat` | `Condenserold` with a steam flow and a coolant temperature that change: a lying shell that loses water above its hotwell, and a standing one whose hotwell fills, with the coolant in the other direction | the balances above, solved outside Modelica with IAPWS properties: pressure within 1e-3, level within 1 mm, heat flow rate and temperature rise of the coolant within 2.1e-3 at the start and 7e-4 later. In OpenModelica the mass of the lying shell is 1.6 kg of 1177 kg off the balance after 1000 s: pressure and enthalpy are the states, and the derivative of the density of wet steam with the pressure is 0.09 % off the density itself at 24 kPa |
+| `TRANSFORMTest.Fluid.Volumes.Deaeratorold_LevelAndPressure` | `Deaeratorold`: a lying vessel that fills with feed water and steam while its heat flow changes from heating to cooling, a standing one that is heated, gives off steam and empties | the balances above, solved outside Modelica with IAPWS-IF97: pressure within 2e-5, level within 0.1 mm, static head at the drain within 2e-4 |
+
+Not covered by a test: `Condenser2` with `use_VaporMass`; `Deaeratorold` with free initial conditions; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
+`PartialTwoVolume_wlevelnew`, `PartialDistributedVolumeold`) with a steady energy balance and changing mass; the work of a pipe whose volume changes, which the pipes do not contain.

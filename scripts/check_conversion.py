@@ -188,7 +188,7 @@ def main(argv=None):
 
     work = None
     # A temp folder holds an 85 MB export of the old release. Delete it when there is
-    # nothing to inspect: kept, the folders filled a 32 GB RAM-backed /tmp (2026-11-04).
+    # nothing to inspect: kept, the folders filled a 32 GB RAM-backed /tmp.
     remove_work = not a.work and not a.keep
     try:
         library = Path(a.library).resolve()

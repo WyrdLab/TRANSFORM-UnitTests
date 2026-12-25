@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.ConvectionMedia_Defaults",
   "status": "active",
   "date_added": "2026-12-08T14:03:55.798613+00:00",
-  "last_updated": "2026-12-08T14:03:55.798613+00:00",
+  "last_updated": "2026-12-24T16:31:44.300740+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-08T14:03:28+00:00"
+    "run_started": "2026-12-24T16:31:01+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.4342523,
-      "backend": 0.0811659,
-      "simcode": 0.0446822,
-      "templates": 0.0559426,
-      "compile": 1.7926224,
-      "simulation": 0.0811979,
-      "total": 2.4901886,
-      "translation_wall": 2.41,
-      "sim_wall": 0.08,
-      "other_wall": 0.07,
-      "total_wall": 2.56
+      "frontend": 0.4356013,
+      "backend": 0.0847918,
+      "simcode": 0.0456497,
+      "templates": 0.059363,
+      "compile": 2.6352905,
+      "simulation": 0.11961,
+      "total": 3.3810452,
+      "translation_wall": 3.26,
+      "sim_wall": 0.12,
+      "other_wall": 0.06,
+      "total_wall": 3.44
     },
     "translation": {
       "continuous_time_states": 0
