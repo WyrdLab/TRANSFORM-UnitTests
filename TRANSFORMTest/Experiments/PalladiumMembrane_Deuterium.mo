@@ -14,7 +14,7 @@ model PalladiumMembrane_Deuterium "Deuterium passes through thin hot palladium: 
     parameter SI.DiffusionCoefficient D0=2.636e-4 "Diffusion coefficient of earlier calculations, at infinite temperature";
     parameter SI.Temperature T_D=1315.8 "Its activation energy over the gas constant";
     parameter Real K_fit=1.511e23/6.02214076e23*exp(-5918/T) "Atoms in the metal at 1 Pa in the fitted law, mol/m3";
-    parameter Real Phi(unit="mol/(m.s.Pa0.5)")=2.20e-7/sqrt(2)*exp(-1885/T) "Permeability of clean palladium for deuterium gas";
+    parameter Real Phi=2.20e-7/sqrt(2)*exp(-1885/T) "Permeability of clean palladium for deuterium gas, mol/(m.s.Pa^0.5)";
     parameter Real K_clean=2*Phi/(D0*exp(-T_D/T)) "Atoms in the metal at 1 Pa in clean palladium, mol/m3";
     Integer i=max(1, min(size(ps, 1) - 1, 1 + integer(time))) "Interval between two measured pressures";
     SI.Pressure p=exp(log(ps[i]) + (time - (i - 1))*(log(ps[i + 1]) - log(ps[i]))) "Pressure before the membrane, through all measured values";
