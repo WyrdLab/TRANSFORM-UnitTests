@@ -30384,7 +30384,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Arrays_Sequences",
-      "description": "Evenly spaced arrays, trapezoidal integral, parabola through three points, rising factorial, ternary and multi-frequency binary sequences (x[9] and x[12]: times of change and lengths between them), hypergeometric function, relative 1e-6. Status: validated (reference: by hand, from the known properties of the sequences, roots of the sum of cosines found outside Modelica, and closed forms).",
+      "description": "Evenly spaced arrays, trapezoidal integral, parabola through three points, rising factorial, ternary and multi-frequency binary sequences (x[9] and x[12]: times of change and lengths between them), hypergeometric function (x[13]: with 200 terms), relative 1e-6. Status: validated (reference: by hand, from the known properties of the sequences, roots of the sum of cosines found outside Modelica, and closed forms).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -30821,6 +30821,42 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.386294361,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 1.488114974,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 1.587177835,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1.780667836,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 2.011797391,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -30867,6 +30903,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[12]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[13]"
           }
         ]
       }
@@ -69169,7 +69209,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Bessel_Orders",
-      "description": "besselJ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order (x[1] to x[5]) and of order 5 at 1e-22 to 2e-22 (x[6]); besselI of order 200 (x[7]); decimal logarithm of gamma_Lanczos from 141.5 to 170.5 (x[8]) and of its negative value from -150.9 to -150.1 (x[9]). Status: validated (reference: mpmath with 60 digits).",
+      "description": "besselJ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order (x[1] to x[5]) and of order 5 at 1e-22 to 2e-22 (x[6]); besselI of order 200 (x[7]); decimal logarithm of gamma_Lanczos from 141.5 to 170.5 (x[8]) and of its negative value from -150.9 to -150.1 (x[9]); decimal logarithm of besselI of order 0 from 700 to 712 (x[10]). Status: validated (reference: mpmath with 60 digits).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -69552,6 +69592,48 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 302.184576,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 303.2261392,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.4,
+                "value": 304.267705,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.6,
+                "value": 305.3092734,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": 306.3508442,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 307.3924175,
+                "tolerance": 6e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -69586,6 +69668,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
