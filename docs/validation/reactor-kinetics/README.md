@@ -110,10 +110,17 @@ The standard itself is up to 7 % below those of Pu-239.
 The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
 $-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N \phi$ of them are lost per second: the volume that holds them does not matter.
 
-## Tritium from lithium
+## Tritium from lithium and beryllium
 
 A contributor is lost at the rate $(\sigma_A + \sigma_T)\,\phi N$, and $\sigma_T \phi N$ of it becomes tritium. For Li-6 in FLiBe,
 $\sigma_T$ = 148.026 b and $\sigma_A$ = 0.006 b, so each lithium atom that is lost makes practically one tritium atom.
+
+Be-9 becomes He-6 with $\sigma_A$ = 0.00363 b, and He-6 decays to Li-6 with a half-life of 0.8 s. With the matrix $b_{jk}$ of the atoms of $j$ per absorption in $k$ (`parentsA`) and $a_{jk}$ per decay of $k$ (`parents`), each substance has the balance
+
+$$\frac{dN_j}{dt} = \sum_k a_{jk} \lambda_k N_k + \phi \sum_k b_{jk} \sigma_{A,k} N_k - \left[\lambda_j + (\sigma_{A,j} + \sigma_{T,j})\,\phi\right] N_j$$
+
+In the long run Li-6 stays near $\sigma_{A,Be} N_{Be}/(\sigma_{A,Li} + \sigma_{T,Li})$, 2.45 atoms per 100,000 of Be-9. The cross-sections are averages for a pebble bed reactor cooled by FLiBe (Stempien, PhD thesis, Massachusetts Institute of
+Technology, 2015, Table 2.1).
 
 In `Reactivity.TraceSubstances` the volumes are independent: the flux is $\phi_i = Q_i/(w_f \Sigma_f V_i)$, and the reactivity of a volume, $-\sigma N_i/(\bar\nu\,\Sigma_f V_i)$, is
 that of a core that is everywhere like it.
@@ -145,8 +152,23 @@ This follows from the balance of the neutrons. The volume $i$ makes $\nu \phi_i 
 $P = Q/W$ per second, and with the generation time $\Lambda$ there are $\Lambda P$ neutrons, so $\Lambda\,dP/dt = (\rho - \beta) P + \sum \lambda_j C_{ij} + S$. The model takes $W$ as constant in $dP/dt$, because
 the amounts of the isotopes change slowly.
 
-The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than 0.1 %. In a chain each pass can settle one more product, so it may make one pass more than there are
+The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than one part in 1e10. In a chain each pass can settle one more product, so it may make one pass more than there are
 products. The amounts at equilibrium are $N_1 = y F/(\lambda_1 + \sigma_1 \phi)$ and $N_j = \lambda_{j-1} N_{j-1}/(\lambda_j + \sigma_j \phi)$.
+
+Where the share $b$ of the decays of a second product makes the first again, the result needs many passes, the more the nearer $b$ is to 1. With $F$ fissions per second, the decays per second are
+
+$$\lambda_1 N_1 = \frac{(y_1 + b\,y_2)\,F}{1 - b}, \qquad \lambda_2 N_2 = \lambda_1 N_1 + y_2 F$$
+
+At least 1000 passes are allowed. If the amounts still change after them, a warning says so.
+
+## Power history before the start
+
+`Initial_powerBased_powerHistory` finds the delayed neutron precursors and the decay heat groups at the end of a power history, which is a table of times and powers with straight lines between them. On each line
+$P = P_0 + r t$, and every group obeys $\dot C = a P - \lambda C$, with $a = \beta_j/\Lambda$ for the precursors and $a = e_j$ for the decay heat. Its solution after the time $\Delta t$ is exact:
+
+$$C = C_0\,e^{-\lambda \Delta t} + \frac{a P_0}{\lambda}\left(1 - e^{-\lambda \Delta t}\right) + \frac{a r}{\lambda}\left(\Delta t - \frac{1 - e^{-\lambda \Delta t}}{\lambda}\right)$$
+
+Two rows with the same time are a step. If the history contains the decay heat (`includeDH = true`), the fission power is the given power less that of the decay heat groups.
 
 ## Channels of a square lattice
 
@@ -194,17 +216,25 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | matrix exponential within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium` | Be-9 without lithium in two volumes for 6.3 years, with a changed cross-section: Li-6 from zero to its balance, Be-9 and tritium | matrix exponential within 1e-6 |
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
+| `TRANSFORMTest.Nuclear.FuelModels.FuelRod_OwnMaterials` | heat flow, temperature rises and heating without cooling, with materials built directly on `PartialAlloy` | heat flow within 1e-6, temperature rises within 0.2 % |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_SteadyStart` | Te-135, I-135 and Xe-135 that start in steady state with a constant amount of U-235, then a fall of the power from 30 to 12 MW | matrix exponential within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume, so that the shares of power and of fission neutrons differ | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; the second with the fuel first and the products in reverse order, and with the products in their order and the fuel last | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.EquilibriumAmounts_Loop` | both functions `Initial_FissionProducts` for two isotopes that turn into each other: up to 92 % of the decays lead back, and capture with a flux that rises until it takes 90 % of the first isotope | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_ReactivityChange` | `Isotopes_sparseMatrix` with its own balance at 14 MW: reactivity against `rhos_start`, and mass of Te-135 and I-135 from the molar masses of the data | balances integrated separately and the atomic masses of AME2020, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_DecayHeat` | `Initial_powerBased_powerHistory` with decay heat in the history: a rise in steps, a shutdown after a year, steady power | equations integrated separately, within 1e-9 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_Steps` | the same function for a fission power that rises to 1 MW in 0.5 s and steps to 2 MW at 100 s (two rows with the same time) | equations integrated along the history, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Isotopes_TeIXeU_Thermal` | `Isotopes_TeIXeU`: U-235 atoms lost per fission, and reactivity of xenon-135 at 10 MW | cross-sections and yields for thermal neutrons (ENDF/B-VIII.0, JENDL-5) by hand |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources` | data records: delayed neutrons after a fission burst for both sets of six groups, half-lives of H-3, Te-135, I-135, Xe-135, He-6 and Sb-125, energy of the electrons and gamma rays per decay of H-3, Te-135, I-135 and Xe-135 in three records, decay heat of eleven groups | groups within 0.2 % of ENDF/B-VII.0 and Keepin, half-lives within 1 % of ENSDF, energies and the half-life of Sb-125 within 0.2 % of ENDF/B-VIII.0; the decay heat is only locked against change |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower` | the examples `Regions_1_Test`, `Regions_2_Test` and `Regions_3_Test`: a steady start at nominal power (1 MW, 1 GW, 1 GW), for which the reactivity is found, and a control rod of 0.001 from 100 to 250 s | nominal power until 100 s, and for the last two at 1000 s, within 1e-5; the first at 101 and 102 s within 1e-3 of the kinetics without feedback; water temperature by the energy balance with IF97 within 1e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.StartTemperatures_Regions` | default start temperatures of `Regions_2` and `Regions_3` with a different material in each layer, then cooling to the water temperature | start and end by hand; the time between is only locked against change |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |

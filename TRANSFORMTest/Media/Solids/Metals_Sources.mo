@@ -34,7 +34,7 @@ model Metals_Sources "Properties of metals and alloys compared with published va
   SI.SpecificEnthalpy hs[6]={AN.specificEnthalpy(AN.setState_T(T)),T304.specificEnthalpy(T304.setState_T(T)),Zr.specificEnthalpy(Zr.setState_T(T)),
       Mo.specificEnthalpy(Mo.setState_T(T_h)) - Mo.specificEnthalpy(Mo.setState_T(298.15)),
       W.specificEnthalpy(W.setState_T(T_h)) - W.specificEnthalpy(W.setState_T(298.15)),
-      Re.specificEnthalpy(Re.setState_T(T)) - Re.specificEnthalpy(Re.setState_T(300))} "Differences from 25 degC, for rhenium from 300 K";
+      Re.specificEnthalpy(Re.setState_T(T))} "Differences from 25 degC, for rhenium the enthalpy itself";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=27, x=cat(1, lambdas, lambdas_pure, ds, cps, hs))
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.05, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
@@ -47,7 +47,7 @@ model Metals_Sources "Properties of metals and alloys compared with published va
 <p>x[22] to x[27], enthalpy above 25 degC: AlloyN, SS304_TRACE and ZrNb_E125 from 400 to 1000 K, molybdenum and tungsten from 600 to 1500 K, rhenium
 above 300 K.</p>
 <p>Status: validated (reference: AK Steel bulletins, ANL-75-55, Haynes International, IAEA-THPH, a report of 1988 on HT9, NIST cryogenic data and the NIST-JANAF tables;
-measurements of the Georgia Institute of Technology for the heat capacity of alloy N). Regression-locked only: x[22], x[23] and x[27], integrals by hand of the heat
+measurements of the Georgia Institute of Technology for the heat capacity of alloy N). Regression-locked only: x[22] and x[27], integrals by hand of the heat
 capacities in the packages.</p>
 </html>"));
 end Metals_Sources;

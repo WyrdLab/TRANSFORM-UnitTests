@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.MolarMasses",
   "status": "active",
   "date_added": "2026-12-24T08:43:45.744250+00:00",
-  "last_updated": "2026-12-24T08:50:47.985347+00:00",
+  "last_updated": "2026-12-26T01:50:09.992019+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,27 +25,27 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T08:50:41+00:00"
+    "run_started": "2026-12-26T01:49:53+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.037680259,
-      "backend": 0.065067096,
-      "simcode": 0.001033669,
-      "templates": 0.005609869,
-      "compile": 0.33564343700000004,
-      "simulation": 0.014421213,
-      "total": 0.45960735,
-      "translation_wall": 0.45,
+      "frontend": 0.014459074,
+      "backend": 0.0034333130000000003,
+      "simcode": 0.000690279,
+      "templates": 0.004848295000000001,
+      "compile": 0.37662971300000003,
+      "simulation": 0.014900221000000002,
+      "total": 0.415060024,
+      "translation_wall": 0.4,
       "sim_wall": 0.01,
-      "other_wall": 0.29,
-      "total_wall": 0.75
+      "other_wall": 0.04,
+      "total_wall": 0.45
     },
     "translation": {
       "continuous_time_states": 0
     }
   },
-  "n_vars": 6,
+  "n_vars": 7,
   "time": [
     0.0,
     0.1,
@@ -173,6 +173,25 @@
         0.0908,
         0.0908,
         0.0908
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "Chloride.molarMass(Chloride.setState_pT(1e5, T))",
+      "values": [
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999,
+        0.07881954639399999
       ]
     }
   ]

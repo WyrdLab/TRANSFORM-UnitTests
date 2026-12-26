@@ -63,7 +63,9 @@ $$f \mathrm{Re} = \frac{96}{(1+r)^2 \left(1 - \frac{192 r}{\pi^5} \sum_{n=1,3,..
 with the complete elliptic integral $E$ of the second kind; for an isosceles triangle a table over the angle between the equal sides.
 `fRe2_Turbulent_Local_Developed_Serghides` is the explicit formula of Serghides for the friction factor of Colebrook.
 In `LaminarAndQuadraticTurbulent_MSL` friction is quadratic above `Re_turbulent`, for the pressure drop from the flow and for the
-flow from the pressure drop. Its friction factor is that of an infinite Reynolds number; `LaminarTurbulent_MSLDetailed` follows the
+flow from the pressure drop. The quadratic law starts later in smooth pipes, at the lowest Reynolds number from which on the loss rises
+with the flow over the whole transition: 6238 at a relative roughness of 1e-6, and `Re_turbulent` = 4000 from 7.4e-5 on.
+Its friction factor is that of an infinite Reynolds number; `LaminarTurbulent_MSLDetailed` follows the
 Reynolds number, with the equation of Swamee and Jain for the pressure drop from the flow and that of Colebrook for the flow from the pressure drop.
 
 ## Loss coefficients (`Ks_ab`, `Ks_ba`)
@@ -111,11 +113,16 @@ tolerance (1e-5 or less).
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_SteadyStart` | two water pipes with coefficients 50 and 80 on each of 11 segments between two pressures, with steady and dynamic momentum, started in steady state; then the pressures swap and the flow reverses | flow at the start and after the reversal within 0.3 % of a hand calculation with the Colebrook friction factor |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Rest` | two wide pipes (0.3 m), one with air and one with water, with coefficients 2 and 5 on every segment; the flow goes forward, reverses and comes to rest | the solvers reach the end, where the flow is zero; the minor loss exceeds the hand formula by at most the 1.25 Pa the smoothing may add |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_StaticHead` | the functions with static head of `LaminarAndQuadraticTurbulent_MSL` (water in a rough pipe that rises by 3 m, laminar oil that falls by 2 m) and `LaminarTurbulent_ReynoldsRelation` (Blasius friction and a form loss); other density and viscosity at each end; pressure drop from the flow and flow from the pressure drop, forward and backward; the derivative of `Re_of_fLDplusK_Re2`, at rest too | the laws of Hagen-Poiseuille, of fully rough pipes and of Blasius plus the weight of the fluid that enters, by hand, within 1e-6; the derivatives within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_QuadraticSmoothPipe` | `LaminarAndQuadraticTurbulent_MSL` at a relative roughness of 1e-6 and 1e-3: loss from the flow and flow from the loss for Reynolds numbers from 1000 to 8000 | the laws of Hagen and Poiseuille and of fully rough pipes, and the lowest cubic polynomial between them that rises everywhere, outside Modelica, within 1e-6; the loss never falls |
+| `TRANSFORMTest.Fluid.Pipes.UpwardFlow_WarmBelow` | 0.05 kg/s of water up a pipe of 8 m with 6 volumes and `continuousFlowReversal`, the inlet temperature swinging by 5 K, so that the lighter water is below half of the time | the simulation finishes; pressure drop and temperatures match six stirred volumes solved outside Modelica, within 2 Pa after 30 s and within 0.03 K |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_WarmBelow` | `Friction_ColdAndWarmEnd` with the warm water below, from 0.4 kg/s up to 0.35 kg/s down | as there; the pressure drop falls by the difference of the two heads, 1.3 kPa, within `m_flow_small` at rest |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure` | the same pipe with `from_dp = true`, the cold water below: the pressure drop falls from 45 to 33 kPa; the five flow models | flow up and down by hand with the friction factor of Colebrook, within 2e-4 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd` | a pipe that rises by 4 m from water at 20 °C to water at 90 °C, the flow from 0.2 kg/s up to 0.16 kg/s down: the five flow models with upstream properties and `continuousFlowReversal`, and `SinglePhase_Developed_2Region_Simple` | friction and static head of the water that flows, by hand with properties of IAPWS-IF97: within 1e-4 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_JoinedLaws` | flow from the pressure drop in `LaminarTurbulent_MSLDetailed` across the end of the transition, both ways; Serghides' formula where its three estimates agree | no step, and the cubic transition and Colebrook's equation solved outside Modelica: within 1e-6; the friction factor within 1e-5 |
 
 The `MinorLoss`, `Friction` and `TwoPhaseFriction` tests and `VoidFraction_SlipRatio` have an outside reference or a hand calculation; `NaturalCirculation` and the `UpstreamScheme` tests are regression-locked: no outside reference. The mean-property setting of
 `SinglePhase_ReynoldsRelation_NumStable` is checked against Hagen-Poiseuille and Blasius flow by
 `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_Pipe` ([Reynolds relation friction](../reynolds-relation/README.md)).
-Not covered by a test: `from_dp = false` in the models other than
-`SinglePhase_Developed_2Region_NumStable`, reversing two-phase flow.
+Not covered by a test: reversing two-phase flow.
 
 ![Loop mass flow of NaturalCirculation with mean properties, Dymola and OpenModelica](figure.svg)
