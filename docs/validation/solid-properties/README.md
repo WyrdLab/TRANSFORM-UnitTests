@@ -12,6 +12,9 @@ $$h(T) = \int_{T_\mathrm{ref}}^{T} c_p(T')\, \mathrm{d}T'$$
 
 The tests check this for the materials listed as "enthalpy" below. The integrals are calculated by hand with Simpson's rule from the published heat capacity.
 
+Beryllium changes its structure at 1527 K. The heat this takes, 760 kJ/kg, is spread over 33 K to both sides with `Math.spliceTanh`, and the heat capacity is the derivative of that
+enthalpy, so both contain it. At 1560 K, the melting point, all of it is taken up.
+
 `PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
 
 $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
@@ -29,6 +32,7 @@ $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
 | ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
 | HT9 | conductivity | Leibowitz and Blomquist 1988, Eq. 6 below 1027 K, Eq. 7 above 1050 K | 400 to 1200 K | none, same equations, joined smoothly between |
 | Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
+| Beryllium | enthalpy, integral of the heat capacity | NIST-JANAF, table Be-001 | 1400, 1500 and 1560 K, across the change of structure at 1527 K | within 0.03 % |
 | Beryllium | conductivity | IAEA-THPH, Table 4.11 | 100 to 1287 °C | within 1 % |
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
 | Rhenium | conductivity | Ho, Powell and Liley 1972 | 300 to 2600 K | within 1 % |
@@ -79,7 +83,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity and enthalpy of SS304_TRACE and SS316_TRACE from 300 to 1700 K | within 0.1 % |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Beryllium_Conductivity` | conductivity of beryllium from 300 to 1560 K | within 1 % |
-| `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
+| `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K; enthalpy of beryllium and the integral of its heat capacity from 1360 to 1560 K; enthalpy of copper from 0 to 2 K | within 0.01 %; within 0.03 %; within 1e-6 of the integral of its own heat capacity |
 | `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy` | enthalpy of tungsten, molybdenum and a table of four rows from 260 to 1360 K, its time derivative, a heated block of tungsten | within 1e-7 of the integrals calculated outside Modelica; block within 2e-6 |
 | `TRANSFORMTest.Media.Solids.Alloys_Tables` | heat capacity, enthalpy and density of Cr225Mo1, heat capacity and conductivity of Inconel 625, conductivity of Inconel 690 at rows of the tables | all within the differences given |
 | `TRANSFORMTest.Media.Solids.OwnFunctions_Materials` | a material that extends UO2 or Inconel 625 and replaces the conductivity or the density: a steady plate, heat capacity, conductivity, density | law of Fourier and straight lines by hand, ORNL/TM-2000/351, Eq. 4.2, within 1e-6 |
