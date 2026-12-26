@@ -24,6 +24,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
 | HT9 | conductivity | Leibowitz and Blomquist 1988, Eq. 6 below 1027 K, Eq. 7 above 1050 K | 400 to 1200 K | none, same equations, joined smoothly between |
 | Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
+| Beryllium | conductivity | IAEA-THPH, Table 4.11 | 100 to 1287 °C | within 1 % |
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
 | Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
 | Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
@@ -61,6 +62,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
 | `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity and enthalpy of SS304_TRACE and SS316_TRACE from 300 to 1700 K | within 0.1 % |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Beryllium_Conductivity` | conductivity of beryllium from 300 to 1560 K | within 1 % |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
