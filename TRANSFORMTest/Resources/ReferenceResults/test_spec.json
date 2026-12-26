@@ -8828,7 +8828,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork",
-      "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp).",
+      "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Temperature (x[7] to x[11], absolute 0.01 K) of a table liquid with singleState = true and enthalpyOfT = false: the three tanks and a growing SimpleVolume filled at 300 bar, and a DumpTank with a steady mass balance whose surface pressure rises to 300 bar. Only points for these: the baselines do not hold them. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp; 320 K by hand for the table liquid).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -8937,6 +8937,96 @@
                 "value": 1.5,
                 "tolerance": 0.0005,
                 "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
               }
             ]
           },
@@ -90450,7 +90540,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness",
-      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6. x[5]: start temperature in the middle of the second wall, 320 K as given.",
+      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6. x[5]: start temperature in the middle of the second wall, 320 K as given. x[6]: the same with only the outer face of the second wall given, 340 K beside the 310 K of the first wall: 325 K.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -90503,6 +90593,18 @@
               {
                 "time": 0.0,
                 "value": 320.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 325.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
