@@ -82,6 +82,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy` | enthalpy of tungsten, molybdenum and a table of four rows from 260 to 1360 K, its time derivative, a heated block of tungsten | within 1e-7 of the integrals calculated outside Modelica; block within 2e-6 |
 | `TRANSFORMTest.Media.Solids.Alloys_Tables` | heat capacity, enthalpy and density of Cr225Mo1, heat capacity and conductivity of Inconel 625, conductivity of Inconel 690 at rows of the tables | all within the differences given |
+| `TRANSFORMTest.Media.Solids.OwnFunctions_Materials` | a material that extends UO2 or Inconel 625 and replaces the conductivity or the density: a steady plate, heat capacity, conductivity, density | law of Fourier and straight lines by hand, ORNL/TM-2000/351, Eq. 4.2, within 1e-6 |
 | `TRANSFORMTest.Media.Solids.Copper_HeatCapacity` | heat capacity, enthalpy and conductivity of copper from 50 to 750 K | within 1.5 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Rhenium_Conductivity` | conductivity of rhenium from 300 to 2600 K and its limit below 0 K | within 1 % |
