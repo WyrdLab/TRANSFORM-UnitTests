@@ -69,7 +69,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy` | enthalpy of tungsten, molybdenum and a table of four rows from 260 to 1360 K, its time derivative, a heated block of tungsten | within 1e-7 of the integrals calculated outside Modelica; block within 2e-6 |
-| `TRANSFORMTest.Media.Solids.Alloys_Tables` | heat capacity and enthalpy of Cr225Mo1, heat capacity and conductivity of Inconel 625, conductivity of Inconel 690 at rows of the tables | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Alloys_Tables` | heat capacity, enthalpy and density of Cr225Mo1, heat capacity and conductivity of Inconel 625, conductivity of Inconel 690 at rows of the tables | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |

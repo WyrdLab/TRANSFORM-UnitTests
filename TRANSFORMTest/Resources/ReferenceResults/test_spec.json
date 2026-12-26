@@ -81227,7 +81227,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Digamma_Roots",
-      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two, three and three close roots, plus the time (x[3] to x[6]), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Status: validated (reference: x[1], x[2] scipy; the others from the factored equations, by hand).",
+      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two and three roots, plus the time (x[3] to x[5]), and with two roots 1e-6 apart plus ten times that of a complex pair 1e-6 from the real axis (x[6], 13), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Largest error of the digamma function at five arguments, times 1e9, plus the time (x[9]): below 3e-11. Status: validated (reference: x[1], x[2] scipy; x[9] digamma values with 30 digits; the others from the factored equations, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -81417,31 +81417,31 @@
             "points": [
               {
                 "time": 0,
-                "value": 3.0,
+                "value": 13.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.25,
-                "value": 3.25,
+                "value": 13.25,
                 "tolerance": 1e-06,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.45,
-                "value": 3.45,
+                "value": 13.45,
                 "tolerance": 1e-06,
                 "tolerance_mode": "abs"
               },
               {
                 "time": 0.75,
-                "value": 3.75,
+                "value": 13.75,
                 "tolerance": 1e-06,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 1,
-                "value": 4.0,
+                "time": 1.0,
+                "value": 14.0,
                 "tolerance": 1e-06,
                 "tolerance_mode": "abs"
               }
@@ -81520,6 +81520,42 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0,
+                "tolerance": 0.03,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 0.25,
+                "tolerance": 0.03,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 0.45,
+                "tolerance": 0.03,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 0.75,
+                "tolerance": 0.03,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.0,
+                "tolerance": 0.03,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -81550,13 +81586,17 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
     },
     {
       "model": "TRANSFORMTest.Math.RegFun3_Slopes",
-      "description": "regFun3 with equal slopes at both points: rising and steep (x[1]), falling and flat (x[2]), falling and too steep for one cubic (x[3]), rising and flat (x[5]); with small slopes (x[4]). Absolute 1e-6, x[4] 1e-4. Status: validated (reference: cubics from the values and slopes at their ends, written out outside Modelica; x[3] and x[4] take the slope of the line from the rule of the function).",
+      "description": "regFun3 with equal slopes at both points: rising and steep (x[1]), falling and flat (x[2]), falling and too steep for one cubic (x[3]), rising and flat (x[5]); with small slopes (x[4]); with slopes of 2 and 0.1 beside a line of slope 1 (x[6]). Absolute 1e-6, x[4] 1e-4. Status: validated (reference: cubics from the values and slopes at their ends, written out outside Modelica; x[3] and x[4] take the slope of the line from the rule of the function).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -81741,6 +81781,42 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 2.2984375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 3.0590875000000004,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 3.7703125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 4.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -81759,13 +81835,17 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
     },
     {
       "model": "TRANSFORMTest.Math.Parabola_BesselHighOrder",
-      "description": "quadraticCurve with points in falling order, convex (x[1]) and concave (x[2]), absolute 1e-6; decimal logarithm of besselK of order 1000 and 40 (x[3], x[5]) and of besselI of order 2000 (x[4]), absolute 1e-6; sum of a sampled binary sequence with a sample on zero (x[6]). Status: validated (reference: parabolas by hand; the recurrence and the series in logarithms outside Modelica, checked with scipy; the sequence by hand).",
+      "description": "quadraticCurve with points in falling order, convex (x[1]) and concave (x[2]), absolute 1e-6; decimal logarithm of besselK of order 1000 and 1500 (x[3], x[5]) and of besselI of order 2000 (x[4]), absolute 1e-6; sum of a sampled binary sequence with a sample on zero (x[6]). Status: validated (reference: parabolas by hand; the recurrence and the series in logarithms outside Modelica, checked with scipy; the sequence by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -81883,31 +81963,31 @@
             "points": [
               {
                 "time": 0,
-                "value": -284.8876982422683,
+                "value": -284.88769824226864,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": -191.40069984820465,
+                "value": -180.18527942968956,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.45,
-                "value": -121.21979164133802,
+                "value": -102.12508819777118,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": -22.260128264941105,
+                "value": 7.32483895441125,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
-                "time": 1,
-                "value": 55.38872165403807,
+                "time": 1.0,
+                "value": 92.81058285690732,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -81919,33 +81999,33 @@
             "points": [
               {
                 "time": 0,
-                "value": 30.021502176974284,
+                "value": -6.1468091787706545,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 22.89144128848964,
+                "value": -25.55568572782171,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.45,
-                "value": 18.69143404698091,
+                "value": -40.851485125944414,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 13.743899839579827,
+                "value": -63.430679042333416,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
-                "time": 1,
-                "value": 10.39103017292033,
+                "time": 1.0,
+                "value": -81.93040508725143,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -82592,7 +82672,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Solids.Alloys_Tables",
-      "description": "Heat capacity of Cr225Mo1 (x[1], 0.5 %), heat capacity and conductivity of Inconel625 (x[2] 0.5 %, x[3] 1.2 %), conductivity of Inconel690 (x[4], 0.5 %) at rows of the tables of the sources; enthalpy of Cr225Mo1 (x[5], 0.5 % from 473 K on). Status: validated (reference: IAEA-THPH, 2008, Table 6.13 and Eq. 6.23 for steels with 2 % chromium; tables of the bulletins of the supplier for Inconel 625 and 690).",
+      "description": "Heat capacity of Cr225Mo1 (x[1], 0.5 %), heat capacity and conductivity of Inconel625 (x[2] 0.5 %, x[3] 1.2 %), conductivity of Inconel690 (x[4], 0.5 %) at rows of the tables of the sources; enthalpy of Cr225Mo1 (x[5], 0.5 % from 473 K on) and its density (x[6]). Status: validated (reference: IAEA-THPH, 2008, Tables 6.10 and 6.13 and Eq. 6.23 for steels with 2 % chromium; tables of the bulletins of the supplier for Inconel 625 and 690).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -82801,6 +82881,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 7800.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 7800.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 7800.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -82819,6 +82923,259 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Math.Bessel_Derivatives",
+      "description": "Time derivatives: besselI of order 0 and 2 (x[1], x[2]) and besselK of order 0 (x[3]), absolute 1e-6; besselK of order 3 (x[4]), relative 3e-6; hypergeometric2F1 with 30 terms (x[5]) and pochhammer with four factors (x[6]), absolute 1e-6. Status: validated (reference: derivatives calculated outside Modelica with 30 digits).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": -1.695477311977455,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": -0.3779373268364038,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 0.5330802000942662,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 2.2658442550222415,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 4.771910563911987,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": -0.8809912933752254,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": -0.1894588549996554,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 0.2678902334450251,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 1.2001557028143974,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 2.7050652208157726,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": -1.8057216905917037,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": -0.586432360423179,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": -0.2674862169629047,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": -0.08947658938812038,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": -0.0374504966618053,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": -68.78588211854704,
+                "tolerance": 3e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": -6.594288773508219,
+                "tolerance": 3e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": -1.7732933132777187,
+                "tolerance": 3e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": -0.36720442816082216,
+                "tolerance": 3e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -0.11944535652616198,
+                "tolerance": 3e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.2812002354262349,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 0.3524406910033106,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 0.4374773329013331,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 0.6671833171818214,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 1.1371951407453806,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 22.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 34.3125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.45,
+                "value": 46.5745,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 69.4375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 93.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
