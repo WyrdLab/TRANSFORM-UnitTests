@@ -35,10 +35,12 @@ $$q_{crit} = \frac{A F_A - x_{in}}{C F_C F_g F_{nu} + (x - x_{in})/q}, \qquad A 
   (`nu`): $F_{nu} = 1 + (1 - Y)/(1 + G)$, where $Y$ is the average heat flux from the inlet to the point over the
   local one (`q_avg/q_flux`). A factor that is off is 1.
 - `EPRI_quality` is the quality at which $q_{crit} = q$: $x_{crit} = A F_A - q\, C F_C F_g F_{nu}$.
-- Inputs and outputs are in SI units; the functions convert.
+- Inputs and outputs are in SI units; the functions convert. Reversed flow counts by its size, and a flow below 1 kg/(m² s) as 1 kg/(m² s).
 - The correlation needs $x \ge x_{in}$. Below that the denominator can pass through zero, and the result is negative or very large.
 
 ## Groeneveld look-up table: correction factors 7 and 8
+
+The table ends at a quality of 1, where the critical heat flux is 0. Above it the value stays 0.
 
 Correction factors 7 and 8 of the Groeneveld look-up table, with the void fraction $\alpha$ of the homogeneous model:
 
@@ -55,7 +57,7 @@ table is not changed, so there is a step at $x = 0$ (24 % at 7 MPa and -100 kg/(
 
 ## Biasi: critical quality in a round tube
 
-With the pressure $p$ in bar and all else in SI units, $n = 0.4$ and
+With the pressure $p$ in bar and all else in SI units, $n = 0.4$ from a diameter of 10 mm and $n = 0.6$ below, and
 
 $$F = 0.7249 + 0.099\, p\, e^{-0.032 p}, \qquad H = -1.159 + 0.149\, p\, e^{-0.019 p} + \frac{8.99\, p}{10 + p^2}$$
 
@@ -64,8 +66,8 @@ the critical heat flux is the larger of
 $$q_1 = 15.048 \cdot 10^7 (100 D)^{-n} G^{-0.6} H (1 - x), \qquad q_2 = 2.764 \cdot 10^7 (100 D)^{-n} G^{-1/6} \left(1.468\, F\, G^{-1/6} - x\right)$$
 
 where $q_1$ decides at high and $q_2$ at low quality. `Biasi_quality` solves each together with the heat balance of a
-uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality, but below 300 kg/(m² s) that of $q_1$ alone. Tubes below 10 mm need $n = 0.6$, which
-the function does not have.
+uniformly heated tube, $x = 4 q L_B/(G D h_{lv})$, and gives the larger quality, but below 300 kg/(m² s) that of $q_1$ alone. Reversed flow counts by its
+size, and a flow below 1 kg/(m² s) as 1 kg/(m² s).
 
 ## Kon'kov: quality at dryout in a round tube
 
@@ -134,6 +136,8 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_RodBundles` | `Nu_Borishanskii`, `Nu_FFTF` and `Nu_modifiedSchad` at Peclet numbers of 50 to 1000 and pitch-to-diameter ratios of 1.12 to 1.42 | matches the equations written out outside Modelica within 1e-6 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides, also below 300 kg/(m² s), where it holds alone; `Alphas_TwoPhase_5Region` with constant coefficients, its start of boiling and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality_Limits` | `Biasi_quality` for diameters of 2.1 to 13 mm and for a flow of 2000 to -2000 kg/(m² s); `EPRI_quality` and `EPRI_flux` without flow; `alpha_Groeneveld` (film boiling) from no steam to a quality of 0.2 | matches the published correlations written out outside Modelica, for Biasi solved with the heat balance, within 2e-4 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_AboveSaturation` | `Groeneveld2006LUT` from a quality of 0.7 to 1.2, without factors and with the factors 1 and 6 | the values of the look-up table at 0.7, 0.8, 0.9 and 1, read outside Modelica, times the factors, within 1e-6, and 0 above 1 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.DryoutQuality_Konkov` | `Konkov_quality` from 5 to 195 bar with 200 kW/m² and with the default heat flux, reversed flow | matches the correlation written out outside Modelica within 1e-4 |
 | the same | 20 measured dryout points drawn at random from the 7949 above | mean error -0.027, root mean square 0.095 in quality |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation` | water at 70 bar: heated liquid, cooled vapor and mixtures with a quality of 0.3 and 0.7 while the wall passes saturation, and water at 240 bar; `Alphas_TwoPhase_5Region` with a hot wall up to a quality of 0.95, and up to 1.1 with a cold wall and with the limit of 0.9; water from 200 to 220.5 bar; a mixture with a quality of 0.9 and a wall 0 to 0.03 K above saturation; R134a, liquid heated and vapor cooled past saturation and `Alphas_TwoPhase_5Region` with a given boiling coefficient | density of the film within 1e-3 of CoolProp, coefficients within 1.2 % of the equations written out outside Modelica |
@@ -152,6 +156,7 @@ report, the join near dry steam, and the film near the critical pressure.
 
 - International Atomic Energy Agency. *Thermohydraulic Relationships for Advanced Water Cooled Reactors*. IAEA-TECDOC-1203, 2001 (Table 3.3, correction factors of the look-up table).
 - Choi, Y.-J. *Update on RELAP5-3D CHF Geometry Correction Factors*. Idaho National Laboratory, 2016 (factors 7 and 8).
+- NUREG/CR-2134, U.S. Nuclear Regulatory Commission (Biasi with the exponent below 10 mm, equation 4-52).
 - Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. *Nuclear Engineering and Design* 388, 2022, 111631 (Biasi, equations 2 to 7).
 - Koehler, W. and Hein, D. *Influence of the Wetting State of a Heated Surface on Heat Transfer and Pressure Loss in an Evaporator Tube*. NUREG/IA-0003, 1986 (Kon'kov, equation 3-2).
 - U.S. Nuclear Regulatory Commission. NUREG/KM-0011, data file ML22264A009 (measured dryout points).

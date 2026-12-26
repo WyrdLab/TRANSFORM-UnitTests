@@ -155,6 +155,21 @@ the amounts of the isotopes change slowly.
 The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than 0.1 %. In a chain each pass can settle one more product, so it may make one pass more than there are
 products. The amounts at equilibrium are $N_1 = y F/(\lambda_1 + \sigma_1 \phi)$ and $N_j = \lambda_{j-1} N_{j-1}/(\lambda_j + \sigma_j \phi)$.
 
+Where the share $b$ of the decays of a second product makes the first again, the result needs many passes, the more the nearer $b$ is to 1. With $F$ fissions per second, the decays per second are
+
+$$\lambda_1 N_1 = \frac{(y_1 + b\,y_2)\,F}{1 - b}, \qquad \lambda_2 N_2 = \lambda_1 N_1 + y_2 F$$
+
+At least 1000 passes are allowed. If the amounts still change after them, a warning says so.
+
+## Power history before the start
+
+`Initial_powerBased_powerHistory` finds the delayed neutron precursors and the decay heat groups at the end of a power history, which is a table of times and powers with straight lines between them. On each line
+$P = P_0 + r t$, and every group obeys $\dot C = a P - \lambda C$, with $a = \beta_j/\Lambda$ for the precursors and $a = e_j$ for the decay heat. Its solution after the time $\Delta t$ is exact:
+
+$$C = C_0\,e^{-\lambda \Delta t} + \frac{a P_0}{\lambda}\left(1 - e^{-\lambda \Delta t}\right) + \frac{a r}{\lambda}\left(\Delta t - \frac{1 - e^{-\lambda \Delta t}}{\lambda}\right)$$
+
+Two rows with the same time are a step. If the history contains the decay heat (`includeDH = true`), the fission power is the given power less that of the decay heat groups.
+
 ## Channels of a square lattice
 
 With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius $r$, `SquareSubChannel` has
@@ -210,6 +225,11 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_AtomBased` | `PointKinetics_L1_atomBased_external_sparseMatrix` after a step of reactivity, with xenon, a feedback, a neutron source and decay heat in three volumes; the fuel is one of the balanced atoms and starts from given amounts | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_CaptureEnergy` | two volumes below criticality with a neutron source, 20 MeV per neutron absorbed in U-235 and 60 MeV in Xe-135, with a different share of xenon in each volume, so that the shares of power and of fission neutrons differ | the balance of $P$ integrated separately, with $W$ as it changes, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_LongChain` | both functions `Initial_FissionProducts` for twelve products in a row, of which three also absorb neutrons; the second with the fuel first and the products in reverse order, and with the products in their order and the fuel last | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.EquilibriumAmounts_Loop` | both functions `Initial_FissionProducts` for two isotopes that turn into each other: up to 92 % of the decays lead back, and capture with a flux that rises until it takes 90 % of the first isotope | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_ReactivityChange` | `Isotopes_sparseMatrix` with its own balance at 14 MW: reactivity against `rhos_start`, and mass of Te-135 and I-135 from the molar masses of the data | balances integrated separately and the atomic masses of AME2020, within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_DecayHeat` | `Initial_powerBased_powerHistory` with decay heat in the history: a rise in steps, a shutdown after a year, steady power | equations integrated separately, within 1e-9 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Functions.PowerHistory_Steps` | the same function for a fission power that rises to 1 MW in 0.5 s and steps to 2 MW at 100 s (two rows with the same time) | equations integrated along the history, within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Isotopes_TeIXeU_Thermal` | `Isotopes_TeIXeU`: U-235 atoms lost per fission, and reactivity of xenon-135 at 10 MW | cross-sections and yields for thermal neutrons (ENDF/B-VIII.0, JENDL-5) by hand |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources` | data records: delayed neutrons after a fission burst for both sets of six groups, half-lives of H-3, Te-135, I-135, Xe-135, He-6 and Sb-125, energy of the electrons and gamma rays per decay of H-3, Te-135, I-135 and Xe-135 in three records, decay heat of eleven groups | groups within 0.2 % of ENDF/B-VII.0 and Keepin, half-lives within 1 % of ENSDF, energies and the half-life of Sb-125 within 0.2 % of ENDF/B-VIII.0; the decay heat is only locked against change |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower` | the examples `Regions_1_Test`, `Regions_2_Test` and `Regions_3_Test`: a steady start at nominal power (1 MW, 1 GW, 1 GW), for which the reactivity is found, and a control rod of 0.001 from 100 to 250 s | nominal power until 100 s, and for the last two at 1000 s, within 1e-5; the first at 101 and 102 s within 1e-3 of the kinetics without feedback; water temperature by the energy balance with IF97 within 1e-5 |
