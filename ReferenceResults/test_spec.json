@@ -277,22 +277,12 @@
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat",
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_sine",
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {
@@ -302,22 +292,12 @@
       },
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_feedback_Xenon",
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {

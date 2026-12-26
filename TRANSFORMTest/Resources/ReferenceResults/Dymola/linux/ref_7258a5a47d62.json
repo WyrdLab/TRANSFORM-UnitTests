@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.MolarMasses",
   "status": "active",
   "date_added": "2026-12-24T08:44:08.438857+00:00",
-  "last_updated": "2026-12-24T08:50:52.067753+00:00",
+  "last_updated": "2026-12-26T01:57:57.129011+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T08:50:40+00:00"
+    "run_started": "2026-12-26T01:57:29+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 9.7e-05,
+      "cpu_time_integration": 0.000137,
       "result_points": 12,
       "accepted_steps": 14,
       "f_evaluations": 14,
@@ -40,14 +40,14 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 28,
-      "scalar_equations": 28,
+      "scalar_unknowns": 32,
+      "scalar_equations": 32,
       "original_components": 2,
       "original_variables": 16,
-      "original_unknowns_scalars": 28,
+      "original_unknowns_scalars": 32,
       "original_equations": 5,
       "nontrivial_equations": 5,
-      "constants": 30,
+      "constants": 34,
       "free_parameters": 4,
       "parameter_depending": 1,
       "outputs": 2,
@@ -72,18 +72,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.71,
+      "translation_wall": 2.63,
       "sim_wall": 0.03,
-      "other_wall": 0.04,
-      "total_wall": 2.77
+      "other_wall": 0.07,
+      "total_wall": 2.73
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00020599999697878957,
-      "min": 0.00010699999984353781,
-      "max": 0.00020599999697878957
+      "final": 0.00028300000121816993,
+      "min": 0.00014099999680183828,
+      "max": 0.00028300000121816993
     },
     {
       "name": "EventCounter",
@@ -92,7 +92,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 6,
+  "n_vars": 7,
   "time": [
     0.0,
     0.100000001,
@@ -220,6 +220,25 @@
         0.0908000022,
         0.0908000022,
         0.0908000022
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "Chloride.molarMass(Chloride.setState_pT(1e5, T))",
+      "values": [
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431,
+        0.0788195431
       ]
     }
   ]

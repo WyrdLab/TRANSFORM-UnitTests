@@ -3,6 +3,7 @@ EPRI_CriticalHeatFlux
 Chen_Boiling
 Obsolete_Copies
 CriticalQuality
+CriticalQuality_Limits
 DryoutQuality_Konkov
 Condensation_Superheat
 Film_Composition
@@ -10,6 +11,7 @@ Film_Saturation
 McCarthyWolf_Coefficients
 CriticalHeatFlux_CorrectionFactors
 CriticalHeatFlux_DownwardFlow
+CriticalHeatFlux_AboveSaturation
 SinglePhase_Nusselt
 Nusselt_PipesAndDuctsLimits
 LiquidMetal_RodBundles
