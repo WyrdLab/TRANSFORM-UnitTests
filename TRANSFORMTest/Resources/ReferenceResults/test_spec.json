@@ -76753,6 +76753,171 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest",
+      "description": "The nominal flow of 300 K water driven backwards, with 50 bar of loss, through Pump and Pump_Controlled at rest: temperature of the water that leaves (x[1], x[2]), within 0.05 K; and through Pump_wShaft and Pump_Mechanical turned from rest to 10 % of the nominal speed: power that the water takes (x[3], x[4]) and power of the shaft (x[5], x[6]), relative 1e-3. Status: validated (reference: water throttled at constant enthalpy, IAPWS-95 from CoolProp, and the power from the head curve and the efficiency).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 301.0993,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 301.0993,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 301.1017,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 301.1017,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.5,
+                "value": 16703.576,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 67111.275,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 68112.225,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.5,
+                "value": 16774.534,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 67349.261,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 68353.767,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.5,
+                "value": 16703.576,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 67111.275,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 68112.225,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.5,
+                "value": 16774.534,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 67349.261,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 68353.767,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_WorkedExamples",
       "description": "EffectivenessNTU_HX with textbook exchangers of known area: heat flow rate and cold outlet of a double pipe in counter flow (x[1], x[2]; the book: 80 degC), outlets of one shell pass with eight tube passes (x[3], x[4]; by the relation of two passes, as the class uses it for every even number; the book, from a chart: 66.7 and 88.9 degC), heat flow rate and gas outlet in cross flow with both streams unmixed (x[5], x[6]). Relative 1e-6. Status: validated (reference: temperature equations of the streams solved outside Modelica, for x[3] and x[4] with two tube passes; x[5] and x[6] the formula of the book, within 1.1 % of the temperature field).",
       "metrics": {
