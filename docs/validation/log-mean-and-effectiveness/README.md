@@ -18,7 +18,8 @@ $$\Delta T_{lm} = \frac{\Delta T_x - \Delta T_y}{\ln(\Delta T_x / \Delta T_y)}, 
   are within 5 % of each other, `LMTD` and `UAdT_lm` the arithmetic mean when they are within a relative 1e-6.
 - When one difference goes to zero the log mean goes to zero too, with an infinite slope. Below 0.01 K (1 % of
   `small_dT`, or 1 % of the other difference if that is less) `logMean` follows a cubic instead, with the value and the slope
-  of the log mean at 0.01 K and zero at 0 K. In `LMTD_HX_Q` the end difference then differs from the exact one by less than 0.01 K.
+  of the log mean at 0.01 K and zero at 0 K. In `LMTD_HX_Q` the end difference then differs from the exact one by less than 0.01 K. `LMTD_HX_UA` and
+  `LMTD_HX_A` follow the log mean down to 1e-8 K.
 - Crossed temperatures can appear while the solver of `LMTD_HX_Q` searches for the heat flow. There it uses a line below zero in place
   of the zero, which leads back to the solution; the solution never lies on it.
 - Two differences of opposite sign mean that the temperatures of the fluids cross, which no exchanger can do. `logMean`
@@ -68,6 +69,7 @@ For two streams the reference of the tests is the solution of $C_1 T_1' = -UA (T
 | `TRANSFORMTest.HeatExchangers.LogMean_Derivative` | `logMean_der`, the derivative of `logMean`, on each branch | matches the derivative of the exact log mean within 1e-4 |
 | `TRANSFORMTest.HeatExchangers.LogMean_SmallEnds` | `logMean`, its derivative and `LMTD` while one difference falls from 0.6 K through zero and the other is 70 K, and with two negative differences exactly 5 % apart | matches the exact log mean within 1e-6 and its derivative within 1e-4 down to 0.0105 K; zero once the temperatures cross |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_SmallEnds` | `LMTD_HX_Q` with 1 to 30 transfer units in counter flow, with both streams reversed and with one reversed (parallel flow, also with the hot fluid on side 2 and 30 transfer units at the start), and `LMTD_HX_UA` for 60 to 99.9 % of the largest possible heat flow, all from the default start values | matches the effectiveness relations within 1e-4, `UA` within 1e-5 |
+| `TRANSFORMTest.HeatExchangers.LMTD_HX_SizeSmallEnds` | `LMTD_HX_UA` in counter and parallel flow and `LMTD_HX_A` in counter flow with the hot fluid on side 2, for 99.99 to 99.999 % of the largest possible heat flow, with 0.0005 to 0.006 K left at one end | `UA` and the area match the numbers of transfer units of the effectiveness relations within 1e-5 |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs` | `LMTD_HX_Q` in parallel flow with 32 to 190 transfer units at the start, flows and `UA0` that change with time, once with both streams reversed, from the default start values | matches the effectiveness of parallel flow within 1e-3 |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_BalancedStreams` | `LMTD_HX_Q` in counter flow with equal heat capacity rates (helium, 1 kg/s on each side), hot fluid on side 1 and on side 2 | heat flow rate and outlet temperature match $\varepsilon = NTU/(1 + NTU)$ within 1e-4 |
 | `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, `LMTD` with unequal ones, and both with ends of 1e-5 to 9e-5 K, where in `LMTD` one falls through zero | the log mean is that difference, or the log mean by hand, within 1e-6; zero once the temperatures cross |

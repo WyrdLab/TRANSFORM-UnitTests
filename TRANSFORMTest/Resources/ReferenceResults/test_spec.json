@@ -97344,6 +97344,99 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.LMTD_HX_SizeSmallEnds",
+      "description": "LMTD_HX_UA and LMTD_HX_A for a heat flow so close to the largest possible one that the fluids at one end differ by less than 0.01 K. x[1]: UA in counter flow, 1.2 and 2.5 kg/s of water, 99.992 to 99.999 % of the largest heat flow; x[2]: area in counter flow with the hot fluid on side 2, 3 and 0.8 kg/s, 99.991 to 99.999 %; x[3]: UA in parallel flow, 2 and 5 kg/s, 99.99 to 99.999 %. At 0, 0.5 and 1 s (relative 1e-5). Status: validated (reference: number of transfer units of counter and parallel flow, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 84770.71697611744,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 90325.76716386362,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 104847.90098576806,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 62.11382310619151,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 66.16784059355165,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 77.26845298218757,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 55051.52016621192,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 58624.877325014095,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 68814.40020776492,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
     }
   ]
 }
