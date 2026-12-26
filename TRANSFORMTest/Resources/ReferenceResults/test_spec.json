@@ -81732,6 +81732,87 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_WarmBelow",
+      "description": "PipeLoss with a rise of 5 m and the warm water below the cold: 1 m bore, upward (x[1]), and 40 mm, downward (x[2]), relative 1e-4; a PipeLoss with a height of 3 m, minor losses and no length, whose flow reverses (x[3]), relative 1e-4, at 0.4 s 1e-3. Status: validated (reference: density*gravity*height of the arriving water, Swamee-Jain friction and minor losses, by hand with IAPWS-IF97 properties).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1266.65,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 1253.156,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": -1.522854,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": -2.001925,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.052885,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.436693,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": -0.803776,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Annulus_OffCenter",
       "description": "Laminar (x[1]) and turbulent (x[2]) friction factor of an annulus of 12 and 30 mm whose inner tube lies off center by -7 to 7 mm; relative 1e-5. The factors do not depend on the sign. Status: validated (reference: Idelchik, diagram 2-7, and the exact laminar factor of the concentric annulus, by hand).",
       "metrics": {
