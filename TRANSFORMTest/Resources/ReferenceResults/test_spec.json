@@ -46245,7 +46245,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity",
-      "description": "Enthalpy of solids whose energy storage was wrong, from 400 to 1400 K: beryllium, UN, UC, alumina and cellular glass (x[1] to x[5]) and the heat capacity of alumina (x[6]). The references are the integrals from 298.15 K of the heat capacity relations of the sources, by Simpson's rule. Relative 1e-4 for the integrals, 1e-6 for the formulas. Status: validated (reference: NIST-JANAF for beryllium, IAEA-THPH for UN and UC, data sheet of the supplier for cellular glass); x[4] and x[6] regression-locked only.",
+      "description": "Enthalpy of solids whose energy storage was wrong, from 400 to 1400 K: beryllium, UN, UC, alumina and cellular glass (x[1] to x[5]) and the heat capacity of alumina (x[6]). Beryllium from 1360 to 1560 K, across the change of its structure at 1527 K: enthalpy (x[7]) and integral of the heat capacity (x[8]) against the enthalpy at 1400, 1500 and 1560 K in the NIST-JANAF table Be-001, relative 1e-3. Copper from 0 to 2 K: enthalpy above 0 K (x[9]), relative 1e-6. The references are the integrals from 298.15 K of the heat capacity relations of the sources, by Simpson's rule. Relative 1e-4 for the integrals, 1e-6 for the formulas. Status: validated (reference: NIST-JANAF for beryllium, IAEA-THPH for UN and UC, data sheet of the supplier for cellular glass); x[4], x[6] and x[9] regression-locked only (x[9]: integral by hand of the heat capacity in the package).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -46496,6 +46496,84 @@
               {
                 "time": 1.0,
                 "value": 1274.283081,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.2,
+                "value": 3108348.2,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 3454546.3,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 4419573.4,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.2,
+                "value": 3108348.2,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.7,
+                "value": 3454546.3,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 4419573.4,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0.25,
+                "value": 0.027875,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.05575,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.09059375,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.139375,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
