@@ -26,6 +26,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
 | Beryllium | conductivity | IAEA-THPH, Table 4.11 | 100 to 1287 °C | within 1 % |
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
+| Rhenium | conductivity | Ho, Powell and Liley 1972 | 300 to 2600 K | within 1 % |
 | Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
 | Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
 | Copper.OFHC_RRR200 | conductivity | Ho, Powell and Liley 1972 | 400 to 700 K | none, same table |
@@ -68,6 +69,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.Copper_HeatCapacity` | heat capacity, enthalpy and conductivity of copper from 50 to 750 K | within 1.5 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
+| `TRANSFORMTest.Media.Solids.Rhenium_Conductivity` | conductivity of rhenium from 300 to 2600 K and its limit below 0 K | within 1 % |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 

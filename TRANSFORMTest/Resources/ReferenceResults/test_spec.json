@@ -68046,6 +68046,89 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.Rhenium_Conductivity",
+      "description": "Conductivity of rhenium from 300 to 2600 K (x[1]), relative 0.015, and its limit below 0 K (x[2]), relative 1e-6. Status: validated (reference: Ho, Powell and Liley, 1972); x[2] is the fit at 0 K by hand.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 47.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 44.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 44.0,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 44.6,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.0,
+                "value": 47.8,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 17.0,
+                "value": 51.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 23.0,
+                "value": 59.2,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 75.03733333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 23.0,
+                "value": 75.03733333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.BaseProperties_Water",
       "description": "BaseProperties1Phase for liquid at 150 bar, 320 to 520 K: enthalpy (x[1]), density (x[2]), heat capacity (x[3]), viscosity (x[4], relative 0.005), conductivity (x[5], relative 0.01). BaseProperties2Phase at 70 bar from liquid to steam with a slip ratio of 2.5: quality (x[6]), void fraction (x[7]), density (x[8]), temperature (x[9]), viscosity (x[10], relative 0.001). Status: validated (reference: IAPWS formulations of CoolProp; quality and void fraction by hand; x[10]: IAPWS equation of 1985 written out outside Modelica).",
       "metrics": {
