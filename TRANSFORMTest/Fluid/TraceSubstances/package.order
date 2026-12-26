@@ -10,9 +10,11 @@ Trace_SteadyStates_Pipe
 Trace_PumpNoVolume
 AdsorberBeds_DecayChain
 AdsorberBeds_HeatBalance
+AdsorberBeds_SteadyEnergy
 AdsorberBeds_DecayEnergies
 Trace_FreeStart
 Separators_Fractions
 Separators_StoppedFlow
 Separators_StoppedCarrier
 AdsorberBeds_StoppedFlow
+Separators_ReversedFlow

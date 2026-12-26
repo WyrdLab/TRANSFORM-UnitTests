@@ -43,6 +43,13 @@ The balance of the species is steady only together with the balance of the mass;
 `PartialTwoVolume_wlevel`, a volume whose mass can change stores the species also with `SteadyState`. The balance of the trace substances
 is steady when `traceDynamics` and `massDynamics` are both `SteadyState`, see [trace substances](../trace-substances/README.md).
 
+The two expansion tanks with `massDynamics = SteadyState` hold content besides level and temperature. With one port $X$ and, with `traceDynamics = SteadyState`, $C$ keep their start values. With two ports
+
+$$C = \frac{\sum_{in} \dot m_i C_i + (\dot m - \dot m_{in})\, C_{start}}{\dot m} + \frac{\dot n}{\max(\dot m, \dot m_{out})}, \qquad \dot m = \max(\dot m_{in}, \dot m_{small})$$
+
+with $\dot n$ from `mC_gen` and the trace mass port, and $X$ alike without $\dot n$. With equal flows this is the steady balance. With unequal flows the mass that
+the tank takes up or adds has the content of the tank, so a loop of uniform concentration stays uniform while its fluid expands and contracts. Without inflow the tank has its start content.
+
 A tank stops the run when it is empty, $V < 0$, and `Thermocline` when one of its two zones is, with a margin for rounding of 1e-6 m of level or 1e-6 of
 the volume. `MoistureSeparator` of the height $h$ with the state at mid-height has $p + \rho g h/2$ at `port_a` and $p - \rho g h/2$ at `port_b`.
 
@@ -121,6 +128,8 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass` | pressure and level of a deaerator without and with `use_VaporMass`, the first with default dynamics, and of a condenser with it; steam flows in, liquid is drained | the balances above, solved outside Modelica: within 1e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_Species` | the three tanks of humid air filled with air of another composition; a `DumpTank` with `massDynamics = SteadyState` | within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_SteadyAndSpeciesStart` | an `ExpansionTank` with `massDynamics = SteadyState` in a closed loop with one heated volume; the three tanks of humid air with a free start, 3, 4 and 5 g/kg of water, filled with air of 9 g/kg | pressure of the volume from the static head of the tank and the resistance within 2e-4; composition by mixing within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_SteadyContent` | mass fractions and trace substances of `ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState`: a volume that takes in gas from a tank with one port, a flow out of such a tank, a flow through that stops and starts, one that reverses, no flow | concentration of the volume by mixing within 1e-5; the others by hand within 1e-6 |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_SteadyUnequalFlows` | `ExpansionTank` with `massDynamics = SteadyState` in a closed loop of water that is warmed and cooled twice by 30 K; three tanks with a larger outflow or inflow, a source and humid air | concentration of the loop within 1e-5, its amount after each swing within 1e-4; concentrations and water by hand within 1e-6, temperature within 0.02 K |
 | `TRANSFORMTest.Fluid.Volumes.Vessels_GivenPressure` | a standing and a lying `Deaerator`, a `Condenser` and a `Condenser2`, joined directly to a boundary that holds the pressure; cold water flows in | levels and steam flow by the equations above with IAPWS-IF97, outside Modelica, levels within 5e-4, steam flow within 1e-3; `Condenser` is regression-locked only |
 | `TRANSFORMTest.Fluid.Volumes.Condenser_WallStartAndCoolant` | `Condenser` cooled by water and `Condenser2` by moist air that is not of the default composition | start of the tubes as given; heat flow rate to the air within 2 % and temperature of the leaving air within 0.5 K of a balance of steam, tubes and air outside Modelica with the Nusselt number of Gnielinski; pressure is regression-locked only |
 | `TRANSFORMTest.Fluid.Volumes.MoistureSeparator_Head` | a `MoistureSeparator` 6 m high that fills with wet steam | pressures at the ports by the static head of what it holds, with the mass integrated outside Modelica with IAPWS-IF97, within 1e-3 |
