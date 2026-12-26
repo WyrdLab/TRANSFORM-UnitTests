@@ -58511,6 +58511,127 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Volumes.IdealCondenser_FreeStart",
+      "description": "Condensers at a given pressure with the default free start: volume of the liquid and total mass, both times (1 + time/100 s). x[1], x[2]: at 34 bar from 5 m3 with steam from a volume, without what the flows added since the start, x[3], x[4]: at 0.2 bar from the default start (relative 1e-5). Status: validated (reference: mass balance by hand, IAPWS-IF97).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 5.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 7.5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 10.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4145.543829,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 6218.315744,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 8291.087658,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.2,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.8,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2.4,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1180.663077,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1770.994616,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2361.326155,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat",
       "description": "Condenserold with changing steam flow and coolant temperature. Lying shell: pressure in kPa (x[1], relative 0.002), level (x[2], 2 mm), heat flow rate to the coolant in MW and rise of the coolant temperature (x[3], x[4], relative 0.005). Standing shell whose hotwell fills, coolant in the other direction: the same (x[5] to x[8]) and the static head at the drain in kPa (x[9], relative 0.003). Static head at the drain of the lying shell in kPa (x[10], relative 0.004). The mass that follows from pressure and enthalpy leaves the balance by up to 1.6 kg of 1177 kg, because the derivatives of the water properties are not exact. Status: validated (reference: balances of mass and energy outside Modelica, IAPWS-IF97, VDI Heat Atlas for the coolant).",
       "metrics": {
