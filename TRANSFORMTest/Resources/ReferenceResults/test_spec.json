@@ -82202,6 +82202,99 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart",
+      "description": "Volumes of FLiBe, NaF-NaBF4 and lead-lithium with constant properties that set no start temperature: temperature, relative 1e-5. Status: validated (reference: energy balance of a liquid of constant density, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 950.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 970.2211275,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 990.4422549,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 813.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 795.2669694,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 777.5339387,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 743.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 765.0780282,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 787.1560563,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives",
       "description": "FLiNaK at 200 bar from 700 to 1100 K: derivatives of the density by temperature, pressure and enthalpy (x[1] to x[4]) and internal energy (x[5]), relative 1e-5; temperature rise of a tank that is heated and filled (x[6]), relative 1e-4. Status: validated (reference: differences of the density equation, h - p/d and the energy balance at constant pressure, outside Modelica).",
       "metrics": {
