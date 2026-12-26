@@ -28221,7 +28221,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.HeatCapacity_ShortNames",
-      "description": "heatCapacity_cp (times a temperature difference, in kJ/kg) and heatCapacity_cv of two media based on PartialLinearFluid: sodium (x[1], x[2]) and FLiNaK (x[3], x[4]), relative 1e-4. Status: validated (reference: cp and cv = cp - T*beta^2/(kappa*d), by hand).",
+      "description": "heatCapacity_cp (times a temperature difference, in kJ/kg) and heatCapacity_cv of two media based on PartialLinearFluid: sodium (x[1], x[2]) and FLiNaK (x[3], x[4]), relative 1e-4. Status: validated (reference: cp and cv = cp - T*beta^2/(kappa*d), by hand from the slopes of the linear density).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -28261,25 +28261,25 @@
             "points": [
               {
                 "time": 0,
-                "value": 1126.552,
+                "value": 1151.716,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 1084.953,
+                "value": 1104.358,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1043.354,
+                "value": 1050.648,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 960.1569,
+                "value": 919.849,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -28321,25 +28321,25 @@
             "points": [
               {
                 "time": 0,
-                "value": 1804.477,
+                "value": 1755.556,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 1818.49,
+                "value": 1785.819,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1832.503,
+                "value": 1813.24,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 1860.529,
+                "value": 1860.779,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
