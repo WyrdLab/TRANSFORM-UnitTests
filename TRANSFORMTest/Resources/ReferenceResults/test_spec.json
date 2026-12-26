@@ -97038,6 +97038,105 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Volumes",
+      "description": "Closed pipes with air at rest keep the start temperature of each volume (absolute 0.01 K): one pressure, a temperature for each volume, start from the enthalpy. Status: validated (reference: the start values that were set, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 400,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 400,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 500,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 500,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 330,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 330,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 490,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 490,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 450,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 450,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
