@@ -7693,6 +7693,161 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.HastelloyN_HeatCapacity",
+      "description": "Hastelloy_N_Haynes from 100 to 700 degC: heat capacity (x[1]), relative 0.02, and enthalpy above 100 degC (x[2]), relative 0.01. Status: validated (reference: table of the supplier in INL/EXT-11-23076, Table 2-20).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 419.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 440.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 456.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 469.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.8,
+                "value": 477.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.4,
+                "value": 485.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.7,
+                "value": 523.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.9,
+                "value": 565.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.2,
+                "value": 586.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.6,
+                "value": 582.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 578.0,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 42.95,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 87.75,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 134.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.8,
+                "value": 171.84,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.4,
+                "value": 200.7,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.7,
+                "value": 215.82,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.9,
+                "value": 226.7,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.2,
+                "value": 243.965,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.6,
+                "value": 267.325,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 290.525,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Fluids.Salts_Sources",
       "description": "Specific enthalpy of the NaF-ZrF4 medium at 800 and 1000 K, zero at 273.15 K (x[1]), relative 0.001; conductivity of lead-lithium (x[2]), relative 0.005; viscosity (x[3]) and conductivity (x[4]) of NaF-NaBF4, relative 0.005; density of the NaCl-KCl-MgCl2 relation at 420 and 610 degC (x[5]) and of the medium built on it (x[6]), relative 0.001 and 0.002. Status: validated (reference: ORNL/TM-2006/69 for the fluorides, Zinkle 1998 for lead-lithium, BNL-627 for the chloride, by hand).",
       "metrics": {
@@ -8068,6 +8223,49 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[14]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Solids.Beryllium_Conductivity",
+      "description": "Conductivity of beryllium from 300 to 1560 K, relative 0.01 (the table has whole numbers). Status: validated (reference: IAEA-THPH, 2008, Table 4.11).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.7315,
+                "value": 146.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.7315,
+                "value": 102.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.7315,
+                "value": 72.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.6,
+                "value": 67.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
           }
         ]
       }
@@ -28208,6 +28406,107 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Fluids.EthyleneGlycol_Density",
+      "description": "Density of ethylene glycol with 50 % water by mass from -18 to 121 degC, from the function (x[1]), relative 0.001, and from the medium, a straight line (x[2]), relative 0.003 at both ends of -18 to 38 degC, 0.005 at 66 degC, 0.01 at 93 degC and 0.02 at 121 degC. Status: validated (reference: MEGlobal, Ethylene Glycol Product Guide, Figure 17).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1082.51,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 1069.79,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 1054.42,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 1036.31,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 1015.97,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 991.89,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1082.51,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 1069.79,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 1054.42,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 1036.31,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 1015.97,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 991.89,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Fluids.MolarMasses",
       "description": "Molar masses of six mixtures, relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
       "metrics": {
@@ -41846,7 +42145,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Solids.Metals_Sources",
-      "description": "Metals and alloys. Conductivity (x[1] to x[11]) of SS304, SS316, SS304_TRACE, SS316_TRACE, AlloyN, Hastelloy_N_Haynes, ZrNb_E125, HT9, Molybdenum, Tungsten and Copper.OFHC_RRR200; density (x[12] to x[15]) of SS304_TRACE, SS316_TRACE, ZrNb_E125 and Sodium; heat capacity (x[16] to x[21]) of AlloyN, ZrNb_E125, Beryllium, Molybdenum, Tungsten and Sodium; enthalpy (x[22] to x[27]) of AlloyN, SS304_TRACE, ZrNb_E125, Molybdenum, Tungsten and Rhenium. Relative 1e-6 to 1e-5 where the source gives the formula, 0.01 to 0.05 where it gives a table of its own. Status: validated (reference: AK Steel, ANL-75-55, Haynes International, Georgia Institute of Technology, IAEA-THPH, Leibowitz 1988 for HT9, NIST); x[22], x[23], x[27] regression-locked only (integral by hand of the heat capacity in the package).",
+      "description": "Metals and alloys. Conductivity (x[1] to x[11]) of SS304, SS316, SS304_TRACE, SS316_TRACE, AlloyN, Hastelloy_N_Haynes, ZrNb_E125, HT9, Molybdenum, Tungsten and Copper.OFHC_RRR200; density (x[12] to x[15]) of SS304_TRACE, SS316_TRACE, ZrNb_E125 and Sodium; heat capacity (x[16] to x[21]) of AlloyN, ZrNb_E125, Beryllium, Molybdenum, Tungsten and Sodium; enthalpy (x[22] to x[27]) of AlloyN, SS304_TRACE, ZrNb_E125, Molybdenum, Tungsten and Rhenium. Relative 1e-6 to 1e-5 where the source gives the formula, 0.01 to 0.05 where it gives a table of its own. Status: validated (reference: AK Steel, ANL-75-55, Haynes International, Georgia Institute of Technology, IAEA-THPH, Leibowitz 1988 for HT9, NIST); x[22], x[27] regression-locked only (integral by hand of the heat capacity in the package).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -42564,31 +42863,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 52827.45724,
+                "value": 52605.8377,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 132735.8751,
+                "value": 132627.6619,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 214317.8799,
+                "value": 215682.6769,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 297218.3154,
+                "value": 301770.8827,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 381530.4152,
+                "value": 390892.2793,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -42821,6 +43120,235 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[27]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity",
+      "description": "Heat capacity (x[1], x[2]) and enthalpy (x[3], x[4]) of SS304_TRACE and SS316_TRACE from 300 to 1700 K, relative 0.001 (the table has four digits). Status: validated (reference: Kim, ANL-75-55, 1975, Table 2).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 510.0296,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 523.4184,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 550.196,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 577.392,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 604.1696,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 631.3656,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 658.1432,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.0,
+                "value": 698.728,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 498.7328,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 512.1216,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 538.4808,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 565.2584,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 591.6176,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 618.3952,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 644.7544,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.0,
+                "value": 684.9208,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 52.59288,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 159.99616,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 272.75496,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 390.91112,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 514.4228,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 643.37368,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.0,
+                "value": 846.88344,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 51.42136,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 156.52344,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 266.89736,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 382.58496,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 503.62808,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 629.94304,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 14.0,
+                "value": 829.39432,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }
@@ -43764,6 +44292,165 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[25]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Solids.ZircHydride_Properties",
+      "description": "Zirconium hydride from 300 to 900 K: heat capacity (x[1]) and enthalpy (x[2]), relative 1e-5, conductivity (x[3]), relative 0.01. Status: validated (reference: LA-UR-24-23049, Fig. 7; INL/RPT-22-68555 Rev. 2, Eq. 9, for the diffusivity).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 326.579261,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 417.6572281,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 498.9852785,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 570.563412,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 632.3916288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 684.4699288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 726.798312,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 37.89560237,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 83.80897701,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 137.3676608,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 197.5966622,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 263.5209894,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 334.1656507,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 32.35947339,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 31.80175772,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 30.63333053,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 29.16048937,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 27.52836498,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 25.81460113,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 24.06449675,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
           }
         ]
       }
@@ -44876,7 +45563,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.LinearMedia_Sources",
-      "description": "Density (x[1] to x[16]) and Prandtl number (x[17] to x[32]) of 16 linear liquids of Media.Fluids over 60 K, in the order DOWTHERM A, glycol-water, four FLiBe mixtures, FLiNaK, KCl-MgCl2, KF-ZrF4, NaCl-KCl-MgCl2 option 2, NaF-ZrF4, NaK, solar salt, sodium, Therminol 66, hot water; density and Prandtl number of constant sodium (x[33], x[34]), density and conductivity of the two other sodium media (x[35] to x[38]), density and heat capacity of Therminol 66 from tables (x[39], x[40]). Relative 1e-5 to 0.015 where the source gives the relation, 0.005 to 0.055 against tables and polynomials; hot water is compared at 550 K (0.005) and 580 K (0.045) only, because the straight line of its density leaves the reference above that (12.7 percent high at 610 K). Status: validated (reference: the sources named on the pages of the media); x[18], x[30] and x[32] regression-locked only.",
+      "description": "Density (x[1] to x[16]) and Prandtl number (x[17] to x[32]) of 16 linear liquids of Media.Fluids over 60 K, in the order DOWTHERM A, glycol-water, four FLiBe mixtures, FLiNaK, KCl-MgCl2, KF-ZrF4, NaCl-KCl-MgCl2 option 2, NaF-ZrF4, NaK, solar salt, sodium, Therminol 66, hot water; density and Prandtl number of constant sodium (x[33], x[34]), density and conductivity of the two other sodium media (x[35] to x[38]), density and heat capacity of Therminol 66 from tables (x[39], x[40]). Relative 1e-5 to 0.015 where the source gives the relation, 0.005 to 0.055 against tables and polynomials; hot water is compared at 550 K (0.005) and 580 K (0.045) only, because the straight line of its density leaves the reference above that (12.3 percent high at 610 K). Status: validated (reference: the sources named on the pages of the media); x[18], x[30] and x[32] regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -44910,20 +45597,20 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 1074.54332,
-                "tolerance": 0.015,
+                "value": 1064.582667,
+                "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1059.2753,
-                "tolerance": 0.015,
+                "value": 1046.743669,
+                "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 1039.62428,
-                "tolerance": 0.015,
+                "value": 1026.07123,
+                "tolerance": 0.008,
                 "tolerance_mode": "rel"
               }
             ]
@@ -45624,19 +46311,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 0.7098612053,
+                "value": 0.8300111942,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 0.6684692913,
+                "value": 0.7886112261,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 0.6544948641,
+                "value": 0.7450427884,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -46307,6 +46994,159 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.Copper_HeatCapacity",
+      "description": "Copper OFHC_RRR200 from 50 to 750 K: heat capacity (x[1]) and enthalpy (x[2]), relative 0.015, conductivity from 400 K (x[3]), relative 0.001. Status: validated (reference: NIST, cryogenic properties of OFHC copper; NIST-JANAF tables, Cu-001; Ho, Powell and Liley, 1972).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 96.26891617,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 255.3289152,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 324.1122028,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 359.0114422,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 380.6158729,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 398.4200422,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 407.7676014,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 416.7217449,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 424.8261102,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.5,
+                "value": -68.26550845,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": -36.58766878,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 39.95530797,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 80.33550499,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 121.5654801,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 163.6452334,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 3.5,
+                "value": 393.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 386.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 379.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 373.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Solids.Helium_GapGas",
       "description": "Helium as a solid material for a fuel gap at 1 bar: density (x[1]) and conductivity (x[2]) from 100 to 1100 degC, density held constant at 600 K (x[3]), enthalpy above 25 degC (x[4]), conductivity from 0 to 1500 degC (x[5]). Relative 0.002 and 0.005 for the table, 0.07 for the range beyond it. Status: validated (reference: IAEA-THPH, Table 3.2; ideal gas for x[3]; CoolProp for x[5]).",
       "metrics": {
@@ -46583,6 +47423,65 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity",
+      "description": "Glass fiber from 300 to 600 K: heat capacity (x[1]) and enthalpy (x[2]), relative 0.004 (the table has two digits). Status: validated (reference: NCEL CR 83.005, 1983, Table 3-14, 0.23 Btu/(lb.degF) for organically bonded glass fiber).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 962.964,
+                "tolerance": 0.004,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 962.964,
+                "tolerance": 0.004,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 98.0778834,
+                "tolerance": 0.004,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 194.3742834,
+                "tolerance": 0.004,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 290.6706834,
+                "tolerance": 0.004,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
           }
         ]
       }
@@ -47607,25 +48506,25 @@
             "points": [
               {
                 "time": 0.25,
-                "value": 616.8776581,
+                "value": 616.6171887,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 633.7227295,
+                "value": 633.1672821,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 650.5362564,
+                "value": 649.6510866,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 667.3191092,
+                "value": 666.0693924,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -47892,7 +48791,7 @@
             "points": [
               {
                 "time": 1000.0,
-                "value": 511899.3521,
+                "value": 521360.5168,
                 "tolerance": 0.0002,
                 "tolerance_mode": "rel"
               }
@@ -47928,7 +48827,7 @@
             "points": [
               {
                 "time": 1000.0,
-                "value": 659.5148803,
+                "value": 671.3026749,
                 "tolerance": 0.0002,
                 "tolerance_mode": "rel"
               }
@@ -47940,7 +48839,7 @@
             "points": [
               {
                 "time": 1000.0,
-                "value": 436.6785061,
+                "value": 442.2260635,
                 "tolerance": 0.0002,
                 "tolerance_mode": "rel"
               }
@@ -47952,7 +48851,7 @@
             "points": [
               {
                 "time": 1000.0,
-                "value": 436.6785061,
+                "value": 442.2260635,
                 "tolerance": 0.0002,
                 "tolerance_mode": "rel"
               }
@@ -48009,19 +48908,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48033,19 +48932,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48057,19 +48956,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48081,19 +48980,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48105,19 +49004,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48129,19 +49028,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48153,19 +49052,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48177,19 +49076,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48201,19 +49100,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -48225,19 +49124,19 @@
             "points": [
               {
                 "time": 50.0,
-                "value": 988.750999,
+                "value": 983.833099,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1076.450595,
+                "value": 1066.121314,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1248.293926,
+                "value": 1226.385562,
                 "tolerance": 5e-05,
                 "tolerance_mode": "rel"
               }
@@ -68051,6 +68950,89 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.Rhenium_Conductivity",
+      "description": "Conductivity of rhenium from 300 to 2600 K (x[1]), relative 0.015, and its limit below 0 K (x[2]), relative 1e-6. Status: validated (reference: Ho, Powell and Liley, 1972); x[2] is the fit at 0 K by hand.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 47.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 44.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 44.0,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 44.6,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.0,
+                "value": 47.8,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 17.0,
+                "value": 51.9,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 23.0,
+                "value": 59.2,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 75.03733333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 23.0,
+                "value": 75.03733333,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.BaseProperties_Water",
       "description": "BaseProperties1Phase for liquid at 150 bar, 320 to 520 K: enthalpy (x[1]), density (x[2]), heat capacity (x[3]), viscosity (x[4], relative 0.005), conductivity (x[5], relative 0.01). BaseProperties2Phase at 70 bar from liquid to steam with a slip ratio of 2.5: quality (x[6]), void fraction (x[7]), density (x[8]), temperature (x[9]), viscosity (x[10], relative 0.001). Status: validated (reference: IAPWS formulations of CoolProp; quality and void fraction by hand; x[10]: IAPWS equation of 1985 written out outside Modelica).",
       "metrics": {
@@ -73935,6 +74917,207 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.HotWater_Properties",
+      "description": "Hot water at 15.5 MPa from 300 to 600 K: density (x[1]), relative 0.002, viscosity from the function (x[2]) and from the medium (x[3]), relative 0.001. Status: validated (reference: IAPWS-IF97 and IAPWS 2008, Python package iapws).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1003.352242,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 991.3957646,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 974.2625953,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 945.122203,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 899.5759201,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 842.792066,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 769.6992467,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 711.8721448,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 661.1199576,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 852.7018563,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 492.7429146,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 330.0068449,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 222.580038,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 156.82061,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 121.2243937,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 97.78569025,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 85.81157602,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 77.4895399,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 852.7018563,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 492.7429146,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 330.0068449,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 222.580038,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 156.82061,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 121.2243937,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 97.78569025,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 85.81157602,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 77.4895399,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
           }
         ]
       }
