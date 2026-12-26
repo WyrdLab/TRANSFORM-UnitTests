@@ -90958,7 +90958,7 @@
     },
     {
       "model": "TRANSFORMTest.PeriodicTable.MolarMass_Formulas",
-      "description": "PeriodicTable.CalculateMolarMass with a number before Eu and Er (x[1], x[2]) and for a lithium borate (x[3]); mass of zinc and lead (x[4], x[5]); amounts from 1 to 3 mol, relative 2e-6. Status: validated (reference: standard atomic weights of 2005, Pure and Applied Chemistry 78:2051-2066, summed by hand).",
+      "description": "PeriodicTable.CalculateMolarMass with a number before Eu and Er (x[1], x[2]) and for a lithium borate (x[3]); mass of zinc and lead (x[4], x[5]); a formula with spaces between and after its parts (x[6]); amounts from 1 to 3 mol, relative 2e-6. Status: validated (reference: standard atomic weights of 2005, Pure and Applied Chemistry 78:2051-2066, summed by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -91137,6 +91137,42 @@
               {
                 "time": 1,
                 "value": 0.6215999999999999,
+                "tolerance": 2e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0988877948,
+                "tolerance": 2e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.1483316922,
+                "tolerance": 2e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 0.18788681012,
+                "tolerance": 2e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.247219487,
+                "tolerance": 2e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.2966633844,
                 "tolerance": 2e-06,
                 "tolerance_mode": "rel"
               }
