@@ -5117,7 +5117,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy",
-      "description": "Both adsorber beds with a steady energy balance. x[1]: temperature behind the first bed, 0.03 kg/s of humid air with 0.3 kg/kg of water that take up 900 W. x[2]: behind the sparse bed, 0.025 kg/s with 0.2 kg/kg that flow backwards and take up 600 W (0.05 K). x[3]: a bed of helium whose flow rests from 0.2 to 0.6 s. x[4]: a sparse bed without flow, both with their start temperature at rest (1e-6). Status: validated (reference: heat balance with the enthalpies of humid air and steam, IAPWS).",
+      "description": "Both adsorber beds with a steady energy balance. x[1]: temperature behind the first bed, 0.03 kg/s of humid air with 0.3 kg/kg of water that take up 900 W. x[2]: behind the sparse bed, 0.025 kg/s with 0.2 kg/kg that flow backwards and take up 600 W (0.05 K). x[3]: a bed of helium whose flow rests from 0.2 to 0.6 s. x[4]: a sparse bed without flow, both with their start temperature at rest (1e-6). x[5], x[6]: enthalpy rise of the beds of x[1] and x[2] (relative 1e-4). Status: validated (reference: heat balance with the enthalpies of humid air and steam, IAPWS).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -5188,6 +5188,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 1,
+                "value": 30000,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 1,
+                "value": 24000,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -5202,6 +5226,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
@@ -82333,6 +82365,95 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Separators_ReversedFlow",
+      "description": "Separators whose fluid or carrier flows backwards, joined by 0.1 kg/s. x[1] to x[3]: temperature behind the joint, x[4]: concentration there, x[5]: concentration of the carrier that takes up nothing (relative 1e-6). Status: validated (reference: mixing of the two flows, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1,
+                "value": 345.45454545454544,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1,
+                "value": 333.33333333333337,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1,
+                "value": 330,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1,
+                "value": 3.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 1,
+                "value": 3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Machines.Pump_TripAtRest",
       "description": "Pump_wShaft and Pump_Mechanical with an efficiency of 0.8 and quadratic head curves, behind a line with inertia against an outlet 1.5 bar above the inlet; the motor trips at 10 s and the outlet pressure rises by 1000 Pa at 100 s: shaft speeds (x[1], x[2]) and flows (x[3], x[4]). The flow stays at zero and the speed rises from 78.54 to 78.80 rad/s. Relative 1e-4, 2e-3 kg/s at zero flow. Status: validated (reference: the balances of the shaft and the line integrated outside the library).",
       "metrics": {
@@ -95251,6 +95372,159 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SteadyUnequalFlows",
+      "description": "ExpansionTank with massDynamics = SteadyState and unequal flows. x[1], x[2]: concentration (1e-5) and amount (1e-4) of a trace substance in a closed loop of water that is warmed and cooled twice. x[3], x[4]: concentration in tanks with a larger outflow and a larger inflow and a source. x[5], x[6]: water (g/kg) and temperature (0.02 K) of humid air behind a tank. Status: validated (reference: density of water by IAPWS-IF97, balance of the substances and temperature of the inflow, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 500,
+                "value": 5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000,
+                "value": 5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2500,
+                "value": 5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4000,
+                "value": 5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 7420.91,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000,
+                "value": 7420.91,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4000,
+                "value": 7420.91,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 4.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4000,
+                "value": 4.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 4.2,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4000,
+                "value": 4.2,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 9,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4000,
+                "value": 9,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 4000,
+                "value": 300,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }

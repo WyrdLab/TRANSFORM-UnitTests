@@ -55,7 +55,8 @@ model AdsorberBeds_SteadyEnergy "Both adsorber beds with a steady energy balance
     T_b_start=345) "No flow" annotation (Placement(transformation(extent={{-10,-100},{10,-80}})));
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sinkRest(redeclare package Medium = HeSparse, T=300, nPorts=1)
     annotation (Placement(transformation(extent={{60,-100},{40,-80}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=4, x={bed.Ts_adsorber[2],bedSparse.Ts_adsorber[1],bedStop.Ts_adsorber[1],bedRest.Ts_adsorber[2]})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={bed.Ts_adsorber[2],bedSparse.Ts_adsorber[1],bedStop.Ts_adsorber[1],bedRest.Ts_adsorber[2],
+        bed.port_b.h_outflow - inStream(bed.port_a.h_outflow),bedSparse.port_a.h_outflow - inStream(bedSparse.port_b.h_outflow)})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(source.ports[1], bed.port_a) annotation (Line(points={{-40,50},{-7,50}}, color={0,127,255}));
@@ -74,7 +75,8 @@ equation
 <p>x[1]: temperature behind the first bed, through which 0.03 kg/s of humid air with 0.3 kg/kg of water at 370 K flow; the heat port gives 900 W.
 x[2]: temperature behind the second bed, through which 0.025 kg/s with 0.2 kg/kg of water at 380 K flow backwards; the heat port gives 600 W.
 x[3]: first volume of a bed with the start temperature 340 K, into which helium of 360 K flows, but not from 0.2 to 0.6 s.
-x[4]: second volume of a sparse bed without flow, with the start temperature 345 K.</p>
+x[4]: second volume of a sparse bed without flow, with the start temperature 345 K.
+x[5], x[6]: enthalpy (J/kg) that leaves the beds of x[1] and x[2] above that of the inflow, the heat divided by the flow.</p>
 <p>Status: validated (reference: heat balance with the enthalpies of dry air and of steam at low pressure, IAPWS-95 and the IAPWS formulation of humid air).</p>
 </html>"));
 end AdsorberBeds_SteadyEnergy;
