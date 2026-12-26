@@ -1712,7 +1712,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Gravity.Gravity_FittingsAndVolumes",
-      "description": "Error of each component against a hand calculation, within 1e-4. unitTests.x[1]: ElevationChange. x[2]: SimpleVolume, SimpleVolume_1Port and MixingVolume together. x[3], x[4]: flow of Buoyancy_specifyFriction and balance of Buoyancy_withFriction. x[5]: gravity term of PipeLoss. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: by hand, density*gravity*height, for x[3] and x[4] equal to the friction loss).",
+      "description": "Error of each component against a hand calculation, within 1e-4. unitTests.x[1]: ElevationChange. x[2]: SimpleVolume, SimpleVolume_1Port and MixingVolume together. x[3], x[4]: flow of Buoyancy_specifyFriction and balance of Buoyancy_withFriction. x[5]: static head of PipeLoss, in which the cold gas sinks. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: by hand, density*gravity*height, for x[3] and x[4] equal to the friction loss).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -2395,7 +2395,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Buoyancy_Reversal",
-      "description": "Buoyancy_withFriction (port_a at the lower end, unitTests.x[1]) and Buoyancy_specifyFriction (port_a at the upper end, a negative angle, f = 0.02, x[2]), vertical, 1 m, D = 0.05 m, K = 1, water at 325 K at port_a and 325 +/- 25 K at port_b: the flows at t = 0.5 s (lighter fluid at port_b) and 1.5 s (denser) match the hand values (-0.82826, 0.84441, 0.68197, -0.70825 kg/s) within 2e-3, and are zero where the densities are equal (t = 1 s); both are compared with their baselines. Status: validated (reference: (f*L/D + K)*rho*v*|v|/2 = g*dz*(d_b - d_a), by hand with IAPWS-IF97 properties at the mean enthalpy and, for the computed friction factor, Swamee-Jain).",
+      "description": "Buoyancy_withFriction (port_a at the lower end, unitTests.x[1]) and Buoyancy_specifyFriction (port_a at the upper end, a negative angle, f = 0.02, x[2]), vertical, 1 m, D = 0.05 m, K = 1, water at 325 K at port_a and 325 +/- 25 K at port_b. With the denser water on top (x[1] at t = 1.5 s, x[2] at 0.5 s) the flows match the hand values (0.68522 and 0.84711 kg/s) within 5e-4; with the lighter water on top (x[1] at 0.5 s, x[2] at 1.5 s) and with equal densities (1 s) nothing flows; both are compared with their baselines. Status: validated (reference: (f*L/D + K)*rho*v^2/2 = g*dz*(d_b - d_a), by hand with IAPWS-IF97 properties of the fluid at port_a and, for the computed friction factor, Swamee-Jain; no flow against the density difference, by the energy balance).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -2405,9 +2405,9 @@
             "points": [
               {
                 "time": 0.5,
-                "value": -0.82826,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 1.0,
@@ -2417,8 +2417,8 @@
               },
               {
                 "time": 1.5,
-                "value": 0.68197,
-                "tolerance": 0.002,
+                "value": 0.685219,
+                "tolerance": 0.0005,
                 "tolerance_mode": "rel"
               }
             ]
@@ -2429,8 +2429,8 @@
             "points": [
               {
                 "time": 0.5,
-                "value": 0.84441,
-                "tolerance": 0.002,
+                "value": 0.847111,
+                "tolerance": 0.0005,
                 "tolerance_mode": "rel"
               },
               {
@@ -2441,9 +2441,9 @@
               },
               {
                 "time": 1.5,
-                "value": -0.70825,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
               }
             ]
           },
@@ -37353,7 +37353,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.VaporFlux_MinorLoss",
-      "description": "GasKineticTheory with steam while the pressure difference changes sign: mass flow rate (x[1], relative 1e-4). MinorLossEstimate at a velocity from 3 to -3 m/s (x[2], relative 1e-5). Status: validated (reference: the two formulas by hand, with steam temperatures from IAPWS-IF97).",
+      "description": "GasKineticTheory with steam while the pressure difference changes sign: mass flow rate (x[1], relative 1e-4). MinorLossEstimate at a velocity from 3 to -3 m/s (x[2], relative 1e-5). Status: validated (reference: the two formulas by hand, with the temperature of the arriving steam).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -37381,13 +37381,13 @@
               },
               {
                 "time": 0.75,
-                "value": -0.1495294803,
+                "value": -0.1494862,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": -0.2991451216,
+                "value": -0.2989723,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }

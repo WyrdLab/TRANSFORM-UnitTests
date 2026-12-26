@@ -24,8 +24,8 @@ A column of height $h$, or a liquid level $h$, adds the static head
 
 $$\Delta p = \rho\, g_n\, h$$
 
-In a buoyancy-driven flow between two reservoirs at the same pressure the density difference drives the
-fluid and friction balances it:
+`PipeLoss` and `ElevationChange` take $\rho$ of the fluid that enters. In `Buoyancy_withFriction` and `Buoyancy_specifyFriction`, a passage between two vessels with the denser fluid on top,
+the density difference drives the fluid and friction balances it:
 
 $$\left(f \frac{L}{D} + K\right) \frac{\rho v^2}{2} = g_n\, h\, \Delta\rho$$
 
