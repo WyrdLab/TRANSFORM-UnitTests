@@ -98513,7 +98513,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure",
-      "description": "Flow from the pressure drop in the five flow models, up and down, within 2e-4 of the friction factors of Colebrook and of fully rough flow by hand with IAPWS-IF97. Only x[1] is also compared with its baseline: the baselines do not hold the others.",
+      "description": "Flow from the pressure drop in the five flow models, up and down, within 2e-4 of the friction factors of Colebrook and of fully rough flow by hand with IAPWS-IF97. Only x[1] is also compared with its baseline: the Dymola baseline does not hold the others.",
       "metrics": {
         "combinator": "and",
         "children": [
