@@ -38733,7 +38733,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors",
-      "description": "Correction factors K_1 to K_6 of the critical heat flux table with a hydraulic diameter from 1 to 31 mm, a mass flux from 3000 to -1500 kg/(m2.s) and a steam quality from 0 to 0.8: diameter, bundle geometry, spacers, heated length, axial and radial heat flux distribution (x[1] to x[6]), the last two also with a heater that is off at first (x[7], x[8]), relative 1e-5. Status: validated (reference: table 3.3 of IAEA-TECDOC-1203, by hand).",
+      "description": "Correction factors K_1 to K_6 of the critical heat flux table with a hydraulic diameter from 1 to 31 mm, a mass flux from 3000 to -1500 kg/(m2.s) and a steam quality from 0 to 0.8: diameter, bundle geometry, spacers, heated length, axial and radial heat flux distribution (x[1] to x[6]), the last two also with a heater that is off at first (x[7], x[8]), relative 1e-5. x[9]: factors 5 and 6 for a heat flux that turns into cooling, 0 at the end, absolute 1e-6. Status: validated (reference: table 3.3 of IAEA-TECDOC-1203, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -39050,6 +39050,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.1,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.55,
+                "value": 0.05,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -39080,6 +39104,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
           }
         ]
       }
@@ -89066,7 +89094,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube",
-      "description": "Cylinder_FD with sizes whose node positions are rounded: temperature of an evenly heated tube (x[1]) and its heat (x[2]), and temperature of an evenly heated rod whose volume centers are rounded to 1 mm (x[3]), and the average temperature and heat capacity of this rod (x[4], x[5]). Relative 1e-6. Status: validated (reference: heat source over heat capacity, by hand).",
+      "description": "Cylinder_FD with sizes whose node positions are rounded: temperature of an evenly heated tube (x[1]) and its heat (x[2]), and temperature of an evenly heated rod whose volume centers are rounded to 1 mm (x[3]), and the average temperature and heat capacity of this rod (x[4], x[5]). Relative 1e-6. x[6]: average density and conductivity over those of the material, 2, relative 1e-6. Status: validated (reference: heat source over heat capacity, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -89215,6 +89243,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 2.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100,
+                "value": 2.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -89233,6 +89279,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
@@ -91888,7 +91938,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Digamma_Roots",
-      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two and three roots, plus the time (x[3] to x[5]), and with two roots 1e-6 apart plus ten times that of a complex pair 1e-6 from the real axis (x[6], 13), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Largest error of the digamma function at five arguments, times 1e9, plus the time (x[9]): below 3e-11. Just below the pole at 0, where it is -1/x (x[11], relative 1e-6). A root of 1e-16 to 2e-16, times 1e16 (x[10], relative 1e-6). Status: validated (reference: x[1], x[2] scipy; x[9] digamma values with 30 digits; the others from the factored equations, by hand).",
+      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two and three roots, plus the time (x[3] to x[5]), and with two roots 1e-6 apart plus ten times that of a complex pair 1e-6 from the real axis (x[6], 13), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Largest error of the digamma function at five arguments, times 1e9, plus the time (x[9]): below 3e-11. Just below the pole at 0, where it is -1/x (x[11], relative 1e-6). A root of 1e-16 to 2e-16, times 1e16 (x[10], relative 1e-6). Imaginary parts of the complex pair, 1, and of three real roots, 0, plus the time (x[12], absolute 2e-3). Status: validated (reference: x[1], x[2] scipy; x[9] digamma values with 30 digits; the others from the factored equations, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -92259,6 +92309,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 1.5,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 2.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -92301,6 +92375,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[11]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[12]"
           }
         ]
       }
