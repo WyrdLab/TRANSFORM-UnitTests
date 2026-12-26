@@ -30909,7 +30909,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Arrays_Sequences",
-      "description": "Evenly spaced arrays, trapezoidal integral, parabola through three points, rising factorial, ternary and multi-frequency binary sequences (x[9] and x[12]: times of change and lengths between them), hypergeometric function (x[13]: with 200 terms), relative 1e-6. Status: validated (reference: by hand, from the known properties of the sequences, roots of the sum of cosines found outside Modelica, and closed forms).",
+      "description": "Evenly spaced arrays, trapezoidal integral, parabola through three points, rising factorial, ternary and multi-frequency binary sequences (x[9] and x[12]: times of change and lengths between them), hypergeometric function (x[13]: with 200 terms, x[14]: with a series of three terms that ends before it divides by zero), relative 1e-6. Status: validated (reference: by hand, from the known properties of the sequences, roots of the sum of cosines found outside Modelica, and closed forms).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -31382,6 +31382,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[14]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.453125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 2.828125,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -31432,6 +31450,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[13]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[14]"
           }
         ]
       }
