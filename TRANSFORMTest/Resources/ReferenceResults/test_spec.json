@@ -5117,7 +5117,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy",
-      "description": "Both adsorber beds with a steady energy balance. x[1]: temperature behind the first bed, 0.03 kg/s of humid air with 0.3 kg/kg of water that take up 900 W. x[2]: behind the sparse bed, 0.025 kg/s with 0.2 kg/kg that flow backwards and take up 600 W (0.05 K). Status: validated (reference: heat balance with the enthalpies of humid air and steam, IAPWS).",
+      "description": "Both adsorber beds with a steady energy balance. x[1]: temperature behind the first bed, 0.03 kg/s of humid air with 0.3 kg/kg of water that take up 900 W. x[2]: behind the sparse bed, 0.025 kg/s with 0.2 kg/kg that flow backwards and take up 600 W (0.05 K). x[3]: a bed of helium whose flow rests from 0.2 to 0.6 s. x[4]: a sparse bed without flow, both with their start temperature at rest (1e-6). Status: validated (reference: heat balance with the enthalpies of humid air and steam, IAPWS).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -5146,12 +5146,62 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.1,
+                "value": 360,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 340,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 360,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 345,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 345,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
           {
             "metric": "nrmse",
             "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }

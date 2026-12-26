@@ -30,7 +30,8 @@ its flow approaches the exact solution as `nV` grows. The exact flow along the b
 $dn_j/dx = -\lambda_j \tau_j n_j + \sum_k P_{jk} \lambda_k \tau_k n_k$.
 
 The bed stores no trace substances, so a change at the inlet reaches the outlet at once. The trace substances are calculated for flow from `port_a` to `port_b` only; a reversed flow gives a
-warning. The flow may be zero: the equations are solved for concentrations, and $\dot V$ has a lower limit (`m_flow_small`).
+warning. The flow may be zero: the equations are solved for concentrations, and $\dot V$ has a lower limit (`m_flow_small`). The steady heat balance is filled up to
+this flow with gas of the start temperature, which a bed at rest without heat from its port therefore has.
 
 ## Tests
 
@@ -39,7 +40,7 @@ warning. The flow may be zero: the equations are solved for concentrations, and 
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayChain` | tellurium-135, iodine-135 and xenon-135 through both beds with 100 volumes and unequal $K_j$; the residence time grows in the first bed, the flow doubles in the second | outflows and decay heat within 2.5 % of the exact solution |
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow` | both beds while the flow falls to zero, rests and starts again, a parent and its daughter and iodine-135 and xenon-135; a `TraceSeparator` without `port_sepFluid` | flows behind the beds by hand within 1e-4, none at rest; concentrations behind the separator within 1e-6 |
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_HeatBalance` | both beds in steady state with water, a pressure drop, decay heat and a heat port that heats, then cools | the enthalpy rise equals the heat given and each volume has the temperature that follows from it, relative 1e-4 |
-| `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy` | both beds in steady state with humid air of 0.3 and 0.2 kg/kg of water and a heat port, the sparse bed with reversed flow | temperature behind the bed within 0.05 K of the heat balance with the IAPWS enthalpies of humid air and steam |
+| `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy` | both beds in steady state with humid air of 0.3 and 0.2 kg/kg of water and a heat port, the sparse bed with reversed flow; both without flow | temperature behind the bed within 0.05 K of the heat balance with the IAPWS enthalpies of humid air and steam; the start temperature without flow |
 | `TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_DecayEnergies` | the default energies of the sparse bed, for a precursor group, tellurium-135, iodine-135 and xenon-135 that all decay in it; the other bed with the same energies given | heat of each volume and temperature rise by hand, relative 1e-4 |
 | `TRANSFORM.Fluid.TraceComponents.Examples.TraceDecayAdsorberBed_Test` | first bed without daughters, inlet concentration halved | regression-locked |
 | `TRANSFORM.Fluid.TraceComponents.Examples.TraceDecayAdsorberBed_sparseMatrix_Test` | sparse bed with precursor groups and isotopes, inlet concentration halved | regression-locked |
