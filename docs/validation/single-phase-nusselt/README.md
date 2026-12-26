@@ -49,11 +49,15 @@ $$\text{smooth:} \quad \xi = \left(1.8 \log_{10} Re - 1.5\right)^{-2}$$
 
 $$\text{rough:} \quad \xi = \left[-2 \log_{10}\left(g - \frac{5.02}{Re} \log_{10}\left(g + \frac{13}{Re}\right)\right)\right]^{-2}, \qquad g = \frac{2 e}{7.54\, d}$$
 
+The denominator for rough pipes is kept at 0.45 or more, a value it goes below only for a Prandtl number under 0.5, outside the range of the equation. The functions take the size of the Reynolds number, so flow in
+either direction has the same Nusselt number.
+
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.SinglePhase_Nusselt` | aligned tubes in 4 rows and staggered tubes in 2 and 12 rows, with either gap the narrowest, $Re$ 2000 to 8000 in front of the bank; ducts with ratios of 0.1 to 1; a rough pipe at $Re$ 1500 to 10800; laminar flow 400 diameters from the inlet at constant wall temperature; a smooth pipe 1.5 diameters from the inlet at $Re$ 11000 to 41000 and 5 diameters from it at 1e5 to 2e5; $\mu/\mu_{wall}$ from 0.5 to 2.5 | the equations and tables written out outside Modelica within 1e-6; the exact values of the duct within 1e-3 |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Nusselt_PipesAndDuctsLimits` | pipe functions with a negative Reynolds number, laminar to turbulent; ducts by the ratio of the longer to the shorter side, 1.25 to 8; a pipe with a relative roughness of 0.06 for a Prandtl number of 0.1 to 1 | the equations with the size of the Reynolds number within 1e-6; 5.60 and 6.49 at 8 to 1; the value below a Prandtl number of 0.5, outside the range of the equation, is regression-locked |
 | `TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison` | the tube bank in a pipe | see [wall-heat-transfer-models](../wall-heat-transfer-models/README.md) |
 
 ## References
