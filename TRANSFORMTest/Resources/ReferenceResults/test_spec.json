@@ -87916,7 +87916,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional",
-      "description": "The seven fins with use_NonDimensional = true and without alpha and lambda: efficiency times area while the fin parameter rises. Relative 1e-6. Status: validated (reference: textbook formulas with hyperbolic and modified Bessel functions, outside Modelica).",
+      "description": "The seven fins with use_NonDimensional = true and without alpha and lambda: efficiency times area while the fin parameter rises, and the efficiency of an annular fin without height (x[7]). Relative 1e-6. Status: validated (reference: textbook formulas with hyperbolic and modified Bessel functions, outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -88137,6 +88137,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 2.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -88159,6 +88183,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
