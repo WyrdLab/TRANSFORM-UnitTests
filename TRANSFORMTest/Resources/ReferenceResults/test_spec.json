@@ -70165,7 +70165,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Bessel_Orders",
-      "description": "besselJ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order (x[1] to x[5]) and of order 5 at 1e-22 to 2e-22 (x[6]); besselI of order 200 (x[7]); decimal logarithm of gamma_Lanczos from 141.5 to 170.5 (x[8]) and of its negative value from -150.9 to -150.1 (x[9]); decimal logarithm of besselI of order 0 from 700 to 712 (x[10]). Status: validated (reference: mpmath with 60 digits).",
+      "description": "besselJ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order (x[1] to x[5]) and of order 5 at 1e-22 to 2e-22 (x[6]); besselI of order 200 (x[7]); decimal logarithm of gamma_Lanczos from 141.5 to 170.5 (x[8]) and of its negative value from -150.9 to -150.1 (x[9]); decimal logarithm of besselI of order 0 from 700 to 712 (x[10]); gamma_Lanczos from -190.5 to -290.5, which is 0, plus the time (x[11]). Status: validated (reference: mpmath with 60 digits).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -70590,6 +70590,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -70628,6 +70646,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[10]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[11]"
           }
         ]
       }
