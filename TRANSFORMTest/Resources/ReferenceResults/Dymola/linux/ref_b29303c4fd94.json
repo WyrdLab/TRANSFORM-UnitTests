@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.HotWater_Properties",
   "status": "active",
   "date_added": "2026-12-26T00:55:09.488680+00:00",
-  "last_updated": "2026-12-26T00:55:09.488680+00:00",
+  "last_updated": "2026-12-26T01:57:57.126425+00:00",
   "simulation": {
     "stop_time": 3.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T00:54:07+00:00"
+    "run_started": "2026-12-26T01:57:29+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000167,
+      "cpu_time_integration": 0.000155,
       "result_points": 32,
       "accepted_steps": 15,
       "f_evaluations": 15,
@@ -40,18 +40,18 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 17,
-      "scalar_equations": 17,
+      "scalar_unknowns": 22,
+      "scalar_equations": 22,
       "original_components": 2,
-      "original_variables": 17,
-      "original_unknowns_scalars": 17,
-      "original_equations": 6,
-      "nontrivial_equations": 6,
-      "constants": 15,
+      "original_variables": 18,
+      "original_unknowns_scalars": 22,
+      "original_equations": 7,
+      "nontrivial_equations": 7,
+      "constants": 18,
       "free_parameters": 4,
       "parameter_depending": 1,
       "outputs": 2,
-      "time_varying_variables": 5,
+      "time_varying_variables": 7,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -72,18 +72,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.67,
+      "translation_wall": 2.5,
       "sim_wall": 0.03,
-      "other_wall": 0.09,
-      "total_wall": 2.79
+      "other_wall": 0.06,
+      "total_wall": 2.59
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00031800000579096377,
-      "min": 0.0001500000071246177,
-      "max": 0.00031800000579096377
+      "final": 0.00028899998869746923,
+      "min": 0.00013099999341648072,
+      "max": 0.00028899998869746923
     },
     {
       "name": "EventCounter",
@@ -92,7 +92,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 3,
+  "n_vars": 4,
   "time": [
     0.0,
     0.100000001,
@@ -243,6 +243,45 @@
         81.7261276,
         77.4723816,
         77.4723816
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "Medium.density(Medium.setState_pT(p, 550))",
+      "values": [
+        762.047424,
+        762.598511,
+        763.149536,
+        763.700623,
+        764.251648,
+        764.802734,
+        765.35376,
+        765.904785,
+        766.455872,
+        767.006897,
+        767.557983,
+        768.109009,
+        768.660095,
+        769.211121,
+        769.762146,
+        770.313232,
+        770.864258,
+        771.415344,
+        771.96637,
+        772.517395,
+        773.068481,
+        773.619507,
+        774.170593,
+        774.721619,
+        775.272705,
+        775.82373,
+        776.374756,
+        776.925842,
+        777.476868,
+        778.027954,
+        778.578979,
+        778.578979
       ]
     }
   ]
