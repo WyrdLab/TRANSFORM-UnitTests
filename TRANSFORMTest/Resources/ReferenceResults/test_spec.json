@@ -49193,6 +49193,183 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Volumes.Vessels_SteadyStart",
+      "description": "Start in the steady state (SteadyStateInitial) with liquid only, at t = 0, 50 and 100 s: pressure (0.1 bar) and level of a Condenser (x[1], x[2]) and a Condenser2 (x[3], x[4]), pressure (bar) and level of a Deaerator (x[5], x[6]). Pressures of the condensers relative 3e-3, of the deaerator 2e-4, levels 1e-6 m. Status: validated (reference: steady energy balance of shell, tube wall and coolant, laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97; levels as set).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.266037,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 2.266037,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2.266037,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 0.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 0.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.720151,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 2.720151,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2.720151,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 0.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 0.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.359139,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 4.359139,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 4.359139,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.2,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 0.2,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 0.2,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Volumes.Vessels_VaporMass",
       "description": "Vessels with little liquid, 1 kg/s of steam in and 0.5 kg/s of saturated liquid out, at t = 0, 25, 50, 75 and 100 s: pressure in bar and level in m. Deaerator of 31.4 m3 from 2 bar with only the liquid counted and default dynamics (x[1], x[2]) and with use_VaporMass = true (x[3], x[4]); condenser of 35.3 m3 with 2.8 m3 of tubes from 0.1 bar with use_VaporMass = true (x[5], x[6]). Relative 1e-3. Status: validated (reference: balances of mass and internal energy of saturated water solved outside Modelica, properties of CoolProp).",
       "metrics": {
@@ -94666,8 +94843,8 @@
       }
     },
     {
-      "model": "TRANSFORMTest.Fluid.Volumes.Condensers_CoolantFlow",
-      "description": "Pressure (0.1 bar) and heat flow rate to the coolant at t = 20, 50, 100, 150 and 200 s of a Condenser2 whose coolant turns round (x[1], x[2] in 1e5 W), a Condenserold whose coolant stops (x[3], x[4] in 1e5 W) and a Condenser2 whose coolant becomes warmer than the shell (x[5], x[6] in 1e4 W). Pressures relative 1e-3, heat flow rates 2e-3, without coolant flow 100 W. Status: validated (reference: energy balances of shell and tube wall, log mean temperature difference and laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97).",
+      "model": "TRANSFORMTest.Fluid.Volumes.Condensers_CoolantBoiling",
+      "description": "Condensers with coolant of 1.05 bar in tubes hotter than its boiling point, at t = 20, 50, 100, 150 and 200 s: pressure (x[1], bar) and outlet temperature (x[2]) of a Condenser2 whose coolant stays liquid; pressure and heat flow rate to the coolant (1e5 W) of a Condenserold whose coolant boils and stops (x[3], x[4]) and of a Condenser2 whose coolant starts to boil (x[5], x[6]). Pressures relative 1e-3, temperature 0.05 K, heat flow rates 2e-3, without coolant flow 100 W. Status: validated (reference: energy balances of shell and tube wall, coolant that heats up along the tube and then boils at a constant temperature, laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -94677,31 +94854,31 @@
             "points": [
               {
                 "time": 20.0,
-                "value": 0.8218894,
+                "value": 2.396418,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 50.0,
-                "value": 0.9668721,
+                "value": 2.403954,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1.353152,
+                "value": 2.416063,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 150.0,
-                "value": 1.677589,
+                "value": 2.427612,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1.915395,
+                "value": 2.438622,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               }
@@ -94713,33 +94890,33 @@
             "points": [
               {
                 "time": 20.0,
-                "value": 6.078101,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 368.247,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 50.0,
-                "value": 2.96918,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 368.2787,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 100.0,
-                "value": 4.420097,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 368.3281,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 150.0,
-                "value": 10.29152,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 368.3751,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 200.0,
-                "value": 11.31467,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 368.4196,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
               }
             ]
           },
@@ -94749,31 +94926,31 @@
             "points": [
               {
                 "time": 20.0,
-                "value": 1.676262,
+                "value": 1.962918,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 50.0,
-                "value": 1.695947,
+                "value": 1.982809,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 2.014403,
+                "value": 2.020829,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 150.0,
-                "value": 2.431111,
+                "value": 2.189853,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 2.913783,
+                "value": 2.44055,
                 "tolerance": 0.001,
                 "tolerance_mode": "rel"
               }
@@ -94785,21 +94962,21 @@
             "points": [
               {
                 "time": 20.0,
-                "value": 6.188219,
+                "value": 5.076958,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 50.0,
-                "value": 2.320644,
+                "value": 5.021675,
                 "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 0.0,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "value": 4.927944,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
               },
               {
                 "time": 150.0,
@@ -94811,6 +94988,255 @@
                 "time": 200.0,
                 "value": 0.0,
                 "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 1.177101,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.262392,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.403329,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 150.0,
+                "value": 1.538613,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 1.665698,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 4.381562,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 4.776668,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 5.550426,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 150.0,
+                "value": 6.323927,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 7.046214,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Condensers_CoolantFlow",
+      "description": "Pressure (0.1 bar, relative 1e-3) and temperature of the coolant at its outlet (0.1 K) at t = 20, 50, 100, 150 and 200 s of a Condenser2 whose coolant turns round (x[1], x[2]), a Condenserold whose coolant stops (x[3], x[4]) and a Condenser2 whose coolant becomes warmer than the shell (x[5], x[6]). Status: validated (reference: energy balances of shell and tube wall, coolant heated along the tube with the laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 0.8218868,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 0.9668656,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.353144,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 150.0,
+                "value": 1.677578,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 1.91538,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 310.5716,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 316.6331,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 322.6652,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 150.0,
+                "value": 320.523,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 322.5631,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 1.676253,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1.695921,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 2.014371,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 150.0,
+                "value": 2.431074,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 2.91374,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 312.7446,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 50.0,
+                "value": 326.6249,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 332.588,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 150.0,
+                "value": 336.7263,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 340.8205,
+                "tolerance": 0.1,
                 "tolerance_mode": "abs"
               }
             ]
@@ -94857,33 +95283,33 @@
             "points": [
               {
                 "time": 20.0,
-                "value": 5.899513,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 324.2318,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 50.0,
-                "value": 4.055896,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 324.4123,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 100.0,
-                "value": 0.9908119,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 324.7416,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 150.0,
-                "value": -2.054218,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 325.1745,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
               },
               {
                 "time": 200.0,
-                "value": -5.082995,
-                "tolerance": 0.002,
-                "tolerance_mode": "rel"
+                "value": 325.7103,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
               }
             ]
           },
@@ -97584,6 +98010,147 @@
                 "tolerance_mode": "abs"
               }
             ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Ends",
+      "description": "Temperatures at t = 0 and 1 s of closed pipes that start between their two ends: volumes 2 and 4 of a GenericPipe_MultiTransferSurface from 320 to 560 K (x[1], x[2]), volumes 1 and 4 of one from the enthalpy of 610 K to that of 430 K (x[3], x[4]) and of a GenericPipe from 380 to 520 K (x[5], x[6]), within 0.01 K. Status: validated (reference: the start values that were set, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 400.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 560.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 560.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 610.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 610.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 430.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 430.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 380.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 380.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 520.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 520.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }

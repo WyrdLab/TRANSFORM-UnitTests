@@ -69,8 +69,8 @@ model Condensers_CoolantFlow "Condensers whose coolant turns round, stops, or be
     each p=2e5,
     T={300,295,290},
     each nPorts=1) annotation (Placement(transformation(extent={{80,-60},{60,-40}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={turning.medium.p/1e4,turning.Q_cool/1e5,stopping.medium.p/1e4,stopping.Q_cool/1e5,warming.medium.p/1e4,
-        warming.Q_cool/1e4}) annotation (Placement(transformation(extent={{80,80},{100,100}})));
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={turning.medium.p/1e4,noEvent(max(turning.Tcool_in, turning.Tcool_out)),stopping.medium.p/1e4,stopping.Tcool_out,warming.medium.p/1e4,
+        warming.Tcool_out}) annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   coolant.m_flow_in = {10 - 22*min(1, time/150),8*max(0, 1 - time/60),0.5};
   coolant.T_in = {290,285,290 + 60*time/200};
@@ -90,7 +90,8 @@ equation
     Documentation(info="<html>
 <p>Validation test for the coolant side of <code>TRANSFORM.Fluid.Volumes.Condenser2</code> and <code>Condenserold</code>. Steam flows into three condensers and as much water leaves. In the first the coolant slows down, stops
 at 68 s and then flows the other way. In the second it stops at 60 s and stays at rest. In the third a small coolant flow is heated until it is warmer than the shell and gives heat to it.</p>
-<p>x[1], x[2]: pressure (0.1 bar) and heat flow rate to the coolant (1e5 W) of the first condenser. x[3], x[4]: the same for the second. x[5], x[6]: the same for the third, heat flow rate in 1e4 W.</p>
+<p>x[1], x[2]: pressure (0.1 bar) of the first condenser and temperature of its coolant at the outlet, which is the warmer end in both directions of the flow. x[3], x[4]: pressure and outlet temperature of the second.
+x[5], x[6]: the same for the third.</p>
 <p>Status: validated (reference: energy balances of the shell and the tube wall, log mean temperature difference and laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97).</p>
 </html>"));
 end Condensers_CoolantFlow;
