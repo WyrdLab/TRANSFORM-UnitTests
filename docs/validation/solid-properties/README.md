@@ -47,6 +47,8 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
 | Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
 | Zirconium hydride | density | IAEA-THPH, Table 4.2 | room temperature | within 0.5 % |
+| Zirconium hydride | heat capacity, enthalpy | LA-UR-24-23049, Fig. 7 | 300 to 900 K | none, same equation |
+| Zirconium hydride | conductivity | diffusivity of INL/RPT-22-68555 Rev. 2, Eq. 9, times density and heat capacity | 300 to 900 K | within 1 % |
 
 ## Elements
 
@@ -71,6 +73,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Rhenium_Conductivity` | conductivity of rhenium from 300 to 2600 K and its limit below 0 K | within 1 % |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
+| `TRANSFORMTest.Media.Solids.ZircHydride_Properties` | heat capacity, enthalpy and conductivity of zirconium hydride from 300 to 900 K | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent

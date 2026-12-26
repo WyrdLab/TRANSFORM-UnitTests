@@ -43703,6 +43703,165 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.ZircHydride_Properties",
+      "description": "Zirconium hydride from 300 to 900 K: heat capacity (x[1]) and enthalpy (x[2]), relative 1e-5, conductivity (x[3]), relative 0.01. Status: validated (reference: LA-UR-24-23049, Fig. 7; INL/RPT-22-68555 Rev. 2, Eq. 9, for the diffusivity).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 326.579261,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 417.6572281,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 498.9852785,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 570.563412,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 632.3916288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 684.4699288,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 726.798312,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 37.89560237,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 83.80897701,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 137.3676608,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 197.5966622,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 263.5209894,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 334.1656507,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 32.35947339,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 31.80175772,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 30.63333053,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 29.16048937,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 27.52836498,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 25.81460113,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 24.06449675,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources",
       "description": "Data records of the reactor kinetics models: share of the delayed neutrons still to come 0 to 100 s after the fissions and their mean delay for precursorGroups_6_FLiBeFueledSalt and precursorGroups_6_TRACEdefault (x[1] to x[4]), half-lives of H-3, Te-135, I-135, Xe-135 and He-6 (x[5] to x[9]), mean beta energy of H-3 (x[10]), decay heat of decayHeat_11_TRACEdefault (x[11]), energy per decay in keV of the electrons of Te-135, I-135 and Xe-135 (x[12] to x[14]) and of the gamma rays of these and H-3 (x[15] to x[18]) in fissionProducts_H3TeIXe_U235, energy per fission of the chain in equilibrium with fissionProducts_TeIXe_U235 and Isotopes_TeIXeU (x[19] to x[22]), half-life of Sb-125 in fissionProducts_91_U235_Pu239 (x[23]). Relative 1e-3 to 0.01, from the digits of the references. Status: validated (reference: ENDF/B-VII.0 and Keepin's groups in arXiv 1510.06276, ENSDF, ENDF/B-VIII.0 for x[12] to x[23]); x[11] regression-locked only.",
       "metrics": {
