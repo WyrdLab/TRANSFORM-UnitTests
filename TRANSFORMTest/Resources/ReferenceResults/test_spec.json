@@ -91630,7 +91630,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Digamma_Roots",
-      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two and three roots, plus the time (x[3] to x[5]), and with two roots 1e-6 apart plus ten times that of a complex pair 1e-6 from the real axis (x[6], 13), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Largest error of the digamma function at five arguments, times 1e9, plus the time (x[9]): below 3e-11. Status: validated (reference: x[1], x[2] scipy; x[9] digamma values with 30 digits; the others from the factored equations, by hand).",
+      "description": "Digamma function from 0.4 to 60.4 (x[1]) and between two poles (x[2]), relative 1e-9; number of real roots of cubic equations with one, two and three roots, plus the time (x[3] to x[5]), and with two roots 1e-6 apart plus ten times that of a complex pair 1e-6 from the real axis (x[6], 13), their real root (x[7]) and their equal roots (x[8], 1e-6) for sizes from 1e-5 to 794. Largest error of the digamma function at five arguments, times 1e9, plus the time (x[9]): below 3e-11. A root of 1e-16 to 2e-16, times 1e16 (x[10], relative 1e-6). Status: validated (reference: x[1], x[2] scipy; x[9] digamma values with 30 digits; the others from the factored equations, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -91959,6 +91959,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.45,
+                "value": 1.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 2.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -91993,6 +92017,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
