@@ -54,4 +54,4 @@
 `Sensors_HeatAndTemperature` and `RelativeTemperature_Signs` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
 Dymola and OpenModelica gave the same values, and OpenModelica warned at the negative ones.
 
-Not covered by a test: that `AssertInequality` and `AssertEquality` stop a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.
+Not covered by a test: the stop of `CalculateMolarMass` at a number after a space, that `AssertInequality` and `AssertEquality` stop a run, the filter of `DynamicGraph`, a run that starts before time 0, the message for a substance that the medium does not have, and how the maps and graphs look on the screen.
