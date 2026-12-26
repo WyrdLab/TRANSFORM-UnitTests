@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatExchangers.LogMean_Signs",
   "status": "active",
   "date_added": "2026-12-22T14:43:43.070757+00:00",
-  "last_updated": "2026-12-22T15:17:37.733920+00:00",
+  "last_updated": "2026-12-26T01:42:42.738950+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-22T15:16:18+00:00"
+    "run_started": "2026-12-26T01:42:27+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0068956930000000005,
-      "backend": 0.0059279300000000005,
-      "simcode": 0.001176544,
-      "templates": 0.006667077,
-      "compile": 0.422401743,
-      "simulation": 0.014900660000000001,
-      "total": 0.45806396799999993,
-      "translation_wall": 0.44,
-      "sim_wall": 0.01,
-      "other_wall": 0.03,
-      "total_wall": 0.49
+      "frontend": 0.009320120000000001,
+      "backend": 0.0041196850000000005,
+      "simcode": 0.001155381,
+      "templates": 0.006856572,
+      "compile": 0.4473084279999999,
+      "simulation": 0.01891462,
+      "total": 0.4878015849999999,
+      "translation_wall": 0.47,
+      "sim_wall": 0.02,
+      "other_wall": 0.05,
+      "total_wall": 0.54
     },
     "translation": {
       "continuous_time_states": 0

@@ -1,9 +1,11 @@
 ConcentricTube_EqualRates
 LMTD_HX_BalancedStreams
 LMTD_HX_parallelFlow
+LMTD_HX_SmallEnds
 LogMean_Derivative
 LogMean_EqualEnds
 LogMean_Signs
+LogMean_SmallEnds
 ShellAndTube_ShellPasses
 Simple_HX_A_oneVolume
 Simple_HX_parallelFlow
@@ -28,4 +30,6 @@ Sizing_InletTemperatures
 EffectivenessNTU_HX_WorkedExamples
 EffectivenessNTU_HX_Arrangements
 EffectivenessNTU_HX_RestAndReversal
+EffectivenessNTU_HX_PressureLoss
 WallAndInsulation_Loss
+Distributed_TwoSurfaces
