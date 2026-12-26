@@ -21,7 +21,7 @@ equation
   (re_one,n_one) = TRANSFORM.Math.cubicRoots_Real(1, 0, 0, -k^3);
   (re_two,n_two) = TRANSFORM.Math.cubicRoots_Real(2, 2*k, -10*k^2, 6*k^3);
   (,n_three) = TRANSFORM.Math.cubicRoots_Real(1, -6*k, 11*k^2, -6*k^3);
-  (,n_near) = TRANSFORM.Math.cubicRoots_Real(1, k*(1 - d), -k^2*(5 + 5*d), 3*k^3*(1 + d));
+  (,n_near) = TRANSFORM.Math.cubicRoots_Real(1, k*(1 - d), -k^2*(5 + 2*d), 3*k^3*(1 + d));
   (,n_pair) = TRANSFORM.Math.cubicRoots_Real(1, k, k^2*(d^2 - 5), 3*k^3*(1 + d^2));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
