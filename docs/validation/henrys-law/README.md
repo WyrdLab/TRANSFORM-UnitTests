@@ -22,25 +22,30 @@ $$B = -b\,T_1 T_2, \qquad k_2 = k_1 e^{b (T_1 + T_2)}$$
 `ExponentialTemperature_withT_reference` uses $k_H = k_1 e^{b (T - T_{ref})}$, and `ArrheniusEquation`
 $k_H = k_0 \exp(-(E_a/(R T))^\beta)$. `GenericCoefficient`, one in each of the three packages, passes on values given by the user.
 
-## Hydrogen in vanadium
+## Hydrogen in metals
 
-Row 13 of `SievertsLawCoefficient.Models.ArrheniusEquation` is $k_S = 0.22\, e^{29000/(R T)}$ mol H2/(m³ Pa$^{0.5}$). It follows from the equation of Edwards and Veleckis for the
-pressure $p$ in mm Hg over vanadium with $r$ hydrogen atoms per metal atom, printed in BNWL-SA-4473 (Charlot, Johnson and Westerman, 1972), Eq. 3:
+`SievertsLawCoefficient.Models.ArrheniusEquation` holds 25 rows of data $k_S = k_{S0}\, e^{-\Delta H/(R T)}$ in mol H2/(m³ Pa$^{0.5}$). Compared with a source that can be read:
 
-$$\ln p^{1/2} = 10.283 + 1.0598 \ln\frac{r}{0.89 - r} + \frac{1}{T}\left(-3489.2 - 3269.0\, r + 2563.0\, r^2 - 762.39\, r^3 + 4818.3\, r^4\right)$$
+| Row | $k_{S0}$, $\Delta H$ [kJ/mol] | Compared with | Difference |
+| --- | --- | --- | --- |
+| 12, aluminium | 0.0232, 39.7 | largest value at room temperature reviewed in SAND2007-0458P, $2.5\cdot10^{-6}$ mol H2/(m³ MPa$^{0.5}$) | +3 % |
+| 13, vanadium | 0.138, -29.0 | Veleckis and Edwards, quoted in INL/JOU-24-80797, Table II | equal |
+| | | measurements in Figure 5 of BNWL-SA-4473, 1073 to 1273 K: up to 10 ppm of hydrogen by weight; 50 to 185 ppm | -15 to +21 %; -34 to -40 % |
+| 15, austenitic stainless steel | 0.266, 6.9 | Sandia Technical Reference, code 2101, Table 2.1 | within 1 % |
+| 16, nickel | 0.564, 15.8 | Louthan, Donovan and Caskey (1975), abstract: 1100 mol H/(m³ MPa$^{0.5}$), 15.8 | +3 % |
+| 17, copper | 0.792, 38.9 | Sandia Technical Reference, code 4001, Table 2.1 | equal |
+| 18, alpha zirconium | 0.43, -49.5 | Kearns (1967), abstract: $C/\sqrt p = 0.014\, e^{11840/(R T)}$ at%/mm Hg$^{0.5}$, $R$ in cal/(mol K) | within 2 % |
+| | | Douglas, J. Res. NBS 67A (1963), Eq. 71, 820 to 1069 K | -14 to +4 % |
 
-| Compared with | Range | Difference |
-| --- | --- | --- |
-| this equation, $r$ = 0.001 to 0.03 | 519 to 827 K | -8 to +5 % |
-| points read from Figure 5 of the report, 82 to 100 ppm of hydrogen by weight | 1073 to 1273 K | -6 to +5 % |
-
-At a few ppm the report finds less hydrogen than Sieverts' law gives.
+Hydrogen in vanadium does not follow Sieverts' law exactly: the coefficient rises with the content. Row 9, nickel, is the ratio of permeability and
+diffusivity of Yamanishi, Tanabe and Imoto (1983), Tables 2 and 3; it is three times row 16 at 1000 K. The other rows were not compared with a source.
 
 ## Tests
 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Media.HenrysLaw_InverseTemperature` | the data of `ExponentialInverseTemperature` from 700 to 1100 K, and own coefficients | at 800 and 1000 K equal to the published relation within 1e-5, own coefficients by hand |
-| `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients` | `ArrheniusEquation` and `ExponentialTemperature_withT_reference` with their data and with own coefficients, and the three `GenericCoefficient`, for two substances from 700 to 1000 K; hydrogen in vanadium | within 1e-5 of the equations by hand; vanadium within 5 % of the equation of Edwards and Veleckis |
+| `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients` | `ArrheniusEquation` and `ExponentialTemperature_withT_reference` with their data and with own coefficients, and the three `GenericCoefficient`, for two substances from 700 to 1000 K; hydrogen in vanadium | within 1e-5 of the equations by hand |
+| `TRANSFORMTest.Media.SolubilityInMetals` | rows 12, 15, 16, 17 and 18 of `SievertsLawCoefficient.Models.ArrheniusEquation` from 620 to 1060 K, aluminium at 298 K | within 3 % of the published values above |
 
 Not covered by a test: the other published relations against measurements.

@@ -75,15 +75,19 @@ capacity and conductivity of option 1 of NaCl-KCl-MgCl2.
 
 With constant $c_p$, $\beta$ and $\kappa$ and the density $\rho_0$ at the reference state:
 
-$$s = s_0 + c_p \frac{T - T_0}{T} - (p - p_0)\frac{\beta}{\rho_0}, \qquad T(p, s) = \frac{c_p T_0}{c_p - s + s_0 - (p - p_0)\beta/\rho_0}, \qquad c_v = c_p - \frac{T \beta^2}{\kappa \rho_0}$$
+$$s = s_0 + c_p \frac{T - T_0}{T} - (p - p_0)\frac{\beta}{\rho_0}, \qquad T(p, s) = \frac{c_p T_0}{c_p - s + s_0 - (p - p_0)\beta/\rho_0}, \qquad c_v = c_p - \frac{T \beta^2 \rho_0}{\kappa \rho^2}$$
 
-With `constantJacobian = true`, $c_v$ is taken at $T_0$. `heatCapacity_cp` and `heatCapacity_cv` of `PartialMedium` are short names of the functions for $c_p$ and $c_v$. The temperature follows from the enthalpy by
+With `constantJacobian = true`, $c_v$ is taken at $T_0$ and $\rho_0$. `heatCapacity_cp` and `heatCapacity_cv` of `PartialMedium` are short names of the functions for $c_p$ and $c_v$. The temperature follows from the enthalpy by
 
 $$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rho_0}\right)$$
 
 The density is $\rho = \rho_0 (1 + \kappa (p - p_0) - \beta (T - T_0))$ and $u = h - p/\rho$, so the derivatives are
 
 $$\left(\frac{\partial \rho}{\partial T}\right)_p = -\beta \rho_0, \qquad \left(\frac{\partial \rho}{\partial p}\right)_T = \kappa \rho_0, \qquad \left(\frac{\partial \rho}{\partial h}\right)_p = -\frac{\beta \rho_0}{c_p}, \qquad \left(\frac{\partial \rho}{\partial p}\right)_h = \kappa \rho_0 + \frac{\beta (1 - \beta T_0)}{c_p}$$
+
+The functions for the expansion coefficient and the compressibility return $\beta \rho_0/\rho$ and $\kappa \rho_0/\rho$. The velocity of sound and the isentropic exponent are
+
+$$a = \left(\kappa \rho_0 - \frac{T}{c_p}\left(\frac{\beta \rho_0}{\rho}\right)^2\right)^{-1/2}, \qquad \gamma = \frac{\rho\, a^2}{p}$$
 
 `LinearWaterHot_pT` has $\kappa$ = 1.79e-9 1/Pa, that of water at 550 K and 15.5 MPa.
 
@@ -140,10 +144,11 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_TemperatureFunctions` | sodium and FLiNaK at 50 bar: temperature from enthalpy and from entropy | within 1e-5 of the equations by hand |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives` | FLiNaK at 200 bar from 700 to 1100 K: the four derivatives of the density and the internal energy; a tank that is heated and filled at constant pressure | within 1e-5 of differences of the density equation and of $h - p/\rho$; tank within 1e-4 of the energy balance by hand |
+| `TRANSFORMTest.Media.Fluids.LinearFluid_VelocityOfSound` | FLiNaK at 200 bar from 700 to 1100 K: expansion coefficient, compressibility, velocity of sound, $c_v$ and isentropic exponent | within 1e-5 of differences of the density equation and the thermodynamic relations |
 | `TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat` | heated volumes of sodium, FLiBe, NaF-NaBF4 and lead-lithium with constant properties, and a volume of FLiBe that cooler FLiBe flows through | within 1e-5 of the energy balance by hand |
 | `TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart` | volumes of three of these liquids that set no start temperature start at 950, 813 and 743 K, where the constants are taken | within 1e-5 by hand |
 | `TRANSFORMTest.Media.Fluids.HeatCapacity_ShortNames` | `heatCapacity_cp` and `heatCapacity_cv` for sodium from 500 to 1000 K and FLiNaK from 1100 down to 800 K at 30 bar | within 1e-6 of the equations by hand |
-| `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | eight property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | nine property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy` | the same liquid with `enthalpyOfT = false` at 300 bar: enthalpy, internal energy and temperature from the enthalpy | within 1e-6 by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
