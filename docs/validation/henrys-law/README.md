@@ -48,6 +48,6 @@ then agrees within 6 % with that of Louthan, Donovan and Caskey from 600 to 1200
 | --- | --- | --- |
 | `TRANSFORMTest.Media.HenrysLaw_InverseTemperature` | the data of `ExponentialInverseTemperature` from 700 to 1100 K, and own coefficients | at 800 and 1000 K equal to the published relation within 1e-5, own coefficients by hand |
 | `TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients` | `ArrheniusEquation` and `ExponentialTemperature_withT_reference` with their data and with own coefficients, and the three `GenericCoefficient`, for two substances from 700 to 1000 K; hydrogen in vanadium | within 1e-5 of the equations by hand |
-| `TRANSFORMTest.Media.SolubilityInMetals` | rows 12, 15, 16, 17 and 18 of `SievertsLawCoefficient.Models.ArrheniusEquation` from 620 to 1060 K, aluminium at 298 K | within 3 % of the published values above |
+| `TRANSFORMTest.Media.SolubilityInMetals` | rows 12, 15, 16, 17 and 18 of `SievertsLawCoefficient.Models.ArrheniusEquation` from 620 to 1060 K, aluminium at 298 K; the permeability of nickel from row 9 and row 10 of the diffusion coefficients | within 3 % of the published values above, the permeability within 6 % of Louthan, Donovan and Caskey |
 
 Not covered by a test: the other published relations against measurements.
