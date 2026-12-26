@@ -21,6 +21,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | SS304_TRACE, SS316_TRACE | heat capacity, enthalpy | ANL-75-55, Table 2 | 300 to 1700 K | within 0.1 %, the digits of the table |
 | AlloyN, Hastelloy_N_Haynes | conductivity | Haynes International, brochure H-2052 | 200 to 700 °C | within 3 % |
 | AlloyN | heat capacity | Georgia Institute of Technology, measurements | 400 to 700 °C | within 5 % |
+| Hastelloy_N_Haynes | heat capacity / enthalpy | table of the supplier in INL/EXT-11-23076, Table 2-20 | 100 to 700 °C | within 2 % / 1 % |
 | ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
 | HT9 | conductivity | Leibowitz and Blomquist 1988, Eq. 6 below 1027 K, Eq. 7 above 1050 K | 400 to 1200 K | none, same equations, joined smoothly between |
 | Beryllium | heat capacity, enthalpy | NIST-JANAF tables | 400 to 1400 K | none, same equation |
@@ -75,6 +76,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.ZircHydride_Properties` | heat capacity, enthalpy and conductivity of zirconium hydride from 300 to 900 K | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
+| `TRANSFORMTest.Media.Solids.HastelloyN_HeatCapacity` | heat capacity and enthalpy of Hastelloy N from 100 to 700 °C | within 2 % and 1 % |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
 values, the heat capacity of alumina, the enthalpy of alloy N, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
