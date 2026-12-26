@@ -81,21 +81,13 @@ With `constantJacobian = true`, $c_v$ is taken at $T_0$. `heatCapacity_cp` and `
 
 $$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rho_0}\right)$$
 
-The internal energy is $u = h - p/\rho$ with the density of the state. The derivatives of the density are constants:
-
-$$\left(\frac{\partial \rho}{\partial p}\right)_T = \kappa \rho_0, \quad \left(\frac{\partial \rho}{\partial T}\right)_p = -\beta \rho_0, \quad \left(\frac{\partial \rho}{\partial h}\right)_p = -\frac{\beta \rho_0}{c_p}, \quad \left(\frac{\partial \rho}{\partial p}\right)_h = \kappa \rho_0 + \frac{\beta (1 - \beta T_0)}{c_p}$$
-
-## Liquids with constant properties
-
-The constant sodium, lithium, FLiBe, NaF-NaBF4 and lead-lithium have the density $\rho$ and the heat capacity $c_p$ at every state, and $u = c_p (T - T_0) = h$. A volume $V$ that is heated with $\dot{Q}$ warms up by $\int \dot{Q}\, dt/(\rho V c_p)$.
-
 ## Liquids defined by tables
 
 `TableBased` fits polynomials to tables of the density and the heat capacity. Then
 
 $$h(p, T) = h_0 + \int_{T_0}^{T} c_p\, dT + \frac{p - p_0}{\rho}\left(1 + \frac{T}{\rho}\frac{d\rho}{dT}\right), \qquad s(T) = s_0 + \int_{T_0}^{T} \frac{c_p}{T}\, dT$$
 
-The bracket is 1 by default in the function `h_pT`; a medium with `enthalpyOfT = false` uses it. All media of the library leave the pressure term out. For the entropy the polynomial $c_p$ is divided by $T = t - t_z$, where $t$ is the temperature of the tables and $t_z$ is 0, or
+The bracket is 1 by default. For the entropy the polynomial $c_p$ is divided by $T = t - t_z$, where $t$ is the temperature of the tables and $t_z$ is 0, or
 -273.15 for tables in degrees Celsius:
 
 $$c_p(t) = (t - t_z)\, q(t) + r, \qquad s = s_0 + \int_{t_0}^{t} q\, dt + r \ln\frac{T}{T_0}$$
@@ -136,8 +128,6 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.HeatCapacity_ShortNames` | `heatCapacity_cp` and `heatCapacity_cv` for sodium from 500 to 1000 K and FLiNaK from 1100 down to 800 K at 30 bar | within 1e-6 of the equations by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
-| `TRANSFORMTest.Media.Fluids.ConstantLiquids_HeatUp` | temperature of volumes of constant sodium, FLiBe, NaF-NaBF4 and lead-lithium that start at `T_default` and are heated | within 1e-6 of the energy balance by hand |
-| `TRANSFORMTest.Media.Fluids.LinearMedia_Derivatives` | derivatives of the density, compressibility and internal energy of hot water; expansion coefficient of sodium with straight lines; enthalpy with its pressure term and temperature of a liquid from tables | within 1e-6 of the equations by hand; compressibility from IAPWS-IF97 |
 | `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives` | 1 m³ of sodium at 600 K heated with 1 W/kg for 1000 s; the seven functions for time derivatives; the derivatives of heat capacity and conductivity that the tool finds | temperature rise of 0.774 K within 1e-4 of the energy balance by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_States` | enthalpy, entropy, internal energy and the way back to the temperature, for sodium and for a liquid with cp = 1000 + 2 T | within 1e-5 by hand |
