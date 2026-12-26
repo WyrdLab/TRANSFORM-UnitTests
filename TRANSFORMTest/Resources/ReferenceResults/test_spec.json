@@ -19740,7 +19740,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths",
-      "description": "Annulus, ducts, a shell side with tubes and a cylinder, one size of each growing by half: volumes, areas, hydraulic diameters and heights, some of them added to one value, relative 1e-6. Status: validated (reference: areas and perimeters of circles and rectangles, by hand).",
+      "description": "Annulus, ducts, a shell side with tubes and a cylinder, one size of each growing by half: volumes, areas, hydraulic diameters and heights, some of them added to one value, relative 1e-6. x[10], x[11]: outer diameter of ring-shaped shells given by area and perimeter. x[12]: hydraulic diameter of the shell with its tubes. Status: validated (reference: areas and perimeters of circles and rectangles, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -19955,6 +19955,78 @@
               {
                 "time": 1.0,
                 "value": 3.348230016,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.4,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.6,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.36,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.45,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.54,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.103076923077,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.086666666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.074117647059,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -57665,7 +57737,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Geometry_Nodes",
-      "description": "Flow paths divided into nodes. x[1] to x[4]: Flow.Generic and Flow.StraightPipe, x[5] to x[7]: Volume.Generic and Volume.StraightPipe, x[8], x[9]: hydraulic diameter and area of gaps between plates (relative 1e-9). Status: validated (reference: circles and rectangles by hand).",
+      "description": "Flow paths divided into nodes. x[1] to x[4]: Flow.Generic and Flow.StraightPipe, x[5] to x[7]: Volume.Generic and Volume.StraightPipe, x[8], x[9]: hydraulic diameter and area of gaps between plates, x[10]: outer diameter of a ring-shaped shell given by area and perimeter, x[11]: its hydraulic diameter with 30 tubes (relative 1e-9). Status: validated (reference: circles and rectangles by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -57880,6 +57952,54 @@
               {
                 "time": 1.0,
                 "value": 3.6,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.7,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.875,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1.05,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.175,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.21875,
+                "tolerance": 2e-07,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.2625,
                 "tolerance": 2e-07,
                 "tolerance_mode": "rel"
               }
