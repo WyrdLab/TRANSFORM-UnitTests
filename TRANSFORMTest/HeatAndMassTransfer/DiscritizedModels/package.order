@@ -10,7 +10,9 @@ ParabolicFlux_Axis
 ParabolicFluxMass_Shell
 OhmicHeat_2D3D
 VariableArea_Balance
+VariableArea_EmptyZone
 ClassicalCylinder_EndFaces
+ClassicalCylinder_LargeTube
 ClassicalCylinder_VariableConductivity
 ParabolicFluxMass_2D3D
 TotalHeat_UnequalVolumes
@@ -21,6 +23,7 @@ FixedMass_GivenPower
 BackwardDifference_HeatAndMass
 BackwardDifference_VaryingDiffusion
 ModelicaMethod_Conduction
+ModelicaMethod_Ring
 ClassicalCylinder_SteadyMethods
 ClassicalCylinder_TransientMethods
 Classical_Interfaces

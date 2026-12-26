@@ -1,0 +1,24 @@
+within TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels;
+model ClassicalCylinder_LargeTube "Tube of 0.7 to 3.1 m with the default nodes, whose positions are rounded"
+  extends TRANSFORM.Icons.Example;
+  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD tube(
+    redeclare package Material = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_8000_cp_500,
+    r_inner=0.7,
+    r_outer=3.1,
+    length=3.66,
+    nR=3,
+    nZ=12,
+    use_q_ppp=true,
+    Tref=350,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+    q_ppp_input=fill(2e6*(1 + time/50), 3, 12)) "Insulated, with the same heat source everywhere";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=2, x={tube.solutionMethod.Ts[2, 5],tube.solutionMethod.Q_gen_total})
+    annotation (Placement(transformation(extent={{80,80},{100,100}})));
+  annotation (experiment(StopTime=100, Interval=1, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
+    Documentation(info="<html>
+<p>Validation test for the check of the node positions in <code>ClassicalMethod.Cylinder_FD</code>: with these sizes the last of the evenly spaced positions differs from the
+outer radius or the length in the last digit. The tube is insulated and heated evenly, so all of it warms up at the same rate.</p>
+<p>x[1]: temperature of an inner node. x[2]: heat generated in the whole tube.</p>
+<p>Status: validated (reference: heat source over heat capacity, by hand).</p>
+</html>"));
+end ClassicalCylinder_LargeTube;
