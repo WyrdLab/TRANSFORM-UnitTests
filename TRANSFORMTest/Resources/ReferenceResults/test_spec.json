@@ -95034,6 +95034,137 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SteadyContent",
+      "description": "Tanks with massDynamics = SteadyState. x[1]: concentration of a cooled volume of air that takes in gas from a tank with one port (relative 1e-5). x[2]: water (g/kg) that leaves a tank of humid air with one port. x[3]: water in a tank with two ports whose flow rests from 20 to 40 s. x[4]: concentration in a tank whose flow reverses at 30 s. x[5]: concentration in a tank without flow (relative 1e-6). Status: validated (reference: mixing of the start mass by the ideal gas law with the inflow, and a balance of the substances, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 15,
+                "value": 1.3013964,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30,
+                "value": 1.5603231,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60,
+                "value": 1.9827745,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 4,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60,
+                "value": 4,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 10,
+                "value": 9,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 30,
+                "value": 6,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50,
+                "value": 9,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 15,
+                "value": 2.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 45,
+                "value": 3.3,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 7,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60,
+                "value": 7,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Volumes.Vessels_AreasAndLevels",
       "description": "Average cross sections (x[1] to x[4]) and filled share of the display (x[5], x[6], %) at five fillings, by volume over height with the cap or segment solved outside Modelica, within 1e-6 (x[6] 1e-5).",
       "metrics": {
