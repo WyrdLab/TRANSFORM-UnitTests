@@ -20785,6 +20785,115 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Calculated",
+      "description": "A pipe with a wall and a volume in front of a pipe that start 62.2 and 35.5 K below the saturation temperature (parameters calculated by a function) and receive water that is 15 K warmer and 10 K colder. Outlet of the first pipe (x[1]), mean of its wall, 6 K colder at the start (x[2]), volume (x[3]), at 20 and 40 s also as a stirred tank, outlet of the second pipe (x[4]); within 0.05 K. Status: validated (reference: IAPWS-IF97 saturation temperature, the temperature of the arriving water, a stirred tank by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 444.9931,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 600,
+                "value": 459.9931,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 438.9931,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 600,
+                "value": 459.9931,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 425.6146,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 20,
+                "value": 420.6094,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40,
+                "value": 418.1139,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 600,
+                "value": 415.6146,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 425.6146,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 600,
+                "value": 415.6146,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Utilities.CharacteristicNumbers_Flow",
       "description": "Functions of Utilities.CharacteristicNumbers for water whose viscosity doubles and whose flow turns. x[1], x[2]: Reynolds numbers, x[3], x[4], x[5]: Prandtl, Schmidt, Lewis, x[6]: Nusselt number, x[7]: heat transfer coefficient, x[8]: Sherwood number, x[9]: friction coefficient, x[10]: Peclet number, relative 1e-6. Status: validated (reference: the definitions, by hand).",
       "metrics": {
@@ -80826,7 +80935,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.SuddenChange_Turbulent",
-      "description": "Sudden change of area where the flow becomes turbulent. x[1], x[2]: coefficients of an expansion for area ratios of 0.3 and 0.6 at Reynolds numbers of 2000, 2400 (first ratio) and 4000, x[3]: of a contraction for 0.1 at 6000, 7500 and 12 000, relative 1e-4. x[4]: largest share by which the loss falls between neighbors in a row of rising flows, zero. x[5]: pressure drop of a SharpEdgedAdaptor in turbulent flow, forward and backward, relative 1e-4. Status: validated (reference: tables and turbulent equations of Idelchik, by hand; a loss that rises with the flow).",
+      "description": "Sudden change of area where the flow becomes turbulent. x[1], x[2]: coefficients of an expansion for area ratios of 0.3 and 0.6 at Reynolds numbers of 2000, 2400 (first ratio), 3000 and 4000 (second ratio at 3000: 0.231, held above the 0.20 of the table), x[3]: of a contraction for 0.1 at 6000, 7500 and 12 000, relative 1e-4. x[4]: largest share by which the loss falls between neighbors in a row of rising flows, zero. x[5]: pressure drop of a SharpEdgedAdaptor in turbulent flow, forward and backward, relative 1e-4. Status: validated (reference: tables and turbulent equations of Idelchik, by hand; a loss that rises with the flow).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -80847,6 +80956,12 @@
                 "tolerance_mode": "rel"
               },
               {
+                "time": 0.5,
+                "value": 0.6,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
                 "time": 1,
                 "value": 0.49,
                 "tolerance": 0.0001,
@@ -80861,6 +80976,12 @@
               {
                 "time": 0,
                 "value": 0.5,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.2314177,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
@@ -81259,6 +81380,220 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.StaticHead_ZeroFlow",
+      "description": "Water of 300 K 5 m below water of 350 K; the pressure at the bottom falls from above the head of the cold water to below that of the warm water and back, so the flow turns twice. ElevationChange in series with a NominalLoss (x[1]), a SpecifiedResistance (x[2]) and a valve (x[3]), relative 1e-4; PipeLoss of 2 mm, 1000 times the flow (x[4]), relative 0.002, and of 500 mm (x[5]), relative 1e-4; at 0.5 s, between the two heads, zero within the width of the blend. Status: validated (reference: density*gravity*height of the arriving water and the law of each resistance, by hand with IAPWS-IF97 properties).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.69288,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": -1.748245,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.778642,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": -1.941324,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 2.068131,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": -2.135768,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.362553,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": -0.895167,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 415.1321,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.5,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": -519.6953,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Annulus_OffCenter",
+      "description": "Laminar (x[1]) and turbulent (x[2]) friction factor of an annulus of 12 and 30 mm whose inner tube lies off center by -7 to 7 mm; relative 1e-5. The factors do not depend on the sign. Status: validated (reference: Idelchik, diagram 2-7, and the exact laminar factor of the concentric annulus, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.8514814,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 1.2493777,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.8514814,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.7713382,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.9399743,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.7713382,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
           }
         ]
       }
