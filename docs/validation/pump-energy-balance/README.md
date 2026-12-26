@@ -83,8 +83,8 @@ With a volume (`V > 0`) $\delta\dot m = 0$: the balances are those of `Fluid.Vol
 takes all of the shaft power, and $W_{lost} = 0$.
 
 With an efficiency characteristic (`use_powerCharacteristic = false`) the power is
-$W = W_{ideal}/\eta$, $W_{ideal} = \dot m\,\Delta p/\rho_b$. With a power characteristic the efficiency
-$\eta = W_{ideal}/W$ is an output, reported as 0 where $|W| \le$ `W_small` (default
+$W = |\dot m|\,\Delta p/(\rho_b\,\eta)$, positive in both flow directions while the pump raises the pressure. With a power characteristic the efficiency
+$\eta = W_{ideal}/W$, $W_{ideal} = \dot m\,\Delta p/\rho_b$, is an output, reported as 0 where $|W| \le$ `W_small` (default
 $10^{-6}$ `W_nominal`), so a power characteristic that gives 0 W (the default `PowerChar`, `Power.Constant`, gives 0 W at
 every flow, or a `Power.PerformanceCurve` with 0 W at zero flow) does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
 
@@ -93,10 +93,10 @@ every flow, or a `Power.PerformanceCurve` with 0 W at zero flow) does not divide
 The shaft torque is $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest
 and continuous at $\omega_s$, so a shaft can start from rest, also while fluid flows through the pump. Below 1e-3 rpm the characteristics are read
 at 1e-3 rpm. Below $\omega_s$ the shaft gives the power $W\,(\omega/\omega_s)^2$ and the fluid still takes $W$ (or gives it up, where $W < 0$): the two
-do not balance there. In reverse flow `Pump_Mechanical` has $W > 0$, so it starts only if the motor torque is above about $W/\omega_s$. With a constant torque
+do not balance there. In reverse flow $W > 0$, so a pump starts only if the motor torque is above about $W/\omega_s$. With a constant torque
 $\tau_m$, an inertia $J$ and a line with inertia $L/A$ and a linear loss $R$ between the two ports of the pump, above $\omega_s$,
 
-$$J\,\dot\omega = \tau_m - \frac{\dot m\,\Delta p(\omega, \dot m)}{\rho\,\eta\,\omega}, \qquad \frac{L}{A}\,\ddot m = \Delta p(\omega, \dot m) - R\,\dot m, \qquad \omega(0) = \dot m(0) = 0$$
+$$J\,\dot\omega = \tau_m - \frac{|\dot m|\,\Delta p(\omega, \dot m)}{\rho\,\eta\,\omega}, \qquad \frac{L}{A}\,\ddot m = \Delta p(\omega, \dot m) - R\,\dot m, \qquad \omega(0) = \dot m(0) = 0$$
 
 with $\ddot m$ the time derivative of the flow.
 
