@@ -110,10 +110,17 @@ The standard itself is up to 7 % below those of Pu-239.
 The model gives additional substances, such as boron in the coolant, the neutron flux of the fuel. The reactivity of $N$ atoms is then
 $-\sigma N/(\bar\nu\,\Sigma_f V)$ with the volume $V$ of the fuel, and $\sigma N \phi$ of them are lost per second: the volume that holds them does not matter.
 
-## Tritium from lithium
+## Tritium from lithium and beryllium
 
 A contributor is lost at the rate $(\sigma_A + \sigma_T)\,\phi N$, and $\sigma_T \phi N$ of it becomes tritium. For Li-6 in FLiBe,
 $\sigma_T$ = 148.026 b and $\sigma_A$ = 0.006 b, so each lithium atom that is lost makes practically one tritium atom.
+
+Be-9 becomes He-6 with $\sigma_A$ = 0.00363 b, and He-6 decays to Li-6 with a half-life of 0.8 s. With the matrix $b_{jk}$ of the atoms of $j$ per absorption in $k$ (`parentsA`) and $a_{jk}$ per decay of $k$ (`parents`), each substance has the balance
+
+$$\frac{dN_j}{dt} = \sum_k a_{jk} \lambda_k N_k + \phi \sum_k b_{jk} \sigma_{A,k} N_k - \left[\lambda_j + (\sigma_{A,j} + \sigma_{T,j})\,\phi\right] N_j$$
+
+In the long run Li-6 stays near $\sigma_{A,Be} N_{Be}/(\sigma_{A,Li} + \sigma_{T,Li})$, 2.45 atoms per 100,000 of Be-9. The cross-sections are averages for a pebble bed reactor cooled by FLiBe (Stempien, PhD thesis, Massachusetts Institute of
+Technology, 2015, Table 2.1).
 
 In `Reactivity.TraceSubstances` the volumes are independent: the flux is $\phi_i = Q_i/(w_f \Sigma_f V_i)$, and the reactivity of a volume, $-\sigma N_i/(\bar\nu\,\Sigma_f V_i)$, is
 that of a core that is everywhere like it.
@@ -194,7 +201,8 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons and one that nothing makes | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.CoolantAbsorber_Channels` | two absorbers that enter `Regions_1`, `Regions_2` and `Regions_3` with the water | by hand, within 1e-6 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | exact solution within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium` | lithium left, tritium and reactivity in two volumes for 231 days | matrix exponential within 1e-6 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium` | Be-9 without lithium in two volumes for 6.3 years, with a changed cross-section: Li-6 from zero to its balance, Be-9 and tritium | matrix exponential within 1e-6 |
 | `TRANSFORMTest.Nuclear.FuelModels.FuelPellet_HollowAndUnequal` | heat flow and temperature rise with a hollow pellet and with volumes of 0.1 to 0.4 m | heat flow within 1e-6, temperature rise within 0.03 % |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.TraceSubstances_Absorption` | flux, loss and reactivity of two absorbers in two volumes, all quantities given as start value and change | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.SparseMatrix_DecayChain` | Te-135, I-135, Xe-135 and U-235 at full power, half power and after shutdown: two volumes balanced outside, one with its own balance from the equilibrium of `SparseMatrix.Functions.Initial_FissionProducts`; decay heat | matrix exponential within 1e-5 |

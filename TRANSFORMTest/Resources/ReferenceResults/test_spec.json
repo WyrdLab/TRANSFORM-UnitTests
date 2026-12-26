@@ -10493,7 +10493,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromLithium",
-      "description": "Lithium of FLiBe in two volumes with 30 and 70 % of 500 MW: Li-6 left (x[1]), tritium (x[2]) and reactivity of Li-6 (x[3]) at 0, 1e7 and 2e7 s, relative 1e-5, the zero absolute. Status: validated (reference: exponential burn-up with 148.032 b in all, 148.026 b of which make tritium, and the tritium balance).",
+      "description": "Lithium of FLiBe in two volumes with 30 and 70 % of 500 MW: Li-6 left (x[1]), tritium (x[2]) and reactivity of Li-6 (x[3]) at 0, 1e7 and 2e7 s, relative 1e-5, the zero absolute. Status: validated (reference: matrix exponential of the balances of Be-9, He-6, Li-6, Li-7 and tritium, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -10509,13 +10509,13 @@
               },
               {
                 "time": 10000000.0,
-                "value": 1.79097031e+24,
+                "value": 1.7912266e+24,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 20000000.0,
-                "value": 1.60471542e+24,
+                "value": 1.60520007e+24,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -10533,13 +10533,13 @@
               },
               {
                 "time": 10000000.0,
-                "value": 2.23984118e+23,
+                "value": 2.23999143e+23,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 20000000.0,
-                "value": 4.21442314e+23,
+                "value": 4.21499769e+23,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -10557,13 +10557,13 @@
               },
               {
                 "time": 10000000.0,
-                "value": -0.000526553151,
+                "value": -0.000526632291,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 20000000.0,
-                "value": -0.000469316017,
+                "value": -0.000469465334,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -10586,10 +10586,154 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium",
-      "description": "Be-9 of FLiBe without lithium in two volumes with 25 and 75 % of 1 GW: Li-6 in each volume (x[1], x[2]), Be-9 in the second (x[3]) and tritium in both (x[4]), against their baseline.",
+      "description": "Be-9 of FLiBe without lithium in two volumes with 25 and 75 % of 1 GW: Li-6 in each volume (x[1], x[2]), Be-9 in the second (x[3]) and tritium in both (x[4]), at 0 to 2e8 s, relative 1e-5, Be-9 1e-6. Status: validated (reference: matrix exponential of the balances of Be-9, He-6, Li-6 and tritium, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10000000.0,
+                "value": 2.447732128,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50000000.0,
+                "value": 5.268619187,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100000000.0,
+                "value": 5.561802248,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200000000.0,
+                "value": 5.578178804,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10000000.0,
+                "value": 4.053705356,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50000000.0,
+                "value": 4.183000387,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100000000.0,
+                "value": 4.180979277,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200000000.0,
+                "value": 4.176939735,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10000000.0,
+                "value": 1.499855011,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50000000.0,
+                "value": 1.499275196,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100000000.0,
+                "value": 1.498550743,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200000000.0,
+                "value": 1.497102886,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10000000.0,
+                "value": 14.4796934,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50000000.0,
+                "value": 92.08446964,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100000000.0,
+                "value": 184.7986783,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200000000.0,
+                "value": 347.5919108,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
           {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
