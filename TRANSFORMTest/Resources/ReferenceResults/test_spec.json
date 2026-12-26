@@ -90388,6 +90388,109 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.FuelModels.FuelRod_OwnMaterials",
+      "description": "Fuel rods with materials of the user, built directly on PartialAlloy: heat flow, temperature rises, heating without cooling. Status: validated (reference: heat conduction in cylinders and heat balance, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 120,
+                "value": 12000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 240,
+                "value": 12000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 120,
+                "value": 49.735919716217296,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 240,
+                "value": 49.735919716217296,
+                "tolerance": 0.0002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 120,
+                "value": 11.09824975335515,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 240,
+                "value": 11.09824975335515,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 60,
+                "value": 11.517065577415245,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 120,
+                "value": 23.176768368030288,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 240,
+                "value": 46.496173949260374,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
