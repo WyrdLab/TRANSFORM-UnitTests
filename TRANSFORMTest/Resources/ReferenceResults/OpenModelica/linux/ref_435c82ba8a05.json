@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties",
   "status": "active",
   "date_added": "2026-12-24T08:43:45.746607+00:00",
-  "last_updated": "2026-12-26T01:50:09.992564+00:00",
+  "last_updated": "2026-12-26T02:34:47.798864+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,27 +25,27 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T01:49:53+00:00"
+    "run_started": "2026-12-26T02:34:40+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.007906205000000001,
-      "backend": 0.005017552000000001,
-      "simcode": 0.00116832,
-      "templates": 0.008385178,
-      "compile": 0.39069363,
-      "simulation": 0.015679071,
-      "total": 0.428940161,
-      "translation_wall": 0.41,
+      "frontend": 0.012386888,
+      "backend": 0.009074355000000001,
+      "simcode": 0.0018200310000000002,
+      "templates": 0.007106940000000001,
+      "compile": 0.36676363,
+      "simulation": 0.015698891,
+      "total": 0.41297275600000005,
+      "translation_wall": 0.4,
       "sim_wall": 0.02,
-      "other_wall": 0.04,
-      "total_wall": 0.47
+      "other_wall": 0.25,
+      "total_wall": 0.67
     },
     "translation": {
       "continuous_time_states": 0
     }
   },
-  "n_vars": 8,
+  "n_vars": 9,
   "time": [
     0.0,
     0.05,
@@ -301,6 +301,35 @@
         3.0750926050487526,
         3.0941220285872064,
         3.0941220285872064
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "Na.specificHeatCapacityCv(Na.setState_pT(1e5, T))",
+      "values": [
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0,
+        1076.0
       ]
     }
   ]
