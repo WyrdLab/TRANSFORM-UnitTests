@@ -87209,7 +87209,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoResistance",
-      "description": "Resistances of 0 in a row with others: heat flow rate (x[1]) and temperatures on both sides of a contact that becomes perfect at 50 s, followed by a layer without thickness (x[2], x[3]), molar flow rates of two substances (x[4], x[6]) and the concentration behind a joint without resistance (x[5]). Relative 1e-6. Status: validated (reference: resistances in a row, by hand).",
+      "description": "Resistances of 0 in a row with others: heat flow rate (x[1]) and temperatures on both sides of a contact that becomes perfect at 50 s, followed by a layer without thickness (x[2], x[3]), molar flow rates of two substances (x[4], x[6]) and the concentration behind a joint without resistance (x[5]), relative 1e-6; resistances of cylindrical and spherical layers whose radii are equal within rounding (x[7], x[8]), absolute 1e-5. Status: validated (reference: resistances in a row, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -87430,6 +87430,66 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 25,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 75,
+                "value": 0.75,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100,
+                "value": 1.5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 25,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 75,
+                "value": 0.75,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100,
+                "value": 1.5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -87452,6 +87512,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
