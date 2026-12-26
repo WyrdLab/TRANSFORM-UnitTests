@@ -53,7 +53,7 @@ model Vessels_SteadyStart "Condensers and deaerator that start in the steady sta
     each nPorts=1) annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_h drain[3](
     redeclare each package Medium = Medium,
-    m_flow={-0.6,-0.8,-11},
+    m_flow={-0.35,-1.1,-3},
     each h=2e5,
     each nPorts=1) annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_h feedwater(
@@ -92,8 +92,8 @@ equation
   connect(condenser2.portCoolant_b, outlet[2].ports[1]) annotation (Line(points={{11,-2},{30,-2},{30,-40},{60,-40}}, color={0,127,255}));
   annotation (experiment(StopTime=100, Interval=1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for <code>SteadyStateInitial</code> of <code>TRANSFORM.Fluid.Volumes.Condenser</code>, <code>Condenser2</code> and <code>Deaerator</code>, in which only the liquid counts. As much water leaves each vessel as steam and water
-flow in, so the pressure of the start has to stay. It is not that of <code>p_start</code>. The level starts at <code>level_start</code>.</p>
+<p>Validation test for <code>SteadyStateInitial</code> of <code>TRANSFORM.Fluid.Volumes.Condenser</code>, <code>Condenser2</code> and <code>Deaerator</code>, in which only the liquid counts. The amount of water
+changes: it grows in the first and the third vessel and falls in the second. The pressure of the start has to stay all the same. It is not that of <code>p_start</code>. The level starts at <code>level_start</code>.</p>
 <p>x[1], x[2]: pressure (0.1 bar) and level of a <code>Condenser</code>. x[3], x[4]: the same for a <code>Condenser2</code>. x[5], x[6]: pressure (bar) and level of a <code>Deaerator</code>.</p>
 <p>Status: validated (reference: steady energy balance of the shell, the tube wall and the coolant with the laminar heat transfer coefficient of the VDI Heat Atlas, solved outside Modelica with IAPWS-IF97).</p>
 </html>"));
