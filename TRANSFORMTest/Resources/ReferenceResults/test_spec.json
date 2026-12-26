@@ -10585,6 +10585,31 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.Tritium_FromBeryllium",
+      "description": "Be-9 of FLiBe without lithium in two volumes with 25 and 75 % of 1 GW: Li-6 in each volume (x[1], x[2]), Be-9 in the second (x[3]) and tritium in both (x[4]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour",
       "description": "Six groups of precursors, prompt generation time 1e-5 s, reactivity stepped at time 0 to +0.0025 (x[1], x[3]) and to -0.005 (x[2], x[4]): fission power over that before the step, PointKinetics_L1_powerBased (x[1], x[2]) and PointKinetics_L1_atomBased_external with precursors in four volumes of seven channels (x[3], x[4]), at 1 and 10 s, relative 1e-5. Status: validated (reference: the seven roots of the inhour equation with their amplitudes).",
       "metrics": {
@@ -38017,6 +38042,31 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.LumpedWall_HotDefault",
+      "description": "SimpleWall_noMedia with its default properties (x[1] temperature, x[2] heat flow rate at port_b) and SimpleWall of Lambda_fT_d_7763_cp_fT (x[3] temperature, x[4] heat flow rate at port_a), heated above 800 degC, against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.VoidFraction_SlipRatio",
       "description": "S_simpleVelocity, Homogeneous_wSlipVelocity and alphaV_Homogeneous_wSlipRatio with water at 2 m/s and steam at 2 to 8 m/s: slip ratio (x[1]), void fraction with it (x[2]) and at equal velocities (x[3]), relative 1e-5. Status: validated (reference: the flow areas that the two mass flow rates need, by hand).",
       "metrics": {
@@ -51995,6 +52045,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
