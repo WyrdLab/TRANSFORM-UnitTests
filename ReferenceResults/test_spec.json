@@ -292,13 +292,15 @@
       },
       "simulation": {
         "timeout": 240
-      }
+      },
+      "baseline_points": 2000
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_feedback_Xenon",
       "simulation": {
         "timeout": 240
-      }
+      },
+      "baseline_points": 2000
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Test",

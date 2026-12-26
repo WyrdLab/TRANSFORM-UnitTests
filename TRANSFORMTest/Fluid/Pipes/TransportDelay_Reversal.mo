@@ -20,7 +20,7 @@ equation
   right.C_in = {5};
   connect(left.ports[1], pipe.port_a) annotation (Line(points={{-30,0},{-10,0}}, color={0,127,255}));
   connect(pipe.port_b, right.ports[1]) annotation (Line(points={{10,0},{30,0}}, color={0,127,255}));
-  annotation (experiment(StopTime=170, Interval=0.1, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
+  annotation (experiment(StopTime=170, Interval=0.1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>TransportDelayPipe</code>. The flow turns at 20, 60, 100 and 140 s, the first time before the pipe is flushed, so what leaves is in turn
 water that was in the pipe at the start, water that has turned around on its way and water that has passed through. The enthalpy at both ends and the trace

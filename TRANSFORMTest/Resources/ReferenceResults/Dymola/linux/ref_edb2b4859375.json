@@ -1,0 +1,340 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Ends",
+  "status": "active",
+  "date_added": "2026-12-26T11:54:12.776763+00:00",
+  "last_updated": "2026-12-26T11:54:12.776763+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-26T11:09:45+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.00516,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 2524,
+      "scalar_equations": 2524,
+      "original_components": 305,
+      "original_variables": 2005,
+      "original_unknowns_scalars": 2524,
+      "differentiated_variables": 48,
+      "original_equations": 1309,
+      "nontrivial_equations": 1025,
+      "constants": 1937,
+      "free_parameters": 57,
+      "parameter_depending": 272,
+      "outputs": 2,
+      "continuous_time_states": 24,
+      "time_varying_variables": 677,
+      "alias_variables": 715,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "nonlinear_count": 6,
+      "nonlinear_total": 42,
+      "nonlinear_max": 7,
+      "nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nonlinear_after_manipulation_count": 6,
+      "nonlinear_after_manipulation_total": 6,
+      "nonlinear_after_manipulation_max": 1,
+      "linear": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "linear_count": 12,
+      "linear_total": 24,
+      "linear_max": 2,
+      "linear_after_manipulation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linear_after_manipulation_count": 12,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
+      "init_numerical_jacobians": 0,
+      "init_nonlinear": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "init_nonlinear_count": 6,
+      "init_nonlinear_total": 42,
+      "init_nonlinear_max": 7,
+      "init_nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "init_nonlinear_after_manipulation_count": 6,
+      "init_nonlinear_after_manipulation_total": 6,
+      "init_nonlinear_after_manipulation_max": 1,
+      "init_homotopy_nonlinear": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "init_homotopy_nonlinear_count": 6,
+      "init_homotopy_nonlinear_total": 12,
+      "init_homotopy_nonlinear_max": 2,
+      "init_homotopy_nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "init_homotopy_nonlinear_after_manipulation_count": 6,
+      "init_homotopy_nonlinear_after_manipulation_total": 6,
+      "init_homotopy_nonlinear_after_manipulation_max": 1,
+      "state_names": [
+        "enthalpies.mediums[1].p",
+        "enthalpies.mediums[1].T",
+        "enthalpies.mediums[2].p",
+        "enthalpies.mediums[2].T",
+        "enthalpies.mediums[3].p",
+        "enthalpies.mediums[3].T",
+        "enthalpies.mediums[4].p",
+        "enthalpies.mediums[4].T",
+        "oneSurface.mediums[1].p",
+        "oneSurface.mediums[1].T",
+        "oneSurface.mediums[2].p",
+        "oneSurface.mediums[2].T",
+        "oneSurface.mediums[3].p",
+        "oneSurface.mediums[3].T",
+        "oneSurface.mediums[4].p",
+        "oneSurface.mediums[4].T",
+        "temperatures.mediums[1].p",
+        "temperatures.mediums[1].T",
+        "temperatures.mediums[2].p",
+        "temperatures.mediums[2].T",
+        "temperatures.mediums[3].p",
+        "temperatures.mediums[3].T",
+        "temperatures.mediums[4].p",
+        "temperatures.mediums[4].T"
+      ]
+    },
+    "timing": {
+      "translation_wall": 5.42,
+      "sim_wall": 0.06,
+      "other_wall": 0.23,
+      "total_wall": 5.72
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.007193000055849552,
+      "min": 0.0020179999992251396,
+      "max": 0.007193000055849552
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "temperatures.mediums[2].T",
+      "values": [
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "temperatures.mediums[4].T",
+      "values": [
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "enthalpies.mediums[1].T",
+      "values": [
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "enthalpies.mediums[4].T",
+      "values": [
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0,
+        430.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "oneSurface.mediums[1].T",
+      "values": [
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0,
+        380.0
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "oneSurface.mediums[4].T",
+      "values": [
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0,
+        520.0
+      ]
+    }
+  ]
+}
