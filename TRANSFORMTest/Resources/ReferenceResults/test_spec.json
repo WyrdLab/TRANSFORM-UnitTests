@@ -38689,7 +38689,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalHeatFlux_CorrectionFactors",
-      "description": "Correction factors K_1 to K_6 of the critical heat flux table with a hydraulic diameter from 1 to 31 mm, a mass flux from 3000 to -1500 kg/(m2.s) and a steam quality from 0 to 0.8: diameter, bundle geometry, spacers, heated length, axial and radial heat flux distribution (x[1] to x[6]), relative 1e-5. Status: validated (reference: table 3.3 of IAEA-TECDOC-1203, by hand).",
+      "description": "Correction factors K_1 to K_6 of the critical heat flux table with a hydraulic diameter from 1 to 31 mm, a mass flux from 3000 to -1500 kg/(m2.s) and a steam quality from 0 to 0.8: diameter, bundle geometry, spacers, heated length, axial and radial heat flux distribution (x[1] to x[6]), the last two also with a heater that is off at first (x[7], x[8]), relative 1e-5. Status: validated (reference: table 3.3 of IAEA-TECDOC-1203, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -38946,6 +38946,66 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 1.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1.175,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 1.3,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 1.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.8,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.7692307692307692,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -38968,6 +39028,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
