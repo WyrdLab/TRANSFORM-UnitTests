@@ -2545,6 +2545,28 @@
         "PHS.coldLeg.mediums[1].T",
         "PHS.pressurizer.level"
       ]
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.SteamTurbineStodolaTests.MultiStageTurbine_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "description": "Listed here because the number of tracked values is an expression in the model."
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.SteamTurbineStodolaTests.MultiStageTurbine_Superheat_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "description": "Listed here because the number of tracked values is an expression in the model."
     }
   ]
 }
