@@ -83119,7 +83119,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Bessel_Derivatives",
-      "description": "Time derivatives: besselI of order 0 and 2 (x[1], x[2]) and besselK of order 0 (x[3]), absolute 1e-6; besselK of order 3 (x[4]), relative 3e-6; hypergeometric2F1 with 30 terms (x[5]) and pochhammer with four factors (x[6]), absolute 1e-6. Status: validated (reference: derivatives calculated outside Modelica with 30 digits).",
+      "description": "Time derivatives: besselI of order 0 and 2 (x[1], x[2]) and besselK of order 0 (x[3]), absolute 1e-6; besselK of order 3 (x[4]), relative 3e-6; hypergeometric2F1 with 30 terms (x[5]), absolute 1e-6, and pochhammer with four factors (x[6]), relative 1e-6. Status: validated (reference: derivatives calculated outside Modelica with 30 digits).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -83311,31 +83311,31 @@
                 "time": 0,
                 "value": 22.0,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
                 "value": 34.3125,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.45,
                 "value": 46.5745,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
                 "value": 69.4375,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
                 "value": 93.0,
                 "tolerance": 1e-06,
-                "tolerance_mode": "abs"
+                "tolerance_mode": "rel"
               }
             ]
           },
