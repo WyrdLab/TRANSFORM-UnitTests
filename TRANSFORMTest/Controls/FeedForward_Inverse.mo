@@ -33,6 +33,14 @@ model FeedForward_Inverse "Valve opening and pump speed calculated from a wanted
     m_flow_ref=12 - 6*s,
     dp=(2.5 - s)*1e5,
     explicitCalculation=false) "Solved by the tool" annotation (Placement(transformation(extent={{20,0},{40,20}})));
+  TRANSFORM.Controls.FeedForward.getRPM_centrifugalPump speed_fromRest(
+    q_nom={0,0.0012,0.002},
+    head_nom={50,30,8},
+    omega_RPM_nom=1450,
+    d_inlet=900,
+    m_flow_ref=1.5*s,
+    dp=1.2e5*s,
+    explicitCalculation=false) "Solved by the tool, from rest" annotation (Placement(transformation(extent={{60,0},{80,20}})));
   package Medium = Modelica.Media.Water.ConstantPropertyLiquidWater;
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet(redeclare package Medium = Medium, use_p_in=true, p_in=(8 - 3*s)*1e5, T=300, nPorts=1) annotation (Placement(transformation(extent={{-60,-60},{-40,-40}})));
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet(redeclare package Medium = Medium, p=2e5, T=300, nPorts=1) annotation (Placement(transformation(extent={{40,-60},{20,-40}})));
@@ -51,7 +59,7 @@ model FeedForward_Inverse "Valve opening and pump speed calculated from a wanted
     dp=valve_Cv.dp,
     m_flow_ref=valve_Cv.m_flow,
     d=995.586) "Finds the opening of valve_Cv from its flow" annotation (Placement(transformation(extent={{-20,-90},{0,-70}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={opening.y,opening_reversed.y,speed.y,speed_implicit.y,opening_Cv.y})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={opening.y,opening_reversed.y,speed.y,speed_implicit.y,opening_Cv.y,speed_fromRest.y})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(inlet.ports[1], valve_Cv.port_a) annotation (Line(points={{-40,-50},{-20,-50}}, color={0,127,255}));
@@ -62,7 +70,7 @@ equation
 <p>x[1]: opening of a valve with a linear characteristic while the wanted flow rises and the pressure drop falls to a quarter of the nominal one; with the default regularization the opening is 0.3 to 2 %
 larger than without. x[2]: opening of a valve with a quadratic characteristic and a Kv value of 30, for flow in the opposite direction. x[3]: speed of a pump whose head curve has four points, so
 that the parabola is a fit. x[4]: speed of a second pump, at the nominal density, by the implicit equation. x[5]: opening found from the flow of a <code>ValveIncompressible</code> with the Cv value 12, whose opening
-rises from 0.35 to 0.95.</p>
+rises from 0.35 to 0.95. x[6]: speed of a third pump by the implicit equation, from rest without flow and pressure rise.</p>
 <p>Status: validated (reference: flow equation of the valve with 27.7e-6 m2 per unit of Kv, as in <code>Modelica.Fluid</code>; the opening given to the valve; parabola of least squares and similarity laws, solved for the speed by bisection outside Modelica).</p>
 </html>"));
 end FeedForward_Inverse;
