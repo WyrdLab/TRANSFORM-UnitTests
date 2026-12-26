@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity",
   "status": "active",
   "date_added": "2026-12-24T12:03:38.850159+00:00",
-  "last_updated": "2026-12-24T12:03:38.850159+00:00",
+  "last_updated": "2026-12-26T08:09:27.941196+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,27 +25,27 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T12:03:27+00:00"
+    "run_started": "2026-12-26T08:09:20+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0068658420000000005,
-      "backend": 0.003693656,
-      "simcode": 0.0009387180000000001,
-      "templates": 0.007318555,
-      "compile": 0.358598419,
-      "simulation": 0.014525097,
-      "total": 0.39201966600000004,
-      "translation_wall": 0.38,
+      "frontend": 0.014573034,
+      "backend": 0.009264127,
+      "simcode": 0.0019012710000000002,
+      "templates": 0.023712691,
+      "compile": 0.40943381500000003,
+      "simulation": 0.013525344000000002,
+      "total": 0.472548238,
+      "translation_wall": 0.46,
       "sim_wall": 0.01,
-      "other_wall": 0.04,
-      "total_wall": 0.43
+      "other_wall": 0.37,
+      "total_wall": 0.84
     },
     "translation": {
-      "continuous_time_states": 0
+      "continuous_time_states": 1
     }
   },
-  "n_vars": 6,
+  "n_vars": 9,
   "time": [
     0.0,
     0.05,
@@ -74,7 +74,7 @@
     {
       "index": 1,
       "name": "unitTests.x[1]",
-      "expression": "cat(1, hs, {cp})[1]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[1]",
       "values": [
         207766.34098157345,
         321697.14481748396,
@@ -103,7 +103,7 @@
     {
       "index": 2,
       "name": "unitTests.x[2]",
-      "expression": "cat(1, hs, {cp})[2]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[2]",
       "values": [
         20183.16259323575,
         30524.930403798557,
@@ -132,7 +132,7 @@
     {
       "index": 3,
       "name": "unitTests.x[3]",
-      "expression": "cat(1, hs, {cp})[3]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[3]",
       "values": [
         21474.395235052823,
         32541.95306838615,
@@ -161,7 +161,7 @@
     {
       "index": 4,
       "name": "unitTests.x[4]",
-      "expression": "cat(1, hs, {cp})[4]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[4]",
       "values": [
         87890.49914894854,
         136509.6501049159,
@@ -190,7 +190,7 @@
     {
       "index": 5,
       "name": "unitTests.x[5]",
-      "expression": "cat(1, hs, {cp})[5]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[5]",
       "values": [
         78424.50000000001,
         116924.50000000001,
@@ -219,7 +219,7 @@
     {
       "index": 6,
       "name": "unitTests.x[6]",
-      "expression": "cat(1, hs, {cp})[6]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[6]",
       "values": [
         942.7594142456102,
         999.522208509806,
@@ -243,6 +243,93 @@
         1267.116576018217,
         1274.2830806088923,
         1274.2830806088923
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[7]",
+      "values": [
+        2972553.907210014,
+        3006347.2600690424,
+        3040238.1222362914,
+        3074226.5974904615,
+        3108312.7927256045,
+        3142496.8178402307,
+        3176778.785631114,
+        3211158.811691549,
+        3245637.014313836,
+        3280213.5143958232,
+        3314888.4353512595,
+        3349661.9030238437,
+        3384534.045604723,
+        3419504.9935533344,
+        3455416.6451640176,
+        3573209.3064485067,
+        3778972.452051041,
+        3994255.9996292745,
+        4206102.383756149,
+        4370999.457032392,
+        4419569.092590681,
+        4419569.092590681
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[8]",
+      "values": [
+        2972553.9,
+        3006347.2577036205,
+        3040238.154665842,
+        3074226.691702966,
+        3108313.116423849,
+        3142497.3747029915,
+        3176779.547157815,
+        3211159.9676605263,
+        3245638.4498542473,
+        3280215.1763851913,
+        3314890.5412464305,
+        3349664.3002740066,
+        3384536.534104698,
+        3419507.492474623,
+        3455439.8772497755,
+        3573241.189052776,
+        3779005.5139431856,
+        3994284.6645659185,
+        4206119.538874476,
+        4371022.057049544,
+        4419588.052572857,
+        4419588.052572857
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[9]",
+      "values": [
+        0.0,
+        0.005575000002863817,
+        0.011150000005727634,
+        0.016724999994039536,
+        0.022299999996903352,
+        0.02787499999976717,
+        0.033450000002630986,
+        0.0390250000054948,
+        0.044599999993806705,
+        0.05017499999667052,
+        0.05574999999953434,
+        0.06160375000035856,
+        0.0680150000116555,
+        0.07498375000432134,
+        0.0825100000074599,
+        0.09059375000651926,
+        0.09923500000149943,
+        0.10843375000695232,
+        0.11819000000832602,
+        0.12850375000562053,
+        0.13937499999883585,
+        0.13937499999883585
       ]
     }
   ]
