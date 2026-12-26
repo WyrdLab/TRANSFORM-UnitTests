@@ -28237,6 +28237,107 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Fluids.EthyleneGlycol_Density",
+      "description": "Density of ethylene glycol with 50 % water by mass from -18 to 121 degC, from the function (x[1]), relative 0.001, and from the medium, a straight line (x[2]), relative 0.003 at both ends of -18 to 38 degC, 0.005 at 66 degC, 0.01 at 93 degC and 0.02 at 121 degC. Status: validated (reference: MEGlobal, Ethylene Glycol Product Guide, Figure 17).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1082.51,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 1069.79,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 1054.42,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 1036.31,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 1015.97,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 991.89,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1082.51,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.2,
+                "value": 1069.79,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 1054.42,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 1036.31,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.8,
+                "value": 1015.97,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 991.89,
+                "tolerance": 0.02,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Fluids.MolarMasses",
       "description": "Molar masses of six mixtures, relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
       "metrics": {
@@ -45158,20 +45259,20 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 1074.54332,
-                "tolerance": 0.015,
+                "value": 1064.582667,
+                "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 1059.2753,
-                "tolerance": 0.015,
+                "value": 1046.743669,
+                "tolerance": 0.002,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 1039.62428,
-                "tolerance": 0.015,
+                "value": 1026.07123,
+                "tolerance": 0.008,
                 "tolerance_mode": "rel"
               }
             ]
