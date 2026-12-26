@@ -45124,7 +45124,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.LinearMedia_Sources",
-      "description": "Density (x[1] to x[16]) and Prandtl number (x[17] to x[32]) of 16 linear liquids of Media.Fluids over 60 K, in the order DOWTHERM A, glycol-water, four FLiBe mixtures, FLiNaK, KCl-MgCl2, KF-ZrF4, NaCl-KCl-MgCl2 option 2, NaF-ZrF4, NaK, solar salt, sodium, Therminol 66, hot water; density and Prandtl number of constant sodium (x[33], x[34]), density and conductivity of the two other sodium media (x[35] to x[38]), density and heat capacity of Therminol 66 from tables (x[39], x[40]). Relative 1e-5 to 0.015 where the source gives the relation, 0.005 to 0.055 against tables and polynomials; hot water is compared at 550 K (0.005) and 580 K (0.045) only, because the straight line of its density leaves the reference above that (12.7 percent high at 610 K). Status: validated (reference: the sources named on the pages of the media); x[18], x[30] and x[32] regression-locked only.",
+      "description": "Density (x[1] to x[16]) and Prandtl number (x[17] to x[32]) of 16 linear liquids of Media.Fluids over 60 K, in the order DOWTHERM A, glycol-water, four FLiBe mixtures, FLiNaK, KCl-MgCl2, KF-ZrF4, NaCl-KCl-MgCl2 option 2, NaF-ZrF4, NaK, solar salt, sodium, Therminol 66, hot water; density and Prandtl number of constant sodium (x[33], x[34]), density and conductivity of the two other sodium media (x[35] to x[38]), density and heat capacity of Therminol 66 from tables (x[39], x[40]). Relative 1e-5 to 0.015 where the source gives the relation, 0.005 to 0.055 against tables and polynomials; hot water is compared at 550 K (0.005) and 580 K (0.045) only, because the straight line of its density leaves the reference above that (12.3 percent high at 610 K). Status: validated (reference: the sources named on the pages of the media); x[18], x[30] and x[32] regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -45872,19 +45872,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 0.7098612053,
+                "value": 0.8300111942,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 0.6684692913,
+                "value": 0.7886112261,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 0.6544948641,
+                "value": 0.7450427884,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -74386,6 +74386,207 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.HotWater_Properties",
+      "description": "Hot water at 15.5 MPa from 300 to 600 K: density (x[1]), relative 0.002, viscosity from the function (x[2]) and from the medium (x[3]), relative 0.001. Status: validated (reference: IAPWS-IF97 and IAPWS 2008, Python package iapws).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1003.352242,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 991.3957646,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 974.2625953,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 945.122203,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 899.5759201,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 842.792066,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 769.6992467,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 711.8721448,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 661.1199576,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 852.7018563,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 492.7429146,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 330.0068449,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 222.580038,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 156.82061,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 121.2243937,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 97.78569025,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 85.81157602,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 77.4895399,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 852.7018563,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 492.7429146,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 330.0068449,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 222.580038,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 156.82061,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 121.2243937,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.5,
+                "value": 97.78569025,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.8,
+                "value": 85.81157602,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 77.4895399,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
           }
         ]
       }
