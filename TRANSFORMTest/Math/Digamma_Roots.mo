@@ -16,7 +16,7 @@ model Digamma_Roots "Digamma function and cubic equations with roots of very dif
   parameter Real x_psi[5]={0.3,2.5,10.2,47,-3.6} "Arguments of the digamma function";
   parameter Real psi_ref[5]={-3.502524222200133,0.7031566406452432,2.272567904845172,3.839471581084572,0.3926752844747129} "Its values";
   Real psi_error[5]={abs(TRANSFORM.Math.psi(x_psi[i]) - psi_ref[i]) for i in 1:5} "Errors";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=10, x={TRANSFORM.Math.psi(0.4 + 60*s),TRANSFORM.Math.psi(-6.8 + 0.7*s, 3),n_one + s,n_two + s,n_three + s,n_near + 10*n_pair + s,log10(min(re_one)),max(re_two)/k,1e9*max(psi_error) + s,1e16*min(re_tiny)})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={TRANSFORM.Math.psi(0.4 + 60*s),TRANSFORM.Math.psi(-6.8 + 0.7*s, 3),n_one + s,n_two + s,n_three + s,n_near + 10*n_pair + s,log10(min(re_one)),max(re_two)/k,1e9*max(psi_error) + s,1e16*min(re_tiny),1e-17*TRANSFORM.Math.psi(-1e-17*(1 + s))})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   (re_one,n_one) = TRANSFORM.Math.cubicRoots_Real(1, 0, 0, -k^3);
@@ -28,9 +28,9 @@ equation
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Math.psi</code> and <code>Math.ComplexMath.ccubicRoots</code> with <code>cubicRoots_Real</code>.</p>
-<p>x[1]: digamma function from 0.4 to 60.4. x[2]: between two of its poles, from -6.8 to -6.1. x[9]: largest error at five arguments, times 1e9, plus the time.</p>
+<p>x[1]: digamma function from 0.4 to 60.4. x[2]: between two of its poles, from -6.8 to -6.1. x[9]: largest error at five arguments, times 1e9, plus the time. x[11]: 1e-17 to 2e-17 below the pole at 0, times 1e-17.</p>
 <p>Cubic equations whose roots grow from 1e-5 to 794. x[3] to x[5]: number of distinct real roots, plus the time, for one real root (1), two equal roots (2) and three roots (3).
 x[6]: the same for three roots of which two are 1e-6 of their size apart (3), plus ten times that for a pair of complex roots with an imaginary part of 1e-6 of their size (1). x[7]: decimal logarithm of the only real root. x[8]: the two equal roots over their size, 1. x[10]: a root of 1e-16 to 2e-16, times 1e16.</p>
-<p>Status: validated (reference: x[1], x[2] scipy; the others from the factored equations, by hand).</p>
+<p>Status: validated (reference: x[1], x[2] scipy; x[11] -1/x, by hand; the others from the factored equations, by hand).</p>
 </html>"));
 end Digamma_Roots;
