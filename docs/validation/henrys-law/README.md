@@ -38,9 +38,9 @@ $k_H = k_0 \exp(-(E_a/(R T))^\beta)$. `GenericCoefficient`, one in each of the t
 | | | Douglas, J. Res. NBS 67A (1963), Eq. 71, 820 to 1069 K | -14 to +4 % |
 
 Hydrogen in vanadium does not follow Sieverts' law exactly: the coefficient rises with the content. Row 9, nickel, is the ratio of permeability and
-diffusivity of Yamanishi, Tanabe and Imoto (1983), Tables 2 and 3; it is three times row 16 at 1000 K.
-The source writes mol without saying whether molecules or atoms are meant. Read as atoms, its permeability agrees within 6 % with that of Louthan,
-Donovan and Caskey from 600 to 1200 K, and `kS0` would be 0.476 instead of 0.953. The other rows were not compared with a source.
+diffusivity of Yamanishi, Tanabe and Imoto (1983), Tables 2 and 3; it is 1.6 times row 16 at 1000 K.
+The source writes mol without saying whether molecules or atoms are meant. It is read as atoms, so `kS0` is half of the 0.953 that the tables give: the permeability
+then agrees within 6 % with that of Louthan, Donovan and Caskey from 600 to 1200 K. The other rows were not compared with a source.
 
 ## Tests
 
