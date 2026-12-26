@@ -11,6 +11,6 @@ model MolarMass_Formulas "Mass of substances from their formulas"
 <p>Validation test for <code>PeriodicTable.CalculateMolarMass</code> and the molar masses of the elements. All results are the mass of an amount that grows from 1 to 3 mol.</p>
 <p>x[1], x[2]: formulas in which a number stands before an element that begins with E. x[3]: a borate with numbers of two digits; lithium and boron have the largest uncertainty of
 the light elements. x[4], x[5]: zinc and lead.</p>
-<p>Status: validated (reference: standard atomic weights of 2005, Pure and Applied Chemistry 78:2051-2066, summed by hand).</p>
+<p>Status: validated (reference: standard atomic weights of 2005, Pure and Applied Chemistry 78:2051-2066, for zinc of 2021, summed by hand).</p>
 </html>"));
 end MolarMass_Formulas;
