@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Nonmetals_Sources",
   "status": "active",
   "date_added": "2026-12-24T12:01:56.317984+00:00",
-  "last_updated": "2026-12-24T12:01:56.317984+00:00",
+  "last_updated": "2026-12-26T00:21:30.555422+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T12:01:22+00:00"
+    "run_started": "2026-12-26T00:20:37+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000122,
+      "cpu_time_integration": 0.000181,
       "result_points": 22,
       "accepted_steps": 15,
       "f_evaluations": 15,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.42,
-      "sim_wall": 0.03,
-      "other_wall": 0.03,
-      "total_wall": 2.49
+      "translation_wall": 3.46,
+      "sim_wall": 0.04,
+      "other_wall": 0.17,
+      "total_wall": 3.67
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00028300000121816993,
-      "min": 0.00015799999528098851,
-      "max": 0.00028300000121816993
+      "final": 0.00041199999395757914,
+      "min": 0.00022699999681208283,
+      "max": 0.00041199999395757914
     },
     {
       "name": "EventCounter",
@@ -774,16 +774,16 @@
         32.2579994,
         29.9130001,
         27.5680008,
-        25.2229996,
-        22.8780003,
-        20.5330009,
-        18.1879997,
-        15.8430004,
-        13.4980001,
-        11.1529999,
-        8.80799961,
-        6.46299982,
-        6.46299982
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655,
+        26.4822655
       ]
     },
     {

@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv",
   "status": "active",
   "date_added": "2026-12-23T23:45:23.594634+00:00",
-  "last_updated": "2026-12-23T23:45:23.594634+00:00",
+  "last_updated": "2026-12-26T12:34:31.760393+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-23T23:45:05+00:00"
+    "run_started": "2026-12-26T11:57:02+00:00"
   },
   "statistics": {
     "simulation": {
@@ -43,12 +43,12 @@
       "scalar_unknowns": 27,
       "scalar_equations": 27,
       "original_components": 2,
-      "original_variables": 18,
+      "original_variables": 19,
       "original_unknowns_scalars": 27,
       "original_equations": 8,
       "nontrivial_equations": 8,
       "constants": 21,
-      "free_parameters": 3,
+      "free_parameters": 4,
       "parameter_depending": 1,
       "outputs": 2,
       "time_varying_variables": 8,
@@ -73,10 +73,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.0,
-      "sim_wall": 0.09,
-      "other_wall": 0.03,
-      "total_wall": 3.12
+      "translation_wall": 2.33,
+      "sim_wall": 0.08,
+      "other_wall": 0.36,
+      "total_wall": 2.77
     }
   },
   "diagnostics": [
@@ -152,18 +152,18 @@
       "name": "unitTests.x[3]",
       "expression": "Na.specificHeatCapacityCv(Na.setState_pT(p, T))",
       "values": [
-        1093.27295,
-        1079.9613,
-        1066.64978,
-        1053.33813,
-        1040.02649,
-        1026.71484,
-        1013.40332,
-        1000.09167,
-        986.78009,
-        973.468445,
-        960.15686,
-        960.15686
+        1114.5033,
+        1098.48181,
+        1081.80054,
+        1064.42749,
+        1046.32849,
+        1027.46729,
+        1007.80585,
+        987.303345,
+        965.916687,
+        943.600098,
+        920.30481,
+        920.30481
       ]
     },
     {
@@ -190,18 +190,18 @@
       "name": "unitTests.x[5]",
       "expression": "Salt.specificHeatCapacityCv(Salt.setState_pT(p, T))",
       "values": [
-        1897.89661,
-        1890.42297,
-        1882.94946,
-        1875.47583,
-        1868.00232,
-        1860.52881,
-        1853.05518,
-        1845.58167,
-        1838.10803,
-        1830.63452,
-        1823.16089,
-        1823.16089
+        1911.9895,
+        1902.74243,
+        1893.04248,
+        1882.86316,
+        1872.17615,
+        1860.95117,
+        1849.15552,
+        1836.75403,
+        1823.70923,
+        1809.98059,
+        1795.52441,
+        1795.52441
       ]
     }
   ]

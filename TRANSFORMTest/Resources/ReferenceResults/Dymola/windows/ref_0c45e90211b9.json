@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients",
   "status": "active",
   "date_added": "2026-12-24T08:44:19.149438+00:00",
-  "last_updated": "2026-12-24T08:44:19.149438+00:00",
+  "last_updated": "2026-12-26T12:34:31.796584+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T08:43:34+00:00"
+    "run_started": "2026-12-26T11:57:02+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.001,
+      "cpu_time_integration": 0.0,
       "result_points": 22,
       "accepted_steps": 15,
       "f_evaluations": 15,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 71,
-      "scalar_equations": 71,
-      "original_components": 13,
-      "original_variables": 80,
-      "original_unknowns_scalars": 71,
-      "original_equations": 26,
-      "nontrivial_equations": 13,
-      "constants": 57,
-      "free_parameters": 46,
-      "parameter_depending": 11,
+      "scalar_unknowns": 77,
+      "scalar_equations": 77,
+      "original_components": 15,
+      "original_variables": 93,
+      "original_unknowns_scalars": 77,
+      "original_equations": 33,
+      "nontrivial_equations": 19,
+      "constants": 63,
+      "free_parameters": 102,
+      "parameter_depending": 14,
       "outputs": 2,
-      "time_varying_variables": 19,
-      "alias_variables": 13,
+      "time_varying_variables": 20,
+      "alias_variables": 15,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,17 +73,17 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.19,
-      "sim_wall": 0.09,
-      "other_wall": 0.03,
-      "total_wall": 2.31
+      "translation_wall": 2.22,
+      "sim_wall": 0.06,
+      "other_wall": 0.28,
+      "total_wall": 2.56
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
       "final": 0.0010000000474974513,
-      "min": 0.0,
+      "min": 0.0010000000474974513,
       "max": 0.0010000000474974513
     },
     {
@@ -93,7 +93,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 9,
+  "n_vars": 10,
   "time": [
     0.0,
     0.0500000007,
@@ -378,6 +378,35 @@
         11.6000004,
         12.0,
         12.0
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "vanadium.kSs[1]",
+      "values": [
+        20.1299801,
+        18.1319904,
+        16.4026241,
+        14.8982105,
+        13.5832615,
+        12.42875,
+        11.4107914,
+        10.5096235,
+        9.70880222,
+        8.99457932,
+        8.35540104,
+        7.78151274,
+        7.26464319,
+        6.79774857,
+        6.37480593,
+        5.99064589,
+        5.64081478,
+        5.3214612,
+        5.0292449,
+        4.76125813,
+        4.51496172,
+        4.51496172
       ]
     }
   ]

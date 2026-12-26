@@ -10,6 +10,7 @@ DecayHeat_LumpedGroups
 CoolantAbsorber_FuelVolume
 FissionProducts_DefaultStart
 Tritium_FromLithium
+Tritium_FromBeryllium
 TraceSubstances_Absorption
 SparseMatrix_AtomBased
 SparseMatrix_DecayChain
@@ -18,3 +19,5 @@ SparseMatrix_CaptureEnergy
 FissionProducts_LongChain
 DataRecords_Sources
 PointKinetics_SparseAndDense
+EquilibriumAmounts_Loop
+SparseMatrix_ReactivityChange

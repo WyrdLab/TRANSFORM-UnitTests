@@ -14,6 +14,8 @@ model Pump_SpeedToZero
   //   pump.medium.T, the temperature of the water the pump lets out (either direction);
   //   pump.W, the power of the pump from its power curve, which falls with the speed, passes
   //   zero in reverse flow and is 0 at zero speed. Compared with the baseline.
+  // By hand: at rest the pump is a flow resistance, the parabola through the ends of its curve,
+  //   k = 2*dp_nominal/(1.5*m_flow_nominal)^2, so k*m^2 + R*m = dp_static gives m = 25.987 kg/s backwards.
   // On TRANSFORM main before the zero-flow fix of Pump both tools stop at t = 25.3 s, when the
   // flow passes zero.
   // Not checked: the efficiency eta = W_ideal/W (reported as 0 where |W| <= W_small, but large

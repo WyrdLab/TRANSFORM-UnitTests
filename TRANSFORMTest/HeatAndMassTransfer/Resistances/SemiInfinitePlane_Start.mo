@@ -21,6 +21,6 @@ equation
     Documentation(info="<html>
 <p>Test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.SemiInfinitePlane</code>
 from the instant the surface temperature steps: the heat flow rate must start finite.</p>
-<p>Status: validated at 50 and 100 s (reference: heat flux of a semi-infinite solid after a step of its surface temperature).</p>
+<p>Status: validated at 50 and 100 s, which are 50.001 and 100.001 s after the step (reference: heat flux of a semi-infinite solid after a step of its surface temperature).</p>
 </html>"));
 end SemiInfinitePlane_Start;

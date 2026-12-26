@@ -45,7 +45,7 @@ model LinearMedia_Sources "Density and Prandtl number of 20 liquids compared wit
 <p>x[1] to x[16], density, and x[17] to x[32], Prandtl number, of DOWTHERM A, ethylene glycol with water, FLiBe (four mixtures: LinearFLiBe_pT, 9999Li7, 12Th_05U and
 64LiF_30BeF2_5ZrF4_1UF4), FLiNaK, KCl-MgCl2, KF-ZrF4, NaCl-KCl-MgCl2 (option 2), NaF-ZrF4, NaK, solar salt, sodium, Therminol 66 and hot water, over 60 K upwards from the
 reference temperature of each medium; for KCl-MgCl2 from 1030 K, with its constant conductivity of 0.40 W/(m.K), an estimate. The heat capacity in the Prandtl number is the constant value at the reference temperature.</p>
-<p>Hot water is compared at 550 and 580 K only: its density is a straight line through 550 K, 4.0 % above the reference at 580 K and 12.7 % at 610 K, where the medium should
+<p>Hot water is compared at 550 and 580 K only: its density is a straight line through 550 K, 3.6 % above the reference at 580 K and 12.3 % at 610 K, where the medium should
 not be used. The viscosity of solar salt is an exponential fit of the polynomial of the source, 5 % above it at 450 degC and 2 % below it at 510 degC; the tolerances follow
 the fit.</p>
 <p>x[33], x[34]: density and Prandtl number of ConstantPropertyLiquidSodium at 640 K. x[35] to x[38], from 620 to 950 K: density and conductivity of Sodium_simpleLinear

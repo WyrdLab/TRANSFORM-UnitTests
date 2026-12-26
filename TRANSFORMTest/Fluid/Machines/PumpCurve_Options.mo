@@ -12,8 +12,8 @@ model PumpCurve_Options
   //   powA: A's Power.PerformanceCurve with useDensityScaling = true.
   //   powBh: B's Power.PerformanceCurve with useHomotopy = true.
   //   gapEta, gapW, gapWh: differences from B's classes with their defaults, 0 when right.
-  //   effA0: A's Efficiency.QuadraticCurve with its default (no speed scaling), which the
-  //          option must leave as it was.
+  //   effA0: A's Efficiency.QuadraticCurve with useSpeedScaling = false: the curve at the
+  //          flow itself.
   replaceable package Medium = Modelica.Media.Water.StandardWater;
   parameter Modelica.Units.NonSI.AngularVelocity_rpm N_nominal=1500 "Nominal speed";
   parameter SI.Length diameter_nominal=0.3 "Nominal impeller diameter";
@@ -31,9 +31,9 @@ model PumpCurve_Options
     diameter=diameter, N_nominal=N_nominal, diameter_nominal=diameter_nominal,
     V_flow_nominal=V_flow_nominal, V_flow_start=V_flow_nominal, eta_curve=eta_curve) "Family A, speed scaling on";
   TRANSFORM.Fluid.ClosureRelations.PumpCharacteristics.Models.Efficiency.QuadraticCurve effA0(
-    redeclare package Medium = Medium, state=state, V_flow=V_flow, N=N, diameter=diameter,
+    redeclare package Medium = Medium, useSpeedScaling=false, state=state, V_flow=V_flow, N=N, diameter=diameter,
     N_nominal=N_nominal, diameter_nominal=diameter_nominal, V_flow_nominal=V_flow_nominal,
-    V_flow_start=V_flow_nominal, eta_curve=eta_curve) "Family A, default";
+    V_flow_start=V_flow_nominal, eta_curve=eta_curve) "Family A, speed scaling off";
   TRANSFORM.Fluid.Machines.BaseClasses.PumpCharacteristics.Efficiency.QuadraticCurve effB(
     redeclare package Medium = Medium, state=state, V_flow=V_flow, N=N, diameter=diameter,
     N_nominal=N_nominal, diameter_nominal=diameter_nominal, V_flow_nominal=V_flow_nominal,

@@ -46,7 +46,17 @@ model SinglePhase_Nusselt "Nusselt numbers across tube banks, in rectangular duc
       Pr=0.71,
       x=8,
       dimension=0.02) "Laminar flow far from the inlet, constant wall temperature";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={Nu_aligned,Nu_diagonal,Nu_transverse,Nu_T,Nu_H,Nu_join,Nu_viscosity,Nu_far})
+  SI.NusseltNumber Nu_inlet=F.InternalFlow.Nu_Overall_Local_Developed_Circular(
+      Re=11000 + 3e4*time/t_end,
+      Pr=5.5,
+      x=0.045,
+      dimension=0.03) "Turbulent flow in a smooth pipe close to the inlet";
+  SI.NusseltNumber Nu_smooth=F.InternalFlow.Nu_Turbulent_Local_Developed(
+      Re=1e5 + 1e5*time/t_end,
+      Pr=2,
+      x=1,
+      dimension=0.2) "The same, five diameters from the inlet";
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=10, x={Nu_aligned,Nu_diagonal,Nu_transverse,Nu_T,Nu_H,Nu_join,Nu_viscosity,Nu_far,Nu_inlet,Nu_smooth})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -56,7 +66,8 @@ the points of the table, 2 rows of staggered tubes whose narrowest gap is the di
 <code>Nu_Laminar_Local_Developed_Rectangular</code> for sides of 0.1 to 1, at constant wall temperature and at constant heat flux. x[6]:
 <code>Nu_Overall_Local_Developed_Circular</code> in a rough pipe, 30 diameters from the start of heating, Reynolds number 1500 to 10800. x[7]:
 <code>Nu_SiederTate</code> with a ratio of the viscosities of 0.5 to 2.5. x[8]: <code>Nu_Overall_Local_Developed_Circular</code> in laminar flow, 400 diameters from the start of heating,
-at constant wall temperature.</p>
+at constant wall temperature. x[9], x[10]: turbulent flow in a smooth pipe near the start of heating, <code>Nu_Overall_Local_Developed_Circular</code> after 1.5 diameters
+(Reynolds number 11000 to 41000) and <code>Nu_Turbulent_Local_Developed</code> after 5 diameters (1e5 to 2e5).</p>
 <p>Status: validated (reference: x[4], x[5] the energy equation of the duct, solved outside Modelica; the others the published equations and tables, written
 out outside Modelica).</p>
 </html>"));

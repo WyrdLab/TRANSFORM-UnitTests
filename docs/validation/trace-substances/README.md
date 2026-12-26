@@ -11,7 +11,8 @@ sources and decay included. It is solved for the concentration:
 
 $$m \frac{dC}{dt} + C \frac{dm}{dt} = \dot{mC}_b$$
 
-A pipe does this in each of its volumes, the boiler drum in its liquid and its vapor. When `traceDynamics` and
+A pipe does this in each of its volumes, the boiler drum, `Pressurizer` and `Pressurizer_withWall` in their liquid and their vapor; what evaporates or condenses
+carries the concentration of the region it leaves. `Pressurizer_Simple` and `IdealCondenser` mix the substance evenly over liquid and vapor. When `traceDynamics` and
 `massDynamics` are both `SteadyState`, and in a pump that holds no fluid (`V = 0`), nothing is stored and
 $\dot{mC}_b = 0$. This balance is right only for a constant mass: with inflow $\dot m_1$ and outflow $\dot m_2$ it gives
 $C = C_{in} \dot m_1 / \dot m_2$, while a volume that fills stays between $C_{start}$ and $C_{in}$. While the mass can change, the trace substance is therefore stored
@@ -19,7 +20,7 @@ also with `traceDynamics = SteadyState`. Solids with trace substances (`HMTransf
 exchange them only by diffusion, not with a mass flow, so their steady balance is right alone. With `massDynamics = SteadyState` as much fluid leaves as enters, but $m$ still follows the
 density; the balance is the same, written for the amount $m C$.
 
-- **Start value:** `C_start` (`Cs_start` in pipes) is the start value of the concentration. It is
+- **Start value:** `C_start` (`Cs_start` in pipes, `C_liquid_start` and `C_vapor_start` in `Pressurizer`) is the start value of the concentration. It is
   used also when no initial condition is fixed (`DynamicFreeInitial`, the default). Where the balance is
   written for an amount over a nominal value (volumes and pipes with `massDynamics = SteadyState`, fission products
   in the fuel, solids with trace substances) a tool can take this scaled amount as state, so it has the
@@ -70,6 +71,12 @@ $$\frac{C - C_{in}}{C_{start} - C_{in}} = \left(1 + \frac{(\dot m_1 - \dot m_2)\
 | `Separators_Fractions` | `SimpleSeparator` and `TraceSeparator`: water with three substances, 2 to 4 kg/s; the first takes a share $\eta$ of each, the second moves two of them to one substance of a stream of helium and lets 20 % of the water out at the side | $C (1 - \eta)$ in the water and $C_{He} + \dot m \sum \eta_i C_i/\dot m_{He}$ in the helium, by hand within 1e-6, at all times |
 | `Separators_StoppedFlow` | the same two separators while the water stops for 0.3 s and starts again | the same equations by hand, and the amounts removed, within 1e-6 |
 | `Separators_StoppedCarrier` | `TraceSeparator` while the helium stops for 0.3 s and starts again, with a constant quarter of `m_flow_small_carrier`, and with helium that never flows | the equations above by hand, and the amounts that left with water and helium, within 1e-6 |
+| `Separators_ReversedFlow` | `SimpleSeparator` and `TraceSeparator` with a reversed flow of the fluid or of the carrier, joined by another flow | nothing is separated; temperature and concentration of the mixture by hand within 1e-6 |
+
+In `TRANSFORMTest.Fluid.Volumes`, `Pressurizer_Trace` checks the three pressurizers: surge water and spray into a vessel with subcooled liquid, steam out of a
+saturated one, and `Pressurizer_Simple` that fills or, with `SteadyStateInitial`, gives off as much as it takes in. The limit is 1e-4 (relative) of the mixing by
+hand, and 1e-3 for the subcooled liquid and 2e-3 for the vapor that gives off steam, whose balances are integrated outside Modelica with IAPWS-IF97. `IdealCondenser_Trace` checks a condenser that fills and one with a drain that follows the steam
+against the balance of a well-mixed vessel by hand, within 1e-4.
 
 `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
 the drum, and `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort`

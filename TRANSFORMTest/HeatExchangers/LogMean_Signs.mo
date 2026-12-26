@@ -14,9 +14,8 @@ model LogMean_Signs "logMean with negative temperature differences, equal differ
 <p>Regression test for the sign of <code>TRANSFORM.HeatExchangers.Utilities.Functions.logMean</code>. The log mean is odd:
 changing the sign of both differences changes the sign of the result.</p>
 <p>x[1]: log mean of -20 K and a difference that goes from -10 to -30 K. x[2]: one difference goes from -0.5 to 0.5 K, the
-other from -10 to -14 K; the result fades to zero. x[3]: the same with both signs exchanged. x[4]: log mean of 1 K, the
+other from -10 to -14 K; from 0.5 s on the temperatures cross and the result is zero. x[3]: the same with both signs exchanged. x[4]: log mean of 1 K, the
 default of <code>small_dT</code>, and 50 to 51 K.</p>
-<p>Status: validated (reference: the exact log mean for x[1] and x[4]; half of the larger difference times the documented fade for x[3], and its
-mirror image for x[2]).</p>
+<p>Status: validated (reference: the exact log mean, and zero where the temperatures cross).</p>
 </html>"));
 end LogMean_Signs;

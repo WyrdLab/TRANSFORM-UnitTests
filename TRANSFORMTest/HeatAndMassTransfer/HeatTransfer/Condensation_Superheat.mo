@@ -17,6 +17,8 @@ model Condensation_Superheat "Film condensation on a plate from saturated and su
 <p>Validation test for <code>alpha_NusseltTheory_Condensation</code>: steam at 1 atm on a vertical plate of 0.3 m. The coefficient belongs to the
 difference of saturation and wall temperature, so superheat does not change it.</p>
 <p>x[1]: wall at 363.15 K, steam from 0 to 100 K of superheat. x[2]: 50 K of superheat, the wall cooling from 363.15 to 343.15 K.</p>
-<p>Status: validated (reference: Nusselt theory, equation 8.62b of Lienhard and Lienhard, <i>A Heat Transfer Textbook</i>, 6th edition, by hand).</p>
+<p>Status: validated (reference: Nusselt theory with the factor 0.943 and the latent heat <code>h_fg*(1 + 0.68*Ja)</code>, as in Incropera and DeWitt, <i>Fundamentals of Heat and
+Mass Transfer</i>, 6th edition, by hand). Equations 8.61 and 8.62b of Lienhard and Lienhard, <i>A Heat Transfer Textbook</i>, 6th edition, have 0.9428 and
+<code>h_fg*(1 + (0.683 - 0.228/Pr)*Ja)</code> and give up to 0.2 % less.</p>
 </html>"));
 end Condensation_Superheat;

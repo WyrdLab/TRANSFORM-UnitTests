@@ -1,6 +1,6 @@
 within TRANSFORMTest.Nuclear.ReactorKinetics;
 model Tritium_FromLithium
-  "Lithium in FLiBe burns to tritium: each lithium-6 atom that is lost makes one tritium atom"
+  "Lithium in FLiBe burns to tritium, and beryllium replaces a little of it"
   extends TRANSFORM.Icons.Example;
   import RK = TRANSFORM.Nuclear.ReactorKinetics;
   RK.Reactivity.FissionProducts_externalBalance_withTritium products(
@@ -23,9 +23,8 @@ equation
   annotation (experiment(StopTime=2e7, Interval=2e5, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the data <code>Data.Tritium.FLiBe</code> in <code>Reactivity.FissionProducts_externalBalance_withTritium</code>: 2e24
-atoms of Li-6 and 2e26 of Li-7 in two volumes with 30 and 70 % of a constant fission power of 500 MW, for 231 days.</p>
-<p>x[1]: Li-6 left. x[2]: tritium, from both lithium isotopes and from fission, less its decay. x[3]: reactivity of Li-6.</p>
-<p>Status: validated (reference: exponential burn-up of Li-6 with 148.032 b in all, 148.026 b of which make tritium, and the tritium balance,
-calculated outside the library).</p>
+atoms of Li-6, 2e26 of Li-7 and 1e26 of Be-9 in two volumes with 30 and 70 % of a constant fission power of 500 MW, for 231 days.</p>
+<p>x[1]: Li-6, less its burn-up, with what Be-9 makes by way of He-6. x[2]: tritium, from both lithium isotopes and from fission, less its decay. x[3]: reactivity of Li-6.</p>
+<p>Status: validated (reference: matrix exponential of the balances of Be-9, He-6, Li-6, Li-7 and tritium, calculated outside Modelica).</p>
 </html>"));
 end Tritium_FromLithium;

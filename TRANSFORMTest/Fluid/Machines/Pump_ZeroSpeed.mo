@@ -22,8 +22,7 @@ model Pump_ZeroSpeed
   //            Its valve closes after pumpB's flow has reversed (t = 4.29 s). pumpB has no volume
   //            (V = 0); its balances are regularized below m_flow_small, so its enthalpy is
   //            determined at exactly zero flow too.
-  // With the default PerformanceCurve of either family instead, the stopped pumps' flow grows
-  // without bound (Dymola 2026x, pumps A, B, C: -1.5e7, -1.4e10 and +7.5e6 times nominal).
+  // Pump_FlowPastCurve checks the spline and table curves at zero speed.
   replaceable package Medium = Modelica.Media.Water.StandardWater;
   parameter SI.Temperature T = 303.15 "Water temperature";
   parameter SI.MassFlowRate m_flow_nominal = 10 "Nominal flow of each pump";

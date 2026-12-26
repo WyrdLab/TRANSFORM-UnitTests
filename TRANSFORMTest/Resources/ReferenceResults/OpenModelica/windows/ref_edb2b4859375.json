@@ -1,0 +1,179 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Ends",
+  "status": "active",
+  "date_added": "2026-12-26T11:47:49.258501+00:00",
+  "last_updated": "2026-12-26T11:47:49.258501+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "windows",
+    "run_started": "2026-12-26T11:28:01+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.6339297,
+      "backend": 22.4655996,
+      "simcode": 0.2960211,
+      "templates": 0.2601898,
+      "compile": 2.6786114,
+      "simulation": 0.1606523,
+      "total": 26.4959195,
+      "translation_wall": 26.33,
+      "sim_wall": 0.16,
+      "other_wall": 1.36,
+      "total_wall": 27.86
+    },
+    "translation": {
+      "continuous_time_states": 24
+    }
+  },
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "temperatures.mediums[2].T",
+      "values": [
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "temperatures.mediums[4].T",
+      "values": [
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0,
+        560.0
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "enthalpies.mediums[1].T",
+      "values": [
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001,
+        610.0000000000001
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "enthalpies.mediums[4].T",
+      "values": [
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001,
+        430.0000000000001
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "oneSurface.mediums[1].T",
+      "values": [
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006,
+        380.00000000000006
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "oneSurface.mediums[4].T",
+      "values": [
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999,
+        519.9999999999999
+      ]
+    }
+  ]
+}

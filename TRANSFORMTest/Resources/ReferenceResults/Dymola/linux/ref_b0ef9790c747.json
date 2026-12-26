@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_ChangingSize",
   "status": "active",
   "date_added": "2026-12-24T14:48:31.403815+00:00",
-  "last_updated": "2026-12-24T14:48:31.403815+00:00",
+  "last_updated": "2026-12-26T00:55:09.483906+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-07,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-24T14:48:06+00:00"
+    "run_started": "2026-12-26T00:54:07+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00178,
+      "cpu_time_integration": 0.00185,
       "result_points": 22,
       "accepted_steps": 105,
       "f_evaluations": 198,
@@ -43,14 +43,14 @@
       "scalar_unknowns": 1623,
       "scalar_equations": 1623,
       "original_components": 212,
-      "original_variables": 982,
+      "original_variables": 983,
       "original_unknowns_scalars": 1623,
-      "differentiated_variables": 55,
-      "original_equations": 551,
-      "nontrivial_equations": 399,
+      "differentiated_variables": 53,
+      "original_equations": 552,
+      "nontrivial_equations": 400,
       "constants": 546,
       "free_parameters": 45,
-      "parameter_depending": 150,
+      "parameter_depending": 153,
       "outputs": 2,
       "continuous_time_states": 32,
       "time_varying_variables": 516,
@@ -141,18 +141,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.99,
-      "sim_wall": 0.03,
-      "other_wall": 0.04,
-      "total_wall": 4.06
+      "translation_wall": 4.42,
+      "sim_wall": 0.04,
+      "other_wall": 0.15,
+      "total_wall": 4.61
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.002788000041618943,
-      "min": 0.0010049999691545963,
-      "max": 0.002788000041618943
+      "final": 0.0029460000805556774,
+      "min": 0.0010939999483525753,
+      "max": 0.0029460000805556774
     },
     {
       "name": "EventCounter",
@@ -309,27 +309,27 @@
       "expression": "volume_withMedia.material.T",
       "values": [
         600.0,
-        603.378174,
-        606.755066,
-        610.130554,
-        613.504761,
-        616.877686,
-        620.249268,
-        623.619507,
-        626.988525,
-        630.356262,
-        633.722717,
-        637.087952,
-        640.451843,
-        643.814575,
-        647.176025,
-        650.536255,
-        653.895264,
-        657.253052,
-        660.609619,
-        663.964966,
-        667.319092,
-        667.319092
+        603.328857,
+        606.654968,
+        609.978394,
+        613.299133,
+        616.617188,
+        619.932556,
+        623.245239,
+        626.555237,
+        629.86261,
+        633.167297,
+        636.469299,
+        639.768738,
+        643.065491,
+        646.359619,
+        649.651062,
+        652.939941,
+        656.226196,
+        659.509888,
+        662.790955,
+        666.069397,
+        666.069397
       ]
     },
     {

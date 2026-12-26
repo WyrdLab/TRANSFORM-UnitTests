@@ -21,7 +21,7 @@ deaerator with closed ports, which holds a constant mass $m$ of saturated liquid
 
 $$m \frac{du}{dt} = Q_i$$
 
-With `d_wall` or `cp_wall` at zero, their default, the wall stores no heat.
+With `d_wall` or `cp_wall` at zero, their default, the wall stores no heat. A vessel whose wall exchanges heat then stops at the start with a message when `energyDynamics = FixedInitial`; with a free start the wall has the temperature at which $Q_i + Q_o = 0$, which Dymola starts and OpenModelica may not.
 
 ## Tests
 

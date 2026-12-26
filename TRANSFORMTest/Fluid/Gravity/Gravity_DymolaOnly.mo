@@ -2,8 +2,8 @@ within TRANSFORMTest.Fluid.Gravity;
 model Gravity_DymolaOnly
   "Transport delay pipe and Condenser2 under the gravity of systemTF"
   extends TRANSFORM.Icons.Example;
-  // Apart from the other components because OpenModelica neither translates TransportDelayPipe nor finds a
-  // start for Condenser2. One second is enough: the coolant of Condenser2 leaves the range of the medium after a
+  // Apart from the other components because OpenModelica once ran neither of the two; both tools run them now.
+  // One second is enough: the coolant of Condenser2 leaves the range of the medium after a
   // few seconds.
   import Modelica.Fluid.Types.Dynamics;
   package Water = Modelica.Media.Water.StandardWater;

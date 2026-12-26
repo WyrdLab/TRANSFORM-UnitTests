@@ -44,7 +44,7 @@ Index v is saturated steam, l saturated water, and w steam at the wall temperatu
 
 - **Below a quality of 0.9** the 4-region model is mostly on the safe side: its rods are too hot. The largest errors are at the lowest flows and
   pressures.
-- **Above 0.9** its change to pure steam raises the coefficient too early. Groeneveld's formula alone would stay at 0.70 to 0.99 of
+- **Above 0.9** its change to pure steam raises the coefficient too early. Groeneveld's formula alone would stay at 0.72 to 1.03 of
   the measurement there.
 - **The 5-region model** assumes that drops and steam have the same temperature. In the experiment the steam is hotter than the drops, so it cools the rods
   less. The report finds the same for this formula: up to 2.5 times too high.

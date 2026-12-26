@@ -27,7 +27,14 @@ model EffectivenessNTU_PhaseChange "Effectiveness-NTU relations when one fluid b
     annotation (Placement(transformation(extent={{10,-90},{30,-70}})));
   Relations.Crossflow minMixed_NTU(C_1=1500, C_2=2000, C_r=0, C_min_mixed=true, inputNTU=false, epsilonMethod=false, u=epsilon) "Smaller rate mixed, NTU from the effectiveness"
     annotation (Placement(transformation(extent={{40,-90},{60,-70}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={tube.epsilon,shell.epsilon,tube_NTU.NTU,shell_NTU.NTU,cross.epsilon,cross_solved.NTU,unmixed.epsilon,maxMixed.epsilon,minMixed.epsilon,maxMixed_NTU.NTU,minMixed_NTU.NTU})
+  Relations.ConcentricTube parallel_small(C_1=10, C_2=2000, u=NTU) "Parallel flow with a ratio of 0.005"
+    annotation (Placement(transformation(extent={{-80,60},{-60,80}})));
+  Relations.ShellAndTube shell_small(C_1=2000, C_2=12, u=NTU) "One shell pass with a ratio of 0.006"
+    annotation (Placement(transformation(extent={{-50,60},{-30,80}})));
+  Relations.ConcentricTube parallel_small_NTU(C_1=2000, C_2=8, inputNTU=false, epsilonMethod=false, u=epsilon) "Parallel flow with a ratio of 0.004, NTU from the effectiveness"
+    annotation (Placement(transformation(extent={{-20,60},{0,80}})));
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=14, x={tube.epsilon,shell.epsilon,tube_NTU.NTU,shell_NTU.NTU,cross.epsilon,cross_solved.NTU,unmixed.epsilon,maxMixed.epsilon,minMixed.epsilon,maxMixed_NTU.NTU,minMixed_NTU.NTU,
+        parallel_small.epsilon,shell_small.epsilon,parallel_small_NTU.NTU})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -37,7 +44,9 @@ heat capacity rates of zero or close to it. A fluid that boils or condenses has 
 from an effectiveness of 0.2 to 0.9. x[5]: cross flow, ratio 0.02, the larger rate mixed. x[6]: NTU of cross flow, ratio 0.02, the smaller rate mixed,
 for an effectiveness of 0.2 to 0.8, with the formula for the effectiveness. x[7] to x[9]: effectiveness of cross flow with a ratio of zero, both streams unmixed, the larger rate mixed (here
 the ratio follows from an infinite rate) and the smaller one. x[10], x[11]: NTU of the last two, from an effectiveness of 0.2 to 0.9.</p>
+<p>x[12]: effectiveness of parallel flow, ratio 0.005, NTU 0.3 to 4. x[13]: one shell pass, ratio 0.006. x[14]: NTU of parallel flow, ratio 0.004, from an
+effectiveness of 0.2 to 0.9.</p>
 <p>Status: validated (reference: x[1] to x[4] and x[7] to x[11] 1 - exp(-NTU), the limit for every flow arrangement, and its inverse; x[5] and x[6] heat balance of a cross
-flow with one stream mixed, integrated outside Modelica).</p>
+flow with one stream mixed, integrated outside Modelica; x[12] to x[14] temperature equations of the streams, solved outside Modelica).</p>
 </html>"));
 end EffectivenessNTU_PhaseChange;

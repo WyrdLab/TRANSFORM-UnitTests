@@ -3,7 +3,8 @@ model Gravity_FittingsAndVolumes
   "Fittings and volumes under the gravity of systemTF"
   extends TRANSFORM.Icons.Example;
   // Liquid columns of height h: the pressure difference is rho*g*h. Gas between two reservoirs at the
-  // same pressure: the density difference drives it, and friction balances g*h*d_rho. Every value is the
+  // same pressure: the density difference drives it, and friction balances g*h*d_rho. In the PipeLoss the cold gas
+  // sinks, with its own static head. Every value is the
   // error of one component, over what a hand calculation gives.
   package Medium = TRANSFORM.Media.Fluids.DOWTHERM.LinearDOWTHERM_A_95C;
   parameter SI.Acceleration g_start=1.62 "Gravity at the start, that of the moon";
@@ -69,6 +70,7 @@ model Gravity_FittingsAndVolumes
     redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.PipeLossResistance.Circle (
         dimension_avg=0.5, dlength=h, angle=Modelica.Constants.pi/2)) annotation (Placement(transformation(extent={{-50,-90},{-30,-70}})));
   final parameter SI.Density rho=Medium.density(Medium.setState_pTX(p, T)) "Density of the liquid";
+  final parameter SI.Density d_cold=Gas.density(Gas.setState_pTX(p, T_cold)) "Density of the cold gas, which sinks through the pipe";
   final parameter SI.Density d_rho=Gas.density(Gas.setState_pTX(p, T_cold)) - Gas.density(Gas.setState_pTX(p, T_hot))
     "Density difference of the gas";
   Real e_volumes[3]={(volume.port_a.p - volume.port_b.p)/(rho*g*h) - 1,
@@ -78,7 +80,7 @@ model Gravity_FittingsAndVolumes
       sqrt(e_volumes*e_volumes),
       buoyancy_f.m_flow/(Modelica.Constants.pi/4*0.5^2*sqrt(2*Gas.density(buoyancy_f.state)*g*h*d_rho/(0.04*h/0.5))) - 1,
       buoyancy.fRe2/buoyancy.Re^2*(h/0.5)*0.5*Gas.density(buoyancy.state)*buoyancy.v^2/(g*h*d_rho) - 1,
-      pipeLoss.dp_g/(g*h*d_rho) - 1})
+      pipeLoss.dp_g/(g*h*d_cold) - 1})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(source.ports[1], elevation.port_a) annotation (Line(points={{-70,40},{-60,40},{-60,60},{-47,60}}, color={0,127,255}));

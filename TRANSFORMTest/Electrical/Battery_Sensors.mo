@@ -31,7 +31,7 @@ equation
   annotation (experiment(StopTime=9000, Interval=20, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Electrical.Batteries.SimpleBattery</code>, <code>Electrical.Sensors.PowerSensor</code> and <code>Electrical.Sensors.FrequencySensor</code>. The battery holds 0.5 to 2 kWh
-and starts with 1.1 kWh. The wanted power is above the maximum, between the limits and below the minimum, first for charging and then for discharging; the battery is full at 2840 s and empty at 8500 s.</p>
+and starts with 1.1 kWh. The wanted power is above the maximum, between the limits and below the minimum, first for charging and then for discharging; the battery is full at 2840 s and empty at 7764 s.</p>
 <p>x[1]: stored energy in MJ. x[2]: power into the battery. x[3]: power out of it as the sensor shows it, in horsepower. x[4]: power into the grid from the battery and a second supply. x[5]: frequency, which
 the sensor measures without taking power. x[6]: sum of the frequencies at the battery and at the second power sensor.</p>
 <p>Status: validated (reference: energy balance by hand).</p>

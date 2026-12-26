@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity",
   "status": "active",
   "date_added": "2026-12-24T12:01:59.199452+00:00",
-  "last_updated": "2026-12-24T12:01:59.199452+00:00",
+  "last_updated": "2026-12-26T12:38:14.769891+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,34 +25,36 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-24T12:01:20+00:00"
+    "run_started": "2026-12-26T11:57:02+00:00"
   },
   "statistics": {
     "simulation": {
       "cpu_time_integration": 0.0,
       "result_points": 22,
-      "accepted_steps": 15,
-      "f_evaluations": 15,
-      "jacobian_evaluations": 14,
+      "accepted_steps": 93,
+      "f_evaluations": 198,
+      "jacobian_evaluations": 38,
       "state_events": 0,
       "step_events": 0,
       "model_time_events": 0,
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 35,
-      "scalar_equations": 35,
+      "scalar_unknowns": 50,
+      "scalar_equations": 50,
       "original_components": 2,
-      "original_variables": 18,
-      "original_unknowns_scalars": 35,
-      "original_equations": 8,
-      "nontrivial_equations": 8,
-      "constants": 24,
-      "free_parameters": 3,
+      "original_variables": 22,
+      "original_unknowns_scalars": 50,
+      "differentiated_variables": 2,
+      "original_equations": 11,
+      "nontrivial_equations": 11,
+      "constants": 33,
+      "free_parameters": 4,
       "parameter_depending": 1,
       "outputs": 2,
-      "time_varying_variables": 8,
-      "alias_variables": 6,
+      "continuous_time_states": 1,
+      "time_varying_variables": 13,
+      "alias_variables": 7,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -70,13 +72,16 @@
       "linear_after_manipulation": [],
       "linear_after_manipulation_count": 0,
       "linear_after_manipulation_total": 0,
-      "linear_after_manipulation_max": 0
+      "linear_after_manipulation_max": 0,
+      "state_names": [
+        "q_Be"
+      ]
     },
     "timing": {
-      "translation_wall": 2.34,
-      "sim_wall": 0.09,
-      "other_wall": 0.03,
-      "total_wall": 2.47
+      "translation_wall": 2.3,
+      "sim_wall": 0.06,
+      "other_wall": 0.3,
+      "total_wall": 2.66
     }
   },
   "diagnostics": [
@@ -93,7 +98,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 6,
+  "n_vars": 9,
   "time": [
     0.0,
     0.0500000007,
@@ -122,7 +127,7 @@
     {
       "index": 1,
       "name": "unitTests.x[1]",
-      "expression": "cat(1, hs, {cp})[1]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[1]",
       "values": [
         207766.344,
         321697.156,
@@ -151,7 +156,7 @@
     {
       "index": 2,
       "name": "unitTests.x[2]",
-      "expression": "cat(1, hs, {cp})[2]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[2]",
       "values": [
         20183.1621,
         30524.9297,
@@ -180,7 +185,7 @@
     {
       "index": 3,
       "name": "unitTests.x[3]",
-      "expression": "cat(1, hs, {cp})[3]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[3]",
       "values": [
         21474.3945,
         32541.9531,
@@ -209,7 +214,7 @@
     {
       "index": 4,
       "name": "unitTests.x[4]",
-      "expression": "cat(1, hs, {cp})[4]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[4]",
       "values": [
         87890.5,
         136509.656,
@@ -238,7 +243,7 @@
     {
       "index": 5,
       "name": "unitTests.x[5]",
-      "expression": "cat(1, hs, {cp})[5]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[5]",
       "values": [
         78424.5,
         116924.5,
@@ -267,7 +272,7 @@
     {
       "index": 6,
       "name": "unitTests.x[6]",
-      "expression": "cat(1, hs, {cp})[6]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[6]",
       "values": [
         942.759399,
         999.522217,
@@ -291,6 +296,93 @@
         1267.11658,
         1274.28308,
         1274.28308
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[7]",
+      "values": [
+        2972554.0,
+        3006347.25,
+        3040238.0,
+        3074226.5,
+        3108312.75,
+        3142496.75,
+        3176778.75,
+        3211158.75,
+        3245637.0,
+        3280213.5,
+        3314888.5,
+        3349662.0,
+        3384534.0,
+        3419505.0,
+        3455416.75,
+        3573209.25,
+        3778972.5,
+        3994256.0,
+        4206102.5,
+        4370999.5,
+        4419569.0,
+        4419569.0
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[8]",
+      "values": [
+        2972554.0,
+        3006347.25,
+        3040238.25,
+        3074226.75,
+        3108313.0,
+        3142497.25,
+        3176779.5,
+        3211160.0,
+        3245638.5,
+        3280215.25,
+        3314890.5,
+        3349664.25,
+        3384536.5,
+        3419507.5,
+        3455440.0,
+        3573230.5,
+        3778992.25,
+        3994278.5,
+        4206120.5,
+        4371028.0,
+        4419599.0,
+        4419599.0
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, hs, {cp, Be.specificEnthalpy(Be.setState_T(T_Be)), q_Be, Cu.specificEnthalpy(Cu.setState_T(T_Cu)) - Cu.specificEnthalpy(Cu.setState_T(0))})[9]",
+      "values": [
+        1.18125162e-11,
+        0.00557499984,
+        0.0111499997,
+        0.016725,
+        0.0222999994,
+        0.0278750006,
+        0.03345,
+        0.0390250012,
+        0.0445999987,
+        0.050175,
+        0.0557500012,
+        0.061603751,
+        0.0680150017,
+        0.0749837533,
+        0.082510002,
+        0.0905937478,
+        0.0992349982,
+        0.108433753,
+        0.118189998,
+        0.128503755,
+        0.139375001,
+        0.139375001
       ]
     }
   ]

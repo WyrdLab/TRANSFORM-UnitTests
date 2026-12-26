@@ -1,0 +1,300 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Volumes",
+  "status": "active",
+  "date_added": "2026-12-26T12:03:50.268707+00:00",
+  "last_updated": "2026-12-26T12:03:50.268707+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-26T11:09:45+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.0039,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 2148,
+      "scalar_equations": 2148,
+      "original_components": 261,
+      "original_variables": 1827,
+      "original_unknowns_scalars": 2148,
+      "differentiated_variables": 48,
+      "original_equations": 1180,
+      "nontrivial_equations": 910,
+      "constants": 1744,
+      "free_parameters": 64,
+      "parameter_depending": 243,
+      "outputs": 2,
+      "continuous_time_states": 21,
+      "time_varying_variables": 593,
+      "alias_variables": 608,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [
+        7,
+        37,
+        7,
+        7,
+        7
+      ],
+      "nonlinear_count": 5,
+      "nonlinear_total": 65,
+      "nonlinear_max": 37,
+      "nonlinear_after_manipulation": [
+        1,
+        5,
+        1,
+        1,
+        1
+      ],
+      "nonlinear_after_manipulation_count": 5,
+      "nonlinear_after_manipulation_total": 9,
+      "nonlinear_after_manipulation_max": 5,
+      "linear": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "linear_count": 8,
+      "linear_total": 16,
+      "linear_max": 2,
+      "linear_after_manipulation": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linear_after_manipulation_count": 8,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
+      "init_numerical_jacobians": 0,
+      "init_nonlinear": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "init_nonlinear_count": 4,
+      "init_nonlinear_total": 28,
+      "init_nonlinear_max": 7,
+      "init_nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "init_nonlinear_after_manipulation_count": 4,
+      "init_nonlinear_after_manipulation_total": 4,
+      "init_nonlinear_after_manipulation_max": 1,
+      "init_homotopy_nonlinear": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "init_homotopy_nonlinear_count": 4,
+      "init_homotopy_nonlinear_total": 8,
+      "init_homotopy_nonlinear_max": 2,
+      "init_homotopy_nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "init_homotopy_nonlinear_after_manipulation_count": 4,
+      "init_homotopy_nonlinear_after_manipulation_total": 4,
+      "init_homotopy_nonlinear_after_manipulation_max": 1,
+      "state_names": [
+        "eachVolume.mediums[1].p",
+        "eachVolume.mediums[1].T",
+        "eachVolume.mediums[2].p",
+        "eachVolume.mediums[2].T",
+        "eachVolume.mediums[3].p",
+        "eachVolume.mediums[3].T",
+        "eachVolume.mediums[4].p",
+        "eachVolume.mediums[4].T",
+        "fromEnthalpy.mediums[1].p",
+        "fromEnthalpy.mediums[1].T",
+        "fromEnthalpy.mediums[2].p",
+        "fromEnthalpy.mediums[2].T",
+        "fromEnthalpy.mediums[3].p",
+        "fromEnthalpy.mediums[3].T",
+        "fromEnthalpy.mediums[4].p",
+        "fromEnthalpy.mediums[4].T",
+        "onePressure.mediums[1].p",
+        "onePressure.mediums[1].T",
+        "onePressure.mediums[2].T",
+        "onePressure.mediums[3].T",
+        "onePressure.mediums[4].T"
+      ]
+    },
+    "timing": {
+      "translation_wall": 5.96,
+      "sim_wall": 0.18,
+      "other_wall": 0.24,
+      "total_wall": 6.38
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.005526999942958355,
+      "min": 0.0016220000106841326,
+      "max": 0.005526999942958355
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "onePressure.mediums[2].T",
+      "values": [
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "onePressure.mediums[3].T",
+      "values": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "eachVolume.mediums[1].T",
+      "values": [
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "eachVolume.mediums[4].T",
+      "values": [
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "fromEnthalpy.mediums[2].T",
+      "values": [
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0,
+        450.0
+      ]
+    }
+  ]
+}

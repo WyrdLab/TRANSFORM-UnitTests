@@ -73,6 +73,14 @@ model FaceAreas_Cylinder
     + sum(abs(g2tz.surfaceAreas_3a[j, k] - re[1]*dt[j]*dz[k]) + abs(g2tz.surfaceAreas_3b[j, k] - re[5]*dt[j]*dz[k]) for j in 1:3, k in 1:3)/sum((re[1] + re[5])*dt[j]*dz[k] for j in 1:3, k in 1:3)
     "Cylinder_2D_theta_z";
 
+  // 2-D in r and z, 4 x 3 volumes, with only the inner radii given
+  parameter Real ri[3] = {0.2,0.35,0.5} "Inner radii along z";
+  Geo.Cylinder_2D_r_z g2ri(nR=4, nZ=3, rs_inner=ri, r_outer=re[5], angle_theta=T, length_z=L);
+  Real y_taper = 1
+    + sum(abs(sum(g2ri.Vs[:, k]) - (re[5]^2 - ri[k]^2)/2*T*L/3) for k in 1:3)/sum((re[5]^2 - ri[k]^2)/2*T*L/3 for k in 1:3)
+    + sum(abs(g2ri.crossAreas_1[1, k] - ri[k]*T*L/3) + abs(g2ri.crossAreas_1[5, k] - re[5]*T*L/3) for k in 1:3)/sum((ri[k] + re[5])*T*L/3 for k in 1:3)
+    "Cylinder_2D_r_z with an inner radius that changes along z";
+
   model CutFaces "Two faces at constant theta of the shapes not split in theta, as part of 2*(r_outer - r_inner)*length_z"
     parameter Modelica.Units.SI.Angle angle "Angle around the axis";
     constant Modelica.Units.SI.Length r_inner=0.2 "Inner radius";
@@ -87,10 +95,10 @@ model FaceAreas_Cylinder
   CutFaces short(angle=2*Modelica.Constants.pi - 1e-5) "Not quite closed: cut";
   Real y_cut = 1 + sum(abs(typed.A[i]) for i in 1:3) + sum(abs(short.A[i] - 1) for i in 1:3) "Faces at the cut";
 
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={y_1D_r,y_1D_theta,y_1D_z,y_2D_r_theta,y_2D_r_z,y_2D_theta_z,y_cut})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=8, x={y_1D_r,y_1D_theta,y_1D_z,y_2D_r_theta,y_2D_r_z,y_2D_theta_z,y_cut,y_taper})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1), Documentation(info="<html>
-<p>Each cylinder geometry, with uneven radial and axial cells and a partial ring, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error. The last value is for shapes that are not divided around the axis: the faces at the cut have no area for a whole circle, also with an angle typed as 6.2831853, and their full area 1e-5 rad short of it.</p>
+<p>Each cylinder geometry, with uneven radial and axial cells and a partial ring, against closed-form volumes and face areas computed from the cell edges. Every tracked value is 1 when all volumes and faces are exact; the amount above 1 is the summed relative error. The seventh value is for shapes that are not divided around the axis: the faces at the cut have no area for a whole circle, also with an angle typed as 6.2831853, and their full area 1e-5 rad short of it. The eighth is <code>Cylinder_2D_r_z</code> with an inner radius that differs along the axis and is given alone: volume, inner and outer face of each axial layer.</p>
 <p>Status: validated (reference: the closed forms).</p>
 </html>"));
 end FaceAreas_Cylinder;
