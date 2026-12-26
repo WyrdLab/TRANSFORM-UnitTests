@@ -30,7 +30,6 @@ model TwoWalls_UnequalThickness "Pipe with two walls whose thickness and contact
     T_a_start=300,
     T_a1_start=310,
     T_a1_start_2=320,
-    T_a2_start_2=320,
     m_flow_a_start=2)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Fluid.BoundaryConditions.MassFlowSource_T source(redeclare package Medium = Medium, m_flow=2, T=300, nPorts=1)
@@ -39,7 +38,7 @@ model TwoWalls_UnequalThickness "Pipe with two walls whose thickness and contact
     annotation (Placement(transformation(extent={{60,-10},{40,10}})));
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature outside[2](T={400,390})
     annotation (Placement(transformation(extent={{-40,30},{-20,50}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=4, x={pipe.heatPorts[1].Q_flow,pipe.heatPorts[2].Q_flow,pipe.contact[1].port_b.T - pipe.contact[1].port_a.T,sum(pipe.wall_2.geometry.Vs[:, 2])})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={pipe.heatPorts[1].Q_flow,pipe.heatPorts[2].Q_flow,pipe.contact[1].port_b.T - pipe.contact[1].port_a.T,sum(pipe.wall_2.geometry.Vs[:, 2]),pipe.wall_2.materials[3, 1].T})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(source.ports[1], pipe.port_a);
@@ -49,7 +48,8 @@ equation
     Documentation(info="<html>
 <p>Validation test for <code>GenericPipe_withWallx2</code>. The thickness of both walls differs between the two lengths of the pipe, so the second wall begins at
 another radius in each, and the walls have a contact resistance in the first length only.</p>
-<p>x[1], x[2]: heat flow rate into the outer face of both lengths. x[3]: temperature step at the contact. x[4]: volume of the second wall in the second length.</p>
+<p>x[1], x[2]: heat flow rate into the outer face of both lengths. x[3]: temperature step at the contact. x[4]: volume of the second wall in the second length.
+x[5]: temperature in the middle of the second wall in the first length; it starts at the 320 K given for that wall, not at the 310 K of the first.</p>
 <p>Status: validated (reference: steady heat flow through the resistances in a row, calculated outside Modelica; the nodes of the walls make the heat flow 0.4 % larger).</p>
 </html>"));
 end TwoWalls_UnequalThickness;

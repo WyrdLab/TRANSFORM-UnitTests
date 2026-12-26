@@ -90450,7 +90450,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness",
-      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6.",
+      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6. x[5]: start temperature in the middle of the second wall, 320 K as given.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -90495,6 +90495,18 @@
             "variable": "unitTests.x[4]",
             "min_value": 0.001979201393,
             "max_value": 0.001979205351
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 320.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
           },
           {
             "metric": "nrmse",
