@@ -277,22 +277,12 @@
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_flat",
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_sine",
       "simulation": {
         "timeout": 240
-      },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
       }
     },
     {
@@ -303,22 +293,14 @@
       "simulation": {
         "timeout": 240
       },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
-      }
+      "baseline_points": 2000
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Drift_Test_feedback_Xenon",
       "simulation": {
         "timeout": 240
       },
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica cannot resolve the medium's extraPropertiesNames taken from a component's summary_data"
-        }
-      }
+      "baseline_points": 2000
     },
     {
       "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.PointKinetics_Test",
@@ -426,30 +408,6 @@
       "backends": {
         "OpenModelica": {
           "skip": "times out at 60 s: OpenModelica's solver is too slow on it"
-        }
-      }
-    },
-    {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.CheckDelayTime",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
-        }
-      }
-    },
-    {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.Test1_MultiSpeciesMultiTrace",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
-        }
-      }
-    },
-    {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.Test2_MultiSpeciesMultiTrace",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
         }
       }
     },
@@ -2548,6 +2506,67 @@
         "number_of_intervals": 6000,
         "tolerance": 1e-08
       }
+    },
+    {
+      "model": "TRANSFORM.Examples.SodiumFastReactor.SFR",
+      "simulation": {
+        "timeout": 400
+      },
+      "variables": [
+        "expansionTank.level",
+        "upperPlenum.medium.T",
+        "lowerPlenum_outer.medium.T",
+        "IHX[1].tube.mediums[1].T",
+        "IHTS[1].AHX[1].AHX.shell.port_a.m_flow"
+      ],
+      "backends": {
+        "OpenModelica": {
+          "skip": "initialization fails: division by zero in the state selection at t = 0"
+        }
+      }
+    },
+    {
+      "model": "TRANSFORM.Examples.MoltenSaltReactor.Components.BOP",
+      "variables": [
+        "condenser1.V_liquid",
+        "powerSensor1.power",
+        "SHX.tube.mediums[10].T",
+        "SHX.shell.mediums[10].T"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Examples.GenericModular_PWR.Examples.Test",
+      "simulation": {
+        "timeout": 240
+      },
+      "variables": [
+        "PHS.core.kinetics.Q_total",
+        "PHS.hotLeg.mediums[1].T",
+        "PHS.coldLeg.mediums[1].T",
+        "PHS.pressurizer.level"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.SteamTurbineStodolaTests.MultiStageTurbine_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "description": "Listed here because the number of tracked values is an expression in the model."
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.SteamTurbineStodolaTests.MultiStageTurbine_Superheat_Test",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "description": "Listed here because the number of tracked values is an expression in the model."
     }
   ]
 }

@@ -24,8 +24,8 @@ A column of height $h$, or a liquid level $h$, adds the static head
 
 $$\Delta p = \rho\, g_n\, h$$
 
-In a buoyancy-driven flow between two reservoirs at the same pressure the density difference drives the
-fluid and friction balances it:
+`PipeLoss` and `ElevationChange` take $\rho$ of the fluid that enters. In `Buoyancy_withFriction` and `Buoyancy_specifyFriction`, a passage between two vessels with the denser fluid on top,
+the density difference drives the fluid and friction balances it:
 
 $$\left(f \frac{L}{D} + K\right) \frac{\rho v^2}{2} = g_n\, h\, \Delta\rho$$
 
@@ -42,7 +42,7 @@ is compared with the equation above, worked out by hand.
 | `TRANSFORMTest.Fluid.Gravity.Gravity_Tanks` | `ExpansionTank`, `ExpansionTank_1Port`, `DumpTank`, `Thermocline` and its start pressure, `Pressurizer` | 1e-6 |
 | `TRANSFORMTest.Fluid.Gravity.Gravity_Tanks_OwnValue` | the same tanks with their own `g_n` and `g_n_start`, under a `systemTF` with the gravity of the earth | 1e-6 |
 | `TRANSFORMTest.Fluid.Gravity.Gravity_Vessels` | `BoilerDrum`, `Deaerator`, `Condenser`, `MoistureSeparator` | 1e-6 |
-| `TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly` | `TransportDelayPipe` (1e-4), `Condenser2` (1e-6); neither runs in OpenModelica | see left |
+| `TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly` | `TransportDelayPipe` (1e-4), `Condenser2` (1e-6) | see left |
 | `TRANSFORMTest.Fluid.Gravity.Gravity_Rules` | which gravity applies: set on the component, a nested `systemTF`, the deprecated name `g`, `g_n_start` set on a drum or deaerator (also when the gravity of the system changes), a pump | 1e-4, 1e-6 for the drum and deaerator, 1e-3 for the pump |
 
 Not covered by a test: the start attributes of the port pressures of the expansion tanks, gravity below

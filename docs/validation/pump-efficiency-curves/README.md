@@ -40,8 +40,8 @@ so outside the data $\eta$ holds its end value. $\dot V_s$ is the volume flow sc
 laws: by speed and diameter in `Fluid.Machines.BaseClasses`,
 $\dot V_s = \dot V/\big((N/N_{nominal})(D/D_{nominal})^{n_D}\big)$, and these classes also keep $\eta$
 between 0 and 1. `Fluid.ClosureRelations.PumpCharacteristics.Models.Efficiency.QuadraticCurve` does
-the same with `useSpeedScaling = true`; by default it scales by the diameter only,
-$\dot V_s = \dot V/(D/D_{nominal})^{n_D}$, and does not bound $\eta$.
+the same; with `useSpeedScaling = false` it scales by the diameter only,
+$\dot V_s = \dot V/(D/D_{nominal})^{n_D}$, and does not bound $\eta$. Below $10^{-6}$ of the nominal speed the relative speed counts as $10^{-6}$, for a pump at rest.
 
 The default points are $\eta = \{0, 1, 0.75\}$ at $\{0, 1, 1.5\}\,\dot V_{nominal}$, on the parabola $1 - (1 - \dot V_s/\dot V_{nominal})^2$
 with its highest point at the nominal flow. A parabola through other points can rise above all three of them:
@@ -62,10 +62,11 @@ and warns when the curve falls at all three flow points.
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.QuadraticCurve_Ends` | `quadraticCurve` with $x$ ramped from -0.5 to 2.5 through $x = \{0, 1, 1.5\}$, for four sets of $y$: falling and concave $\{60, 50, 35\}$, concave with a maximum $\{0.1, 0.8, 0.5\}$, falling and convex $\{10, 4, 2.5\}$, rising and convex $\{1, 2, 4\}$ | each result follows the quadratic through its points and the tangent line beyond them, with no jump at $x = 0$ or $x = 1.5$ |
-| `TRANSFORMTest.Fluid.Machines.QuadraticCurve_Maximum` | `quadraticCurveMaximum` with the vertex between the points, on the middle point and beyond the last one, for a parabola that opens upward, and with the points in falling order of $x$ | the highest value calculated by hand: 49/48, 1 and 25/24 for $\{0, 1, 0.5\}$, $\{0, 1, 0.75\}$ and $\{0, 1, 1\}$ |
+| `TRANSFORMTest.Fluid.Machines.QuadraticCurve_Maximum` | `quadraticCurveMaximum` with the vertex between the points, on the middle point and beyond the last one, for a parabola that opens upward, also with negative values, and with the points in falling order of $x$ | the highest value calculated by hand: 49/48, 1 and 25/24 for $\{0, 1, 0.5\}$, $\{0, 1, 0.75\}$ and $\{0, 1, 1\}$ |
 | `TRANSFORMTest.Fluid.Machines.PumpEfficiency_CurveEnds` | the five efficiency characteristics with $\eta = \{0.1, 0.8, 0.5\}$ at $\{0, 1, 1.5\}\,\dot V_{nominal}$, at nominal speed and diameter, flow ramped from $-0.2$ to $2\,\dot V_{nominal}$ | all five agree; $\eta = 0.1$ in reverse flow and $0.5$ past $1.5\,\dot V_{nominal}$ |
 | `TRANSFORMTest.Fluid.Machines.PumpPower_QuadraticEnds` | `power_quadraticCurve` with the flow ramped from -0.5 to 2.5 m3/s through $\{0, 1, 1.5\}$ m3/s, for a rising concave curve $W = \{0.6, 1.25, 1.5\}$ W and a rising convex one $\{0.2, 0.5, 1.2\}$ W | each power follows the quadratic through its points and the tangent line beyond them, with no jump at 0 or 1.5 m3/s |
-| `TRANSFORMTest.Fluid.Machines.PumpCurve_Options` | `Pump`'s `Efficiency.QuadraticCurve` with `useSpeedScaling = true` and `Pump_Controlled`'s with the same inputs: speed 0.3 to 1.2 of nominal, flow 0 to 1.6 of nominal, impeller 0.9 of nominal, $\eta = \{0, 1, 0.5\}$, whose quadratic rises above 1 between its points | the two agree within 1e-9; $\eta$ is held at 1 where the quadratic is above 1; the class without the option is tracked against its baseline |
+| `TRANSFORMTest.Fluid.Machines.PumpCurve_Options` | `Pump`'s `Efficiency.QuadraticCurve` with `useSpeedScaling = true` and `Pump_Controlled`'s with the same inputs: speed 0.3 to 1.2 of nominal, flow 0 to 1.6 of nominal, impeller 0.9 of nominal, $\eta = \{0, 1, 0.5\}$, whose quadratic rises above 1 between its points | the two agree within 1e-9; $\eta$ is held at 1 where the quadratic is above 1; with `useSpeedScaling = false` the efficiency is tracked against its baseline |
+| `TRANSFORMTest.Fluid.Machines.PumpEfficiency_LowSpeed` | the three efficiency curves of the pumps with $\eta = \{0.3, 0.9, 0.7\}$ while speed and flow fall together to zero, a constant flow driven through a pump that slows down, and speed and flow both backwards | the efficiency stays at 0.88667, at rest it is that of the first point, and past the curve that of the last; within 1e-6 of the affinity laws by hand |
 | `TRANSFORMTest.Fluid.Machines.Pump_DefaultPower` | the default points of the three efficiency characteristics of the pumps, flow from 0.1 to 1.4 of nominal | each gives $1 - (1 - \dot V_s/\dot V_{nominal})^2$, with 1 as the highest value, at the nominal flow |
 
 Not covered by a test: speed and impeller diameter other than nominal in the efficiency

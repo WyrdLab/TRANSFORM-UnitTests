@@ -7,8 +7,8 @@ model Pump_Controlled_Storage
   // (energyDynamics = FixedInitial), above the 300 K inlet, and is flushed at once. The flow is
   // imposed at port_a: 2*m_flow_nominal until 10 s, then a ramp to -2*m_flow_nominal at 110 s,
   // so it passes zero at 60 s; the outlet is a fixed pressure and the pressure rise stays
-  // positive. The shaft power is |m_flow|*dh_ideal/eta_is in both flow directions, so the fluid
-  // leaves warmer than it came in either way.
+  // positive. The shaft power is |m_flow|*dh_ideal/eta_is in both flow directions, apart from a
+  // reverse flow below 2*m_flow_small, so the fluid leaves warmer than it came in either way.
   //   unitTests.x: the shaft power W of one pump, the enthalpy rise dh over the inlet and the
   //   temperature of the held water medium.T, compared with the baseline.
   // Not checked: a power characteristic with a volume (TurboPump_TripVolume and Pump_DeadHead

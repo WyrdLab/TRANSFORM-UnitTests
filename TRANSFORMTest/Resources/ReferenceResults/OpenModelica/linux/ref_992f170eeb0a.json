@@ -1,0 +1,160 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Pipes.StartTemperature_Volumes",
+  "status": "active",
+  "date_added": "2026-12-26T07:41:05.096512+00:00",
+  "last_updated": "2026-12-26T07:41:05.096512+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-26T07:40:22+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.528873935,
+      "backend": 4.677290813,
+      "simcode": 0.09010087900000001,
+      "templates": 1.178847943,
+      "compile": 1.32008094,
+      "simulation": 0.052076635,
+      "total": 7.847402951,
+      "translation_wall": 7.8,
+      "sim_wall": 0.05,
+      "other_wall": 0.2,
+      "total_wall": 8.05
+    },
+    "translation": {
+      "continuous_time_states": 21
+    }
+  },
+  "n_vars": 5,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "onePressure.mediums[2].T",
+      "values": [
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0,
+        400.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "onePressure.mediums[3].T",
+      "values": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "eachVolume.mediums[1].T",
+      "values": [
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0,
+        330.0
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "eachVolume.mediums[4].T",
+      "values": [
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0,
+        490.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "fromEnthalpy.mediums[2].T",
+      "values": [
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006,
+        450.00000000000006
+      ]
+    }
+  ]
+}

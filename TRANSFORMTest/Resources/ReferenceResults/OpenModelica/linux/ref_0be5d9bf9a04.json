@@ -1,0 +1,103 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.FittingsAndResistances.Tee_StartLowPressure",
+  "status": "active",
+  "date_added": "2026-12-26T07:19:23.399963+00:00",
+  "last_updated": "2026-12-26T07:19:23.399963+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-26T07:19:14+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.171657564,
+      "backend": 0.076743486,
+      "simcode": 0.01711475,
+      "templates": 0.165828748,
+      "compile": 1.493611214,
+      "simulation": 0.021967736,
+      "total": 1.947083035,
+      "translation_wall": 1.92,
+      "sim_wall": 0.02,
+      "other_wall": 0.25,
+      "total_wall": 2.19
+    },
+    "translation": {
+      "continuous_time_states": 1
+    }
+  },
+  "n_vars": 2,
+  "time": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "tee.K_run",
+      "values": [
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625,
+        -0.0625
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "tee.K_branch",
+      "values": [
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591,
+        0.5101366101495591
+      ]
+    }
+  ]
+}

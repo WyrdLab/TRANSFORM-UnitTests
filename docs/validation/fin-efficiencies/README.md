@@ -22,6 +22,8 @@ Without heat transfer, $mL = 0$, the formulas are 0/0 and their limit is 1. Belo
 terms of the series, $1 - c\,(mL)^2$ with $c$ = 1/3 (tanh), 1/2 (triangle) and 1/6 (cone), which differ from the formulas by
 less than $10^{-12}$. The annular fin uses 1 below $m r_c = 10^{-4}$, within $10^{-7}$ of its formula.
 
+With `use_NonDimensional = true` $mL$ is given ($m r_1$ and $m r_c$ for the annular fin) in place of $\alpha$ and $\lambda$. The sizes still give the surface.
+
 ## Tests
 
 All in `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency`.
@@ -29,6 +31,5 @@ All in `TRANSFORMTest.HeatAndMassTransfer.FinEfficiency`.
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `FinEfficiency_ZeroCoefficient` | all fins while the coefficient falls from 400 W/(m² K) by ten powers of ten and then to 0, with points on both sides of the values where the models go over to the limit | the formulas written out outside Modelica, and 1 without heat transfer, within 1e-6; $(1 - \eta)/(mL)^2$ of the triangular fin within 1e-3 |
+| `FinEfficiency_NonDimensional` | all fins with `use_NonDimensional = true` and without a coefficient and a conductivity, while the fin parameter $mL$ rises from 0.4 to 1.4; an annular fin without height | efficiency times area as from the formulas written out outside Modelica, within 1e-6 |
 | `FinEfficiency_PinFin`, `FinEfficiency_BesselFins` | efficiency and surface of the round pin, the cone, the triangular and the annular fin at one state | compared with their baselines |
-
-Not covered by a test: `use_NonDimensional = true`.

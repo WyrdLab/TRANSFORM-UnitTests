@@ -37,7 +37,8 @@ model Nonmetals_Sources "Properties of fuel, graphite, insulation and custom sol
 <p>From 10 to 204 degC: x[18] and x[19], conductivity of cellular glass and glass fiber.</p>
 <p>From 500 to 1500 K: x[20] density of zirconium hydride, x[21] and x[22] enthalpy and density times conductivity of Lambda_2_8_d_2250_cp_749, x[23] and x[24] conductivity
 and enthalpy of Lambda_fT_d_7763_cp_fT. x[25]: molar mass of YSZ, that of ZrO2.</p>
-<p>Status: validated (reference: ORNL/TM-2000/351 for UO2, IAEA-THPH for UC, UN, graphite and zirconium hydride, supplier's data sheet for cellular glass, NIST for the molar mass). x[21] and x[22]
-follow from the numbers in the name. Regression-locked only: x[12] to x[17], x[19], x[23] and x[24].</p>
+<p>Status: validated (reference: ORNL/TM-2000/351 for UO2, IAEA-THPH for UC, UN, graphite and zirconium hydride, supplier's data sheet for cellular glass, NIST for the molar mass, and
+EN 1993-1-2, the constant for plain carbon steel above 800 &deg;C, for x[23] from 1073 K on). x[21] and x[22]
+follow from the numbers in the name. Regression-locked only: x[12] to x[17], x[19], x[23] below 1073 K, and x[24].</p>
 </html>"));
 end Nonmetals_Sources;

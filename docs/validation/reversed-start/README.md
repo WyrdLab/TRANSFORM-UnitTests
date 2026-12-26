@@ -27,3 +27,11 @@ which is positive for both directions. With a start flow of zero it is $\Delta p
 | `TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart` | `Simple_HX` and `Simple_HX_A` with start flows of -0.2 and -0.5 kg/s and flows of -0.3 and -0.4 kg/s, and both with start flows of zero | the pressure drops are 1500 and 1600 Pa against `port_a`, and 300 and 800 Pa with start flows of zero; the heat flows match the balance of two well-mixed volumes per fluid (26118.7 and 33372.1 W) within 1e-4 |
 
 After the start, the first three tests are only compared with their own baseline.
+
+## Start temperatures from a function
+
+| Test | What it checks | Result |
+| --- | --- | --- |
+| `TRANSFORMTest.Fluid.Pipes.StartTemperature_Calculated` | `GenericPipe_withWall`, and a `SimpleVolume` in front of a `GenericPipe`, whose start temperatures are parameters 62.2 and 35.5 K below the saturation temperature, between the boundaries of this library; the arriving water is 15 K warmer and 10 K colder | the water starts at the IAPWS-IF97 values, the volume follows a stirred tank by hand, and all end at the temperature of the arriving water, within 0.05 K |
+| `TRANSFORMTest.Fluid.Pipes.StartTemperature_Volumes` | closed pipes with air at rest, free start: one pressure for all volumes with 300 to 600 K along the pipe, a start temperature for each volume, and a start from the enthalpy of 450 K | each volume keeps the temperature that was set, within 0.01 K |
+| `TRANSFORMTest.Fluid.Pipes.StartTemperature_Ends` | closed pipes with air at rest, free start: a `GenericPipe_MultiTransferSurface` between two temperatures, one between two enthalpies, and a `GenericPipe` between two enthalpies | the first and the last volume start at the values of the two ends, the others at even steps, within 0.01 K |
