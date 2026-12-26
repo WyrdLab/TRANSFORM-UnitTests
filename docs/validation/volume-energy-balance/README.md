@@ -102,10 +102,12 @@ $\alpha_o$ is given; $\alpha_i$ is that of turbulent flow in a smooth pipe (VDI 
 
 ## Separators
 
-With the steam quality $x$ of the volume, the flow at `port_Liquid` is the fraction `eta_sep` of the liquid in all that
-flows in:
+The flow at `port_Liquid` is the fraction `eta_sep` of the liquid in all that flows in. With the quality $x_i$ of each inflow at the pressure of the volume:
 
-$$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
+$$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
+
+`MoistureSeparator` uses the quality of the volume, which is that of the inflow in a steady state, as the steam it sends out is dried. `Separator` with `portMixed = true` counts for `port_a` and for
+`port_b` only the net inflow of all their connections, with the mean quality of what flows in.
 
 ## Tests
 
@@ -124,6 +126,7 @@ $$\dot m_{liquid} = \eta_{sep} (1 - x) \sum \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Separators_Efficiency` | the three separators with 100 kg/s of steam whose quality rises from 0.7 to 0.9, and `Separator` with `portMixed = true` and 20 kg/s that flow out again at the inlet side | 95 % of the liquid that flows in, by hand, within 3e-4 at the end |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s; superheated steam that gets hotter (2.7 to 3.1 MJ/kg) enters a vapor space of 480 m³ | liquid volume, heat flow rate, mass, internal energy and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5, internal energy within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat` | `Condenserold` with a steam flow and a coolant temperature that change: a lying shell that loses water above its hotwell, and a standing one whose hotwell fills, with the coolant in the other direction | the balances above, solved outside Modelica with IAPWS properties: pressure within 1e-3, level within 1 mm, heat flow rate and temperature rise of the coolant within 2.1e-3 at the start and 7e-4 later. In OpenModelica the mass of the lying shell is 1.6 kg of 1177 kg off the balance after 1000 s: pressure and enthalpy are the states, and the derivative of the density of wet steam with the pressure is 0.09 % off the density itself at 24 kPa |
