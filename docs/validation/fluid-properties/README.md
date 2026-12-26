@@ -38,7 +38,7 @@ of the first-order kinetic theory with the same data.
 | NaF-NaBF4 (8-92) | viscosity, conductivity | $8.77 \cdot 10^{-5} \exp(2240/T)$ at 813 K; 0.40 W/(m K) at 621 °C | ORNL/TM-2006/69, Fig. 11 and Table 5 |
 | NaCl-KCl-MgCl2 (30-20-50), option 1 | density | $2226 - 0.778\, t$ | BNL-627, 420 to 610 °C |
 | KCl-MgCl2 (67-33) | conductivity | 0.40 W/(m K), constant: an estimate for 700 °C from the values of the pure salts; older measurements at 730-760 K are higher, 0.61-0.63 within 20 % | ORNL/TM-2006/69, Table 6 |
-| Pb-17Li | conductivity | $1.95 + 0.0195\, T$ at 743 K | Zinkle (1998) after Schulz, stated for 508 to 625 K: extrapolated |
+| Lead-lithium eutectic (15.7 % Li in atoms) | conductivity | $1.95 + 0.0195\, T$ at 743 K | Zinkle (1998) after Schulz, stated for Pb-17Li from 508 to 625 K: extrapolated |
 | Lithium (`Utilities`) | density | $278.5 - 0.04657\, T + 274.6 (1 - T/3500)^{0.467}$ | Zinkle (1998) after Ohse, 455 to 1500 K |
 | | heat capacity | $4754 - 0.925\, T + 2.91 \cdot 10^{-4}\, T^2$ | the same |
 | | conductivity | $22.28 + 0.05\, T - 1.243 \cdot 10^{-5}\, T^2$ | the same |
@@ -120,7 +120,7 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Media.Fluids.HeliumXenon_Conductivity` | conductivity of three mixtures from 400 to 1200 K and of the pure gases at 300 and 500 K; critical pressure of xenon; viscosity of a mixture | mixtures within 0.3 % of the NASA tables, pure gases within 2 % of CoolProp |
-| `TRANSFORMTest.Media.Fluids.Salts_Sources` | enthalpy of NaF-ZrF4, conductivity of Pb-17Li, viscosity and conductivity of NaF-NaBF4, density of NaCl-KCl-MgCl2 | within 0.25 % of the sources above |
+| `TRANSFORMTest.Media.Fluids.Salts_Sources` | enthalpy of NaF-ZrF4, conductivity of lead-lithium, viscosity and conductivity of NaF-NaBF4, density of NaCl-KCl-MgCl2 | within 0.25 % of the sources above |
 | `TRANSFORMTest.Media.Fluids.KClMgCl2_Conductivity` | conductivity and Prandtl number of KCl-MgCl2 from 500 to 800 °C | equal to the source; Prandtl number within 1e-4 by hand |
 | `TRANSFORMTest.Media.Fluids.LiquidMetals_Sources` | density, heat capacity, viscosity and conductivity of lithium at 523 and 723 K; velocity of sound, molar mass and constants | lithium within 1.3 % of a second source, IAEA-THPH, Table 3.13 |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
