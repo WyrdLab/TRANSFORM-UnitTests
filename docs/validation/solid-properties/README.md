@@ -18,6 +18,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | --- | --- | --- | --- | --- |
 | SS304, SS316 | conductivity | AK Steel, 16.2 W/(m K) at 100 °C and 21.4 at 500 °C | 100 to 500 °C | none |
 | SS304_TRACE, SS316_TRACE | density, conductivity | ANL-75-55 | 400 to 1000 K | none, same equations |
+| SS304_TRACE, SS316_TRACE | heat capacity, enthalpy | ANL-75-55, Table 2 | 300 to 1700 K | within 0.1 %, the digits of the table |
 | AlloyN, Hastelloy_N_Haynes | conductivity | Haynes International, brochure H-2052 | 200 to 700 °C | within 3 % |
 | AlloyN | heat capacity | Georgia Institute of Technology, measurements | 400 to 700 °C | within 5 % |
 | ZrNb_E125 | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 6.20 to 6.22 | 400 to 1000 K | none, same equations |
@@ -58,6 +59,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | Test | Checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
+| `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity and enthalpy of SS304_TRACE and SS316_TRACE from 300 to 1700 K | within 0.1 % |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
@@ -65,5 +67,5 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 
 Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
-values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
+values, the heat capacity of alumina, the enthalpy of alloy N, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
 by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina.
