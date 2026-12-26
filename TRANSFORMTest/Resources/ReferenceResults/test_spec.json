@@ -26170,7 +26170,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.SolubilityAndDiffusion_Coefficients",
-      "description": "Coefficients for two substances from 700 to 1000 K. Henry's law: x[1] ArrheniusEquation with its data for hydrogen in FLiNaK, x[2], x[3] with own coefficients and the exponents 1 and 2, x[4], x[5] ExponentialTemperature_withT_reference with its data for hydrogen and hydrogen fluoride in FLiBe, x[6] with own coefficients and a reference temperature. x[7] to x[9]: GenericCoefficient of Henry's law, Sieverts' law and diffusion (relative 1e-5). Status: validated (reference: the equations by hand; the data were not compared with measurements).",
+      "description": "Coefficients for two substances from 700 to 1000 K. Henry's law: x[1] ArrheniusEquation with its data for hydrogen in FLiNaK, x[2], x[3] with own coefficients and the exponents 1 and 2, x[4], x[5] ExponentialTemperature_withT_reference with its data for hydrogen and hydrogen fluoride in FLiBe, x[6] with own coefficients and a reference temperature. x[7] to x[9]: GenericCoefficient of Henry's law, Sieverts' law and diffusion (relative 1e-5). Hydrogen in vanadium (x[10]), relative 0.06 against the measured equation of Edwards and Veleckis. Status: validated (reference: the equations by hand; the other data were not compared with measurements).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -26445,6 +26445,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 31.28210734,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.3,
+                "value": 17.6353438,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.6,
+                "value": 11.17855562,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -26479,6 +26503,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
           }
         ]
       }
@@ -26630,7 +26658,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties",
-      "description": "Property functions of PartialSimpleMedium_other from 600 to 1000 K: density, viscosity, cp, conductivity and velocity of sound of Sodium_simpleLinear (x[1] to x[5]), cv and cp from the enthalpy with own coefficients (x[6], x[7]) (relative 1e-5). Status: validated (reference: the straight lines by hand; the coefficients of sodium were not taken from a source).",
+      "description": "Property functions of PartialSimpleMedium_other from 600 to 1000 K: density, viscosity, cp, conductivity and velocity of sound of Sodium_simpleLinear (x[1] to x[5]), cv and cp from the enthalpy with own coefficients (x[6], x[7]) (relative 1e-5). Expansion coefficient (x[8]), relative 1e-5. Status: validated (reference: the straight lines by hand; the coefficients of sodium were not taken from a source).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -26845,6 +26873,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2.753353553,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 2.91380845,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 3.094122029,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -26871,6 +26923,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
@@ -28508,7 +28564,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.MolarMasses",
-      "description": "Molar masses of six mixtures, relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
+      "description": "Molar masses of six mixtures, relative 0.002. Molar mass of NaCl-KCl-MgCl2 option 2 (x[7]), relative 0.002. Status: validated (reference: atomic masses and compositions by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -28693,6 +28749,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.07881511986,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.07881511986,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -28715,6 +28789,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
@@ -74923,7 +75001,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.HotWater_Properties",
-      "description": "Hot water at 15.5 MPa from 300 to 600 K: density (x[1]), relative 0.002, viscosity from the function (x[2]) and from the medium (x[3]), relative 0.001. Status: validated (reference: IAPWS-IF97 and IAPWS 2008, Python package iapws).",
+      "description": "Hot water at 15.5 MPa from 300 to 600 K: density (x[1]), relative 0.002, viscosity from the function (x[2]) and from the medium (x[3]), relative 0.001. Density of the medium at 550 K from 10 to 22 MPa (x[4]), relative 0.001. Status: validated (reference: IAPWS-IF97 and IAPWS 2008, Python package iapws).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -75108,6 +75186,36 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 761.813596,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 767.6137049,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 773.0770342,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 778.2489935,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -75118,6 +75226,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }
@@ -81908,6 +82020,519 @@
       },
       "simulation": {
         "timeout": 240
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat",
+      "description": "Volumes of sodium, FLiBe, NaF-NaBF4 and lead-lithium with constant properties that are heated (x[1] to x[4]), and a volume of FLiBe that is flushed with cooler FLiBe (x[5]): temperatures, relative 1e-5. Status: validated (reference: energy balance of a liquid of constant density, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 700.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 723.1564459,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 746.3128917,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 792.6257835,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 880.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 900.2211275,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 920.4422549,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 960.8845099,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 750.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 767.7330306,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 785.4660613,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 820.9321226,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 600.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 622.0780282,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 644.1560563,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 688.3121127,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1000.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 959.8489066,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 935.8189163,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 912.8299476,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives",
+      "description": "FLiNaK at 200 bar from 700 to 1100 K: derivatives of the density by temperature, pressure and enthalpy (x[1] to x[4]) and internal energy (x[5]), relative 1e-5; temperature rise of a tank that is heated and filled (x[6]), relative 1e-4. Status: validated (reference: differences of the density equation, h - p/d and the energy balance at constant pressure, outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.730001415,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": -0.730001415,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": -0.730001415,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": -0.730001415,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.619905,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 0.619905,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 0.619905,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 0.619905,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -0.3631847836,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": -0.3631847836,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": -0.3631847836,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": -0.3631847836,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.7431234211,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 0.7431234211,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 0.7431234211,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 0.7431234211,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 855.7527547,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25.0,
+                "value": 1056.44932,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1257.12463,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1658.401882,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 25.0,
+                "value": 0.6848695684,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 0.9693999033,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 1.223566363,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy",
+      "description": "Liquid defined by tables with enthalpyOfT = false at 300 bar: enthalpy of the medium model and of the function (x[1], x[2]), internal energy of the function (x[3]) and temperature from the enthalpy (x[4]), relative 1e-6. Status: validated (reference: integrals of the straight lines, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 52.94679509,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 224.1600749,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 413.1772222,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 52.94679509,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 224.1600749,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 413.1772222,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 52.84342774,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 224.0449613,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 413.0473504,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 320.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 420.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 520.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
       }
     }
   ]
