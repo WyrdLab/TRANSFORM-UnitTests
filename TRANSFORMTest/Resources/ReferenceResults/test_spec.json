@@ -3519,7 +3519,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.LogMean_EqualEnds",
-      "description": "LMTD and UAdT_lm. x[1]: LMTD with the same temperature difference at both ends, 40 K rising to 50 K: that difference. x[2]: heat transfer coefficient from UAdT_lm for the same temperatures, 8 kW and 5 m2: 40 and 32 W/(m2.K). x[3]: LMTD with 59.8 and 30 K at the ends, both rising by 10 K. All at 0 and 1 s (relative 1e-6). Status: validated (reference: the constant temperature difference along the exchanger; the log mean by hand for x[3]).",
+      "description": "LMTD and UAdT_lm. x[1]: LMTD with the same temperature difference at both ends, 40 K rising to 50 K: that difference. x[2]: heat transfer coefficient from UAdT_lm for the same temperatures, 8 kW and 5 m2: 40 and 32 W/(m2.K). x[3]: LMTD with 59.8 and 30 K at the ends, both rising by 10 K. x[4]: LMTD times 1e5 with 6e-5 K at one end and 2e-5 to -2e-5 K at the other: the log mean at 0 and 0.25 s, zero at 0.75 and 1 s, where the temperatures cross. x[5]: area from UAdT_lm for 0.03 W, 700 W/(m2.K), 9e-5 K and 1e-5 to 2e-5 K. The others at 0 and 1 s (all relative 1e-6). Status: validated (reference: the constant temperature difference along the exchanger; the log mean by hand for x[3] to x[5]).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -3572,6 +3572,54 @@
               {
                 "time": 1.0,
                 "value": 53.524483450295406,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.6558639451205552,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 2.810452197340516,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.177084595001546,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9208637123120045,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
