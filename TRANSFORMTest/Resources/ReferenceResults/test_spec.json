@@ -19366,7 +19366,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.Geometry.FaceAreas_Cylinder",
-      "description": "Every volume and face area of six cylinder shapes on uneven edges against the closed forms: 1 plus the summed relative error (x[1] to x[6]). x[7]: faces at constant theta of the shapes that are not divided around the axis, 1 plus their part of the full area for an angle typed as 6.2831853, where they must be zero, plus their relative error 1e-5 rad short of a circle, where they must be complete. Relative 1e-6. Status: validated (reference: the closed forms).",
+      "description": "Every volume and face area of six cylinder shapes on uneven edges against the closed forms: 1 plus the summed relative error (x[1] to x[6]). x[7]: faces at constant theta of the shapes that are not divided around the axis, 1 plus their part of the full area for an angle typed as 6.2831853, where they must be zero, plus their relative error 1e-5 rad short of a circle, where they must be complete. x[8]: Cylinder_2D_r_z with only the inner radii along z given, 1 plus the relative error of the volume, the inner and the outer face of each layer. Relative 1e-6. Status: validated (reference: the closed forms).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -19497,6 +19497,24 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 1.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -19523,6 +19541,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
           }
         ]
       }
