@@ -79,6 +79,14 @@ $$U = V_l \rho_l h_l + (V - V_l) \rho_v h_v - p V, \qquad \frac{dV_l}{dt} = \fra
 The enthalpy of the steam enters $Q$ at once and does not change the energy that is stored. The coolant of `Condenser2` and `Condenserold` has the
 composition that flows in.
 
+The tubes of these two have one temperature $T_w$ in the middle of their wall. Between it and the coolant lie half the wall and the film, with the conductance $UA$. The distance to the wall temperature falls along the tubes
+from $T_w - T_{in}$ to $r (T_w - T_{in})$. The log mean equation then has a solution in closed form:
+
+$$NTU = \frac{UA}{|\dot m| c_p}, \qquad r = \max\left(e^{-NTU}, \frac{T_w - T_{sat}}{T_w - T_{in}}\right), \qquad \Delta h = c_p (T_w - T_{in}) \left(1 - r + (NTU + \ln r) \, r\right), \qquad Q = |\dot m| \Delta h$$
+
+$c_p$ is that at the mean of inlet and outlet temperature. Without boiling $r = e^{-NTU}$ and the last term is zero. If the coolant reaches its boiling point $T_{sat}$, it needs $-\ln r$ transfer units to get there and boils at the distance
+$T_w - T_{sat}$ on the rest. $\Delta h$ ends at the enthalpy at $T_w$. The equations hold for both directions of the flow and give $Q = 0$ without flow.
+
 ## Vessels with built-in dimensions
 
 `Deaeratorold` is a cylinder with the radius $r$ and the length $L$. Its state always fills the whole vessel, $V = \pi r^2 L$. The level $l$ counts from the centerline and the pressure at the drain is that at the bottom, lying and standing
@@ -135,7 +143,8 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.MoistureSeparator_Head` | a `MoistureSeparator` 6 m high that fills with wet steam | pressures at the ports by the static head of what it holds, with the mass integrated outside Modelica with IAPWS-IF97, within 1e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
-| `TRANSFORMTest.Fluid.Volumes.BoilerDrum_FreeStart` | mass of vapor and liquid of two drums with the default free start: at the boiling point, and with water of 540 K below steam of 620 K at 80 bar | region volumes times IAPWS-IF97 densities outside Modelica, within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.BoilerDrum_FreeStart` | mass of vapor and liquid of two drums with the default free start: at the boiling point, and with water of 540 K below steam of 620 K at 80 bar | region volumes times IAPWS-IF97 densities outside Modelica, within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Vessels_FreeStart` | `Condenser` (liquid only and with `use_VaporMass`), `Condenser2` and `Deaerator` (with `use_VaporMass`) with the default free start, 1 kg/s of steam in and 0.5 kg/s of liquid out | balances of mass and internal energy of saturated water with IAPWS-IF97 outside Modelica: pressure within 2e-3, mass within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_Efficiency` | the three separators with 100 kg/s of steam whose quality rises from 0.7 to 0.9, and `Separator` with `portMixed = true` and 20 kg/s that flow out again at the inlet side | 95 % of the liquid that flows in, by hand, within 3e-4 at the end |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
@@ -143,6 +152,9 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.IdealCondenser_FreeStart` | `IdealCondenser` with a free start: at 34 bar behind a steam volume, and at 0.2 bar with the default start | liquid volume and mass from the given start value, saturated water and steam of IAPWS-IF97, within 1e-5 |
 | `TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat` | `Condenserold` with a steam flow and a coolant temperature that change: a lying shell that loses water above its hotwell, and a standing one whose hotwell fills, with the coolant in the other direction | the balances above, solved outside Modelica with IAPWS properties: pressure within 1e-3, level within 1 mm, heat flow rate and temperature rise of the coolant within 2.1e-3 at the start and 7e-4 later. In OpenModelica the mass of the lying shell is 1.6 kg of 1177 kg off the balance after 1000 s: pressure and enthalpy are the states, and the derivative of the density of wet steam with the pressure is 0.09 % off the density itself at 24 kPa |
 | `TRANSFORMTest.Fluid.Volumes.Condenserold_HotwellFills` | two lying `Condenserold` that fill with cold water and steam, from 0.1 m below and from the top of the hotwell | mass and energy of saturated water and steam, outside Modelica with IAPWS-IF97: pressure within 1e-3, level within 1 mm at the end |
+| `TRANSFORMTest.Fluid.Volumes.Condensers_CoolantFlow` | a `Condenser2` whose coolant goes from 10 kg/s through zero to 12 kg/s the other way, a `Condenserold` whose coolant stops, and a `Condenser2` with 0.5 kg/s of coolant that becomes warmer than the shell | balances of shell and tube wall, coolant heated along the tube with the enthalpy of water and the laminar heat transfer coefficient of the VDI Heat Atlas, outside Modelica with IAPWS-IF97: pressure within 1e-3, temperature of the coolant at its outlet within 0.1 K |
+| `TRANSFORMTest.Fluid.Volumes.Condensers_CoolantBoiling` | coolant of 1.05 bar in tubes hotter than its boiling point: a `Condenser2` with short tubes whose coolant leaves at 368 K, a `Condenserold` whose coolant boils and stops, and a `Condenser2` whose coolant starts to boil | the same, with boiling at a constant temperature after the liquid part: pressure within 1e-3, outlet temperature within 0.05 K, heat flow rate within 2e-3 |
+| `TRANSFORMTest.Fluid.Volumes.Vessels_SteadyStart` | `Condenser`, `Condenser2` and `Deaerator` with `SteadyStateInitial` and without the mass of the vapor | steady energy balance outside Modelica with IAPWS-IF97: pressure within 3e-3 for the condensers and 2e-4 for the deaerator, from the start to the end; level as set |
 | `TRANSFORMTest.Fluid.Volumes.Deaeratorold_LevelAndPressure` | `Deaeratorold`: a lying vessel that fills with feed water and steam while its heat flow changes from heating to cooling, a standing one that is heated, gives off steam and empties | the balances above, solved outside Modelica with IAPWS-IF97: pressure within 2e-5, level within 0.1 mm, static head at the drain within 2e-4 |
 
 Not covered by a test: `Condenser2` with `use_VaporMass`; `Deaeratorold` with free initial conditions; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,

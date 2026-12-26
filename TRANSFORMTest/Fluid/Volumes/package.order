@@ -14,7 +14,9 @@ DumpTank_SteadyBalances
 Volumes_SteadyEnergy
 Separators_TwoInflows
 Deaerator_Summary
+Vessels_SteadyStart
 Vessels_VaporMass
+Vessels_FreeStart
 Tanks_Species
 DrumCaps_EmptyAndFull
 Geometry_Nodes
@@ -24,6 +26,8 @@ PhaseInterface_GivenCoefficients
 IdealCondenser_Filling
 IdealCondenser_FreeStart
 Condenserold_HotwellFills
+Condensers_CoolantBoiling
+Condensers_CoolantFlow
 Condenserold_LevelAndHeat
 Deaeratorold_LevelAndPressure
 Pressurizer_NoFlowReversal
