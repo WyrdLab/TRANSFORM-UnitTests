@@ -88696,7 +88696,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube",
-      "description": "Cylinder_FD with sizes whose node positions are rounded: temperature of an evenly heated tube (x[1]) and its heat (x[2]), and temperature of an evenly heated rod whose volume centers are rounded to 1 mm (x[3]). Relative 1e-6. Status: validated (reference: heat source over heat capacity, by hand).",
+      "description": "Cylinder_FD with sizes whose node positions are rounded: temperature of an evenly heated tube (x[1]) and its heat (x[2]), and temperature of an evenly heated rod whose volume centers are rounded to 1 mm (x[3]), and the average temperature and heat capacity of this rod (x[4], x[5]). Relative 1e-6. Status: validated (reference: heat source over heat capacity, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -88791,6 +88791,60 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 350.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 25,
+                "value": 381.25,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50,
+                "value": 425.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100,
+                "value": 550.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 500.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50,
+                "value": 500.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100,
+                "value": 500.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -88801,6 +88855,14 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
           }
         ]
       }
