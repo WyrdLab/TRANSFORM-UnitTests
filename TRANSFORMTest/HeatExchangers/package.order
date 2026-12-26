@@ -2,6 +2,7 @@ ConcentricTube_EqualRates
 LMTD_HX_BalancedStreams
 LMTD_HX_parallelFlow
 LMTD_HX_SmallEnds
+LMTD_HX_VaryingInputs
 LogMean_Derivative
 LogMean_EqualEnds
 LogMean_Signs
@@ -33,3 +34,4 @@ EffectivenessNTU_HX_RestAndReversal
 EffectivenessNTU_HX_PressureLoss
 WallAndInsulation_Loss
 Distributed_TwoSurfaces
+Distributed_OneVolume

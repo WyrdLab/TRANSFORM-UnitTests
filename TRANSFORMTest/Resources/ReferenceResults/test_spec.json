@@ -81103,7 +81103,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_PressureLoss",
-      "description": "Outlet temperature of 2 kg/s of wet steam that loses 3 bar in EffectivenessNTU_HX and leaves wet. x[1]: from port a to port b, outlet pressure 5 to 3 bar. x[2]: reversed, 6 to 4 bar. At 0, 0.5 and 1 s (absolute 0.01 K). Status: validated (reference: saturation temperature at the outlet pressure, IAPWS-IF97 region 4, calculated outside Modelica).",
+      "description": "Outlet temperature of wet steam, 2 kg/s on side 1, that loses 3 bar in EffectivenessNTU_HX and leaves wet. x[1]: from port a to port b, outlet pressure 5 to 3 bar. x[2]: reversed, 6 to 4 bar. x[3], x[4]: 2.5 kg/s of steam on side 2, 4.5 to 3 bar, and reversed, 7 to 4.5 bar. At 0, 0.5 and 1 s (absolute 0.01 K). Status: validated (reference: saturation temperature at the outlet pressure, IAPWS-IF97 region 4, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -81156,12 +81156,68 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 421.058096971702,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 414.45049181032067,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 406.67535794654543,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 438.10275255074185,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 430.3262192259433,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 421.058096971702,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
           {
             "metric": "nrmse",
             "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }
@@ -81267,6 +81323,229 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs",
+      "description": "LMTD_HX_Q in parallel flow with flows and UA0 that change with time, default start values. Heat flow x[1]: 9 and 2.3 kg/s of water, 362 and 356 K, 32 transfer units at the start; x[2]: 12 and 7 kg/s, 360 and 290 K, 190 transfer units; x[3]: 2.4 and 7 kg/s, both reversed, 310 and 356 K, 180 transfer units. At 0, 0.5 and 1 s (relative 1e-3). Status: validated (reference: effectiveness of parallel flow, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 45986.97345132743,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 43199.13894020418,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 40361.382524271845,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1294837.894736842,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1205423.5873925502,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1114049.2075471699,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -343978.21276595746,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": -313797.1505107832,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": -283217.097810219,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.Distributed_OneVolume",
+      "description": "GenericDistributed_HX and GenericDistributed_HX_withMass with one volume on each side, one radial node in the tube wall and no conduction along the tube; everything at 300 K at the start. x[1]: heat flow of the first (relative 1e-3); x[2]: shell outlet temperature of the second (absolute 0.02 K); x[3]: a trace substance at its shell outlet (relative 1e-3); at the end, 200 s. Status: validated at 200 s (reference: balances of the two volumes with the exact resistance of a round wall, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 200.0,
+                "value": 10693.822540047027,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 200.0,
+                "value": 308.5196164276984,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 200.0,
+                "value": 0.004520346810904116,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.WallContact_OneNode",
+      "description": "GenericPipe_withWallx2 with one radial node in each wall and a contact resistance between the walls: water at 310 K, 0.05 kg/s, two volumes, the outside at 360 K. x[1], x[2]: water temperatures; x[3], x[4]: temperature differences across the contact; at the end, 400 s (absolute 0.05 K). Status: validated at the end (reference: steady balances of the two volumes with the resistances in series, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 320.43649700410936,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 333.0922868316575,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 28.957116845984544,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 14.045907728243767,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }
