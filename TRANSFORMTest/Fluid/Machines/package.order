@@ -23,6 +23,8 @@ Pump_Controlled_Storage
 TurboPump_LockedRotor
 Pump_ZeroFlow
 Pump_wShaft_Trip
+Pump_TripAtRest
+Pump_PowerAtRest
 Pump_StartFromRest
 Pump_StartInFlow
 Pump_DefaultPower
@@ -61,3 +63,10 @@ PumpTrip_Coastdown
 WetSteam_Efficiencies
 Pump_CombiTableCurve
 MultiStageTurbine_OffDesign
+Pump_FlowPastCurve
+Turbines_StartFromRest
+StodolaTurbines_LowDensity
+TurboPump_Regions
+Pump_CurveForms
+TurboPump_StartFromRest
+Compressor_StartFromRest
