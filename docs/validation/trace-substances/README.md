@@ -74,8 +74,8 @@ $$\frac{C - C_{in}}{C_{start} - C_{in}} = \left(1 + \frac{(\dot m_1 - \dot m_2)\
 
 In `TRANSFORMTest.Fluid.Volumes`, `Pressurizer_Trace` checks the three pressurizers: surge water and spray into a vessel with subcooled liquid, steam out of a
 saturated one, and `Pressurizer_Simple` that fills or, with `SteadyStateInitial`, gives off as much as it takes in. The limit is 1e-4 (relative) of the mixing by
-hand; the vapor that gives off steam matches the balance integrated outside Modelica with IAPWS-IF97. `IdealCondenser_Trace` checks a condenser that fills and one with a drain that follows the steam
-against the balance of a well-mixed vessel by hand.
+hand, and 1e-3 for the subcooled liquid and 2e-3 for the vapor that gives off steam, whose balances are integrated outside Modelica with IAPWS-IF97. `IdealCondenser_Trace` checks a condenser that fills and one with a drain that follows the steam
+against the balance of a well-mixed vessel by hand, within 1e-4.
 
 `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
 the drum, and `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort`

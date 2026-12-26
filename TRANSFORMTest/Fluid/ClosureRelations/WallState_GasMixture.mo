@@ -37,7 +37,7 @@ equation
 <p>Validation test for the state of the fluid at the wall in the heat transfer models of a pipe. The gas has 2 % and 20 % hydrogen by mass in the two segments, the
 default composition of the medium is 50 %. The viscosity at the wall, which the correlation of Sieder and Tate uses, must be that of the gas in the segment.</p>
 <p>x[1], x[2]: Nusselt numbers in both segments, with a wall 0.01 K and 100 K warmer than the gas. x[3], x[4]: viscosity at the wall times 1e5.</p>
-<p>Status: validated (reference: the viscosity at the wall within 5 % of the formula of Wilke with tabulated viscosities of hydrogen and nitrogen; in the first segment
-the wall has the viscosity of the gas, so the last factor of the correlation is 1).</p>
+<p>Status: validated for x[1], x[3] and x[4] (reference: the formula of Wilke with tabulated viscosities of hydrogen and nitrogen, 2 % and 5 % above the viscosity at the wall; in the first segment
+the wall has the viscosity of the gas, so the last factor of the correlation is 1, and the Nusselt number is within 4 % of the equation with tabulated properties), regression-locked for x[2].</p>
 </html>"));
 end WallState_GasMixture;

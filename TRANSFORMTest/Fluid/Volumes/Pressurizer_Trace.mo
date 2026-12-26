@@ -150,7 +150,7 @@ equation
 <p>x[1], x[2]: content of the liquid and of the vapor (g/kg) in a vessel that takes in subcooled surge water and spray. x[3]: vapor of a vessel that
 gives off steam; at 100 s it must be at <code>C_v_ref</code>. x[4]: a vessel with both phases saturated that takes in surge water. x[5]: the same kind of vessel with <code>massDynamics=SteadyStateInitial</code>
 and as much flow out as in: it starts at <code>C_start</code>.</p>
-<p>Status: validated (reference: balances by hand for x[1], x[2], x[4] and x[5]; for x[3] mass, energy and substance of saturated water and steam,
+<p>Status: validated (reference: balances by hand for x[2], x[4] and x[5]; for x[1] and x[3] mass, energy and substance of water and steam,
 IAPWS-IF97, integrated outside Modelica).</p>
 </html>"));
 end Pressurizer_Trace;
