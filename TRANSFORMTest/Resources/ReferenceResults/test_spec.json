@@ -9029,7 +9029,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork",
-      "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp).",
+      "description": "Temperature rise (x[1] to x[3], relative 0.01 for x[1], else 0.002) and level (x[4] to x[6], relative 5e-4) of three heated tanks filled for 50 s and emptied for 50 s: ExpansionTank_1Port with water at 100 bar, ExpansionTank with an ideal gas at 5 bar, DumpTank with a liquid with singleState = true. Temperature (x[7] to x[11], absolute 0.01 K) of a table liquid with singleState = true and enthalpyOfT = false: the three tanks and a growing SimpleVolume filled at 300 bar, and a DumpTank with a steady mass balance whose surface pressure rises to 300 bar. Only points for these: the baselines do not hold them. Status: validated (reference: mass and enthalpy balance at constant pressure, solved outside Modelica, water properties of CoolProp; 320 K by hand for the table liquid).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -9138,6 +9138,96 @@
                 "value": 1.5,
                 "tolerance": 0.0005,
                 "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 50.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 100.0,
+                "value": 320.0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
               }
             ]
           },
@@ -10677,7 +10767,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart",
-      "description": "Default start of four fission products at 400 MW: one that decays (x[1]) to one that only absorbs neutrons (x[2]), one that does neither (x[3]) and one that nothing makes (x[4]), in FissionProducts; the second and third in PointKinetics_L1_powerBased (x[5], x[6]); at 0 and 1000 s, relative 1e-5, the zeros absolute. Status: validated (reference: production equals loss, and production times time for the third, by hand).",
+      "description": "Default start of four fission products at 400 MW: one that decays (x[1]) to one that only absorbs neutrons (x[2]), one that does neither (x[3]) and one that nothing makes (x[4]), in FissionProducts; the second and third in PointKinetics_L1_powerBased (x[5], x[6]); two lumped groups in which decays lead to the same group (x[7], x[8]); at 0 and 1000 s, relative 1e-5, the zeros absolute. Status: validated (reference: production equals loss, and production times time for the third, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -10784,6 +10874,42 @@
               {
                 "time": 1000.0,
                 "value": 6.24141805e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 3.900886281363126e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 3.900886281363126e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 9.369607028512659e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 9.369607028512659e+20,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -88406,7 +88532,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy",
-      "description": "Liquid defined by tables with enthalpyOfT = false at 300 bar: enthalpy of the medium model and of the function (x[1], x[2]), internal energy of the function (x[3]) and temperature from the enthalpy (x[4]), relative 1e-6. Status: validated (reference: integrals of the straight lines, by hand).",
+      "description": "Liquid defined by tables with enthalpyOfT = false at 300 bar: enthalpy of the medium model and of the function (x[1], x[2]), temperature from the enthalpy (x[4]), internal energy of the function and of the model at the reference pressure (x[3], x[5]) and with singleState = false at the pressure of the state (x[6]), relative 1e-6; temperature of a stirred volume at 5 bar (x[7]), relative 2e-5. Status: validated (reference: integrals of the straight lines by hand, balances of the volume with u = h - p/d solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -88464,19 +88590,19 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 52.84342774,
+                "value": 32.29663265,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 224.0449613,
+                "value": 206.2848864,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 413.0473504,
+                "value": 400.2701282,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -88507,16 +88633,84 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 32.29663265,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 206.2848864,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 400.2701282,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 22.33455019,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 190.0691658,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 374.7156838,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.0,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 408.6122456,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 413.5296142,
+                "tolerance": 2e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
           {
             "metric": "nrmse",
             "variable": "unitTests.x[2]"
-          },
-          {
-            "metric": "nrmse",
-            "variable": "unitTests.x[3]"
           },
           {
             "metric": "nrmse",
@@ -92322,7 +92516,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness",
-      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6.",
+      "description": "Pipe with two walls of unequal thickness: steady heat flow rates (x[1], x[2]) and temperature step at the contact (x[3]) within 5e-3 of the resistances in a row by hand, volume of the second wall in the second length (x[4]) within 1e-6. x[5]: start temperature in the middle of the second wall, 320 K as given. x[6]: the same with only the outer face of the second wall given, 340 K beside the 310 K of the first wall: 325 K.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -92367,6 +92561,30 @@
             "variable": "unitTests.x[4]",
             "min_value": 0.001979201393,
             "max_value": 0.001979205351
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 320.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 325.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
           },
           {
             "metric": "nrmse",

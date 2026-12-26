@@ -21,9 +21,9 @@ so at constant surface pressure the enthalpy changes only with the heat and with
 volume without heat follows $p\,dV = -dU$, a change of state at constant entropy.
 
 A gas space above a tank has the volume $V_{vessel} - V$ and exchanges the opposite work, so the energy of liquid and gas
-together changes only with the flows and the heat. A medium with `singleState = true` leaves $p/\rho$ out of its internal energy or its
-enthalpy; the work term is then left out as well, as in `Modelica.Fluid`. For such a liquid below a gas, the energy of
-both changes by the flow work $p\,dV$ that the medium does not contain.
+together changes only with the flows and the heat. The internal energy of a medium with `singleState = true` does not follow the pressure. The work term is then
+$\rho (h - u)\,dV/dt$, which is zero where $h = u$, so that liquid which enters at the temperature of the vessel does not change it. For such a liquid below
+a gas, the energy of both changes by the part of the flow work $p\,dV$ that the medium does not contain.
 
 `ExpansionTank` and `ExpansionTank_1Port` with `massDynamics = SteadyState` are an exception: they hold the level $L$ and the temperature at the start
 values, so $p + \rho g L$ is the pressure at the ports, and do not balance what flows in and out. Every other volume, tank and pipe stores energy unless `energyDynamics` and `massDynamics` are both `SteadyState`; then
@@ -129,7 +129,7 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true` | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK |
+| `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true`; a table liquid with `enthalpyOfT = false` that fills the tanks and a growing `SimpleVolume` at 300 bar, and a `DumpTank` with `massDynamics = SteadyState` whose surface pressure rises to 300 bar | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK; the table liquid stays at its 320 K within 0.01 K |
 | `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt whose inflow changes from the top to the bottom; steady mass balance at a rising pressure and level; both steady | the balance above, solved outside Modelica: within 1e-4, enthalpy within 5e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes, heated air in a vessel on `PartialVolume_wlevel`; `substanceDynamics = SteadyState` in `PartialTwoVolume_wlevel`, filled with moister air | the balances above, solved outside Modelica: temperatures and mass fraction within 1e-4, pressure of the water within 2e-3 |

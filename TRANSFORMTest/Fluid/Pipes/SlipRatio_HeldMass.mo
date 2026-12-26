@@ -33,7 +33,7 @@ model SlipRatio_HeldMass "Mass and energy held in boiling pipes whose steam move
     annotation (Placement(transformation(extent={{60,-10},{40,10}})));
   SI.Mass M[2]={sum(pipe.ms),sum(lumped.ms)} "Mass held";
   SI.Energy U[2]={sum(pipe.Us),sum(lumped.Us)} "Energy held";
-  SI.Mass M_in[2](each start=0, each fixed=true) "Mass that entered less that left";
+  SI.Mass M_in[2](each min=-Modelica.Constants.inf, each start=0, each fixed=true) "Mass that entered less that left";
   SI.Energy U_in[2](each start=0, each fixed=true, each nominal=1e6) "Energy that entered less that left";
   parameter SI.Mass M_0[2](each fixed=false);
   parameter SI.Energy U_0[2](each fixed=false);
