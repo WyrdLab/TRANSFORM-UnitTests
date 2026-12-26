@@ -85,19 +85,22 @@ takes all of the shaft power, and $W_{lost} = 0$.
 With an efficiency characteristic (`use_powerCharacteristic = false`) the power is
 $W = s\,\dot m\,\Delta p/(\rho_b\,\eta)$. The sign $s$ is 1 for $\dot m \ge 0$ and -1 below $-2\,\dot m_s$, smooth in between
 (`Modelica.Fluid.Utilities.regStep`), and changes at $-\dot m_s$. So $W$ is positive in both flow directions while the pump
-raises the pressure, except in a reverse flow smaller than $\dot m_s$, where it is at least -0.35 % of the nominal power at the nominal pressure rise.
-There a small reverse flow speeds a shaft up, which stops the reverse flow: a tripped pump stays at zero flow. With $W = |\dot m|\,\Delta p/(\rho_b\,\eta)$
-it would slow the shaft down and end in full reverse flow. `Pump_Controlled` and `Pump_Mechanical` use the same power. With a power characteristic the efficiency
+raises the pressure, except in a reverse flow smaller than $\dot m_s$, where it is at least -0.35 % of the nominal power at the nominal pressure rise,
+-0.7 % at rated speed with the default curves. There a small reverse flow speeds a shaft up, which stops the reverse flow, so a tripped pump can stay at
+zero flow. It does without bearing friction, for back pressure rises below about 0.6 % of the nominal pressure rise and where the shaft is not light for the length of the
+line; otherwise the flow reverses, as in a real pump without a check valve, which runs backward. With $W = |\dot m|\,\Delta p/(\rho_b\,\eta)$
+rounding errors alone would end in full reverse flow. `Pump_Controlled` and `Pump_Mechanical` use the same power. With a power characteristic the efficiency
 $\eta = W_{ideal}/W$, $W_{ideal} = \dot m\,\Delta p/\rho_b$, is an output, reported as 0 where $|W| \le$ `W_small` (default
 $10^{-6}$ `W_nominal`), so a power characteristic that gives 0 W (the default `PowerChar`, `Power.Constant`, gives 0 W at
 every flow, or a `Power.PerformanceCurve` with 0 W at zero flow) does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
 
-## At rest and near rest
+## Shaft at rest (`Pump_wShaft`, `Pump_Mechanical`)
 
-With $W$ the power from the characteristics, the shaft torque is $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest
+The shaft torque is $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest
 and continuous at $\omega_s$, so a shaft can start from rest, also while fluid flows through the pump. Below 1e-3 rpm the characteristics are read
-at 1e-3 rpm. In all four pumps, with and without a shaft, the fluid takes below $\omega_s$ the power $W\,(\omega/\omega_s)^2$, which is that of the shaft. So a
-pump at rest has no shaft power, and fluid driven through it keeps its enthalpy: the head loss heats it. In reverse flow $W > 0$, so a pump starts only if the motor torque is above about $W/\omega_s$. With a constant torque
+at 1e-3 rpm. Here $W$ is the power that the characteristics give. In all four pumps, also those without a shaft, the shaft power
+and the power that the fluid takes are $W\,(\omega/\omega_s)^2$ below $\omega_s$. So a pump at rest has no shaft power, and fluid driven through it keeps its
+enthalpy: the head loss heats it. In reverse flow $W > 0$, so a pump starts only if the motor torque is above about $W/\omega_s$. With a constant torque
 $\tau_m$, an inertia $J$ and a line with inertia $L/A$ and a linear loss $R$ between the two ports of the pump, above $\omega_s$,
 
 $$J\,\dot\omega = \tau_m - \frac{s\,\dot m\,\Delta p(\omega, \dot m)}{\rho\,\eta\,\omega}, \qquad \frac{L}{A}\,\ddot m = \Delta p(\omega, \dot m) - R\,\dot m, \qquad \omega(0) = \dot m(0) = 0$$
@@ -128,7 +131,7 @@ The warning names `Pump_FourQuadrant`, whose tests cover zero flow, reverse flow
 | `TRANSFORMTest.Fluid.Machines.Pump_ZeroFlow` | three groups of two `Pump` in parallel ($n_{Parallel} = 2$) in water with a trace substance, flow imposed from the design flow to exactly zero for 10 s, then reverse: a power curve with `V = 0`, the same with `V = 1 L`, a power curve with 0 W at zero flow and `V = 0` | at zero flow, `V = 0`: the outlet enthalpy is $h_{up} + 2W/\dot m_s$, `W_lost` equals the shaft power of both pumps and the trace substance is the mean of the inflows (1 and 0), 0.5; `V = 1 L`: the held water takes the shaft power and heats; power curve with 0 W at zero flow: $\eta = 0$ |
 | `TRANSFORMTest.Fluid.Machines.Pump_wShaft_Trip` | `Pump_wShaft`, `V = 0`, constant efficiency, behind a suction line with fluid inertia, through a motor trip | the shaft coasts down to the speed at which the shutoff head equals the back pressure, and the flow decays to zero, where the shaft keeps turning; `W_lost` is 0 outside the band |
 | `TRANSFORMTest.Fluid.Machines.Pump_TripAtRest` | `Pump_wShaft` and `Pump_Mechanical`, `V = 0`, constant efficiency, through a motor trip against 1.5 bar; the back pressure rises by 1000 Pa at 100 s | speed and flow equal to the balances of the shaft and the line above integrated outside the library; the flow stays at zero and the speed rises from 78.54 to 78.80 rad/s |
-| `TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest` | the nominal flow of 300 K water driven backwards with 50 bar of loss through `Pump` and `Pump_Controlled` at rest, and through `Pump_wShaft` and `Pump_Mechanical` turned from rest to 10 % of the nominal speed | outlet temperature equal to that of water throttled at constant enthalpy (IAPWS-95, CoolProp), 301.10 K; the power the water takes equal to that of the shaft and to the equation above |
+| `TRANSFORMTest.Fluid.Machines.Pump_PowerAtRest` | the nominal flow of 300 K water driven backwards with 50 bar of loss through `Pump` and `Pump_Controlled` at rest, through `Pump_wShaft` and `Pump_Mechanical` turned from rest to 10 % of the nominal speed, and through `Pump_wShaft` turned backwards as fast | outlet temperature equal to that of water throttled at constant enthalpy (IAPWS-95, CoolProp), 301.10 K; no shaft power at rest; the shaft power, the power the water takes and torque times speed equal to each other and to the equation above |
 | `TRANSFORMTest.Fluid.Machines.Pump_StartFromRest` | `Pump_wShaft` with the quadratic head curve and `Pump_Mechanical` with its default flow curve, efficiency 0.75, started from rest by 70 N m | speed, flow and torque equal to the two balances above integrated outside the library, from rest to the operating point |
 | `TRANSFORMTest.Fluid.Machines.Pump_StartInFlow` | `Pump_wShaft` and `Pump_Mechanical` with the quadratic head curves, efficiency 0.75, started from rest by 70 N m while 1 bar drives water through them, forward and in reverse, against a linear loss | speed and flow equal to the balance of the shaft integrated outside the library, from rest to the operating point |
 | `TRANSFORMTest.Fluid.Machines.Pump_SpeedToZero` | `Pump` with a power curve, `V = 0`, speed ramped to zero, flow through zero to reverse | the run passes zero flow; the outlet temperature stays finite; $W$ from the power curve passes zero in reverse flow and is 0 at zero speed |
