@@ -12300,7 +12300,7 @@
     },
     {
       "model": "TRANSFORMTest.Electrical.Generator_GridDriven",
-      "description": "Generators whose shaft gives power in the first half and takes it in the second: power of the shaft (x[1]) and electrical power (x[2]) of Generator, its speed with 3 pole pairs at 50 Hz (x[3]), electrical power of Generator_Basic (x[4]); power into the inertia and electrical power at a rising frequency (x[5], x[6]); Generator_Basic turning backwards (x[7]), relative 1e-6, and with the efficiency 0 (x[8]), absolute 1e-6. Status: validated (reference: power times efficiency when generating, divided by it when driven).",
+      "description": "Generators whose shaft gives power in the first half and takes it in the second: power of the shaft (x[1]) and electrical power (x[2]) of Generator, its speed with 3 pole pairs at 50 Hz (x[3]), electrical power of Generator_Basic (x[4]); power into the inertia and electrical power at a rising frequency (x[5], x[6]); Generator_Basic turning backwards (x[7]), relative 1e-6, and with the efficiency 0 (x[8]), absolute 1e-6. Default speed of Generator_Basic, 3000 rpm (x[9]), relative 1e-6. Status: validated (reference: power times efficiency when generating, divided by it when driven).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -12527,6 +12527,24 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0,
+                "value": 3000.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 3000.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }
@@ -88846,7 +88864,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.SolubilityInMetals",
-      "description": "Sieverts' law, data of ArrheniusEquation for hydrogen in aluminium at 298 K (x[1], relative 0.05), alpha zirconium (x[2], relative 0.02), copper (x[3], relative 1e-5), nickel (x[4], relative 0.03) and austenitic stainless steel (x[5], relative 0.01) from 620 to 1060 K. Status: validated (reference: published values, named on the page of the test).",
+      "description": "Sieverts' law, data of ArrheniusEquation for hydrogen in aluminium at 298 K (x[1], relative 0.05), alpha zirconium (x[2], relative 0.02), copper (x[3], relative 1e-5), nickel (x[4], relative 0.03), austenitic stainless steel (x[5], relative 0.01) and the permeability of nickel from row 9 (x[6], relative 0.06) from 620 to 1060 K. Status: validated (reference: published values, named on the page of the test).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -88989,6 +89007,30 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 8.65914915,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 143.7685257,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 743.6336568,
+                "tolerance": 0.06,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }
@@ -101255,7 +101297,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.PumpEfficiency_LowSpeed",
-      "description": "Default efficiency curves of both pump families while the speed falls to zero (relative 1e-6). Status: validated (reference: affinity laws and the parabola through three points, by hand).",
+      "description": "Default efficiency curves of both pump families while the speed falls to zero, and with speed and flow backwards (relative 1e-6). Status: validated (reference: affinity laws and the parabola through three points, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -101374,6 +101416,78 @@
               {
                 "time": 1,
                 "value": 0.7,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.4,
+                "value": 0.8866666667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 0.8866666667,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
