@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.SolubilityInMetals",
   "status": "active",
   "date_added": "2026-12-26T02:38:47.955563+00:00",
-  "last_updated": "2026-12-26T02:38:47.955563+00:00",
+  "last_updated": "2026-12-26T13:27:51.998026+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T02:38:30+00:00"
+    "run_started": "2026-12-26T13:20:13+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000118,
+      "cpu_time_integration": 0.000122,
       "result_points": 22,
       "accepted_steps": 15,
       "f_evaluations": 15,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 35,
-      "scalar_equations": 35,
-      "original_components": 12,
-      "original_variables": 82,
-      "original_unknowns_scalars": 35,
-      "original_equations": 21,
-      "nontrivial_equations": 16,
-      "constants": 37,
-      "free_parameters": 284,
-      "parameter_depending": 18,
+      "scalar_unknowns": 43,
+      "scalar_equations": 43,
+      "original_components": 16,
+      "original_variables": 108,
+      "original_unknowns_scalars": 43,
+      "original_equations": 27,
+      "nontrivial_equations": 20,
+      "constants": 46,
+      "free_parameters": 398,
+      "parameter_depending": 24,
       "outputs": 2,
-      "time_varying_variables": 10,
-      "alias_variables": 4,
+      "time_varying_variables": 13,
+      "alias_variables": 6,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.48,
+      "translation_wall": 2.12,
       "sim_wall": 0.03,
-      "other_wall": 0.04,
-      "total_wall": 2.55
+      "other_wall": 0.03,
+      "total_wall": 2.18
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0003650000144261867,
-      "min": 0.00024399999529123306,
-      "max": 0.0003650000144261867
+      "final": 0.0004140000091865659,
+      "min": 0.0002899999963119626,
+      "max": 0.0004140000091865659
     },
     {
       "name": "EventCounter",
@@ -93,7 +93,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 5,
+  "n_vars": 6,
   "time": [
     0.0,
     0.0500000007,
@@ -262,6 +262,35 @@
         119.581482,
         121.582298,
         121.582298
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "nickel9.kSs[1]*D_nickel.D_abs[1]/1e-12",
+      "values": [
+        8.55605698,
+        12.3163214,
+        17.3063202,
+        23.7932358,
+        32.0708504,
+        42.4573174,
+        55.2924156,
+        70.9344864,
+        89.757103,
+        112.145615,
+        138.493637,
+        169.199585,
+        204.6633,
+        245.282852,
+        291.451569,
+        343.555237,
+        401.969696,
+        467.058472,
+        539.171021,
+        618.64093,
+        705.784485,
+        705.784485
       ]
     }
   ]
