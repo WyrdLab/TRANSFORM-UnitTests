@@ -152,7 +152,7 @@ This follows from the balance of the neutrons. The volume $i$ makes $\nu \phi_i 
 $P = Q/W$ per second, and with the generation time $\Lambda$ there are $\Lambda P$ neutrons, so $\Lambda\,dP/dt = (\rho - \beta) P + \sum \lambda_j C_{ij} + S$. The model takes $W$ as constant in $dP/dt$, because
 the amounts of the isotopes change slowly.
 
-The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than 0.1 %. In a chain each pass can settle one more product, so it may make one pass more than there are
+The function `Initial_FissionProducts` goes through the list of products again and again until the amounts change by less than one part in 1e10. In a chain each pass can settle one more product, so it may make one pass more than there are
 products. The amounts at equilibrium are $N_1 = y F/(\lambda_1 + \sigma_1 \phi)$ and $N_j = \lambda_{j-1} N_{j-1}/(\lambda_j + \sigma_j \phi)$.
 
 Where the share $b$ of the decays of a second product makes the first again, the result needs many passes, the more the nearer $b$ is to 1. With $F$ fissions per second, the decays per second are
@@ -233,6 +233,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DataRecords_Sources` | data records: delayed neutrons after a fission burst for both sets of six groups, half-lives of H-3, Te-135, I-135, Xe-135, He-6 and Sb-125, energy of the electrons and gamma rays per decay of H-3, Te-135, I-135 and Xe-135 in three records, decay heat of eleven groups | groups within 0.2 % of ENDF/B-VII.0 and Keepin, half-lives within 1 % of ENSDF, energies and the half-life of Sb-125 within 0.2 % of ENDF/B-VIII.0; the decay heat is only locked against change |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_SevenVolumes` | `Regions_1` with seven volumes at 1 MW, with equal shares of the power and with a sine shape | rise of the water temperature by hand within 1e-3; heat conducted along the pins, which this leaves out, moves it by up to 6e-5 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_NominalPower` | the examples `Regions_1_Test`, `Regions_2_Test` and `Regions_3_Test`: a steady start at nominal power (1 MW, 1 GW, 1 GW), for which the reactivity is found, and a control rod of 0.001 from 100 to 250 s | nominal power until 100 s, and for the last two at 1000 s, within 1e-5; the first at 101 and 102 s within 1e-3 of the kinetics without feedback; water temperature by the energy balance with IF97 within 1e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.StartTemperatures_Regions` | default start temperatures of `Regions_2` and `Regions_3` with a different material in each layer, then cooling to the water temperature | start and end by hand; the time between is only locked against change |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
