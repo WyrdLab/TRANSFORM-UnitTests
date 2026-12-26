@@ -82089,6 +82089,63 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Valves.Valves_NoCoefficient",
+      "description": "ValveIncompressible in water and ValveCompressible in air with use_Re = true between constant pressures: mass flow rate without a value for Kv or Cv, 0, and with one, within 1e-3 relative. Status: validated (reference: equations of IEC 60534 and ISA S.75 by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "tolerance": 1e-09,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.55063,
+                "tolerance": 0.00055,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "tolerance": 1e-09,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.0607088,
+                "tolerance": 6.1e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_StoppedFlow",
       "description": "The flow of helium through both adsorber beds falls from 0.03 kg/s to zero, rests from 0.3 to 0.6 s and rises to 0.02 kg/s. x[1], x[2]: parent and daughter behind the first bed, x[3], x[4]: iodine-135 and xenon-135 behind the sparse bed, relative 1e-4, zero at rest. x[5], x[6]: TraceSeparator without port_sepFluid, relative 1e-6. Status: validated (reference: decay during the residence time K*m/V and a balance of the substances, by hand).",
       "metrics": {
