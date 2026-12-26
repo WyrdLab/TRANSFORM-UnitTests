@@ -171,19 +171,24 @@ error (no `omc`, the Modelica library did not load, the copy failed), timeout
 (`--timeout`, default 600 s), `omc` failed, or no result. Its unit tests use a fake `omc` and need no
 OpenModelica: `python3 -m unittest scripts/test_check_om_load.py`.
 
-## Package-structure check
+## Package-structure and language check
 
 `scripts/check_package_files.py` fails when a folder under `TRANSFORM/` (outside
 `Resources/`) holds Modelica files or a `package.order` but no `package.mo`. No
 tool loads such a folder, so its classes cannot be used and it is dead code that
-looks alive; eight were removed in TRANSFORM 1.4.0. Run it with the conversion
-guard before merging any library PR that changes `TRANSFORM/` (Python 3 only):
+looks alive; eight were removed in TRANSFORM 1.4.0. It also fails on three faults
+that Dymola and OpenModelica accept without a message, but stricter tools refuse:
+a byte order mark at the start of a file, `each` on a component that is not an
+array, and `Evaluate` on a variable that is not a parameter or constant. It
+searches the text; what it can miss or report wrongly is in its docstring. Run it
+with the conversion guard before merging any library PR that changes `TRANSFORM/`
+(Python 3 only):
 
 ```bash
 python3 scripts/check_package_files.py                  # library at ../TRANSFORM-Library
 python3 scripts/check_package_files.py --library PATH
 ```
 
-Exit codes: `0` pass; `1` one or more such folders (each is printed); `2` setup
+Exit codes: `0` pass; `1` one or more such folders or faults (each is printed); `2` setup
 error (no `TRANSFORM/package.mo`). Unit tests:
 `python3 -m unittest scripts/test_check_package_files.py`.
