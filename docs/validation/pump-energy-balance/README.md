@@ -147,6 +147,6 @@ The warning names `Pump_FourQuadrant`, whose tests cover zero flow, reverse flow
 | `TRANSFORMTest.Fluid.Machines.Pump_PressureControl` | two `Pump` with `controlType = "pressure"`, the inlet or the outlet state exposed, and `Pump_Controlled` with `"pressure_a"`, set points not given | each holds its port at the start pressure of that port, 1 or 3 bar, within 1e-9 |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_LockedRotor` | both turbo pumps held at zero speed, flow imposed from forward through zero to reverse | runs from the start at zero speed; the two pump models give the same pressure change and torque |
 
-Not covered by a test: `V > 0` with steady initial balances, media with several substances, and `Pump_wShaft` below zero speed.
+Not covered by a test: `V > 0` with steady initial balances, media with several substances, and `Pump_wShaft` turning backwards at more than 10 % of the nominal speed.
 
 ![Motor trip of both turbo pumps: flow and speed, the enthalpy rise without a volume, the held enthalpy with V = 1 L](figure.svg)

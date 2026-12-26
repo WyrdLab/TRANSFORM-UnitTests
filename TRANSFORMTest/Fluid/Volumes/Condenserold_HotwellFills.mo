@@ -47,6 +47,6 @@ enters at the top and cold water through the drain; the tubes take no heat.</p>
 <p>x[1], x[2]: pressure (0.1 bar) and level of a condenser that starts 0.1 m below the top of its hotwell. x[3], x[4]: the same for one that starts at the
 top of the hotwell.</p>
 <p>Status: validated for the end of the run (reference: mass and energy of saturated water and steam in the whole vessel, IAPWS-IF97, and the area of a
-circle segment, outside Modelica: 0.24307 bar and 0.2414 m, 0.7517 bar and 0.3220 m, met within 1e-4 and 0.2 mm).</p>
+circle segment, outside Modelica: 0.24307 bar and 0.2414 m, 0.7517 bar and 0.3220 m, met within 3e-4 and 0.3 mm).</p>
 </html>"));
 end Condenserold_HotwellFills;

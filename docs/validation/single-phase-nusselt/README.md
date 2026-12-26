@@ -49,7 +49,7 @@ $$\text{smooth:} \quad \xi = \left(1.8 \log_{10} Re - 1.5\right)^{-2}$$
 
 $$\text{rough:} \quad \xi = \left[-2 \log_{10}\left(g - \frac{5.02}{Re} \log_{10}\left(g + \frac{13}{Re}\right)\right)\right]^{-2}, \qquad g = \frac{2 e}{7.54\, d}$$
 
-The denominator for rough pipes is kept at 0.45 or more, a value it goes below only for a Prandtl number under 0.5, outside the range of the equation. The functions take the size of the Reynolds number, so flow in
+The denominator for rough pipes is kept at 0.45 or more, a value it goes below only for a Prandtl number under 0.5, outside the range of the equation, or a relative roughness above 0.1. The functions take the size of the Reynolds number, so flow in
 either direction has the same Nusselt number.
 
 ## Tests

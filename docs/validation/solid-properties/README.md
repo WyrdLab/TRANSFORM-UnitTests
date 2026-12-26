@@ -52,12 +52,12 @@ $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
 | FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
 | Lambda_fT_d_7763_cp_fT | conductivity, constant above 800 °C | EN 1993-1-2:2005, clause 3.4.1.3, carbon steel, 27.3 W/(m K) | 800 to 1200 °C | 3 % |
-| Glass fiber | heat capacity, enthalpy | NCEL CR 83.005, Table 3-14, 0.23 Btu/(lb °F), organically bonded | 300 to 600 K | within 0.4 % |
+| Glass fiber | heat capacity, enthalpy | NCEL CR 83.005, Table 3-14, 0.23 Btu/(lb °F), organically bonded | 300 to 600 K / 400 to 600 K | within 0.4 % |
 | YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
 | Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
 | Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
 | Zirconium hydride | density | IAEA-THPH, Table 4.2 | room temperature | within 0.5 % |
-| Zirconium hydride | heat capacity, enthalpy | LA-UR-24-23049, Fig. 7 | 300 to 900 K | none, same equation |
+| Zirconium hydride | heat capacity, enthalpy | LA-UR-24-23049, Fig. 7 | 300 to 900 K / 400 to 900 K | none, same equation |
 | Zirconium hydride | conductivity | diffusivity of INL/RPT-22-68555 Rev. 2, Eq. 9, times density and heat capacity | 300 to 900 K | within 1 % |
 
 ## Elements
@@ -76,7 +76,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | --- | --- | --- |
 | `TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity` | heat capacity and enthalpy of glass fiber from 300 to 600 K | within 0.4 % |
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
-| `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity and enthalpy of SS304_TRACE and SS316_TRACE from 300 to 1700 K | within 0.1 % |
+| `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity of SS304_TRACE and SS316_TRACE from 300 to 1700 K, and their enthalpy from 400 K | within 0.1 % |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Beryllium_Conductivity` | conductivity of beryllium from 300 to 1560 K | within 1 % |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |

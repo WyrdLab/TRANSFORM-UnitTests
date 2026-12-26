@@ -90154,7 +90154,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.TransportDelay_Reversal",
-      "description": "Specific enthalpy (x[1], x[2]) and trace substance (x[3], x[4]) at both ends of a TransportDelayPipe whose flow turns before the pipe is flushed, against their baseline.",
+      "description": "Specific enthalpy (x[1], x[2]) and trace substance (x[3], x[4]) at both ends of a TransportDelayPipe whose flow turns four times, against their baseline.",
       "metrics": {
         "combinator": "and",
         "children": [

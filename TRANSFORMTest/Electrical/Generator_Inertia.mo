@@ -46,6 +46,6 @@ equation
 torque rises. x[2], x[3]: electrical power and frequency at a grid with a droop of 4 %, from a start at 49 Hz. x[4]: electrical power at a frequency that rises, with the inertia neglected (<code>SteadyState</code>).
 x[5]: frequency of a machine that gets 600 kW and gives 340 kW at the efficiency 0.85, from a start at 45 Hz: the remaining 200 kW speed up its 300 kg.m2.
 x[6]: electrical power of a machine whose inertia is a rotor on its shaft, at a grid of 58 Hz with a droop of 3 %; it starts at its <code>f_start</code> of 60 Hz.</p>
-<p>Status: validated (reference: x[1], x[4], x[5] by hand, x[2], x[3] and x[6] from an integration of <code>J*domega/dt = tau - W/(eta*omega)</code> in Python).</p>
+<p>Status: validated (reference: x[1], x[4], x[5] by hand, x[2], x[3] and x[6] from an integration of <code>J*domega/dt = tau - W/(eta*omega)</code> in Python, with <code>eta*W</code> for <code>W/eta</code> while the machine takes power).</p>
 </html>"));
 end Generator_Inertia;
