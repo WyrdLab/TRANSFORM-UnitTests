@@ -96924,6 +96924,120 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Tee_StartLowPressure",
+      "description": "A wye at 3 bar with 3 and 1 kg/s starts with all default values; x[1], x[2]: loss coefficients of the straight leg and the branch (relative 1e-4). Status: validated (reference: equations of Crane, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1,
+                "value": -0.0625,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1,
+                "value": 0.51013661,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Math.Easing_CircleEnds",
+      "description": "Circular easing. x[1], x[2]: 1e5 times the distance from the end value close to the steep end (relative 1e-4), x[3], x[4]: the curves (absolute 1e-6). Status: validated (reference: equation of a circle, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1,
+                "value": 2.236068,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1,
+                "value": 2.236068,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.5,
+                "value": 0.66143783,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 0.8660254,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.5,
+                "value": 0.96824584,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.5,
+                "value": 0.03175416,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 0.1339746,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.5,
+                "value": 0.33856217,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
