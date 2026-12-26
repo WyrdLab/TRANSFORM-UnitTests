@@ -12,6 +12,10 @@ $$h(T) = \int_{T_\mathrm{ref}}^{T} c_p(T')\, \mathrm{d}T'$$
 
 The tests check this for the materials listed as "enthalpy" below. The integrals are calculated by hand with Simpson's rule from the published heat capacity.
 
+`PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
+
+$$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
+
 ## Metals and alloys
 
 | Material | Property | Reference | Range | Difference |
@@ -29,6 +33,9 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
 | Rhenium | conductivity | Ho, Powell and Liley 1972 | 300 to 2600 K | within 1 % |
 | Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
+| Cr225Mo1 | density; heat capacity, enthalpy | IAEA-THPH, Table 6.10 for low-alloy steel; Table 6.13 and Eq. 6.23 for steels with 2 % chromium | 20 to 1000 °C | none; within 0.3 % |
+| Inconel625 | heat capacity / conductivity | Special Metals, bulletin | 21 to 982 °C | within 0.5 % / 1.2 % |
+| Inconel690 | conductivity | Special Metals, bulletin SMC-079 | 100 to 1000 °C | within 0.5 % |
 | Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
 | Copper.OFHC_RRR200 | conductivity | Ho, Powell and Liley 1972 | 400 to 700 K | none, same table |
 | Copper.OFHC_RRR200 | heat capacity / enthalpy | NIST, OFHC copper, and NIST-JANAF tables | 50 to 700 K / 100 to 700 K | within 1.5 % |
@@ -73,6 +80,9 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Beryllium_Conductivity` | conductivity of beryllium from 300 to 1560 K | within 1 % |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
+| `TRANSFORMTest.Media.Solids.SplineAlloys_Enthalpy` | enthalpy of tungsten, molybdenum and a table of four rows from 260 to 1360 K, its time derivative, a heated block of tungsten | within 1e-7 of the integrals calculated outside Modelica; block within 2e-6 |
+| `TRANSFORMTest.Media.Solids.Alloys_Tables` | heat capacity, enthalpy and density of Cr225Mo1, heat capacity and conductivity of Inconel 625, conductivity of Inconel 690 at rows of the tables | all within the differences given |
+| `TRANSFORMTest.Media.Solids.OwnFunctions_Materials` | a material that extends UO2 or Inconel 625 and replaces the conductivity or the density: a steady plate, heat capacity, conductivity, density | law of Fourier and straight lines by hand, ORNL/TM-2000/351, Eq. 4.2, within 1e-6 |
 | `TRANSFORMTest.Media.Solids.Copper_HeatCapacity` | heat capacity, enthalpy and conductivity of copper from 50 to 750 K | within 1.5 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Rhenium_Conductivity` | conductivity of rhenium from 300 to 2600 K and its limit below 0 K | within 1 % |

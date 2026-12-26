@@ -160,7 +160,8 @@ report, the join near dry steam, and the film near the critical pressure.
 - Jauregui Chavez, V., Imke, U. and Sanchez-Espinoza, V. H. *Nuclear Engineering and Design* 388, 2022, 111631 (Biasi, equations 2 to 7).
 - Koehler, W. and Hein, D. *Influence of the Wetting State of a Heated Surface on Heat Transfer and Pressure Loss in an Evaporator Tube*. NUREG/IA-0003, 1986 (Kon'kov, equation 3-2).
 - U.S. Nuclear Regulatory Commission. NUREG/KM-0011, data file ML22264A009 (measured dryout points).
-- Lienhard, J. H. V and Lienhard, J. H. IV. *A Heat Transfer Textbook*, 6th edition. Phlogiston Press, 2024 (condensation, equation 8.62b).
+- Lienhard, J. H. V and Lienhard, J. H. IV. *A Heat Transfer Textbook*, 6th edition. Phlogiston Press, 2024 (condensation, equations 8.61 and 8.62b, with 0.9428 and $h_{lv}[1 + (0.683 - 0.228/Pr) Ja]$: up to 0.2 % less in the test).
+- Incropera, F. P. and DeWitt, D. P. *Fundamentals of Heat and Mass Transfer*, 6th edition, 2007 (condensation, the form used).
 - Chen, J. C. *A Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow*. BNL 6672, 1962.
 - Ganesan, V., Patel, R., Hartwig, J. and Mudawar, I. *Int. J. Heat Mass Transfer* 179, 2021, 121656 (fits of $F$ and $S$).
 - Reddy, D. G. and Fighetti, C. F. *Parametric Study of CHF Data, Volume 2*. EPRI NP-2609, 1983.

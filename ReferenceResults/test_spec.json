@@ -410,30 +410,6 @@
       }
     },
     {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.CheckDelayTime",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
-        }
-      }
-    },
-    {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.Test1_MultiSpeciesMultiTrace",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
-        }
-      }
-    },
-    {
-      "model": "TRANSFORM.Fluid.Pipes.Examples.TransportDelayPipeTests.Test2_MultiSpeciesMultiTrace",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete; TransportDelayPipe passes a continuous one"
-        }
-      }
-    },
-    {
       "model": "TRANSFORM.Fluid.Volumes.Examples.ExpansionTank2_Test",
       "backends": {
         "OpenModelica": {
