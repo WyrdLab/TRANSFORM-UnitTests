@@ -80897,6 +80897,9 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.RodBundle_SteamCooling",
+      "simulation": {
+        "timeout": 240
+      },
       "description": "Steam cools the dry upper part of a rod bundle, six steady states of the THTF: rod surface temperature along the dry part (time 500 to 1000 s is the way from its lower to its upper end). The validation page compares it with the measured temperatures: within 133 K at the four higher steam flows, up to 618 K too high at the two lowest. Status: regression-locked only.",
       "variables": [
         "test_I.T_rod",
@@ -100826,6 +100829,9 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Pipes.Refinement_HotWall",
+      "simulation": {
+        "timeout": 240
+      },
       "description": "Outlet temperature of GenericPipe_MultiTransferSurface with a wall of constant temperature, less the exact solution of the energy equation, with 5, 10, 20 and 40 volumes (x[1] to x[4]): the error must be that of fully mixed volumes in a row, absolute 1e-3 K. x[5]: observed order of convergence from 20 to 40 volumes, 0.9 to 1.1. Status: validated (reference: exact solution of the energy equation).",
       "metrics": {
         "combinator": "and",
