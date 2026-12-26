@@ -5116,6 +5116,47 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.AdsorberBeds_SteadyEnergy",
+      "description": "Both adsorber beds with a steady energy balance. x[1]: temperature behind the first bed, 0.03 kg/s of humid air with 0.3 kg/kg of water that take up 900 W. x[2]: behind the sparse bed, 0.025 kg/s with 0.2 kg/kg that flow backwards and take up 600 W (0.05 K). Status: validated (reference: heat balance with the enthalpies of humid air and steam, IAPWS).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1,
+                "value": 393.497,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1,
+                "value": 400.169,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt",
       "description": "Nusselt numbers of liquid metal at Peclet 150 to 4000. x[1], x[2]: tube with constant wall temperature and with constant heat flux, x[3], x[4]: rod bundles with a pitch-to-diameter ratio of 1.3 and 1.8 (relative 1e-5). Status: validated (reference: Eq. 2, 3 and 7 of Pfrang and Struwe, FZKA 7352, 2007).",
       "metrics": {
