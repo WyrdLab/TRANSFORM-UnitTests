@@ -34,7 +34,7 @@ model Metals_Sources "Properties of metals and alloys compared with published va
   SI.SpecificEnthalpy hs[6]={AN.specificEnthalpy(AN.setState_T(T)),T304.specificEnthalpy(T304.setState_T(T)),Zr.specificEnthalpy(Zr.setState_T(T)),
       Mo.specificEnthalpy(Mo.setState_T(T_h)) - Mo.specificEnthalpy(Mo.setState_T(298.15)),
       W.specificEnthalpy(W.setState_T(T_h)) - W.specificEnthalpy(W.setState_T(298.15)),
-      Re.specificEnthalpy(Re.setState_T(T)) - Re.specificEnthalpy(Re.setState_T(300))} "Differences from 25 degC, for rhenium from 300 K";
+      Re.specificEnthalpy(Re.setState_T(T))} "Differences from 25 degC, for rhenium the enthalpy itself";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=27, x=cat(1, lambdas, lambdas_pure, ds, cps, hs))
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.05, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
