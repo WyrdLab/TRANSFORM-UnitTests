@@ -8476,6 +8476,31 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.WallState_GasMixture",
+      "description": "Nusselt numbers of Sieder and Tate (x[1], x[2]) and viscosity at the wall (x[3], x[4]) of hydrogen and nitrogen with two compositions, against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions",
       "description": "Alphas_TwoPhase_4Region with water at 70 bar. Given coefficients of 5000, 300 and 40 W/(m2.K) for boiling, post-CHF and vapor: the coefficient at qualities of 0.5 to 1 with dryout at 0.7, relative 1e-4 (x[1]). Post-CHF coefficient for a wall 250 K above (x[2]), 20 K below saturation (x[3]) and at 1150 K (x[4]), downward flow, relative 0.02. The function with given properties, downward flow (x[5]) and at 5 bar (x[6]), relative 1e-5, and its status for both directions (x[7], x[8]). Water at rest at 190 bar, wall 0.5 K below saturation: zero (x[9]). Coefficient at a quality of 0.6 with dryout at 0.65 and a half width of 0.15: hot wall (x[10]), relative 1e-4, and cold wall, which does not dry out (x[11]), relative 1e-6. Post-CHF coefficients at 190 bar with walls 0.9 K above and 20 K below saturation: equal (x[12]). Status: validated (reference: smooth step between the coefficients on both sides of each change; Groeneveld's correlation by hand with steam properties of CoolProp).",
       "metrics": {
@@ -20765,6 +20790,106 @@
               }
             ]
           },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.OpenEnds_MomentumFlux",
+      "description": "Heated air between ends without a volume: pressure drop of both pipe classes (x[1], x[2]) and temperature of the last volume (x[3], x[4]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.LumpedPressure_WorkAndNodes",
+      "description": "Flow work in rising pipes of unequal section with one pressure (x[1], x[2]) and sum of summary.xpos of pipes with one volume (x[3], x[4]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.TransportDelay_Reversal",
+      "description": "Specific enthalpy (x[1], x[2]) and trace substance (x[3], x[4]) at both ends of a TransportDelayPipe whose flow turns before the pipe is flushed, against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.TwoWalls_UnequalThickness",
+      "description": "Pipe with two walls of unequal thickness: heat flow rates (x[1], x[2]), temperature step at the contact (x[3]) and volume of the second wall in the second length (x[4]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
           {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
@@ -52394,6 +52519,39 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Nusselt_PipesAndDuctsLimits",
+      "description": "Nusselt numbers for a negative Reynolds number (x[1] to x[3]), of ducts given by the longer side (x[4], x[5]) and of a very rough pipe from a Prandtl number of 0.1 (x[6]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_RodBundles",
       "description": "Nu_Borishanskii (x[1]), Nu_FFTF (x[2]) and Nu_modifiedSchad (x[3]) for Peclet numbers of 50 to 1000 and pitch-to-diameter ratios of 1.12 to 1.42. Relative 1e-6. Status: validated (reference: the published equations, written out outside Modelica).",
       "metrics": {
@@ -56942,6 +57100,64 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[9]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd",
+      "description": "Pressure drop of a rising pipe with cold water below and warm water above, flow up and down, in the five flow models with continuousFlowReversal (x[1] to x[5]) and in SinglePhase_Developed_2Region_Simple (x[6]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_JoinedLaws",
+      "description": "Reynolds number from the pressure drop across the end of the transition (x[1] forward, x[2] backward) and friction factor of Serghides where its estimates agree (x[3]) and beyond (x[4]), against their baseline.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
           }
         ]
       }

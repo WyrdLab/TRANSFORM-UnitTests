@@ -13,6 +13,7 @@ PhaseSeparation_BubblesAndDrops
 PhaseSeparation_BubbleRelease
 TubeBank_Grimison
 WallHeat_ZeroFlow
+WallState_GasMixture
 PostCHF_FourRegions
 Dryout_Regions
 BoilingStart_Regions
@@ -27,6 +28,8 @@ PhaseInterface_Transfer
 Friction_GivenFactor
 VoidFraction_SlipRatio
 Friction_StaticHead
+Friction_ColdAndWarmEnd
+Friction_JoinedLaws
 Geometry_PipesAndRings
 WallHeat_OneSurface
 WallHeat_TurbulentCorrelations
