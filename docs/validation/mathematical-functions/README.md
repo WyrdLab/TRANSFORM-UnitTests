@@ -24,7 +24,7 @@ and the slope off that the published Expo and Elastic have at $s = 0$. The slope
 **Smooth steps.** `spliceTanh`: $\tfrac12 (1 + \tanh\tan\frac{\pi x}{2 \Delta x})$ for $|x| < \Delta x$, 0 and 1 outside. `sigmoid` and `spliceSigmoid`:
 $1/(1 + e^{-kx})$, which `spliceSigmoid` sets to 0 or 1 within $10^{-9}$ of them. `spliceCosN` and `smoothing_cosN`: the integral of $\cos^n$ from
 $-\pi/2$ to $\pi x/\Delta x$, kept within $\pm\pi/2$, over the integral up to $\pi/2$; here $\Delta x$ is the whole width of the step, and `smoothing_cosN` falls from 1 to 0.
-The first $n$ derivatives of the step are continuous; `smoothing_cosN` declares one, which holds for every $n$ from 1 to 4, and `spliceCosN` four, so a derivative above the $n$-th should not be used.
+The first $n$ derivatives of the step are continuous; both functions declare one, which holds for every $n$ from 1 to 4.
 
 **Smooth maximum and minimum.** With $k = 4/\Delta x$, `smoothMax_exponential` is $\frac1k \ln(e^{k x_1} + e^{k x_2})$ and `smoothMin_exponential` is $-\frac1k \ln(e^{-k x_1} + e^{-k x_2})$: above
 the larger and below the smaller value, by $\Delta x \ln 2/4$ where both are equal. With $h = \max(\Delta x - |x_1 - x_2|, 0)$, `smoothMin_quadratic` is $\min(x_1, x_2) - h^2/(4 \Delta x)$ and `smoothMin_cubic`
@@ -36,8 +36,8 @@ $\left(\frac{3 - z}{2} \Delta x^{z - 1} + \frac{z - 1}{2} \Delta x^{z - 3} x^2\r
 **Splines.** `cubicHermiteSpline` is the cubic through two points with given slopes. `cspline` joins several, with straight lines outside.
 `regFun3` joins two points with given slopes $d_1$, $d_2$ without leaving the range between them: with one cubic where that is possible, otherwise with a cubic, a straight line and a cubic. The slope of the line is a quarter of the
 smaller one of the mean slope between the points and the slope of the single cubic at its inflection point, but at least a tenth of the mean slope, and at least the slope at which the two cubics
-fill the whole interval. `PerformanceCurve` is a spline through the points of a pump curve, moved to the speed ratio $r$ with
-the similarity laws: it returns $f(x/r)$, and the pump models multiply the head by $r^2$. In $x/r$ the ratio is kept above half of `delta`.
+fill the whole interval. `PerformanceCurve` is a spline through the points of a pump curve, taken at the speed ratio $r$:
+$f(x/r)$, where $r$ in the division stays above half of `delta`. The other factor of the similarity laws, such as $r^2$ for a head, is left to the model that uses the function.
 
 **Others.** `arrheniusEquation`: $A \exp(-(E_a/(R T))^\beta)$. `pochhammer`: $(q)_n = q (q + 1) \cdots (q + n - 1)$.
 `hypergeometric2F1`: $\sum_{i=0}^{n} \frac{(a)_i (b)_i}{(c)_i} \frac{z^i}{i!}$, for $|z| < 1$. `integral_TrapezoidalRule`: $\sum (x_{i+1} - x_i)(y_{i+1} + y_i)/2$.

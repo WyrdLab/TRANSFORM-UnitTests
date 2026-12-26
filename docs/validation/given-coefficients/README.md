@@ -27,6 +27,6 @@ All in `TRANSFORMTest.HeatAndMassTransfer.Resistances`.
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `Convection_GivenCoefficients` | two substances through a film in opposite directions, a closed port, the second of two segments with `AlphasM`, three heat sources joined by `Collector`, and a wall with `Ideal` | the resistances by hand within 1e-6 |
-| `SemiInfinitePlane_Start` | a step of 100 K, from the first instant | the equation above after 50 and 100 s within 1e-6; finite at the start |
+| `SemiInfinitePlane_Start` | a step of 100 K, from the first instant | the equation above at 50.001 and 100.001 s after the step within 1e-6 (the elapsed time starts at `t_0` = 1 ms); finite at the start |
 | `ConvectionMedia_Defaults` | default areas of `ConvectionMedia`, `ConvectionMedia_singleNode` and `Mass.ConvectionMedia` for 2 m of pipe and of a square duct | by hand within 1e-6; the velocity is compared with the baseline only |
 | `ConvectionMedia_Water` | `ConvectionMediaSimple` and `ConvectionMedia_singleNode` with water | the first by hand within 1e-6; the second, turbulent flow in a smooth pipe, the equation of [single-phase-nusselt](../single-phase-nusselt/README.md) with IAPWS-IF97 properties within 1e-3 |
