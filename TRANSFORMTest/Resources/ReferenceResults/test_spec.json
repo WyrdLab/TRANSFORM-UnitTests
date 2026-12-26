@@ -1058,18 +1058,7 @@
         "unitTests.x[5]",
         "unitTests.x[6]"
       ],
-      "description": "As Friction_ColdAndWarmEnd, but with water at 90 degC below and 20 degC above and flow from 0.4 kg/s up to 0.35 kg/s down. unitTests.x[1..6]: the same pressure drops. Without the smooth curve for the static head they fall by 1.3 kPa at rest. Validated (reference: hand calculation with the friction factors of Swamee and Jain and of fully rough flow and properties of IAPWS-IF97, outside the curve that joins both directions)."
-    },
-    {
-      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure_WarmBelow",
-      "variables": [
-        "unitTests.x[1]",
-        "unitTests.x[2]",
-        "unitTests.x[3]",
-        "unitTests.x[4]",
-        "unitTests.x[5]"
-      ],
-      "description": "As Friction_FlowFromPressure, but with water at 90 degC below and 20 degC above. unitTests.x[1..5]: the same mass flow rates. Without the smooth curve for the static head they jump at rest. Validated (reference: hand calculation with the friction factors of Colebrook and of fully rough flow and properties of IAPWS-IF97, outside the curve that joins both directions)."
+      "description": "As Friction_ColdAndWarmEnd, but with water at 90 degC below and 20 degC above and flow from 0.4 kg/s up to 0.35 kg/s down. unitTests.x[1..6]: the same pressure drops. They fall by the difference of the two static heads, 1.3 kPa, within m_flow_small at rest. Validated (reference: hand calculation with the friction factors of Swamee and Jain and of fully rough flow and properties of IAPWS-IF97, outside the band of m_flow_small at rest)."
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL",
