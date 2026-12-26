@@ -1893,11 +1893,6 @@
     {
       "model": "TRANSFORMTest.Fluid.Gravity.Gravity_DymolaOnly",
       "description": "unitTests.x[1]: static head of TransportDelayPipe over rho*g*dheight, minus 1. x[2]: pressure at the bottom of Condenser2 over that of the steam, over rho*g*level, minus 1. Gravity starts at 1.62 m/s2 and doubles during the run. Validated (reference: hydrostatics, density*gravity*height by hand).",
-      "backends": {
-        "OpenModelica": {
-          "skip": "does not translate: OpenModelica requires spatialDistribution's positiveVelocity to be discrete and TransportDelayPipe passes a continuous one; it also finds no start for Condenser2"
-        }
-      },
       "metrics": {
         "combinator": "and",
         "children": [
