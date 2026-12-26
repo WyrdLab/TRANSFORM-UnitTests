@@ -12,7 +12,7 @@ $$\dot Q\, R = T_a - T_b, \qquad \dot n_k\, R_k = C_{a,k} - C_{b,k}$$
 In this form a resistance of 0 is allowed: both sides then have the same temperature or concentration, and the other
 resistances in the row set the flow. Two fixed temperatures with nothing but a resistance of 0 between them have no
 solution, and two bodies that both start at a given temperature or concentration cannot start with it: the model
-does not translate or stops at the start. Give a small resistance there, or a start value to one of the two bodies only.
+does not translate or stops at the start. Give a small resistance there.
 
 | Model | $1/R$ for heat |
 | --- | --- |
