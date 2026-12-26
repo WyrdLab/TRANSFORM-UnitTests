@@ -47,7 +47,7 @@ model Metals_Sources "Properties of metals and alloys compared with published va
 <p>x[22] to x[27], enthalpy above 25 degC: AlloyN, SS304_TRACE and ZrNb_E125 from 400 to 1000 K, molybdenum and tungsten from 600 to 1500 K, rhenium
 above 300 K.</p>
 <p>Status: validated (reference: AK Steel bulletins, ANL-75-55, Haynes International, IAEA-THPH, a report of 1988 on HT9, NIST cryogenic data and the NIST-JANAF tables;
-measurements of the Georgia Institute of Technology for the heat capacity of alloy N). Regression-locked only: x[22], x[23] and x[27], integrals by hand of the heat
+measurements of the Georgia Institute of Technology for the heat capacity of alloy N). Regression-locked only: x[22] and x[27], integrals by hand of the heat
 capacities in the packages.</p>
 </html>"));
 end Metals_Sources;
