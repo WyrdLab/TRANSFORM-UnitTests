@@ -31464,7 +31464,7 @@
     },
     {
       "model": "TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange",
-      "description": "Effectiveness-NTU relations with a ratio of the heat capacity rates of 0 (x[1] to x[4], cross flow x[7] to x[11]) and 0.02 (x[5], x[6]), relative 1e-6, x[7] to x[11] 1e-5. Status: validated (reference: 1 - exp(-NTU); heat balance of a cross flow with one stream mixed, integrated outside Modelica).",
+      "description": "Effectiveness-NTU relations with a ratio of the heat capacity rates of 0 (x[1] to x[4], cross flow x[7] to x[11]), 0.02 (x[5], x[6]), and 0.004 to 0.006 (parallel flow x[12], its NTU x[14], one shell pass x[13]), relative 1e-6, x[7] to x[11] 1e-5. Status: validated (reference: 1 - exp(-NTU); heat balance of a cross flow with one stream mixed, integrated outside Modelica; temperature equations of parallel flow and of one shell with two tube passes, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -31860,6 +31860,114 @@
                 "time": 1.0,
                 "value": 2.302585093,
                 "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.2589971877,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.7045134991,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.8803595427,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.9497662743,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9771612289,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.2589803501,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.7047473901,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.8811758853,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.9510825087,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9787941049,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[14]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.2232510475,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.4705244162,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.8002077438,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1.2964000331,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 2.3299293599,
+                "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
             ]
