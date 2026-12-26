@@ -83144,7 +83144,7 @@
     },
     {
       "model": "TRANSFORMTest.Controls.Integral_StartAndOff",
-      "description": "On-off PI controllers with different factors on the set point and the measurement, off for 100 s and then on: output of LimPID_Hysteresis (x[1]) and LimPID_HysteresisTimer (x[2]), absolute 1e-9 while off; output of PI_Control2 (x[3]) and PID_Control2, LimPIDold (x[4]) from a given xi_start with initType = NoInit. Relative 1e-6. Status: validated (reference: the controller equations by hand).",
+      "description": "On-off PI controllers with different factors on the set point and the measurement, off for 100 s and then on: output of LimPID_Hysteresis (x[1]) and LimPID_HysteresisTimer (x[2]), absolute 1e-9 while off; output of PI_Control2 (x[3]) and PID_Control2, LimPIDold (x[4]) from a given xi_start with initType = NoInit; the on-off controllers with a factor of 0 on the set point (x[6], x[7], absolute 1e-5). Relative 1e-6. Status: validated (reference: the controller equations by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -83279,6 +83279,74 @@
                 "tolerance_mode": "rel"
               }
             ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 50,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 99,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 150,
+                "value": -2.8,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200,
+                "value": -4.2,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 50,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 99,
+                "value": 0.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 150,
+                "value": -5.25,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200,
+                "value": -8.166666666666666,
+                "tolerance": 1e-05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
