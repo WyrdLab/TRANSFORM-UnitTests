@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Volumes.Tanks_SteadyAndSpeciesStart",
   "status": "active",
   "date_added": "2026-12-26T02:12:48.051256+00:00",
-  "last_updated": "2026-12-26T02:56:33.302945+00:00",
+  "last_updated": "2026-12-26T11:54:12.791553+00:00",
   "simulation": {
     "stop_time": 60.0,
     "tolerance": 1e-08,
@@ -12,8 +12,8 @@
   },
   "sampling": {
     "setting": "all",
-    "source_points": 126,
-    "stored_points": 126,
+    "source_points": 122,
+    "stored_points": 122,
     "precision": "single"
   },
   "provenance": {
@@ -25,44 +25,44 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T02:55:49+00:00"
+    "run_started": "2026-12-26T11:09:45+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0539,
-      "result_points": 126,
-      "accepted_steps": 177,
-      "f_evaluations": 328,
-      "jacobian_evaluations": 52,
-      "state_events": 2,
+      "cpu_time_integration": 0.0618,
+      "result_points": 122,
+      "accepted_steps": 146,
+      "f_evaluations": 280,
+      "jacobian_evaluations": 32,
+      "state_events": 0,
       "step_events": 0,
       "model_time_events": 0,
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 285,
-      "scalar_equations": 285,
+      "scalar_unknowns": 294,
+      "scalar_equations": 294,
       "original_components": 38,
-      "original_variables": 591,
-      "original_unknowns_scalars": 285,
+      "original_variables": 601,
+      "original_unknowns_scalars": 294,
       "differentiated_variables": 27,
-      "original_equations": 303,
-      "nontrivial_equations": 239,
-      "constants": 532,
-      "free_parameters": 58,
-      "parameter_depending": 49,
+      "original_equations": 310,
+      "nontrivial_equations": 245,
+      "constants": 461,
+      "free_parameters": 75,
+      "parameter_depending": 82,
       "outputs": 2,
       "continuous_time_states": 13,
-      "time_varying_variables": 90,
-      "alias_variables": 75,
+      "time_varying_variables": 96,
+      "alias_variables": 102,
       "mixed_systems": 0,
       "numerical_jacobians": 3,
       "nonlinear": [
         10,
-        9,
+        1,
         9,
         1,
-        1,
+        9,
         1
       ],
       "nonlinear_count": 6,
@@ -70,10 +70,10 @@
       "nonlinear_max": 10,
       "nonlinear_after_manipulation": [
         7,
-        7,
+        1,
         7,
         1,
-        1,
+        7,
         1
       ],
       "nonlinear_after_manipulation_count": 6,
@@ -124,33 +124,29 @@
       ]
     },
     "timing": {
-      "translation_wall": 5.64,
+      "translation_wall": 5.1,
       "sim_wall": 0.09,
-      "other_wall": 0.09,
-      "total_wall": 5.82
+      "other_wall": 0.28,
+      "total_wall": 5.47
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.054634999483823776,
-      "min": 0.0007660000119358301,
-      "max": 0.054634999483823776
+      "final": 0.06263499706983566,
+      "min": 0.0008040000102482736,
+      "max": 0.06263499706983566
     },
     {
       "name": "EventCounter",
-      "final": 7.0,
+      "final": 3.0,
       "min": 2.0,
-      "max": 7.0
+      "max": 3.0
     }
   ],
   "n_vars": 5,
   "time": [
     0.0,
-    0.00819165632,
-    0.00819165632,
-    0.00954941753,
-    0.00954941753,
     0.5,
     1.0,
     1.5,
@@ -280,10 +276,6 @@
       "expression": "volume.medium.p/1e5",
       "values": [
         1.29999995,
-        1.54339707,
-        1.54339707,
-        1.54369509,
-        1.54369509,
         1.54385781,
         1.54385746,
         1.54385698,
@@ -398,7 +390,7 @@
         1.54381633,
         1.54381597,
         1.54381561,
-        1.54381514,
+        1.54381526,
         1.54381478,
         1.54381442,
         1.54381406,
@@ -533,10 +525,6 @@
         2.5,
         2.5,
         2.5,
-        2.5,
-        2.5,
-        2.5,
-        2.5,
         2.5
       ]
     },
@@ -546,10 +534,6 @@
       "expression": "1000*tank.Xi[1]",
       "values": [
         3.0,
-        3.00084805,
-        3.00084805,
-        3.00098848,
-        3.00098848,
         3.05132103,
         3.10177135,
         3.15137315,
@@ -679,10 +663,6 @@
       "expression": "1000*tank_1Port.Xi[1]",
       "values": [
         4.0,
-        4.00141382,
-        4.00141382,
-        4.00164795,
-        4.00164795,
         4.08485985,
         4.16688776,
         4.2462225,
@@ -812,10 +792,6 @@
       "expression": "1000*dumpTank.Xi[1]",
       "values": [
         5.0,
-        5.00169754,
-        5.00169754,
-        5.00197887,
-        5.00197887,
         5.10103464,
         5.19709158,
         5.28852892,

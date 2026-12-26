@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.FinEfficiency.FinEfficiency_NonDimensional",
   "status": "active",
   "date_added": "2026-12-26T01:38:41.971220+00:00",
-  "last_updated": "2026-12-26T01:38:41.971220+00:00",
+  "last_updated": "2026-12-26T11:54:12.798609+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T01:38:09+00:00"
+    "run_started": "2026-12-26T11:09:45+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00013,
+      "cpu_time_integration": 0.00029,
       "result_points": 22,
       "accepted_steps": 15,
       "f_evaluations": 15,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 100,
-      "scalar_equations": 100,
-      "original_components": 9,
-      "original_variables": 95,
-      "original_unknowns_scalars": 100,
-      "original_equations": 85,
-      "nontrivial_equations": 42,
-      "constants": 72,
-      "free_parameters": 10,
-      "parameter_depending": 1,
+      "scalar_unknowns": 136,
+      "scalar_equations": 136,
+      "original_components": 11,
+      "original_variables": 129,
+      "original_unknowns_scalars": 136,
+      "original_equations": 121,
+      "nontrivial_equations": 60,
+      "constants": 99,
+      "free_parameters": 12,
+      "parameter_depending": 3,
       "outputs": 2,
-      "time_varying_variables": 23,
-      "alias_variables": 9,
+      "time_varying_variables": 27,
+      "alias_variables": 12,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.86,
+      "translation_wall": 2.52,
       "sim_wall": 0.03,
-      "other_wall": 0.08,
-      "total_wall": 2.97
+      "other_wall": 0.19,
+      "total_wall": 2.73
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00028300000121816993,
-      "min": 0.00015100000018719584,
-      "max": 0.00028300000121816993
+      "final": 0.0004600000102072954,
+      "min": 0.00016599999798927456,
+      "max": 0.0004600000102072954
     },
     {
       "name": "EventCounter",
@@ -93,7 +93,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 6,
+  "n_vars": 7,
   "time": [
     0.0,
     0.0500000007,
@@ -291,6 +291,35 @@
         0.00352363032,
         0.00343906274,
         0.00343906274
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "flat.eta + low.eta*time",
+      "values": [
+        1.0,
+        1.04999995,
+        1.10000002,
+        1.14999998,
+        1.20000005,
+        1.25,
+        1.29999995,
+        1.35000002,
+        1.39999998,
+        1.45000005,
+        1.5,
+        1.54999995,
+        1.60000002,
+        1.64999998,
+        1.70000005,
+        1.75,
+        1.79999995,
+        1.85000002,
+        1.89999998,
+        1.95000005,
+        2.0,
+        2.0
       ]
     }
   ]
