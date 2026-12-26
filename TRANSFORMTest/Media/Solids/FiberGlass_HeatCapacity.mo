@@ -11,6 +11,6 @@ model FiberGlass_HeatCapacity "Heat capacity and enthalpy of FiberGlassGeneric a
     Documentation(info="<html>
 <p>Validation test for the heat capacity and the enthalpy of glass fiber insulation from 300 to 600 K.</p>
 <p>x[1]: heat capacity [J/(kg.K)], x[2]: enthalpy above 298.15 K [kJ/kg].</p>
-<p>Status: validated (reference: Handbook of Thermal Insulation Applications, NCEL CR 83.005, 1983, Table 3-4: 0.20 Btu/(lb.&deg;F) for batts and loose fill).</p>
+<p>Status: validated (reference: Handbook of Thermal Insulation Applications, NCEL CR 83.005, 1983, Table 3-14: 0.23 Btu/(lb.&deg;F) for organically bonded glass fiber).</p>
 </html>"));
 end FiberGlass_HeatCapacity;

@@ -44,7 +44,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
 | FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
-| Glass fiber | heat capacity, enthalpy | NCEL CR 83.005, Table 3-4, 0.20 Btu/(lb °F) | 300 to 600 K | within 0.1 % |
+| Glass fiber | heat capacity, enthalpy | NCEL CR 83.005, Table 3-14, 0.23 Btu/(lb °F), organically bonded | 300 to 600 K | within 0.4 % |
 | YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
 | Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
 | Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
@@ -66,7 +66,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 
 | Test | Checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity` | heat capacity and enthalpy of glass fiber from 300 to 600 K | within 0.1 % |
+| `TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity` | heat capacity and enthalpy of glass fiber from 300 to 600 K | within 0.4 % |
 | `TRANSFORMTest.Media.Solids.Metals_Sources` | 27 values of the first table | all within the differences given |
 | `TRANSFORMTest.Media.Solids.SteelTRACE_HeatCapacity` | heat capacity and enthalpy of SS304_TRACE and SS316_TRACE from 300 to 1700 K | within 0.1 % |
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |

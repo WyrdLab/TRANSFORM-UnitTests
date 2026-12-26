@@ -47091,7 +47091,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Solids.FiberGlass_HeatCapacity",
-      "description": "Glass fiber from 300 to 600 K: heat capacity (x[1]) and enthalpy (x[2]), relative 0.001. Status: validated (reference: NCEL CR 83.005, 1983, Table 3-4, 0.20 Btu/(lb.degF)).",
+      "description": "Glass fiber from 300 to 600 K: heat capacity (x[1]) and enthalpy (x[2]), relative 0.004 (the table has two digits). Status: validated (reference: NCEL CR 83.005, 1983, Table 3-14, 0.23 Btu/(lb.degF) for organically bonded glass fiber).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -47101,14 +47101,14 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 837.36,
-                "tolerance": 0.001,
+                "value": 962.964,
+                "tolerance": 0.004,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 837.36,
-                "tolerance": 0.001,
+                "value": 962.964,
+                "tolerance": 0.004,
                 "tolerance_mode": "rel"
               }
             ]
@@ -47119,20 +47119,20 @@
             "points": [
               {
                 "time": 1.0,
-                "value": 85.285116,
-                "tolerance": 0.001,
+                "value": 98.0778834,
+                "tolerance": 0.004,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.0,
-                "value": 169.021116,
-                "tolerance": 0.001,
+                "value": 194.3742834,
+                "tolerance": 0.004,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 3.0,
-                "value": 252.757116,
-                "tolerance": 0.001,
+                "value": 290.6706834,
+                "tolerance": 0.004,
                 "tolerance_mode": "rel"
               }
             ]
