@@ -46241,6 +46241,159 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Solids.Copper_HeatCapacity",
+      "description": "Copper OFHC_RRR200 from 50 to 750 K: heat capacity (x[1]) and enthalpy (x[2]), relative 0.015, conductivity from 400 K (x[3]), relative 0.001. Status: validated (reference: NIST, cryogenic properties of OFHC copper; NIST-JANAF tables, Cu-001; Ho, Powell and Liley, 1972).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 96.26891617,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 255.3289152,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 324.1122028,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 359.0114422,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 380.6158729,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 398.4200422,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 407.7676014,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 416.7217449,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 424.8261102,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.5,
+                "value": -68.26550845,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": -36.58766878,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.5,
+                "value": 39.95530797,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 80.33550499,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 121.5654801,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 163.6452334,
+                "tolerance": 0.015,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 3.5,
+                "value": 393.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.5,
+                "value": 386.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.5,
+                "value": 379.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.5,
+                "value": 373.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Solids.Helium_GapGas",
       "description": "Helium as a solid material for a fuel gap at 1 bar: density (x[1]) and conductivity (x[2]) from 100 to 1100 degC, density held constant at 600 K (x[3]), enthalpy above 25 degC (x[4]), conductivity from 0 to 1500 degC (x[5]). Relative 0.002 and 0.005 for the table, 0.07 for the range beyond it. Status: validated (reference: IAEA-THPH, Table 3.2; ideal gas for x[3]; CoolProp for x[5]).",
       "metrics": {

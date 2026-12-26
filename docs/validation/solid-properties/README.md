@@ -28,6 +28,8 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Molybdenum | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % |
 | Tungsten | conductivity / heat capacity, enthalpy | IAEA-THPH / NIST-JANAF tables | 600 to 1500 K | within 3 % / 1 % |
 | Copper.OFHC_RRR200 | conductivity | NIST, mean for ratios of 150 and 300 | 100 to 300 K | within 3 % |
+| Copper.OFHC_RRR200 | conductivity | Ho, Powell and Liley 1972 | 400 to 700 K | none, same table |
+| Copper.OFHC_RRR200 | heat capacity / enthalpy | NIST, OFHC copper, and NIST-JANAF tables | 50 to 700 K / 100 to 700 K | within 1.5 % |
 | Sodium | density, heat capacity | IAEA-THPH, Table 3.14 at 943 K | constant | none |
 
 ## Fuel, graphite and insulation
@@ -64,6 +66,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Nonmetals_Sources` | 25 values of the second table and two custom solids | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Beryllium_Conductivity` | conductivity of beryllium from 300 to 1560 K | within 1 % |
 | `TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity` | enthalpy of beryllium, UN, UC, alumina and cellular glass from 400 to 1400 K | within 0.01 % |
+| `TRANSFORMTest.Media.Solids.Copper_HeatCapacity` | heat capacity, enthalpy and conductivity of copper from 50 to 750 K | within 1.5 % |
 | `TRANSFORMTest.Media.Solids.Helium_GapGas` | helium as the material of a fuel gap; `use_constantDensity = true` | all within the differences given |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
