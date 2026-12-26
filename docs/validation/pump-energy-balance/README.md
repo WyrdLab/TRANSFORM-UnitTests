@@ -94,6 +94,13 @@ $\eta = W_{ideal}/W$, $W_{ideal} = \dot m\,\Delta p/\rho_b$, is an output, repor
 $10^{-6}$ `W_nominal`), so a power characteristic that gives 0 W (the default `PowerChar`, `Power.Constant`, gives 0 W at
 every flow, or a `Power.PerformanceCurve` with 0 W at zero flow) does not divide by zero. Near a point where $W$ passes zero, $\eta$ is large.
 
+The volume flow, the head and the hydraulic power take the density of the fluid that leaves, at the outlet pressure and the enthalpy of
+the held fluid: $\dot V = \dot m/\rho(p_b, h)$, $\Delta p = \rho(p_b, h)\, g H$. So a pump that draws a saturated liquid works with the density of the liquid.
+With an efficiency of 1 the enthalpy rises by $\Delta p/\rho$, for one pump as for a group.
+
+With `controlType = "pressure"` a `Pump` holds the pressure at the port whose state it exposes, `port_a` with `exposeState_a = true`;
+`Pump_Controlled` has the two choices `"pressure_a"` and `"pressure_b"`. The default set point is the start pressure of that port.
+
 ## Shaft at rest (`Pump_wShaft`, `Pump_Mechanical`)
 
 The shaft torque is $\tau = W/\omega$. Below $\omega_s$, 5 % of the nominal speed, it is $\tau = W\,\omega/\omega_s^2$, which is 0 at rest
@@ -135,6 +142,9 @@ The warning names `Pump_FourQuadrant`, whose tests cover zero flow, reverse flow
 | `TRANSFORMTest.Fluid.Machines.Pump_StartFromRest` | `Pump_wShaft` with the quadratic head curve and `Pump_Mechanical` with its default flow curve, efficiency 0.75, started from rest by 70 N m | speed, flow and torque equal to the two balances above integrated outside the library, from rest to the operating point |
 | `TRANSFORMTest.Fluid.Machines.Pump_StartInFlow` | `Pump_wShaft` and `Pump_Mechanical` with the quadratic head curves, efficiency 0.75, started from rest by 70 N m while 1 bar drives water through them, forward and in reverse, against a linear loss | speed and flow equal to the balance of the shaft integrated outside the library, from rest to the operating point |
 | `TRANSFORMTest.Fluid.Machines.Pump_SpeedToZero` | `Pump` with a power curve, `V = 0`, speed ramped to zero, flow through zero to reverse | the run passes zero flow; the outlet temperature stays finite; $W$ from the power curve passes zero in reverse flow and is 0 at zero speed |
+| `TRANSFORMTest.Fluid.Machines.Pump_OutletDensity` | `Pump` at 10 kg/s from 0.5 to 3 bar, the inlet a saturated liquid and a liquid at 60 °C, efficiency 1 | volume flow $\dot m/\rho(p_b, h)$ and enthalpy rise $\Delta p/\rho$ within 1e-9 |
+| `TRANSFORMTest.Fluid.Machines.Pump_ParallelPower` | one `Pump` and a group of two ($n_{Parallel} = 2$) from 1 to 11 bar, 10 kg/s in each pump, efficiency 1 | enthalpy rise $\Delta p/\rho$ in both, within 1e-9 |
+| `TRANSFORMTest.Fluid.Machines.Pump_PressureControl` | two `Pump` with `controlType = "pressure"`, the inlet or the outlet state exposed, and `Pump_Controlled` with `"pressure_a"`, set points not given | each holds its port at the start pressure of that port, 1 or 3 bar, within 1e-9 |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_LockedRotor` | both turbo pumps held at zero speed, flow imposed from forward through zero to reverse | runs from the start at zero speed; the two pump models give the same pressure change and torque |
 
 Not covered by a test: `V > 0` with steady initial balances, media with several substances, and `Pump_wShaft` below zero speed.
