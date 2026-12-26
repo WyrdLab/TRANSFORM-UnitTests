@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Fluid.Machines.Examples.SteamTurbineStodolaTests.MultiStageTurbine_Superheat_Test",
   "status": "active",
   "date_added": "2026-09-01T20:05:23.820622+00:00",
-  "last_updated": "2026-11-18T22:17:57.506707+00:00",
+  "last_updated": "2026-12-26T12:37:55.397997+00:00",
   "simulation": {
     "stop_time": 200.0,
     "tolerance": 1e-06,
@@ -12,8 +12,8 @@
   },
   "sampling": {
     "setting": "all",
-    "source_points": 506,
-    "stored_points": 506,
+    "source_points": 507,
+    "stored_points": 507,
     "precision": "single"
   },
   "provenance": {
@@ -23,38 +23,38 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.7.0",
+    "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-11-18T22:17:47+00:00"
+    "run_started": "2026-12-26T11:09:46+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0167,
-      "result_points": 506,
-      "accepted_steps": 168,
-      "f_evaluations": 295,
-      "jacobian_evaluations": 67,
+      "cpu_time_integration": 0.0178,
+      "result_points": 507,
+      "accepted_steps": 170,
+      "f_evaluations": 297,
+      "jacobian_evaluations": 69,
       "state_events": 2,
       "step_events": 0,
-      "model_time_events": 0,
+      "model_time_events": 1,
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 452,
-      "scalar_equations": 452,
+      "scalar_unknowns": 455,
+      "scalar_equations": 455,
       "original_components": 64,
-      "original_variables": 808,
-      "original_unknowns_scalars": 456,
-      "differentiated_variables": 12,
-      "original_equations": 371,
-      "nontrivial_equations": 278,
-      "constants": 754,
-      "free_parameters": 45,
-      "parameter_depending": 47,
+      "original_variables": 828,
+      "original_unknowns_scalars": 459,
+      "differentiated_variables": 14,
+      "original_equations": 381,
+      "nontrivial_equations": 288,
+      "constants": 614,
+      "free_parameters": 68,
+      "parameter_depending": 147,
       "outputs": 2,
       "continuous_time_states": 5,
-      "time_varying_variables": 138,
-      "alias_variables": 167,
+      "time_varying_variables": 141,
+      "alias_variables": 201,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -88,24 +88,24 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.39,
-      "sim_wall": 0.05,
-      "other_wall": 0.03,
-      "total_wall": 3.47
+      "translation_wall": 4.24,
+      "sim_wall": 0.07,
+      "other_wall": 0.29,
+      "total_wall": 4.59
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0175160001963377,
-      "min": 0.0007939999923110008,
-      "max": 0.0175160001963377
+      "final": 0.018403999507427216,
+      "min": 0.0006120000034570694,
+      "max": 0.018403999507427216
     },
     {
       "name": "EventCounter",
-      "final": 8.0,
+      "final": 9.0,
       "min": 2.0,
-      "max": 8.0
+      "max": 9.0
     }
   ],
   "n_vars": 2,
@@ -239,6 +239,7 @@
     48.7999992,
     49.2000008,
     49.5999985,
+    50.0,
     50.0,
     50.4000015,
     50.7999992,
@@ -1128,6 +1129,7 @@
         0.99996382,
         0.99996382,
         0.99996382,
+        0.99996382,
         0.99996382
       ]
     },
@@ -1173,6 +1175,7 @@
         1.00051546,
         1.00051546,
         1.00051546,
+        1.00051558,
         1.00051558,
         1.00051558,
         1.00051558,

@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Enthalpies_FromHeatCapacity",
   "status": "active",
   "date_added": "2026-12-24T12:03:38.850159+00:00",
-  "last_updated": "2026-12-26T08:09:27.941196+00:00",
+  "last_updated": "2026-12-26T12:38:09.604686+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T08:09:20+00:00"
+    "run_started": "2026-12-26T11:10:33+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.014573034,
-      "backend": 0.009264127,
-      "simcode": 0.0019012710000000002,
-      "templates": 0.023712691,
-      "compile": 0.40943381500000003,
-      "simulation": 0.013525344000000002,
-      "total": 0.472548238,
-      "translation_wall": 0.46,
-      "sim_wall": 0.01,
-      "other_wall": 0.37,
-      "total_wall": 0.84
+      "frontend": 0.011560041,
+      "backend": 0.007066425,
+      "simcode": 0.001655145,
+      "templates": 0.011763399,
+      "compile": 0.45525326999999993,
+      "simulation": 0.015258516000000001,
+      "total": 0.502652849,
+      "translation_wall": 0.49,
+      "sim_wall": 0.02,
+      "other_wall": 1.01,
+      "total_wall": 1.51
     },
     "translation": {
       "continuous_time_states": 1

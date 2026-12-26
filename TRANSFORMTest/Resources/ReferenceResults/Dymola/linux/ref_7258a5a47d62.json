@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.MolarMasses",
   "status": "active",
   "date_added": "2026-12-24T08:44:08.438857+00:00",
-  "last_updated": "2026-12-26T01:57:57.129011+00:00",
+  "last_updated": "2026-12-26T12:37:59.980621+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T01:57:29+00:00"
+    "run_started": "2026-12-26T11:09:45+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000137,
+      "cpu_time_integration": 0.000103,
       "result_points": 12,
       "accepted_steps": 14,
       "f_evaluations": 14,
@@ -72,18 +72,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.63,
+      "translation_wall": 2.45,
       "sim_wall": 0.03,
-      "other_wall": 0.07,
-      "total_wall": 2.73
+      "other_wall": 0.16,
+      "total_wall": 2.64
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00028300000121816993,
-      "min": 0.00014099999680183828,
-      "max": 0.00028300000121816993
+      "final": 0.0002010000025620684,
+      "min": 9.500000305706635e-05,
+      "max": 0.0002010000025620684
     },
     {
       "name": "EventCounter",
@@ -227,18 +227,18 @@
       "name": "unitTests.x[7]",
       "expression": "Chloride.molarMass(Chloride.setState_pT(1e5, T))",
       "values": [
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431,
-        0.0788195431
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451,
+        0.0788192451
       ]
     }
   ]

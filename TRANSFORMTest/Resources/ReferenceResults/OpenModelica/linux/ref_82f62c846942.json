@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure",
   "status": "active",
   "date_added": "2026-12-26T04:22:59.545763+00:00",
-  "last_updated": "2026-12-26T09:25:58.956929+00:00",
+  "last_updated": "2026-12-26T12:38:09.560204+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T09:25:49+00:00"
+    "run_started": "2026-12-26T11:10:33+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.37452391799999996,
-      "backend": 0.190457593,
-      "simcode": 0.027711962000000003,
-      "templates": 0.313551851,
-      "compile": 1.844900431,
-      "simulation": 0.050236824000000006,
-      "total": 2.801532023,
+      "frontend": 0.3320710069999999,
+      "backend": 0.210419989,
+      "simcode": 0.03039002,
+      "templates": 0.299455497,
+      "compile": 1.873857904,
+      "simulation": 0.048971244000000004,
+      "total": 2.795253321,
       "translation_wall": 2.75,
       "sim_wall": 0.05,
-      "other_wall": 0.26,
-      "total_wall": 3.06
+      "other_wall": 0.34,
+      "total_wall": 3.14
     },
     "translation": {
       "continuous_time_states": 0
