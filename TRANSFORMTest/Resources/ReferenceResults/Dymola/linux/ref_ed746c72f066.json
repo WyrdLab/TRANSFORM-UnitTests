@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy",
   "status": "active",
   "date_added": "2026-12-26T01:57:57.130431+00:00",
-  "last_updated": "2026-12-26T01:57:57.130431+00:00",
+  "last_updated": "2026-12-26T12:37:59.981323+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,44 +25,50 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T01:57:29+00:00"
+    "run_started": "2026-12-26T11:09:45+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000235,
+      "cpu_time_integration": 0.000413,
       "result_points": 22,
-      "accepted_steps": 15,
-      "f_evaluations": 15,
-      "jacobian_evaluations": 14,
+      "accepted_steps": 26,
+      "f_evaluations": 42,
+      "jacobian_evaluations": 13,
       "state_events": 0,
       "step_events": 0,
       "model_time_events": 0,
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 34,
-      "scalar_equations": 34,
-      "original_components": 4,
-      "original_variables": 35,
-      "original_unknowns_scalars": 34,
-      "original_equations": 21,
-      "nontrivial_equations": 15,
-      "constants": 23,
-      "free_parameters": 6,
-      "parameter_depending": 2,
+      "scalar_unknowns": 138,
+      "scalar_equations": 138,
+      "original_components": 17,
+      "original_variables": 224,
+      "original_unknowns_scalars": 138,
+      "differentiated_variables": 4,
+      "original_equations": 147,
+      "nontrivial_equations": 108,
+      "constants": 279,
+      "free_parameters": 34,
+      "parameter_depending": 22,
       "outputs": 2,
-      "time_varying_variables": 11,
-      "alias_variables": 4,
+      "continuous_time_states": 1,
+      "time_varying_variables": 33,
+      "alias_variables": 42,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
-      "nonlinear": [],
-      "nonlinear_count": 0,
-      "nonlinear_total": 0,
-      "nonlinear_max": 0,
-      "nonlinear_after_manipulation": [],
-      "nonlinear_after_manipulation_count": 0,
-      "nonlinear_after_manipulation_total": 0,
-      "nonlinear_after_manipulation_max": 0,
+      "nonlinear": [
+        9
+      ],
+      "nonlinear_count": 1,
+      "nonlinear_total": 9,
+      "nonlinear_max": 9,
+      "nonlinear_after_manipulation": [
+        1
+      ],
+      "nonlinear_after_manipulation_count": 1,
+      "nonlinear_after_manipulation_total": 1,
+      "nonlinear_after_manipulation_max": 1,
       "linear": [],
       "linear_count": 0,
       "linear_total": 0,
@@ -70,21 +76,24 @@
       "linear_after_manipulation": [],
       "linear_after_manipulation_count": 0,
       "linear_after_manipulation_total": 0,
-      "linear_after_manipulation_max": 0
+      "linear_after_manipulation_max": 0,
+      "state_names": [
+        "volume.medium.T"
+      ]
     },
     "timing": {
-      "translation_wall": 2.77,
-      "sim_wall": 0.04,
-      "other_wall": 0.04,
-      "total_wall": 2.85
+      "translation_wall": 3.26,
+      "sim_wall": 0.06,
+      "other_wall": 0.16,
+      "total_wall": 3.48
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00039500001003034413,
-      "min": 0.00015700000221841037,
-      "max": 0.00039500001003034413
+      "final": 0.0007200000109151006,
+      "min": 0.0003020000003743917,
+      "max": 0.0007200000109151006
     },
     {
       "name": "EventCounter",
@@ -93,7 +102,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 4,
+  "n_vars": 7,
   "time": [
     0.0,
     0.0500000007,
@@ -182,28 +191,28 @@
       "name": "unitTests.x[3]",
       "expression": "Liquid.specificInternalEnergy(medium.state)/1e3",
       "values": [
-        52.8434296,
-        69.1326599,
-        85.6086197,
-        102.270622,
-        119.117912,
-        136.149704,
-        153.365143,
-        170.763382,
-        188.34343,
-        206.104309,
-        224.044968,
-        242.16423,
-        260.460907,
-        278.933746,
-        297.581299,
-        316.402191,
-        335.394775,
-        354.557434,
-        373.888397,
-        393.385712,
-        413.047363,
-        413.047363
+        32.2966309,
+        48.7955666,
+        65.4944763,
+        82.3933716,
+        99.4922333,
+        116.791077,
+        134.289886,
+        151.988678,
+        169.887451,
+        187.986176,
+        206.284882,
+        224.783569,
+        243.482208,
+        262.380829,
+        281.479401,
+        300.777954,
+        320.276459,
+        339.974945,
+        359.873383,
+        379.971771,
+        400.270142,
+        400.270142
       ]
     },
     {
@@ -233,6 +242,93 @@
         510.0,
         520.0,
         520.0
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "medium.u/1e3",
+      "values": [
+        32.2966309,
+        48.7955666,
+        65.4944763,
+        82.3933716,
+        99.4922333,
+        116.791077,
+        134.289886,
+        151.988678,
+        169.887451,
+        187.986176,
+        206.284882,
+        224.783569,
+        243.482208,
+        262.380829,
+        281.479401,
+        300.777954,
+        320.276459,
+        339.974945,
+        359.873383,
+        379.971771,
+        400.270142,
+        400.270142
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "WithPressure.specificInternalEnergy(WithPressure.setState_pTX(p, T, WithPressure.reference_X))/1e3",
+      "values": [
+        22.3345509,
+        38.3092537,
+        54.4641418,
+        70.7983017,
+        87.3107834,
+        104.000557,
+        120.866562,
+        137.907654,
+        155.12265,
+        172.510269,
+        190.069168,
+        207.797913,
+        225.694992,
+        243.758789,
+        261.98761,
+        280.379639,
+        298.932953,
+        317.645477,
+        336.515015,
+        355.539246,
+        374.715698,
+        374.715698
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "volume.medium.T",
+      "values": [
+        400.0,
+        401.092407,
+        402.125946,
+        403.103638,
+        404.028107,
+        404.902252,
+        405.728851,
+        406.510529,
+        407.249695,
+        407.948669,
+        408.609589,
+        409.234467,
+        409.825287,
+        410.383881,
+        410.911987,
+        411.411255,
+        411.883209,
+        412.329346,
+        412.751068,
+        413.149689,
+        413.526459,
+        413.526459
       ]
     }
   ]

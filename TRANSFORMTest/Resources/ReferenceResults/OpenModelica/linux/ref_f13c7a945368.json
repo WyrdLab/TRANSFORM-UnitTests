@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.PeriodicTable.MolarMass_Formulas",
   "status": "active",
   "date_added": "2026-12-26T01:22:17.876682+00:00",
-  "last_updated": "2026-12-26T08:09:27.942848+00:00",
+  "last_updated": "2026-12-26T12:38:09.609105+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T08:09:20+00:00"
+    "run_started": "2026-12-26T11:10:33+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.040890279,
-      "backend": 0.0053859450000000005,
-      "simcode": 0.001403401,
-      "templates": 0.00619965,
-      "compile": 0.385107856,
-      "simulation": 0.014870112000000001,
-      "total": 0.454015747,
-      "translation_wall": 0.44,
-      "sim_wall": 0.01,
-      "other_wall": 0.34,
-      "total_wall": 0.79
+      "frontend": 0.045696442000000004,
+      "backend": 0.0063444090000000005,
+      "simcode": 0.001494075,
+      "templates": 0.00749332,
+      "compile": 0.41092169599999995,
+      "simulation": 0.018002527,
+      "total": 0.490041741,
+      "translation_wall": 0.47,
+      "sim_wall": 0.02,
+      "other_wall": 0.92,
+      "total_wall": 1.41
     },
     "translation": {
       "continuous_time_states": 0
