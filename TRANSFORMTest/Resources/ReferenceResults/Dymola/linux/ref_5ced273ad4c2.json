@@ -1,0 +1,189 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Valves.Valves_NoCoefficient",
+  "status": "active",
+  "date_added": "2026-12-26T12:03:50.269003+00:00",
+  "last_updated": "2026-12-26T12:03:50.269003+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.1
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 12,
+    "stored_points": 12,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.0",
+    "os": "linux",
+    "run_started": "2026-12-26T11:09:45+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 8.5e-05,
+      "result_points": 12,
+      "accepted_steps": 14,
+      "f_evaluations": 14,
+      "jacobian_evaluations": 13,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 196,
+      "scalar_equations": 196,
+      "original_components": 32,
+      "original_variables": 421,
+      "original_unknowns_scalars": 196,
+      "original_equations": 222,
+      "nontrivial_equations": 192,
+      "constants": 166,
+      "free_parameters": 61,
+      "parameter_depending": 111,
+      "outputs": 2,
+      "time_varying_variables": 1,
+      "alias_variables": 80,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0
+    },
+    "timing": {
+      "translation_wall": 4.45,
+      "sim_wall": 0.03,
+      "other_wall": 0.26,
+      "total_wall": 4.74
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.0003349999897181988,
+      "min": 0.0002479999966453761,
+      "max": 0.0003349999897181988
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 4,
+  "time": [
+    0.0,
+    0.100000001,
+    0.200000003,
+    0.300000012,
+    0.400000006,
+    0.5,
+    0.600000024,
+    0.699999988,
+    0.800000012,
+    0.899999976,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "water[1].m_flow",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "water[2].m_flow",
+      "values": [
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795,
+        0.550629795
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "air[1].m_flow",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "air[2].m_flow",
+      "values": [
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457,
+        0.0607086457
+      ]
+    }
+  ]
+}
