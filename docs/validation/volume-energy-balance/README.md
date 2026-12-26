@@ -72,6 +72,13 @@ $$U = V_l \rho_l h_l + (V - V_l) \rho_v h_v - p V, \qquad \frac{dV_l}{dt} = \fra
 The enthalpy of the steam enters $Q$ at once and does not change the energy that is stored. The coolant of `Condenser2` and `Condenserold` has the
 composition that flows in.
 
+The tubes of these two have one temperature $T_w$ in the middle of their wall. Between it and the coolant lie half the wall and the film, with the conductance $UA$. The log mean equation then has a
+solution in closed form, with the inlet temperature $T_{in}$ and the specific heat capacity $c_p$ at $(T_{in} + T_w)/2$:
+
+$$NTU = \frac{UA}{|\dot m| c_p}, \qquad \Delta h = c_p (T_w - T_{in}) \left(1 - e^{-NTU}\right), \qquad \Delta T_{lm} = (T_w - T_{in}) \frac{1 - e^{-NTU}}{NTU}, \qquad Q = UA \, \Delta T_{lm} = |\dot m| \Delta h$$
+
+It holds for both directions of the flow and gives $Q = 0$ without flow.
+
 ## Vessels with built-in dimensions
 
 `Deaeratorold` is a cylinder with the radius $r$ and the length $L$. Its state always fills the whole vessel, $V = \pi r^2 L$. The level $l$ counts from the centerline and the pressure at the drain is that at the bottom, lying and standing
@@ -134,6 +141,7 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.IdealCondenser_Filling` | `IdealCondenser` at 0.2 bar: with 12 kg/s of saturated steam and a drain of 7 kg/s it fills; with `set_m_flow = true` the drain follows wet steam that falls from 12 to 6 kg/s; superheated steam that gets hotter (2.7 to 3.1 MJ/kg) enters a vapor space of 480 m³ | liquid volume, heat flow rate, mass, internal energy and enthalpy flow of the drain by the balances of mass and energy, by hand with IAPWS-IF97, within 1e-5, internal energy within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Condenserold_LevelAndHeat` | `Condenserold` with a steam flow and a coolant temperature that change: a lying shell that loses water above its hotwell, and a standing one whose hotwell fills, with the coolant in the other direction | the balances above, solved outside Modelica with IAPWS properties: pressure within 1e-3, level within 1 mm, heat flow rate and temperature rise of the coolant within 2.1e-3 at the start and 7e-4 later. In OpenModelica the mass of the lying shell is 1.6 kg of 1177 kg off the balance after 1000 s: pressure and enthalpy are the states, and the derivative of the density of wet steam with the pressure is 0.09 % off the density itself at 24 kPa |
 | `TRANSFORMTest.Fluid.Volumes.Condenserold_HotwellFills` | two lying `Condenserold` that fill with cold water and steam, from 0.1 m below and from the top of the hotwell | mass and energy of saturated water and steam, outside Modelica with IAPWS-IF97: pressure within 1e-3, level within 1 mm at the end |
+| `TRANSFORMTest.Fluid.Volumes.Condensers_CoolantFlow` | a `Condenser2` whose coolant goes from 10 kg/s through zero to 12 kg/s the other way, a `Condenserold` whose coolant stops, and a `Condenser2` with 0.5 kg/s of coolant that becomes warmer than the shell | balances of shell and tube wall with the log mean equation solved for the outlet temperature by root search, the enthalpy of water and the laminar heat transfer coefficient of the VDI Heat Atlas, outside Modelica with IAPWS-IF97: pressure within 1e-3, heat flow rate within 2e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Deaeratorold_LevelAndPressure` | `Deaeratorold`: a lying vessel that fills with feed water and steam while its heat flow changes from heating to cooling, a standing one that is heated, gives off steam and empties | the balances above, solved outside Modelica with IAPWS-IF97: pressure within 2e-5, level within 0.1 mm, static head at the drain within 2e-4 |
 
 Not covered by a test: `Condenser2` with `use_VaporMass`; `Deaeratorold` with free initial conditions; the drums, `Pressurizer_Simple`, the pumps and the older base classes (`PartialVolume_wlevelold`,
