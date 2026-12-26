@@ -98,7 +98,8 @@ $\alpha_o$ is given; $\alpha_i$ is that of turbulent flow in a smooth pipe (VDI 
   enthalpy always starts from `h_start`, which is calculated from `T_start` unless it is given.
 - The three tanks start with the level, temperature and composition given, whichever variables the tool takes as states.
 - The tubes of `Condenser` and `Condenser2` start at `T_start_wall`.
-- `BoilerDrum` starts with saturated liquid below and saturated vapor above the level unless enthalpies are given.
+- `BoilerDrum` starts with saturated liquid below and saturated vapor above the level, unless a liquid temperature below or a vapor
+  temperature above the boiling point or the enthalpies are given. This holds for a free start too.
 
 ## Separators
 
@@ -125,6 +126,7 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | `TRANSFORMTest.Fluid.Volumes.MoistureSeparator_Head` | a `MoistureSeparator` 6 m high that fills with wet steam | pressures at the ports by the static head of what it holds, by hand |
 | `TRANSFORMTest.Fluid.Volumes.Volume_EnthalpyStart` | start of two volumes, a pipe and the two regions of a vessel with a level from an enthalpy, and of one volume from a temperature | within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.BoilerDrum_VaporStart` | mass of vapor and liquid at the default start | within 1e-4 |
+| `TRANSFORMTest.Fluid.Volumes.BoilerDrum_FreeStart` | mass of vapor and liquid of two drums with the default free start: at the boiling point, and with water of 540 K below steam of 620 K at 80 bar | region volumes times IAPWS-IF97 densities outside Modelica, within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_TwoInflows` | `Separator`, `Separator_2phaseOnly`, `MoistureSeparator` with inflow on two sides and with an outlet on the inlet side | within 2e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Separators_Efficiency` | the three separators with 100 kg/s of steam whose quality rises from 0.7 to 0.9, and `Separator` with `portMixed = true` and 20 kg/s that flow out again at the inlet side | 95 % of the liquid that flows in, by hand, within 3e-4 at the end |
 | `TRANSFORMTest.Fluid.Volumes.Deaerator_Summary` | wall temperature and heat loss in `summary` | within 1e-5 |
