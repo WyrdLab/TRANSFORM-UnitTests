@@ -76545,7 +76545,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.QuadraticCurve_Maximum",
-      "description": "Highest value of the parabola through three points (Math.quadraticCurveMaximum): vertex between the points and on the middle one (x[1]), beyond the last point (x[2]), parabola that opens upward (x[3]), points in falling order (x[4]). Relative 1e-6. Status: validated (reference: the vertex of the parabola, by hand).",
+      "description": "Highest value of the parabola through three points (Math.quadraticCurveMaximum): vertex between the points and on the middle one (x[1]), beyond the last point (x[2]), parabola that opens upward (x[3]), points in falling order (x[4]), upward parabola with negative values (x[5], 0). Relative 1e-6. Status: validated (reference: the vertex of the parabola, by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -76646,6 +76646,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1,
+                "value": 0.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -76660,6 +76684,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
           }
         ]
       }
