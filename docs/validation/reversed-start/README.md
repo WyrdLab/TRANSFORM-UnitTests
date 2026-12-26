@@ -33,3 +33,4 @@ After the start, the first three tests are only compared with their own baseline
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Pipes.StartTemperature_Calculated` | `GenericPipe_withWall`, and a `SimpleVolume` in front of a `GenericPipe`, whose start temperatures are parameters 62.2 and 35.5 K below the saturation temperature, between the boundaries of this library; the arriving water is 15 K warmer and 10 K colder | the water starts at the IAPWS-IF97 values, the volume follows a stirred tank by hand, and all end at the temperature of the arriving water, within 0.05 K |
+| `TRANSFORMTest.Fluid.Pipes.StartTemperature_Volumes` | closed pipes with air at rest, free start: one pressure for all volumes with 300 to 600 K along the pipe, a start temperature for each volume, and a start from the enthalpy of 450 K | each volume keeps the temperature that was set, within 0.01 K |
