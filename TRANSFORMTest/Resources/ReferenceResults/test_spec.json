@@ -76348,13 +76348,13 @@
               },
               {
                 "time": 10.0,
-                "value": 93.3231175,
+                "value": 93.3248331,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 99.23270282,
+                "value": 99.23270315,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -76408,13 +76408,13 @@
               },
               {
                 "time": 10.0,
-                "value": 93.3231175,
+                "value": 93.3248331,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 99.23270282,
+                "value": 99.23270315,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -76468,13 +76468,13 @@
               },
               {
                 "time": 10.0,
-                "value": 19.04858412,
+                "value": 19.04941501,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 21.89736958,
+                "value": 21.89736974,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -76528,13 +76528,13 @@
               },
               {
                 "time": 10.0,
-                "value": 19.04858412,
+                "value": 19.04941501,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 30.0,
-                "value": 21.89736958,
+                "value": 21.89736974,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -76571,6 +76571,183 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_TripAtRest",
+      "description": "Pump_wShaft and Pump_Mechanical with an efficiency of 0.8 and quadratic head curves, behind a line with inertia against an outlet 1.5 bar above the inlet; the motor trips at 10 s and the outlet pressure rises by 1000 Pa at 100 s: shaft speeds (x[1], x[2]) and flows (x[3], x[4]). The flow stays at zero and the speed rises from 78.54 to 78.80 rad/s. Relative 1e-4, 2e-3 kg/s at zero flow. Status: validated (reference: the balances of the shaft and the line integrated outside the library).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 157.0796327,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.0,
+                "value": 88.86857863,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 78.5527393,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 99.0,
+                "value": 78.53981634,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 110.0,
+                "value": 78.80126438,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 78.80118084,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 157.0796327,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.0,
+                "value": 88.86857863,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 78.5527393,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 99.0,
+                "value": 78.53981634,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 110.0,
+                "value": 78.80126438,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 78.80118084,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 50.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.0,
+                "value": 11.72151665,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.31574943,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 99.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 110.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 50.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 15.0,
+                "value": 11.72151665,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.31574943,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 99.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 110.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 200.0,
+                "value": 0.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              }
+            ]
           }
         ]
       }
