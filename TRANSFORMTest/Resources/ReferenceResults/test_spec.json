@@ -93662,7 +93662,7 @@
     },
     {
       "model": "TRANSFORMTest.Math.Bessel_Derivatives",
-      "description": "Time derivatives: besselI of order 0 and 2 (x[1], x[2]) and besselK of order 0 (x[3]), absolute 1e-6; besselK of order 3 (x[4]), relative 3e-6; hypergeometric2F1 with 30 terms (x[5]), absolute 1e-6, and pochhammer with four factors (x[6]), relative 1e-6. Status: validated (reference: derivatives calculated outside Modelica with 30 digits).",
+      "description": "Time derivatives: besselI of order 0 and 2 (x[1], x[2]) and besselK of order 0 (x[3]), absolute 1e-6; besselK of order 3 (x[4]), relative 3e-6; hypergeometric2F1 with 30 terms (x[5]), absolute 1e-6, and pochhammer with four factors (x[6]), relative 1e-6. Decimal logarithm of the derivative of besselI of order 1 from 705 to 713.9, close to the largest number, for a change of the argument of 1e-300 (x[7]), relative 1e-6. Status: validated (reference: derivatives calculated outside Modelica with 30 digits).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -93883,6 +93883,30 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": 4.353886286198526,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 6.285133772921985,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 8.216389761076957,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
           },
@@ -93905,6 +93929,10 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
           }
         ]
       }
