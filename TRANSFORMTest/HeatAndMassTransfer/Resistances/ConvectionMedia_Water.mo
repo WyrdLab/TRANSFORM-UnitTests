@@ -33,9 +33,11 @@ equation
   connect(convectionSimple.port_b, fluid.port);
   annotation (experiment(StopTime=1),
     Documentation(info="<html>
-<p>Regression test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.ConvectionMedia_singleNode</code>
+<p>Validation test for <code>TRANSFORM.HeatAndMassTransfer.Resistances.Heat.ConvectionMedia_singleNode</code>
 with water and only the mass flow rate given, and for
 <code>ConvectionMediaSimple</code> with water.</p>
-<p>Status: x[3] validated (reference: coefficient times area times temperature difference, by hand); x[1], x[2] regression-locked only.</p>
+<p>x[1], x[2]: heat flow rate and thermal resistance of the first. x[3]: heat flow rate of the second.</p>
+<p>Status: validated (reference: x[1], x[2] the equation for turbulent flow in a smooth pipe with IAPWS-IF97 properties, written out outside Modelica; x[3] coefficient times
+area times temperature difference, by hand).</p>
 </html>"));
 end ConvectionMedia_Water;
