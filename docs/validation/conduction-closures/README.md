@@ -15,7 +15,7 @@ $$\dot Q = \frac{\lambda_i + \lambda_{i+1}}{2}\, A\, \frac{T_i - T_{i+1}}{l}, \q
 \dot n = \frac{D_i + D_{i+1}}{2}\, A\, \frac{C_i - C_{i+1}}{l}$$
 
 `BackwardDifference_1O` and `BackwardDifferenceMass_1O` are the same step, written from node $i$ to node $i-1$. The `ModelicaMethod` models
-take the conductivity at the mean temperature of the two nodes.
+take the conductivity at the mean temperature of the two nodes. In a closed ring the step across the seam, from the last volume to the first, is half of each, as between any two neighbors.
 
 This is exact in a flat wall without a source, and an approximation in a cylinder or a sphere. `ParabolicFlux` and
 `ParabolicFluxMass` let the flow vary inside the volumes and take the state of a volume as its average. They are exact in
@@ -78,6 +78,7 @@ All in `TRANSFORMTest.HeatAndMassTransfer`.
 | `nParallel_Generation` | the volumetric sources of heat and trace substances with `nParallel` above 1 | see [parallel-components](../parallel-components/README.md) |
 | `DiscritizedModels.BackwardDifference_HeatAndMass` | `BackwardDifference_1O` and `BackwardDifferenceMass_1O`: fading profiles of temperature and two substances along an arc of 4 and 16 volumes; steady diffusion through a sector of a cylinder in unequal rings; steady shells of stainless steel, whose conductivity rises with temperature | the solution on the grid and the steps in series within 1e-5; the heat through a sphere is 2.7 % low with 3 layers and 0.05 % low with 24 |
 | `DiscritizedModels.BackwardDifference_VaryingDiffusion` | `BackwardDifferenceMass_1O` with coefficients that rise with the temperature: two substances through a plane wall between 600 K and 700 to 1000 K, in 5 unequal and in 40 equal layers | the steps in series within 1e-6; with 40 layers within 0.17 % of the exact $\dot n = A\,(C_a - C_b)/\int dx/D$ |
+| `DiscritizedModels.ModelicaMethod_Ring` | `ModelicaMethod.Conduction_1D`, `Conduction_12D` and `Conduction_123D`: closed rings of five unequal sectors, heated in one and cooled in two, with the state at either side of the seam, and a spherical shell from pole to pole | the network of the sectors solved outside Modelica, within 1e-5 |
 | `DiscritizedModels.ModelicaMethod_Conduction` | `ModelicaMethod.Conduction_12D` and `Conduction_123D`: fading profiles in a plate of 4 x 3 and 8 x 6 volumes and a block of 3 x 2 x 4 and 4 x 4 x 6; three parallel steel walls with layers of unequal thickness and a state at one face; the same walls with a heat source in every layer, 2-D | the solution on the grid, the integral of the conductivity and the resistances of the layers, within 1e-5 |
 | `DiscritizedModels.ParabolicFlux_Functions` | `fluxMoments`, `parabolicFluxWeights`, `parabolicFluxMatrix` and `ParabolicFluxLine` by themselves, for a ball and tubes with layers of unequal thickness | the integrals above, by numerical integration outside Modelica, within 1e-5. When the tube of `ParabolicFluxLine` grows, the reference repeats the scaling rule, so it confirms the rule is applied, not that it is exact |
 | `DiscritizedModels.DiffusionCoefficients_Volumes` | `ArrheniusMassDiffusionCoefficient` with $\beta$ of 1 and 2 at 700 to 1200 K, and `GenericMassDiffusionCoefficient`, the same in every volume and another one in each | by hand within 1e-6 |
