@@ -37,7 +37,7 @@ $\left(\frac{3 - z}{2} \Delta x^{z - 1} + \frac{z - 1}{2} \Delta x^{z - 3} x^2\r
 `regFun3` joins two points with given slopes $d_1$, $d_2$ without leaving the range between them: with one cubic where that is possible, otherwise with a cubic, a straight line and a cubic. The slope of the line is a quarter of the
 smaller one of the mean slope between the points and the slope of the single cubic at its inflection point, but at least a tenth of the mean slope, and at least the slope at which the two cubics
 fill the whole interval. `PerformanceCurve` is a spline through the points of a pump curve, moved to the speed ratio $r$ with
-the similarity laws, $y = r^2 f(x/r)$.
+the similarity laws: it returns $f(x/r)$, and the pump models multiply the head by $r^2$. In $x/r$ the ratio is kept above half of `delta`.
 
 **Others.** `arrheniusEquation`: $A \exp(-(E_a/(R T))^\beta)$. `pochhammer`: $(q)_n = q (q + 1) \cdots (q + n - 1)$.
 `hypergeometric2F1`: $\sum_{i=0}^{n} \frac{(a)_i (b)_i}{(c)_i} \frac{z^i}{i!}$, for $|z| < 1$. `integral_TrapezoidalRule`: $\sum (x_{i+1} - x_i)(y_{i+1} + y_i)/2$.
@@ -48,7 +48,11 @@ approximations and recurrences of Abramowitz and Stegun. An order $k = m + a$ wi
 
 $$\left(\frac x2\right)^a = \sum_{n=0}^{\infty} \frac{(a + 2n)\,\Gamma(a + n)}{n!}\,J_{a+2n}(x)$$
 
-`besselI` is $I_n(x)$ by its power series.
+`besselI` is $I_n(x)$ by its power series, `besselK` is $K_n(x)$ by the approximations of Abramowitz and Stegun and the recurrence to higher orders; both carry a scale where the values become too small for a number.
+`psi` is the digamma function $\psi(x) = \psi(x + N + 1) - \sum_{k=0}^{N} \frac{1}{x + k}$, with $x + N + 1 > 10$ and there $\psi(z) = \ln z - \frac{1}{2z} - \frac{1}{12 z^2} + \frac{1}{120 z^4} - \frac{1}{252 z^6}$.
+
+**Roots of cubics.** `ccubicRoots`, `cubicRoots_Real` and `cubicRoots_SingleReal` use the closed solution. With $e$ and $f$ of the reduced equation $y^3 + e y + f = 0$ the discriminant $D = (e/3)^3 + f^2/4$ gives one real root for $D > 0$, three for $D < 0$, and equal ones where
+$|D|$ is within its rounding, which follows from the size of the roots, $R = \max(|b/a|, |c/a|^{1/2}, |d/a|^{1/3})$.
 
 **Lists and tables.** `cumulativeSum`: running sums. `logspace`: $x_i = x_1 (x_n/x_1)^{(i-1)/(n-1)}$, and `logspace_dx` the steps between these. `radialspace`: radii with equal ring areas,
 $r_i^2 = r_1^2 + \frac{i - 1}{n - 1}(r_n^2 - r_1^2)$. `linspace_2Dcorner`: bilinear between four corners. `linspace_3Dface`: the mean of the three lines between opposite faces, and on an edge or in a corner the mean of the
@@ -72,6 +76,10 @@ $|x| / (2 \pi \sum_j |w_j h_j|)$, within which the sum cannot reach zero, but at
 | `TRANSFORMTest.Math.Bessel_Gamma` | $J$ of order 0, 1, 5, -3 and 2.5, $Y$ of order 0 and 4, $\Gamma$ from -2.8 to -2.1 and from 0.2 to 6 | scipy, within 1e-6 ($J_{2.5}$ 1e-5) |
 | `TRANSFORMTest.Math.Bessel_Orders` | $J$ of order 10.5, 3.5, -0.5, -7.3 and 40.25 with arguments below and above the order, of order 5 at $10^{-22}$; $I_{200}$, and $I_0$ from 700 to 712; $\Gamma$ from 141.5 to 170.5 and near -150 | mpmath with 60 digits, within 1e-6, the first three 1e-9 |
 | `TRANSFORMTest.Math.RegFun3_PerformanceCurve` | one cubic, two cubics with a line, a falling curve, the slope of the line, the time derivative; a pump curve whose speed ratio goes from 0.9 to -0.2, and its time derivative | cubics and similarity laws, calculated outside Modelica, within 1e-6; time derivative of the pump curve within 1e-4. The slope of the line is a choice of the function and only locked against change |
+| `TRANSFORMTest.Math.RegFun3_Slopes` | `regFun3` with equal slopes at both points, flatter and steeper than the line between them, rising and falling; with slopes of 1e-7 | cubics, calculated outside Modelica, within 1e-6 |
+| `TRANSFORMTest.Math.Derivatives_Joints` | time derivatives of `sigmoid` far from the step and in it, of the four polynomial forms of the smooth maximum and minimum from equal values on, and of `regExponent_cinterp` with an exponent of 4.5 | by hand, within 1e-5 |
+| `TRANSFORMTest.Math.Digamma_Roots` | `psi` from 0.4 to 60.4 and between two poles; number and values of the real roots of four cubics whose roots grow from 1e-5 to 794 | scipy, within 1e-9; factored equations, within 1e-6 |
+| `TRANSFORMTest.Math.Parabola_BesselHighOrder` | `quadraticCurve` with points in falling order; $\lg K_{1000}$ from 1000 to 1100, $\lg I_{2000}$ from 1000 to 1400, $\lg K_{40}$; a sampled sequence with a sample on zero | by hand; recurrence and series in logarithms outside Modelica, within 1e-6 |
 | `TRANSFORMTest.Math.Arrays_Spacing` | running sums, a point in a matrix, three points in a three-dimensional array, spacing with a constant ratio and with equal ring areas | by hand, within 1e-6 |
 | `TRANSFORMTest.Math.Tables_Selection` | a table read inside and outside its range, with both settings of `useBound`; places in a list, also of values that are in it, filters, differences and exchanged elements | by hand, within 1e-6 |
 
