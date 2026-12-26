@@ -3,7 +3,7 @@
 This page covers fluid data in `TRANSFORM.Media` that are checked against published values: the thermal
 conductivity of helium-xenon mixtures, constants and relations of some molten salts and liquid metals, the
 property functions of heat transfer fluids, and functions of the base packages `PartialLinearFluid`, `PartialSimpleMedium_other` and
-`TableBased` in `Interfaces.Fluids`.
+`TableBased` in `Interfaces.Fluids`, and the heat stored by the liquids with constant properties.
 
 ## Helium-xenon mixtures
 
@@ -81,13 +81,27 @@ With `constantJacobian = true`, $c_v$ is taken at $T_0$. `heatCapacity_cp` and `
 
 $$T(p, h) = T_0 + \frac{1}{c_p}\left(h - h_0 - (p - p_0)\frac{1 - \beta T_0}{\rho_0}\right)$$
 
+The density is $\rho = \rho_0 (1 + \kappa (p - p_0) - \beta (T - T_0))$ and $u = h - p/\rho$, so the derivatives are
+
+$$\left(\frac{\partial \rho}{\partial T}\right)_p = -\beta \rho_0, \qquad \left(\frac{\partial \rho}{\partial p}\right)_T = \kappa \rho_0, \qquad \left(\frac{\partial \rho}{\partial h}\right)_p = -\frac{\beta \rho_0}{c_p}, \qquad \left(\frac{\partial \rho}{\partial p}\right)_h = \kappa \rho_0 + \frac{\beta (1 - \beta T_0)}{c_p}$$
+
+`LinearWaterHot_pT` has $\kappa$ = 1.79e-9 1/Pa, that of water at 550 K and 15.5 MPa.
+
+## Liquids with constant properties
+
+Sodium, FLiBe, NaF-NaBF4, lead-lithium and lithium in `ConstantPropertyLiquid...` are built on `PartialSimpleMedium` of the Modelica Standard Library:
+
+$$\rho = \mathrm{const}, \qquad h = c_p (T - T_0), \qquad u = c_v (T - T_0), \qquad c_v = c_p$$
+
+A liquid of constant density has equal heat capacities, so a volume $V$ with heat $Q$ and inflow follows $\rho V c_p\, dT/dt = Q + \dot m c_p (T_{in} - T)$.
+
 ## Liquids defined by tables
 
 `TableBased` fits polynomials to tables of the density and the heat capacity. Then
 
 $$h(p, T) = h_0 + \int_{T_0}^{T} c_p\, dT + \frac{p - p_0}{\rho}\left(1 + \frac{T}{\rho}\frac{d\rho}{dT}\right), \qquad s(T) = s_0 + \int_{T_0}^{T} \frac{c_p}{T}\, dT$$
 
-The bracket is 1 by default. For the entropy the polynomial $c_p$ is divided by $T = t - t_z$, where $t$ is the temperature of the tables and $t_z$ is 0, or
+The term with $p$ belongs to $h$ only with `enthalpyOfT = false`; by default $h$ depends on $T$ alone. The function `h_pT` leaves the bracket out unless `densityOfT = true`. For the entropy the polynomial $c_p$ is divided by $T = t - t_z$, where $t$ is the temperature of the tables and $t_z$ is 0, or
 -273.15 for tables in degrees Celsius:
 
 $$c_p(t) = (t - t_z)\, q(t) + r, \qquad s = s_0 + \int_{t_0}^{t} q\, dt + r \ln\frac{T}{T_0}$$
@@ -100,7 +114,7 @@ The molar mass is a constant of the medium; a single substance has no independen
 
 $$h = \frac{a}{2}(T^2 - T_0^2) + b (T - T_0), \qquad s = a (T - T_0) + b \ln\frac{T}{T_0}, \qquad u = h, \qquad T(h) = T_0 + \frac{2 h}{c_0 + \sqrt{c_0^2 + 2 a h}}$$
 
-$T(s)$ is found by iteration. The terms with $p/\rho$ are left out of $h$ and of $u$: the volumes leave out the work $p\, dV/dt$ for a liquid whose
+$T(s)$ is found by iteration. The expansion coefficient is $-a_\rho/\rho$, with the slope $a_\rho$ of the density. The terms with $p/\rho$ are left out of $h$ and of $u$: the volumes leave out the work $p\, dV/dt$ for a liquid whose
 state does not depend on the pressure, so a volume that is filled with liquid of its own temperature keeps that temperature.
 
 ## Collected properties
@@ -125,17 +139,21 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LiquidMetals_Sources` | density, heat capacity, viscosity and conductivity of lithium at 523 and 723 K; velocity of sound, molar mass and constants | lithium within 1.3 % of a second source, IAEA-THPH, Table 3.13 |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_EntropyAndCv` | sodium and FLiNaK from 600 to 1000 K at 50 bar: temperature to entropy and back, and $c_v$ | round trip within 1e-6, $c_v$ within 1e-5 of the equation by hand |
 | `TRANSFORMTest.Media.Fluids.LinearFluid_TemperatureFunctions` | sodium and FLiNaK at 50 bar: temperature from enthalpy and from entropy | within 1e-5 of the equations by hand |
+| `TRANSFORMTest.Media.Fluids.LinearFluid_DensityDerivatives` | FLiNaK at 200 bar from 700 to 1100 K: the four derivatives of the density and the internal energy; a tank that is heated and filled at constant pressure | within 1e-5 of differences of the density equation and of $h - p/\rho$; tank within 1e-4 of the energy balance by hand |
+| `TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat` | heated volumes of sodium, FLiBe, NaF-NaBF4 and lead-lithium with constant properties, and a volume of FLiBe that cooler FLiBe flows through | within 1e-5 of the energy balance by hand |
+| `TRANSFORMTest.Media.Fluids.ConstantLiquids_DefaultStart` | volumes of three of these liquids that set no start temperature start at 950, 813 and 743 K, where the constants are taken | within 1e-5 by hand |
 | `TRANSFORMTest.Media.Fluids.HeatCapacity_ShortNames` | `heatCapacity_cp` and `heatCapacity_cv` for sodium from 500 to 1000 K and FLiNaK from 1100 down to 800 K at 30 bar | within 1e-6 of the equations by hand |
-| `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | seven property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
+| `TRANSFORMTest.Media.Fluids.SimpleMedium_LinearProperties` | eight property functions of `PartialSimpleMedium_other` | within 1e-5 of the straight lines by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_States` | states from temperature, enthalpy and entropy, and the enthalpy, of a liquid with cp = 1000 + 2 T and density 1300 - T; density, enthalpy and its time derivative for Therminol 66 from 100 to 300 °C | within 1e-5 by hand; Therminol 66 within 0.2 % of the supplier's data |
+| `TRANSFORMTest.Media.Fluids.TableBased_PressureEnthalpy` | the same liquid with `enthalpyOfT = false` at 300 bar: enthalpy, internal energy and temperature from the enthalpy | within 1e-6 by hand |
 | `TRANSFORMTest.Media.Fluids.TableBased_Entropy` | tables in degrees Celsius: entropy rise of Therminol 66; entropy, its time derivative and temperature from entropy with a heat capacity of the third degree; `invertTemp` | within 1e-5 of a numerical integral; Therminol 66 within 0.2 % of the integral of the supplier's equation |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_Derivatives` | 1 m³ of sodium at 600 K heated with 1 W/kg for 1000 s; the seven functions for time derivatives; the derivatives of heat capacity and conductivity that the tool finds | temperature rise of 0.774 K within 1e-4 of the energy balance by hand |
 | `TRANSFORMTest.Media.Fluids.SimpleMedium_States` | enthalpy, entropy, internal energy and the way back to the temperature, for sodium and for a liquid with cp = 1000 + 2 T | within 1e-5 by hand |
 | `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Density` | density from -18 to 121 °C, from the function and from the medium with its straight line | function within 0.05 % of the supplier's data; medium within 0.3 % up to 38 °C and 2 % at 121 °C |
 | `TRANSFORMTest.Media.Fluids.EthyleneGlycol_Viscosity` | viscosity from -18 to 121 °C | within 0.8 % of the supplier's data |
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 0.8 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.3 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
-| `TRANSFORMTest.Media.Fluids.HotWater_Properties` | density and viscosity of water at 15.5 MPa from 300 to 600 K | within 0.2 % and 0.1 % of IAPWS |
-| `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of six mixtures | within 0.2 % of the sums over the composition |
+| `TRANSFORMTest.Media.Fluids.HotWater_Properties` | density and viscosity of water at 15.5 MPa from 300 to 600 K; density of `LinearWaterHot_pT` at 550 K from 10 to 22 MPa | within 0.2 % and 0.1 % of IAPWS; within 0.05 % |
+| `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of seven mixtures | within 0.2 % of the sums over the composition |
 | `TRANSFORMTest.Media.Fluids.TableBased_MolarMass` | `molarMass` of sodium, lithium and Therminol 66, molar mass and gas constant in `BaseProperties`, `massFraction` of sodium, lithium and engine oil | standard atomic masses within 2e-4, the supplier's 252 g/mol |
 | `TRANSFORMTest.Media.BaseProperties_Water` | `BaseProperties1Phase` for water at 150 bar and 320 to 520 K; `BaseProperties2Phase` for water at 70 bar from liquid to steam with a slip ratio of 2.5 | CoolProp and the equations above: enthalpy, density, quality and void fraction within 1e-5, heat capacity 5e-5, temperature 1e-4, viscosity 0.5 %, conductivity 1 %; viscosity at 70 bar, also of mixtures, within 1e-3 of the IAPWS equation of 1985, written out outside Modelica |
 | `TRANSFORMTest.Media.Saturation_PowerLaw` | saturated water from 5 to 125 bar; vapor pressure of Therminol 66 from 150 to 350 °C; `PowerLawTemperature` with its data and with own coefficients | water: CoolProp within 1e-6, heat capacity 5e-4, viscosity 1 %, conductivity 2 %; Therminol 66 within 1.5 % of the supplier's table; diffusion by hand within 1e-6 |
