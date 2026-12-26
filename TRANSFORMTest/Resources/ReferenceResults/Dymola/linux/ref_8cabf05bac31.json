@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.Resistances_NoResistance",
   "status": "active",
   "date_added": "2026-12-26T01:38:41.972612+00:00",
-  "last_updated": "2026-12-26T01:38:41.972612+00:00",
+  "last_updated": "2026-12-26T02:46:38.005395+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T01:38:09+00:00"
+    "run_started": "2026-12-26T02:46:18+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000382,
+      "cpu_time_integration": 0.000413,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -40,19 +40,19 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 94,
-      "scalar_equations": 94,
-      "original_components": 11,
-      "original_variables": 90,
-      "original_unknowns_scalars": 94,
-      "original_equations": 49,
-      "nontrivial_equations": 38,
-      "constants": 48,
-      "free_parameters": 19,
+      "scalar_unknowns": 103,
+      "scalar_equations": 103,
+      "original_components": 12,
+      "original_variables": 100,
+      "original_unknowns_scalars": 103,
+      "original_equations": 58,
+      "nontrivial_equations": 43,
+      "constants": 53,
+      "free_parameters": 20,
       "parameter_depending": 5,
       "outputs": 2,
-      "time_varying_variables": 11,
-      "alias_variables": 48,
+      "time_varying_variables": 12,
+      "alias_variables": 51,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -64,11 +64,11 @@
       "nonlinear_after_manipulation_total": 0,
       "nonlinear_after_manipulation_max": 0,
       "linear": [
-        2
+        3
       ],
       "linear_count": 1,
-      "linear_total": 2,
-      "linear_max": 2,
+      "linear_total": 3,
+      "linear_max": 3,
       "linear_after_manipulation": [
         0
       ],
@@ -77,18 +77,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.91,
+      "translation_wall": 2.45,
       "sim_wall": 0.03,
       "other_wall": 0.07,
-      "total_wall": 3.0
+      "total_wall": 2.55
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0005039999959990382,
-      "min": 0.00011899999663000926,
-      "max": 0.0005039999959990382
+      "final": 0.0005489999894052744,
+      "min": 0.00013299999409355223,
+      "max": 0.0005489999894052744
     },
     {
       "name": "EventCounter",
