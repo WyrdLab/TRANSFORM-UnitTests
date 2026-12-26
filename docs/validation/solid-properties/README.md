@@ -38,6 +38,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 | Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
 | FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
+| Lambda_fT_d_7763_cp_fT | conductivity, constant above 800 °C | EN 1993-1-2:2005, clause 3.4.1.3, carbon steel, 27.3 W/(m K) | 800 to 1200 °C | 3 % |
 | YSZ | molar mass, that of ZrO2 | NIST | - | within 0.1 % |
 | Helium in a gap, 1 bar | density, conductivity, enthalpy | IAEA-THPH, Table 3.2 | 100 to 1100 °C | within 0.2 %, 0.5 % and 0.1 % |
 | Helium in a gap, 1 bar | conductivity | CoolProp | 0 to 1500 °C | within 7 % |
@@ -64,6 +65,6 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 
-Not compared with a source: the conductivity of graphite, glass fiber and the custom solid with temperature-dependent
+Not compared with a source: the conductivity of graphite, glass fiber and, below 800 °C, the custom solid with temperature-dependent
 values, the heat capacity of alumina, the enthalpy of alloy N, SS304_TRACE, rhenium and alumina (compared with the integral of their own heat capacity). Not covered
 by a test: density, heat capacity and conductivity of YSZ, density and conductivity of alumina.

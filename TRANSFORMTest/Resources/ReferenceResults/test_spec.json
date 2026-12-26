@@ -38043,10 +38043,154 @@
     },
     {
       "model": "TRANSFORMTest.HeatAndMassTransfer.LumpedWall_HotDefault",
-      "description": "SimpleWall_noMedia with its default properties (x[1] temperature, x[2] heat flow rate at port_b) and SimpleWall of Lambda_fT_d_7763_cp_fT (x[3] temperature, x[4] heat flow rate at port_a), heated above 800 degC, against their baseline.",
+      "description": "SimpleWall_noMedia with its default properties (x[1] temperature, x[2] heat flow rate at port_b) and SimpleWall of Lambda_fT_d_7763_cp_fT (x[3] temperature, x[4] heat flow rate at port_a), heated from below to above 800 degC, where the conductivity becomes constant. Relative 1e-5. Status: validated (reference: energy balance of the wall with the published lines of the material, integrated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 700.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1072.042097,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 1329.392529,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 1396.008595,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1200.0,
+                "value": 1399.994765,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 329872.5,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": -47789.53139,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": -218076.5062,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": -262180.1138,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1200.0,
+                "value": -264819.1842,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 850.0,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1098.380096,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 1382.3639,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 1526.259473,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1200.0,
+                "value": 1555.541754,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 2366149.92,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 1169710.848,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 568068.0998,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 263213.6446,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1200.0,
+                "value": 201176.7557,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
           {
             "metric": "nrmse",
             "variable": "unitTests.x[1]"
@@ -42539,7 +42683,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Solids.Nonmetals_Sources",
-      "description": "Fuel, graphite, insulation and custom solids. UO2 (x[1] to x[4]: density, heat capacity, conductivity, enthalpy), UC (x[5] to x[7]) and UN (x[8] to x[10]: density, heat capacity, conductivity), graphite (x[11] heat capacity, x[12] enthalpy, x[13] to x[17] conductivity of the variants 0 to 4), conductivity of cellular glass and glass fiber (x[18], x[19]), density of zirconium hydride (x[20]), two custom solids (x[21] to x[24]), molar mass of zirconia (x[25]). Relative 1e-6 to 1e-4 for formulas (the enthalpy of UO2 is the integral of the heat capacity), 0.005 to 0.03 for tables. Status: validated (reference: ORNL/TM-2000/351, IAEA-THPH, data sheet of the supplier of cellular glass, NIST for the molar mass; x[21] and x[22] from the numbers in the name); x[12] to x[17], x[19], x[23] and x[24] regression-locked only.",
+      "description": "Fuel, graphite, insulation and custom solids. UO2 (x[1] to x[4]: density, heat capacity, conductivity, enthalpy), UC (x[5] to x[7]) and UN (x[8] to x[10]: density, heat capacity, conductivity), graphite (x[11] heat capacity, x[12] enthalpy, x[13] to x[17] conductivity of the variants 0 to 4), conductivity of cellular glass and glass fiber (x[18], x[19]), density of zirconium hydride (x[20]), two custom solids (x[21] to x[24]), molar mass of zirconia (x[25]). Relative 1e-6 to 1e-4 for formulas (the enthalpy of UO2 is the integral of the heat capacity), 0.005 to 0.03 for tables. x[23] above 1073 K 0.035 from the constant of plain carbon steel. Status: validated (reference: ORNL/TM-2000/351, IAEA-THPH, data sheet of the supplier of cellular glass, NIST for the molar mass; EN 1993-1-2 for x[23] at 1250 and 1500 K; x[21] and x[22] from the numbers in the name); x[12] to x[17], x[19], x[23] below 1073 K and x[24] regression-locked only.",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -43311,14 +43455,14 @@
               },
               {
                 "time": 0.75,
-                "value": 18.188,
-                "tolerance": 1e-06,
+                "value": 27.3,
+                "tolerance": 0.035,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 6.463,
-                "tolerance": 1e-06,
+                "value": 27.3,
+                "tolerance": 0.035,
                 "tolerance_mode": "rel"
               }
             ]
