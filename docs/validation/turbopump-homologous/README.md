@@ -47,6 +47,8 @@ $|v| < |\alpha|$ and against $\alpha/v$ where $|v| \ge |\alpha|$:
 | Turbine | $\alpha < 0,\ v < 0$ | `HAT`, `BAT` | `HVT`, `BVT` |
 | Reverse pump | $\alpha < 0,\ v \ge 0$ | `HAR`, `BAR` | `HVR`, `BVR` |
 
+The output `region` numbers the eight regions of both classes by the angle $\operatorname{atan2}(v, \alpha)$: 1 from 0 to 45°, 2 to 90°, up to 8 from 315° to 360°.
+
 The two forms hold the same information:
 
 $$\frac{h}{\alpha^2} = W_H(\theta)\,\bigl(1 + (v/\alpha)^2\bigr), \qquad \frac{h}{v^2} = W_H(\theta)\,\bigl(1 + (\alpha/v)^2\bigr)$$
@@ -73,6 +75,7 @@ What must hold in any case was checked on the tables of all seven sets outside M
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_Octants` | both pump models with the `Radial` data swept through every region, design density 0.8 times the fluid's ($\gamma = 1.25$) | the two models agree at every table point; between points, where they interpolate differently, within 0.008 in $h$ and 0.021 in $\beta$; torque is 1.25 times the curve value in every region |
+| `TRANSFORMTest.Fluid.Machines.TurboPump_Regions` | both pump models led once around the four quadrants at 0.7 times the rated speed and flow | `region` in the middle of each octant, 1 to 8 |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_Density` | helium at design speed and flow with $\gamma \approx 0.70$ | efficiency 0.8 = $\eta_R$ in both models; torque $= \gamma\,\tau_R$ |
 | `TRANSFORMTest.Fluid.Machines.TurboPump_DefaultSpeed` | both models with the default rated speed, speed and flow together from 0.7 to 1.2 times the rated values | $\Delta p$ and $\tau$ follow the square of the speed, by hand within 1e-4 |
 | `TRANSFORM.Fluid.Machines.Examples.PumpTests.rampHomologous` | both models in one transient (speed and flow ramps) | the two pumps end at the same speed within 0.03 % |
