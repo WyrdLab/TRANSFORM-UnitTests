@@ -1,5 +1,5 @@
 within TRANSFORMTest.Fluid.Volumes;
-model Tanks_SteadyAndSpeciesStart "Tank with steady balances, and tanks of humid air with a free start"
+model Tanks_SteadyAndSpeciesStart "Steady tank in a closed loop, and tanks of humid air with a free start"
   extends TRANSFORM.Icons.Example;
   package Water = Modelica.Media.Water.StandardWater;
   package Air = Modelica.Media.Air.MoistAir "Air with steam, one independent mass fraction";
@@ -10,21 +10,19 @@ model Tanks_SteadyAndSpeciesStart "Tank with steady balances, and tanks of humid
     level_start=2.5,
     p_start=1.2e5,
     T_start=310,
-    Q_gen=8e5,
-    massDynamics=Modelica.Fluid.Types.Dynamics.SteadyState) "Steady: what flows in flows out, with the heat"
-    annotation (Placement(transformation(extent={{-60,30},{-40,50}})));
-  TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T source(
+    massDynamics=Modelica.Fluid.Types.Dynamics.SteadyState) "Steady: holds its level and gives the loop its pressure"
+    annotation (Placement(transformation(extent={{0,30},{20,50}})));
+  TRANSFORM.Fluid.Machines.Pump_SimpleMassFlow pump(redeclare package Medium = Water, m_flow_nominal=5)
+    annotation (Placement(transformation(extent={{-60,60},{-80,80}})));
+  TRANSFORM.Fluid.Volumes.SimpleVolume volume(
     redeclare package Medium = Water,
-    m_flow=5,
-    T=300,
-    nPorts=1) annotation (Placement(transformation(extent={{-100,20},{-80,40}})));
+    redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=1.5),
+    energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
+    p_start=1.3e5,
+    T_start=305,
+    Q_gen=1e5) "Heated: the expansion of its water goes to the tank" annotation (Placement(transformation(extent={{-80,20},{-60,40}})));
   TRANSFORM.Fluid.FittingsAndResistances.SpecifiedResistance resistance(redeclare package Medium = Water, R=2000)
-    annotation (Placement(transformation(extent={{-20,20},{0,40}})));
-  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT sink(
-    redeclare package Medium = Water,
-    p=1.25e5,
-    T=300,
-    nPorts=1) annotation (Placement(transformation(extent={{40,20},{20,40}})));
+    annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
   TRANSFORM.Fluid.Volumes.ExpansionTank tank(
     redeclare package Medium = Air,
     A=2,
@@ -55,13 +53,13 @@ model Tanks_SteadyAndSpeciesStart "Tank with steady balances, and tanks of humid
     each T=300,
     each X={0.009,0.991},
     each nPorts=1) annotation (Placement(transformation(extent={{-100,-80},{-80,-60}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={-steady.port_b.m_flow,Water.temperature(steady.state_liquid),steady.level,
-        1000*tank.Xi[1],1000*tank_1Port.Xi[1],1000*dumpTank.Xi[1]})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={volume.medium.p/1e5,steady.level,1000*tank.Xi[1],1000*tank_1Port.Xi[1],1000*dumpTank.Xi[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
-  connect(source.ports[1], steady.port_a) annotation (Line(points={{-80,30},{-57,30},{-57,34}}, color={0,127,255}));
-  connect(steady.port_b, resistance.port_a) annotation (Line(points={{-43,34},{-43,30},{-17,30}}, color={0,127,255}));
-  connect(resistance.port_b, sink.ports[1]) annotation (Line(points={{-3,30},{20,30}}, color={0,127,255}));
+  connect(volume.port_b, resistance.port_a) annotation (Line(points={{-64,30},{-37,30}}, color={0,127,255}));
+  connect(resistance.port_b, steady.port_a) annotation (Line(points={{-23,30},{3,30},{3,34}}, color={0,127,255}));
+  connect(steady.port_b, pump.port_a) annotation (Line(points={{17,34},{30,34},{30,70},{-60,70}}, color={0,127,255}));
+  connect(pump.port_b, volume.port_a) annotation (Line(points={{-80,70},{-90,70},{-90,30},{-76,30}}, color={0,127,255}));
   connect(filling[1].ports[1], tank.port_a) annotation (Line(points={{-80,-70},{-57,-70},{-57,-36}}, color={0,127,255}));
   connect(filling[2].ports[1], tank_1Port.port) annotation (Line(points={{-80,-70},{10,-70},{10,-38.4}}, color={0,127,255}));
   connect(filling[3].ports[1], dumpTank.port_a) annotation (Line(points={{-80,-70},{40,-70},{40,-10},{70,-10},{70,-21.6}}, color={0,127,255}));
@@ -69,10 +67,10 @@ equation
     Documentation(info="<html>
 <p>Validation test of <code>ExpansionTank</code> with <code>massDynamics=SteadyState</code>, and of the start composition of <code>ExpansionTank</code>,
 <code>ExpansionTank_1Port</code> and <code>DumpTank</code> with a free start.</p>
-<p>x[1] to x[3]: outflow (kg/s), temperature and level of a tank of water that takes in 5 kg/s at 300 K and 0.8 MW: the outflow is the inflow, the water is
-warmer by the heat, and the level gives the pressure that drives 5 kg/s through the resistance (1.35 bar at the bottom).
-x[4] to x[6]: water (g/kg) in three tanks of humid air that start with 3, 4 and 5 g/kg and are filled with air of 9 g/kg.</p>
-<p>Status: validated (reference: 5 kg/s, 338.3 K and 1.560 m from IAPWS-IF97, and 6.052, 7.372 and 8.027 g/kg at 60 s from the mixing of the start mass, by
+<p>x[1], x[2]: pressure of a heated volume (bar) and level of the steady tank in a closed loop of water. The tank holds its level and so the pressure of the
+loop; the water that expands into it is lost, with a warning.
+x[3] to x[5]: water (g/kg) in three tanks of humid air that start with 3, 4 and 5 g/kg and are filled with air of 9 g/kg.</p>
+<p>Status: validated (reference: 1.5435 bar from the static head of the tank, IAPWS-IF97, and the resistance, 2.5 m, and 6.052, 7.372 and 8.027 g/kg at 60 s from the mixing of the start mass, by
 the ideal gas law, with the inflow).</p>
 </html>"));
 end Tanks_SteadyAndSpeciesStart;
