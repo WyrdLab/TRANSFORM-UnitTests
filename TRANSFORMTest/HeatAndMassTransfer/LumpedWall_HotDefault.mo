@@ -30,7 +30,7 @@ equation
 conductivity falls up to 800 &deg;C and stays constant above.</p>
 <p>x[1], x[2]: temperature, and heat flow rate at <code>port_b</code>, of a wall between 1800 and 1000 K that starts at 700 K, with half of the resistance at
 each port. x[3], x[4]: temperature, and heat flow rate into <code>port_a</code>, of a wall of the material that starts at 850 K, with 1650.5 K at one port and 200 kW
-taken from the other, which has the temperature of the wall.</p>
+taken from the other, which has the temperature of the wall. Its conductivity is that at the mean of the two ports.</p>
 <p>Status: validated (reference: energy balance of the wall with the published lines of the material, integrated outside Modelica).</p>
 </html>"));
 end LumpedWall_HotDefault;
