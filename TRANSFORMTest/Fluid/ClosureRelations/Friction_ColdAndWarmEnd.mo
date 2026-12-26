@@ -8,12 +8,14 @@ model Friction_ColdAndWarmEnd "Rising pipe with cold water below and warm water 
   parameter SI.Length L=6 "Length";
   parameter SI.Height dz=4 "Height of the warm end above the cold end";
   parameter SI.Height e=5e-5 "Roughness";
-  parameter SI.Temperature T_cold=293.15 "Water temperature at the lower end";
-  parameter SI.Temperature T_warm=363.15 "Water temperature at the upper end";
-  parameter SI.Pressure p_cold=3e5 "Pressure at the lower end";
-  SI.MassFlowRate m_flow=0.2 - 0.36*time "Up, at rest at 0.556 s, and down";
-  SI.Pressure ps_warm[n](each start=2.5e5) "Pressures at the upper end";
-  Medium.ThermodynamicState states[n,2]={{Medium.setState_pT(p_cold, T_cold),Medium.setState_pT(ps_warm[i], T_warm)} for i in 1:n};
+  parameter SI.Temperature T_lower=293.15 "Water temperature at the lower end";
+  parameter SI.Temperature T_upper=363.15 "Water temperature at the upper end";
+  parameter SI.Pressure p_lower=3e5 "Pressure at the lower end";
+  parameter SI.MassFlowRate m_flow_up=0.2 "Flow up at the start";
+  parameter SI.MassFlowRate m_flow_down=0.16 "Flow down at the end";
+  SI.MassFlowRate m_flow=m_flow_up - (m_flow_up + m_flow_down)*time "Up, at rest, and down";
+  SI.Pressure ps_upper[n](each start=2.5e5) "Pressures at the upper end";
+  Medium.ThermodynamicState states[n,2]={{Medium.setState_pT(p_lower, T_lower),Medium.setState_pT(ps_upper[i], T_upper)} for i in 1:n};
   FM.SinglePhase_Developed_2Region_NumStable developed(redeclare package Medium = Medium, nFM=1, states=states[1, :], from_dp=false, continuousFlowReversal=true,
     momentumDynamics=Modelica.Fluid.Types.Dynamics.SteadyState, dps_start={4e4}, m_flows_start={0.2}, vs={0,0}, Ts_wall={300,300}, dimensions={D,D},
     crossAreas=fill(Modelica.Constants.pi*D^2/4, 2), perimeters=fill(Modelica.Constants.pi*D, 2), dlengths={L}, roughnesses={e,e}, dheights={dz})
@@ -39,7 +41,7 @@ model Friction_ColdAndWarmEnd "Rising pipe with cold water below and warm water 
     momentumDynamics=Modelica.Fluid.Types.Dynamics.SteadyState, dps_start={4e4}, m_flows_start={0.2}, vs={0,0}, Ts_wall={300,300}, dimensions={D,D},
     crossAreas=fill(Modelica.Constants.pi*D^2/4, 2), perimeters=fill(Modelica.Constants.pi*D, 2), dlengths={L}, roughnesses={e,e}, dheights={0})
     annotation (Placement(transformation(extent={{40,-20},{60,0}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=n, x=p_cold .- ps_warm)
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=n, x=p_lower .- ps_upper)
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   developed.m_flows[1] = m_flow;

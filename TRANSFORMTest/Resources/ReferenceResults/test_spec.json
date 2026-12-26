@@ -1049,6 +1049,29 @@
       "description": "Two heated vertical pipes (2 m, 1 cm) with SinglePhase_Developed_2Region_NumStable, useUpstreamScheme = false, dynamic momentum (momentumDynamics = SteadyStateInitial) and from_dp = false, so the flow model computes the pressure difference from the flow; one pipe with 5 volumes and one with 10. Water at 5 bar enters at 300 K from a mass flow source; the heat ramps from 0 to 5 kW (10-30 s), then the flow ramps from 0.05 to 0.02 kg/s (50-70 s, corners rounded by a 2 s first-order filter so they set off no pressure waves) and the outlet reaches 360 K. Compared with the baseline: the inlet pressure (outlet pressure fixed; static head with the mean density plus friction with the mean properties, 21.06 kPa cold, 19.53 kPa at the end) and the pressure of a middle volume, of each pipe (unitTests.x[1..4]). With the static head of from_dp = false taken from the downstream volume instead of the mean, the inlet pressures score 9.5e-3 and 5.1e-3. Not checked: from_dp = false in the other flow models, reversing flow. Regression-locked only: no outside reference."
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_WarmBelow",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]",
+        "unitTests.x[6]"
+      ],
+      "description": "As Friction_ColdAndWarmEnd, but with water at 90 degC below and 20 degC above and flow from 0.4 kg/s up to 0.35 kg/s down. unitTests.x[1..6]: the same pressure drops. Without the smooth curve for the static head they fall by 1.3 kPa at rest. Validated (reference: hand calculation with the friction factors of Swamee and Jain and of fully rough flow and properties of IAPWS-IF97, outside the curve that joins both directions)."
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure_WarmBelow",
+      "variables": [
+        "unitTests.x[1]",
+        "unitTests.x[2]",
+        "unitTests.x[3]",
+        "unitTests.x[4]",
+        "unitTests.x[5]"
+      ],
+      "description": "As Friction_FlowFromPressure, but with water at 90 degC below and 20 degC above. unitTests.x[1..5]: the same mass flow rates. Without the smooth curve for the static head they jump at rest. Validated (reference: hand calculation with the friction factors of Colebrook and of fully rough flow and properties of IAPWS-IF97, outside the curve that joins both directions)."
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TurbulentMSL",
       "variables": [
         "unitTests.x[1]",
