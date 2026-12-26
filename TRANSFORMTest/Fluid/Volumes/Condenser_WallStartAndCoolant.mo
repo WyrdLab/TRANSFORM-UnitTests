@@ -91,7 +91,7 @@ equation
 composition is not the default of its medium. The first condenser is cooled by water, the second by moist air whose flow falls from 30 to 21 kg/s.</p>
 <p>x[1], x[2]: wall temperatures, which start at 380 K and 300 K. x[3]: pressure of the first condenser (0.1 bar). x[4]: heat flow rate to the air (100 kW).
 x[5]: temperature of the leaving air.</p>
-<p>Status: validated for the start of x[1] and x[2] (reference: the given start temperatures) and for x[5] (reference: the heat flow rate over the heat
-capacity flow of the air, by hand), regression-locked for the rest.</p>
+<p>Status: validated for the start of x[1] and x[2] (reference: the given start temperatures) and for x[4] and x[5] (reference: balance of steam, tubes and
+air, calculated outside Modelica with the Nusselt number of Gnielinski; met within 0.5 % and 0.2 K), regression-locked for the rest.</p>
 </html>"));
 end Condenser_WallStartAndCoolant;

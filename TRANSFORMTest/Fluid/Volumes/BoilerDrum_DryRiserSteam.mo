@@ -50,7 +50,7 @@ equation
 <p>x[1]: riser flow that joins the vapor (kg/s) while its quality rises from 0.8 to 1.1, past the 0.95 of the separated steam: from there on it is the whole
 5 kg/s and not more. x[2]: the same for <code>eta_sep=0</code>, the whole 3 kg/s. x[3]: a wet riser flow with <code>eta_sep=0.8</code>. x[4]: enthalpy of the
 separated steam of the first drum (MJ/kg). x[5], x[6]: pressures of the first and the last drum (bar).</p>
-<p>Status: validated for x[1] to x[3] (reference: the vapor takes the steam of the riser flow over the quality of the separated steam, at most the whole
-flow), regression-locked for the others.</p>
+<p>Status: validated for x[1] to x[3] at the start and once the riser flow is drier than the separated steam (reference: the vapor takes the steam of the riser flow over the quality of the separated steam, at most the whole
+flow), regression-locked for the time between and for the others.</p>
 </html>"));
 end BoilerDrum_DryRiserSteam;

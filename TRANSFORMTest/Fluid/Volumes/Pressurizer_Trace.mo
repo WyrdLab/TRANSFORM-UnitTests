@@ -12,10 +12,6 @@ model Pressurizer_Trace "Trace substances in the pressurizers"
   parameter Real C_l=0.02 "Trace substance of the liquid at the start, per kg";
   parameter Real C_v=0.004 "Trace substance of the vapor at the start, per kg";
   parameter SI.SpecificEnthalpy h_in=900e3 "Enthalpy of the surge water and the spray";
-  // Outside Modelica: saturated water and steam (IAPWS-IF97) that lose 1.5 kg/s of steam for 100 s,
-  // where the steam receives what evaporates at C_l, and
-  // loses at its own content what leaves and what condenses in it as it expands.
-  parameter Real C_v_ref=0.0126556 "Vapor of vessel 2 at the end";
   parameter Real C_l4=0.013 "Trace substance of vessel 4 at the start, per kg";
   parameter SI.MassFlowRate m_4=6 "Saturated spray into vessel 4";
   final parameter SI.Mass m_40(fixed=false) "Mass of vessel 4 at the start";
@@ -148,9 +144,9 @@ equation
 <p>Validation test for the trace substances of <code>TRANSFORM.Fluid.Volumes.Pressurizer_withWall</code>, <code>Pressurizer</code> and
 <code>Pressurizer_Simple</code>.</p>
 <p>x[1], x[2]: content of the liquid and of the vapor (g/kg) in a vessel that takes in subcooled surge water and spray. x[3]: vapor of a vessel that
-gives off steam; at 100 s it must be at <code>C_v_ref</code>. x[4]: a vessel with both phases saturated that takes in surge water. x[5]: the same kind of vessel with <code>massDynamics=SteadyStateInitial</code>
+gives off steam; at 100 s it must be at 12.6556 g/kg, a limit of the test: the steam receives what evaporates at the content of the liquid, and loses at its own what leaves and what condenses in it as it expands. x[4]: a vessel with both phases saturated that takes in surge water. x[5]: the same kind of vessel with <code>massDynamics=SteadyStateInitial</code>
 and as much flow out as in: it starts at <code>C_start</code>.</p>
-<p>Status: validated (reference: balances by hand for x[1], x[2], x[4] and x[5]; for x[3] mass, energy and substance of saturated water and steam,
+<p>Status: validated (reference: balances by hand for x[2], x[4] and x[5]; for x[1] and x[3] mass, energy and substance of water and steam,
 IAPWS-IF97, integrated outside Modelica).</p>
 </html>"));
 end Pressurizer_Trace;

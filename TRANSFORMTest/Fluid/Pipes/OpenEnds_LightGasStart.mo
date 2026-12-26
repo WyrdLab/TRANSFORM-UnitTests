@@ -38,6 +38,6 @@ equation
 the start; the start must find the flow near the 0.08 kg/s that enter. The steady state after about 1 s is the second check.</p>
 <p>x[1]: mass flow rate at the outlet. x[2]: pressure drop. x[3]: temperature of the last volume.</p>
 <p>Status: validated for the steady state (reference: momentum balance with two velocity heads lost, energy balance and heat capacities of the NIST Chemistry WebBook, calculated outside
-Modelica; within 0.2 %). The first second is regression-locked only.</p>
+Modelica; within 0.1 %). The first second is regression-locked only.</p>
 </html>"));
 end OpenEnds_LightGasStart;

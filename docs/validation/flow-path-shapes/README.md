@@ -19,7 +19,9 @@ $S$ is the area of all walls together, unless the area of the transfer surfaces 
 | Shell with $n$ tubes of diameter $d$ and length $L_t$ | $\frac{\pi}{4}(D_o^2 - D_i^2) - n \frac{\pi}{4} d^2 \frac{L_t}{L}$ | $\pi (D_o + D_i) + n \pi d \frac{L_t}{L}$ |
 | Cylinder | $\frac{\pi}{4} D^2$ | not used |
 
-The factor $L_t/L$ gives the shell the right fluid volume when the tubes are longer than the shell.
+A ring-shaped shell given by its area and perimeter, both without tubes, has the outer diameter $D_o = \frac{1}{2}\left(\frac{P}{\pi} + \frac{4A}{P}\right)$.
+
+The hydraulic diameter of the shell is that with its tubes. The factor $L_t/L$ gives the shell the right fluid volume when the tubes are longer than the shell.
 
 `StandardPipe` and its wall take the outer diameter and the wall thickness from the tables of ASME B36.10M. The ring of `ConcentricTubeHX` is an annulus
 whose tube area is $\pi D_{tube} L$. In `Volume.PlateHX`, $n$ gaps of the thickness $s$ between plates of $w \times L$ hold $n s w L$; without the
@@ -34,9 +36,9 @@ $$\dot Q = \frac{T_{t,j} - T_{s,i}}{\frac{1}{\alpha_t n \pi d_j L_j} + \frac{\ln
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths` | an annulus and a duct in two unequal parts, a duct in four volumes that falls at 30°, a shell of 3 m with 40 tubes of 3 to 4.5 m, and a cylinder at 30°; one size of each shape grows by half during the run | volumes, hydraulic diameters, wall and tube areas, flow areas of the falling duct and the shell, perimeter of the shell, and heights match the equations by hand within 1e-6 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Geometry_FlowPaths` | an annulus and a duct in two unequal parts, a duct in four volumes that falls at 30°, a shell of 3 m with 40 tubes of 3 to 4.5 m, a cylinder at 30°, and ring-shaped shells given by area and perimeter; one size of each shape grows by half during the run | volumes, hydraulic diameters, wall and tube areas, flow areas of the falling duct and the shell, perimeter of the shell, outer diameter of the rings, and heights match the equations by hand within 1e-6 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Geometry_PipesAndRings` | `StandardPipe` of 4 in, schedule 40, that rises at 20°, `Pipe_Wall.StandardPipe` of 2 in, schedule 80, `StraightAnnulus`, and `HeatExchanger.ConcentricTubeHX`; one size of each grows by half | volumes, wall areas, hydraulic diameters and height of the outlet with the pipe sizes of ASME B36.10M, by hand within 1e-6 |
-| `TRANSFORMTest.Fluid.Volumes.Geometry_Nodes` | the shapes of `Fluid.Volumes.ClosureModels.Geometry.Models`: `Flow.Generic`, `Flow.StraightPipe`, `Volume.Generic`, `Volume.StraightPipe`, and `Volume.PlateHX` with six gaps of 4 mm between plates of 0.3 x 0.8 m | hydraulic diameters, areas, volumes and heights by hand within 1e-9 |
-| `TRANSFORMTest.HeatExchangers.UnequalVolumes_Areas` | `GenericDistributed_HX` with ten tubes in two volumes, 1 m of 20 mm and 3 m of 28 mm, in counter and in parallel flow | heat flow rates and temperatures of the steady balance of the volumes, solved outside Modelica, within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Geometry_Nodes` | the shapes of `Fluid.Volumes.ClosureModels.Geometry.Models`: `Flow.Generic`, `Flow.StraightPipe`, `Volume.Generic`, `Volume.StraightPipe`, `Volume.PlateHX` with six gaps of 4 mm between plates of 0.3 x 0.8 m, and `Volume.ShellSide_STHX`, a ring of 0.7 and 0.3 m given by area and perimeter, with 30 tubes | hydraulic diameters, areas, volumes, heights and the outer diameter of the ring by hand within 1e-9 |
+| `TRANSFORMTest.HeatExchangers.UnequalVolumes_Areas` | `GenericDistributed_HX` with ten tubes in two volumes, 1 m of 20 mm and 3 m of 28 mm, in counter and in parallel flow | heat flow rates and temperatures of the steady balance of the volumes, solved outside Modelica, within 2e-4 and 0.02 K |
 
 Not covered by a test: a wall area given for each transfer surface.

@@ -15,10 +15,11 @@ $$\Delta T_{lm} = \frac{\Delta T_x - \Delta T_y}{\ln(\Delta T_x / \Delta T_y)}, 
 
 - Both differences negative give a negative log mean, so the heat flows from side 2 to side 1.
 - Equal differences give 0/0; the limit is the difference itself. `logMean` uses a series when the two
-  are within 5 % of each other, `LMTD` and `UAdT_lm` the arithmetic mean when they are within 1e-4 K.
+  are within 5 % of each other, `LMTD` and `UAdT_lm` the arithmetic mean when they are within a relative 1e-6.
 - When one difference goes to zero the log mean goes to zero too, with an infinite slope. Below 0.01 K (1 % of
   `small_dT`, or 1 % of the other difference if that is less) `logMean` follows a cubic instead, with the value and the slope
-  of the log mean at 0.01 K and zero at 0 K. In `LMTD_HX_Q` the end difference then differs from the exact one by less than 0.01 K.
+  of the log mean at 0.01 K and zero at 0 K. In `LMTD_HX_Q` the end difference then differs from the exact one by less than 0.01 K. `LMTD_HX_UA` and
+  `LMTD_HX_A` follow the log mean down to 1e-8 K.
 - Crossed temperatures can appear while the solver of `LMTD_HX_Q` searches for the heat flow. There it uses a line below zero in place
   of the zero, which leads back to the solution; the solution never lies on it.
 - Two differences of opposite sign mean that the temperatures of the fluids cross, which no exchanger can do. `logMean`
@@ -36,8 +37,7 @@ For $C_r = 1$ this is 0/0; the limit is $\varepsilon = n\varepsilon_1/(1 + (n - 
 `ConcentricTube` in counter flow $\varepsilon = NTU/(1 + NTU)$. Both use the limit from $C_r = 1 - 10^{-6}$, so
 that rates equal only up to rounding are handled too.
 
-For a fluid that boils or condenses $C_r = 0$, and every arrangement has $\varepsilon = 1 - e^{-NTU}$. Below $C_r = 0.01$ `PartialMethod`, the base of the relations, blends the formula of the arrangement with this limit;
-at $C_r = 0$ the result is the mean of both, so the formula itself must tend to the limit.
+For a fluid that boils or condenses $C_r = 0$, and the formula of every arrangement gives $\varepsilon = 1 - e^{-NTU}$.
 In cross flow with one stream mixed (`Crossflow`), $\varepsilon = (1 - e^{-C_r (1 - e^{-NTU})})/C_r$ if the larger rate is mixed and
 $\varepsilon = 1 - e^{-(1 - e^{-C_r NTU})/C_r}$ if the smaller one is. With both unmixed it is
 $\varepsilon = 1 - \exp\left(NTU^{0.22} (e^{-C_r NTU^{0.78}} - 1)/C_r\right)$. All of these are 0/0 at $C_r = 0$; `Crossflow` uses at least $C_r = 10^{-6}$ in them, where they are at the limit
@@ -68,12 +68,13 @@ For two streams the reference of the tests is the solution of $C_1 T_1' = -UA (T
 | `TRANSFORMTest.HeatExchangers.LogMean_Derivative` | `logMean_der`, the derivative of `logMean`, on each branch | matches the derivative of the exact log mean within 1e-4 |
 | `TRANSFORMTest.HeatExchangers.LogMean_SmallEnds` | `logMean`, its derivative and `LMTD` while one difference falls from 0.6 K through zero and the other is 70 K, and with two negative differences exactly 5 % apart | matches the exact log mean within 1e-6 and its derivative within 1e-4 down to 0.0105 K; zero once the temperatures cross |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_SmallEnds` | `LMTD_HX_Q` with 1 to 30 transfer units in counter flow, with both streams reversed and with one reversed (parallel flow, also with the hot fluid on side 2 and 30 transfer units at the start), and `LMTD_HX_UA` for 60 to 99.9 % of the largest possible heat flow, all from the default start values | matches the effectiveness relations within 1e-4, `UA` within 1e-5 |
+| `TRANSFORMTest.HeatExchangers.LMTD_HX_SizeSmallEnds` | `LMTD_HX_UA` in counter and parallel flow and `LMTD_HX_A` in counter flow with the hot fluid on side 2, for 99.99 to 99.999 % of the largest possible heat flow, with 0.0005 to 0.006 K left at one end | `UA` and the area match the numbers of transfer units of the effectiveness relations within 1e-5 |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs` | `LMTD_HX_Q` in parallel flow with 32 to 190 transfer units at the start, flows and `UA0` that change with time, once with both streams reversed, from the default start values | matches the effectiveness of parallel flow within 1e-3 |
 | `TRANSFORMTest.HeatExchangers.LMTD_HX_BalancedStreams` | `LMTD_HX_Q` in counter flow with equal heat capacity rates (helium, 1 kg/s on each side), hot fluid on side 1 and on side 2 | heat flow rate and outlet temperature match $\varepsilon = NTU/(1 + NTU)$ within 1e-4 |
-| `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, and `LMTD` with unequal ones | the log mean is that difference, or the log mean by hand, within 1e-6 |
+| `TRANSFORMTest.HeatExchangers.LogMean_EqualEnds` | `LMTD` and `UAdT_lm` with the same temperature difference at both ends, `LMTD` with unequal ones, and both with ends of 1e-5 to 9e-5 K, where in `LMTD` one falls through zero | the log mean is that difference, or the log mean by hand, within 1e-6; zero once the temperatures cross |
 | `TRANSFORMTest.HeatExchangers.ShellAndTube_ShellPasses` | two and three shell passes, $C_r$ 0.7 and 1 (also up to rounding), NTU 0.3 to 5, and NTU from the effectiveness | matches the temperature equations of one shell with two tube passes, solved outside Modelica, with the shells joined in counter flow, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.ConcentricTube_EqualRates` | counter flow with heat capacity rates equal up to rounding, both directions | matches $NTU/(1 + NTU)$ and its inverse within 1e-5 |
-| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0$ in all its forms, once from an infinite rate, and with $C_r = 0.02$, each stream mixed once | matches $1 - e^{-NTU}$ and its inverse, and the heat balance of the cross flow integrated outside Modelica, within 1e-6 (cross flow with $C_r = 0$: 1e-5) |
+| `TRANSFORMTest.HeatExchangers.EffectivenessNTU_PhaseChange` | $C_r = 0$ in a concentric tube and with two and three shell passes, effectiveness from NTU and NTU from effectiveness; cross flow with $C_r = 0$ in all its forms, once from an infinite rate, and with $C_r = 0.02$, each stream mixed once; $C_r$ of 0.004 to 0.006 in parallel flow, in both directions, and with one shell pass | matches $1 - e^{-NTU}$ and its inverse, the heat balance of the cross flow integrated outside Modelica, and the temperature equations of parallel flow and of one shell with two tube passes, within 1e-6 (cross flow with $C_r = 0$: 1e-5) |
 | `HeatExchangers.Examples.IncroperaAndDeWitt.Example_11_1_*`, `TRANSFORMTest.HeatExchangers.LMTD_HX_parallelFlow` | the exchangers with unequal end differences, counter and parallel flow | match the book's answers and the exact parallel-flow solution |
 | `TRANSFORMTest.HeatExchangers.Sizing_AreaAndConductance` | `LMTD_HX_A` in counter flow with unequal coefficients, 8 to 17 kW; `LMTD_HX_UA` in parallel flow with side 2 as the hot side; `Sizing_EffectivenessNTU` with a known area in counter flow, where $\varepsilon (1 + C_r)$ = 0.77, and with known temperatures in parallel flow | matches the temperature equations of both streams along the exchanger, integrated outside Modelica, within 1e-6 |
 | `TRANSFORMTest.HeatExchangers.Sizing_InletTemperatures` | `Sizing_EffectivenessNTU` in counter flow with a known area and $\varepsilon (1 + C_r)$ = 1.04; stream 2 as the hot one (`hotStream1 = false`) with given inlets, with given outlets and with four given temperatures | matches the same equations within 1e-6 |

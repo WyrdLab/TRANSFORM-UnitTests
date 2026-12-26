@@ -104,6 +104,6 @@ pressure is given and only the amount of liquid can change.</p>
 as heats this water to saturation. x[3]: this steam flow. x[4], x[5]: level and steam flow of a condenser with a given steam pressure.
 x[6]: level of a lying <code>Condenser2</code> at 0.15 bar without heat to its tubes: 7 kg/s of cold water enter through its drain, and steam condenses on them.</p>
 <p>Status: validated for x[1] to x[3] and x[6] (reference: mass and energy balance of saturated liquid outside Modelica, IAPWS-IF97: 1.7468 m, 0.8580 m,
-0.1861 kg/s and 0.8329 m at 600 s, met within 0.05 %), regression-locked for x[4] and x[5].</p>
+0.1861 kg/s and 0.8329 m at 600 s, the levels met within 0.01 %, the steam flow within 0.05 %), regression-locked for x[4] and x[5].</p>
 </html>"));
 end Vessels_GivenPressure;

@@ -20,7 +20,7 @@ model Nusselt_PipesAndDuctsLimits "Nusselt numbers of flow against the design di
 <p>x[1], x[2]: laminar flow in a pipe with a negative Reynolds number, at constant wall temperature and constant heat flux. x[3]: the same through the transition.
 x[4], x[5]: rectangular duct with the ratio of the longer to the shorter side. x[6]: very rough pipe for a Prandtl number that rises from 0.1, below the range of the
 equation, to 1.</p>
-<p>Status: validated (reference: the published equations, calculated outside Modelica with the size of the Reynolds number, and for the duct the numbers 5.60 and 6.49 for
-sides of 8 to 1; x[6] below a Prandtl number of 0.5 is regression-locked only).</p>
+<p>Status: validated (reference: the published equations, calculated outside Modelica with the size of the Reynolds number, and for the duct the printed table for sides
+of 2, 3, 4 and 8 to 1, 5.60 and 6.49 at 8 to 1; the transition of x[3] and x[6] below a Prandtl number of 0.5 are regression-locked only).</p>
 </html>"));
 end Nusselt_PipesAndDuctsLimits;

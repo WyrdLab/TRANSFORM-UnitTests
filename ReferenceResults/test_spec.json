@@ -2504,6 +2504,45 @@
         "number_of_intervals": 6000,
         "tolerance": 1e-08
       }
+    },
+    {
+      "model": "TRANSFORM.Examples.SodiumFastReactor.SFR",
+      "simulation": {
+        "timeout": 400
+      },
+      "variables": [
+        "expansionTank.level",
+        "upperPlenum.medium.T",
+        "lowerPlenum_outer.medium.T",
+        "IHX[1].tube.mediums[1].T",
+        "IHTS[1].AHX[1].AHX.shell.port_a.m_flow"
+      ],
+      "backends": {
+        "OpenModelica": {
+          "skip": "initialization fails: division by zero in the state selection at t = 0"
+        }
+      }
+    },
+    {
+      "model": "TRANSFORM.Examples.MoltenSaltReactor.Components.BOP",
+      "variables": [
+        "condenser1.V_liquid",
+        "powerSensor1.power",
+        "SHX.tube.mediums[10].T",
+        "SHX.shell.mediums[10].T"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Examples.GenericModular_PWR.Examples.Test",
+      "simulation": {
+        "timeout": 240
+      },
+      "variables": [
+        "PHS.core.kinetics.Q_total",
+        "PHS.hotLeg.mediums[1].T",
+        "PHS.coldLeg.mediums[1].T",
+        "PHS.pressurizer.level"
+      ]
     }
   ]
 }

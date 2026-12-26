@@ -71,11 +71,12 @@ $$\frac{C - C_{in}}{C_{start} - C_{in}} = \left(1 + \frac{(\dot m_1 - \dot m_2)\
 | `Separators_Fractions` | `SimpleSeparator` and `TraceSeparator`: water with three substances, 2 to 4 kg/s; the first takes a share $\eta$ of each, the second moves two of them to one substance of a stream of helium and lets 20 % of the water out at the side | $C (1 - \eta)$ in the water and $C_{He} + \dot m \sum \eta_i C_i/\dot m_{He}$ in the helium, by hand within 1e-6, at all times |
 | `Separators_StoppedFlow` | the same two separators while the water stops for 0.3 s and starts again | the same equations by hand, and the amounts removed, within 1e-6 |
 | `Separators_StoppedCarrier` | `TraceSeparator` while the helium stops for 0.3 s and starts again, with a constant quarter of `m_flow_small_carrier`, and with helium that never flows | the equations above by hand, and the amounts that left with water and helium, within 1e-6 |
+| `Separators_ReversedFlow` | `SimpleSeparator` and `TraceSeparator` with a reversed flow of the fluid or of the carrier, joined by another flow | nothing is separated; temperature and concentration of the mixture by hand within 1e-6 |
 
 In `TRANSFORMTest.Fluid.Volumes`, `Pressurizer_Trace` checks the three pressurizers: surge water and spray into a vessel with subcooled liquid, steam out of a
 saturated one, and `Pressurizer_Simple` that fills or, with `SteadyStateInitial`, gives off as much as it takes in. The limit is 1e-4 (relative) of the mixing by
-hand; the vapor that gives off steam matches the balance integrated outside Modelica with IAPWS-IF97. `IdealCondenser_Trace` checks a condenser that fills and one with a drain that follows the steam
-against the balance of a well-mixed vessel by hand.
+hand, and 1e-3 for the subcooled liquid and 2e-3 for the vapor that gives off steam, whose balances are integrated outside Modelica with IAPWS-IF97. `IdealCondenser_Trace` checks a condenser that fills and one with a drain that follows the steam
+against the balance of a well-mixed vessel by hand, within 1e-4.
 
 `TRANSFORMTest.Fluid.Volumes.BoilerDrum_TraceCondensation` ([page](../boiler-drum-trace/README.md)) checks
 the drum, and `TRANSFORMTest.Fluid.Machines.Pump_Options_TracePort`

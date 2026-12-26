@@ -35,6 +35,6 @@ All in `TRANSFORMTest.HeatAndMassTransfer.Resistances`.
 
 | Test | What it checks | Result |
 | --- | --- | --- |
-| `Resistances_NoResistance` | a joint of 0 K/W, a contact whose resistance falls to 0 during the run, a cylindrical layer without thickness and convection in a row; two substances, each with 0 in one of two resistances | the resistances in a row by hand within 1e-6 |
+| `Resistances_NoResistance` | a joint of 0 K/W, a contact whose resistance falls to 0 during the run, a cylindrical layer without thickness and convection in a row; two substances, each with 0 in one of two resistances; layers whose radii are equal within rounding | the resistances in a row by hand within 1e-6 |
 | `Resistances_NoTransfer` | bodies of 100 J/K that cool through each of the seven heat resistances while its coefficient falls to 0, and two mass resistances whose second coefficient falls to 0 | exponential solutions, and for the radiation the integral of $1/(T^4 - T_b^4)$, calculated outside Modelica, within 1e-5; nothing changes once the coefficient is 0 |
 | `Resistances_SolidAndZeroArea` | solid spheres and cylinders, and a fin without area | compared with its baseline; the formulas are written out in the model |
