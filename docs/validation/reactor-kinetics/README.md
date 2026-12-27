@@ -79,6 +79,8 @@ Pm-149, Sm-149; Kr-85m, Kr-85; I-133, Xe-133m, Xe-133, Cs-133):
 | Xe-135 | 1.024e21 | 1.231e21 | 1.418e21 | 9.30e17 | 1.3e6 |
 | Sm-149 | 1.189e20 | 1.041e22 | 1.077e22 | 1.255e22 | 1.310e22 |
 
+![Top: atoms of xenon-135 around the shutdown at day 20, with the peak. Bottom: atoms of samarium-149 from fresh fuel on. Lines: model; circles: matrix exponential](figure.svg)
+
 The whole record against a calculation with the independent yields and decay data of all 1260 nuclides of ENDF/B-VIII.0, after one year of operation with thermal fission of U-235: xenon-135 within 1.6 %,
 samarium-149 within 3.1 %, the difference between the yield tables. Decay heat, as a share of that of all nuclides:
 
