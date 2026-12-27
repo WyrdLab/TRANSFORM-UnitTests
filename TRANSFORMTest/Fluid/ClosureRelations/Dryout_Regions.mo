@@ -1,5 +1,5 @@
 within TRANSFORMTest.Fluid.ClosureRelations;
-model Dryout_Regions "Region models of a boiling pipe: end of boiling, vapor value after it, and a cooled wall"
+model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficient after it, and a cooled wall"
   extends TRANSFORM.Icons.Example;
   package Medium = Modelica.Media.Water.StandardWater;
   package HM = TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface;
@@ -255,7 +255,7 @@ surface at 1 and 155 bar. x[7] to x[9]: coefficient of the four-region model aft
 <p>x[11] to x[20], at 70 bar: dry steam has the vapor coefficient whatever ends boiling. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
 <code>dx_CHF</code> = 0.15 with a wall 20 K below it, in the model with several surfaces and in those with one. x[16] to x[20]: 100 kg/(m2.s), where the correlation gives a
 quality above 0.9 and the limit of 0.9 counts, with <code>dx_CHF</code> = 0.05.</p>
-<p>Status: validated (reference: x[1] to x[6] and x[11] to x[20] the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and their joins written out outside Modelica with the
+<p>Status: validated (reference: x[1] to x[6] and x[11] to x[20] the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and Delorme and their joins written out outside Modelica with the
 steam properties of CoolProp; x[7] to x[9] the table for film boiling of 2001 in IAEA-TECDOC-1203; x[10] the correlation of Shah of 1979, as printed in Shah, Inventions 7(4), 114, 2022, eq. 1).</p>
 </html>"));
 end Dryout_Regions;

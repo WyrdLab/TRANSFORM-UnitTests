@@ -15,7 +15,7 @@ model CriticalQuality "Critical quality of Biasi, and the change from boiling to
   parameter SI.SpecificEnthalpy h_l=Water.bubbleEnthalpy(Water.setSat_p(p)) "Saturated liquid";
   parameter SI.SpecificEnthalpy h_v=Water.dewEnthalpy(Water.setSat_p(p)) "Saturated vapor";
   Water.ThermodynamicState state=Water.setState_ph(p, h_l + x*(h_v - h_l));
-  model Region "Constant coefficients: 5000 in liquid, 40000 while boiling, 1000 in vapor"
+  model Region "Constant coefficients: 5000 in liquid, 40000 while boiling, 1000 after dryout and in vapor"
     input Water.ThermodynamicState state;
     TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region h(
       redeclare package Medium = Water,
@@ -31,6 +31,7 @@ model CriticalQuality "Critical quality of Biasi, and the change from boiling to
       alpha_SinglePhaseLiquid_lam={5000},
       alpha_SinglePhaseLiquid_turb={5000},
       alpha_TwoPhaseSaturated={40000},
+      alphas_PostCHF={1000},
       alpha_SinglePhaseVapor_lam={1000},
       alpha_SinglePhaseVapor_turb={1000});
   end Region;

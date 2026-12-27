@@ -12,32 +12,48 @@ model RodBundle_FilmBoiling "Rods after dryout, cooled by steam with drops: 26 l
   parameter SI.Length D_h=0.0106 "Hydraulic diameter of the report";
   parameter SI.Area A=0.183960/29.7614 "Flow area of the bundle";
   parameter SI.Area S=1 "Rod surface of the segment";
+  model Four "Four regions with the formula of Groeneveld after dryout"
+    extends HM.Alphas_TwoPhase_4Region(alphas_PostCHF={{TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.TwoPhase.PostCHF.alpha_Groeneveld(
+      dimensions[i], crossAreas[i], m_flows[i], mediaProps[i].x_abs, mediaProps[i].mu_vsat, mediaProps[i].rho_lsat, mediaProps[i].rho_vsat, mediaProps[i].lambda_vsat,
+      Medium.prandtlNumber(Medium.setState_pT(mediaProps[i].p, min(1073, max(mediaProps[i].sat.Tsat + 2, Ts_wall[i, j]))))) for j in 1:nSurfaces} for i in 1:nHT});
+  end Four;
+  model Five "Five regions with the coefficient of saturated steam after dryout"
+    extends HM.Alphas_TwoPhase_5Region(alphas_PostCHF=alpha_SinglePhaseVapor_turb);
+  end Five;
   Integer k=min(n, 1 + integer(time)) "Level that is calculated at present";
   Medium.SaturationProperties sat=Medium.setSat_p(ps[k]);
   Medium.ThermodynamicState state=Medium.setState_ph(ps[k], (1 - xs[k])*Medium.bubbleEnthalpy(sat) + xs[k]*Medium.dewEnthalpy(sat)) "Steam and drops";
   SI.Temperature T_measured=Ts[k] "Measured surface temperature";
-  SI.Temperature T_4Region=sat.Tsat + qs[k]/alpha_4Region "Surface temperature that the coefficient of Alphas_TwoPhase_4Region gives at the measured heat flux";
-  SI.Temperature T_5Region=sat.Tsat + qs[k]/alpha_5Region "The same with Alphas_TwoPhase_5Region";
+  SI.Temperature T_4Region=sat.Tsat + qs[k]/alpha_4Region "Surface temperature that the formula of Groeneveld gives at the measured heat flux";
+  SI.Temperature T_5Region=sat.Tsat + qs[k]/alpha_5Region "The same with the coefficient of saturated steam";
+  SI.Temperature T_default=sat.Tsat + qs[k]/alpha_default "The same with the default of the models";
   SI.CoefficientOfHeatTransfer alpha_measured=qs[k]/(Ts[k] - sat.Tsat) "Measured coefficient";
   SI.CoefficientOfHeatTransfer alpha_4Region=fourRegions.alphas[1, 1] "Coefficient after dryout with Groeneveld's formula";
   SI.CoefficientOfHeatTransfer alpha_5Region=fiveRegions.alphas[1, 1] "Coefficient of steam at the speed of the mixture";
-  HM.Alphas_TwoPhase_4Region fourRegions(
+  SI.CoefficientOfHeatTransfer alpha_default=defaults.alphas[1, 1] "Default coefficient after dryout, of Groeneveld and Delorme";
+  Four fourRegions(
     redeclare package Medium = Medium,
     states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
     x_CHF={0.2}, Ts_start={900}) annotation (Placement(transformation(extent={{-10,20},{10,40}})));
-  HM.Alphas_TwoPhase_5Region fiveRegions(
+  HM.Alphas_TwoPhase_5Region defaults(
+    redeclare package Medium = Medium,
+    states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
+    x_CHF={0.2}, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-80},{10,-60}})));
+  Five fiveRegions(
     redeclare package Medium = Medium,
     states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
     x_CHF={0.2}, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
-  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature wall[2](T={Ts[k],Ts[k]}) "Measured surface temperature" annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature wall[3](each T=Ts[k]) "Measured surface temperature" annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
 equation
   connect(wall[1].port, fourRegions.heatPorts[1, 1]);
   connect(wall[2].port, fiveRegions.heatPorts[1, 1]);
+  connect(wall[3].port, defaults.heatPorts[1, 1]);
   annotation (Documentation(info="<html>
-<p>The rods have dried out, and steam with drops cools them. Each second is one measured level of the bundle: <code>k</code> is its number. The two heat transfer models get the measured surface temperature and the pressure, mass flux and steam quality of the report. Their coefficients are compared with the measured one.</p>
+<p>The rods have dried out, and steam with drops cools them. Each second is one measured level of the bundle: <code>k</code> is its number. The heat transfer models get the measured surface temperature and the pressure, mass flux and steam quality of the report. Their coefficients are compared with the measured one.</p>
 <ul>
-<li><code>Alphas_TwoPhase_4Region</code> uses the formula of Groeneveld after dryout.</li>
-<li><code>Alphas_TwoPhase_5Region</code> uses the formula for steam at the speed of the mixture, known as Dougall-Rohsenow.</li>
+<li><code>defaults</code>: the default after dryout, the formula of Groeneveld and Delorme.</li>
+<li><code>fourRegions</code>: the formula of Groeneveld from 1969, given as <code>alphas_PostCHF</code>.</li>
+<li><code>fiveRegions</code>: the formula for steam at the speed of the mixture, known as Dougall-Rohsenow, given as <code>alphas_PostCHF</code>.</li>
 </ul>
 <h4>References</h4>
 <p>NUREG/CR-2435 (ORNL-5822), Oak Ridge National Laboratory, 1982: Table 1 and Appendix D.</p>
