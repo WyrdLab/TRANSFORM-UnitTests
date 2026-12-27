@@ -79,7 +79,7 @@ Pm-149, Sm-149; Kr-85m, Kr-85; I-133, Xe-133m, Xe-133, Cs-133):
 | Xe-135 | 1.024e21 | 1.231e21 | 1.418e21 | 9.30e17 | 1.3e6 |
 | Sm-149 | 1.189e20 | 1.041e22 | 1.077e22 | 1.255e22 | 1.310e22 |
 
-The whole record against a calculation with the independent yields and decay data of all 1260 nuclides of ENDF/B-VIII.0, after one year of operation: xenon-135 within 1.6 %,
+The whole record against a calculation with the independent yields and decay data of all 1260 nuclides of ENDF/B-VIII.0, after one year of operation with thermal fission of U-235: xenon-135 within 1.6 %,
 samarium-149 within 3.1 %, the difference between the yield tables. Decay heat, as a share of that of all nuclides:
 
 | Time after shutdown | 0 | 1 h | 1 day | 5 days | 20 days | 100 days | 1 year | 5 years |
@@ -87,8 +87,8 @@ samarium-149 within 3.1 %, the difference between the yield tables. Decay heat, 
 | All nuclides, MeV per fission | 12.5 | 2.44 | 0.845 | 0.525 | 0.308 | 0.112 | 0.0264 | 0.00313 |
 | Share in the record | 7 % | 34 % | 74 % | 85 % | 82 % | 84 % | 97 % | 100 % |
 
-The absorption cross-sections `sigmasA_f` are averages over the spectrum of a fast power reactor (NEA/WPEC-17, Table 5.1) for 50 of the products and over a Maxwell spectrum
-of 30 keV for the others. For the 50 products with both, the ratio of the two is 1.03 in the median and between 0.76 and 1.84 for eight in ten.
+The absorption cross-sections `sigmasA_f` are averages over the spectrum of a fast power reactor (NEA/WPEC-17, Table 5.1) for 51 of the products and over a Maxwell spectrum
+of 30 keV for the others. For the 51 products with both, the ratio of the two is 1.02 in the median and between 0.73 and 1.81 for eight in ten.
 
 ## Decay heat of the lumped fission products
 
@@ -237,7 +237,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_SingleProducts` | xenon-135, samarium-149, krypton-85 and cesium-133 of `fissionProducts_91_U235_Pu239` in fresh fuel, 20 days at 30 MW and 20 days after shutdown: U-235 with thermal fission, and xenon and samarium for Pu-239 with fast fission | each chain with the matrix exponential, samarium within 1e-5, the others within 1e-3 to 6e-3 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_SingleProducts` | xenon-135, samarium-149, krypton-85 and cesium-133 of `fissionProducts_91_U235_Pu239` in fresh fuel, 20 days at 30 MW and 20 days after shutdown: U-235 with thermal fission, and xenon and samarium for Pu-239 with fast fission; heat of the gamma rays | each chain with the matrix exponential, samarium within 1e-5, the others within 1e-3 to 6e-3; gamma heat 5 and 20 days after shutdown within 2 % of that of all nuclides |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_LumpedGroups` | decay heat of `fissionProducts_cut6_U235_Pu239` in `FissionProducts_withDecayHeat` after long operation and after a pulse, for thermal fission of U-235 and Pu-239 and a mixture with fast fission; near part; number of atoms | the standard within 8 %, at the end of long operation within 1 %; two atoms and the tritium per fission within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_DefaultStart` | the default start with a product that neither decays nor absorbs neutrons, one that nothing makes, and two lumped groups in which decays lead to the same group | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.CoolantAbsorber_FuelVolume` | two absorbers in the coolant in `FissionProducts` and `PointKinetics_L1_powerBased` | by hand, within 1e-6 |
@@ -272,5 +272,5 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityTerms` takes the same step from two feedbacks and from an absorber, with the fission products of
 long operation present: signs and reference values of these terms.
 
-Not covered by a test: the decay heat groups `Data_DH`, the decay energies and yields of `fissionProducts_91_U235_Pu239`, and in the `SparseMatrix` models
+Not covered by a test: the decay heat groups `Data_DH`, the energy of the electrons and most single yields of `fissionProducts_91_U235_Pu239`, and in the `SparseMatrix` models
 more than one fissile isotope.
