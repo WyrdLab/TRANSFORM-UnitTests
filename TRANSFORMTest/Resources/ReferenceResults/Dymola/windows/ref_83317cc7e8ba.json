@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Wall",
   "status": "active",
   "date_added": "2026-12-27T13:24:51.169319+00:00",
-  "last_updated": "2026-12-27T13:24:51.169319+00:00",
+  "last_updated": "2026-12-27T13:46:25.390652+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 1e-06,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-27T13:24:36+00:00"
+    "run_started": "2026-12-27T13:46:10+00:00"
   },
   "statistics": {
     "simulation": {
@@ -81,10 +81,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.69,
+      "translation_wall": 2.73,
       "sim_wall": 0.08,
-      "other_wall": 0.05,
-      "total_wall": 2.81
+      "other_wall": 0.06,
+      "total_wall": 2.88
     }
   },
   "diagnostics": [

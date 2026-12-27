@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Reversal",
   "status": "active",
   "date_added": "2026-12-24T19:32:02.704476+00:00",
-  "last_updated": "2026-12-27T13:24:51.162795+00:00",
+  "last_updated": "2026-12-27T13:46:25.386139+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-27T13:24:36+00:00"
+    "run_started": "2026-12-27T13:46:10+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.002,
+      "cpu_time_integration": 0.001,
       "result_points": 104,
       "accepted_steps": 32,
       "f_evaluations": 32,
@@ -77,18 +77,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.34,
-      "sim_wall": 0.09,
-      "other_wall": 0.03,
-      "total_wall": 3.47
+      "translation_wall": 3.22,
+      "sim_wall": 0.08,
+      "other_wall": 0.02,
+      "total_wall": 3.31
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.004000000189989805,
+      "final": 0.003000000026077032,
       "min": 0.0010000000474974513,
-      "max": 0.004000000189989805
+      "max": 0.003000000026077032
     },
     {
       "name": "EventCounter",

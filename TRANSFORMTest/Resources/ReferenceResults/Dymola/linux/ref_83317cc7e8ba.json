@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Wall",
   "status": "active",
   "date_added": "2026-12-27T13:24:47.432961+00:00",
-  "last_updated": "2026-12-27T13:24:47.432961+00:00",
+  "last_updated": "2026-12-27T13:46:22.343591+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-27T13:24:37+00:00"
+    "run_started": "2026-12-27T13:46:12+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00229,
+      "cpu_time_integration": 0.00232,
       "result_points": 104,
       "accepted_steps": 32,
       "f_evaluations": 32,
@@ -81,18 +81,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.93,
+      "translation_wall": 2.97,
       "sim_wall": 0.03,
       "other_wall": 0.05,
-      "total_wall": 3.01
+      "total_wall": 3.04
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.002553999889642,
-      "min": 0.00026199998683296144,
-      "max": 0.002553999889642
+      "final": 0.0025679999962449074,
+      "min": 0.0002479999966453761,
+      "max": 0.0025679999962449074
     },
     {
       "name": "EventCounter",
