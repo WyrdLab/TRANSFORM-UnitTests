@@ -5,7 +5,7 @@ model FinEfficiency_BesselFins
   // These fins' efficiencies use modified Bessel functions. For these values the textbook
   // formulas give: cone 2*I2(2mL)/(mL*I1(2mL)) = 0.9259 (pin m = sqrt(4h/(kD))), triangle
   // I1(2mL)/(mL*I0(2mL)) = 0.9477 with area 2*W*sqrt(L^2 + (th/2)^2) = 0.1203 m2, and the
-  // annular fin's Bessel form 0.8975.
+  // annular fin's Bessel form with the outer radius r_outer + th/2 0.8921.
   TRANSFORM.HeatAndMassTransfer.FinEfficiency.SpineTriangular cone(
     alpha=50,
     lambda=200,
