@@ -97,7 +97,10 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
     crossAreas={7.854e-5},
     dlengths={1},
     roughnesses={1e-5}) "Vapor at 340 K, the mean with the wall is liquid" annotation (Placement(transformation(extent={{-20,-50},{0,-30}})));
-  TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region boiling_r(
+  model Given "Coefficient of vapor after dryout"
+    extends TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region(alphas_PostCHF=alpha_SinglePhase_Vapor);
+  end Given;
+  Given boiling_r(
     redeclare package Medium = R134a,
     nHT=1,
     states={mixture_r},
@@ -109,12 +112,25 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
     dlengths={1},
     roughnesses={1e-5},
     alpha_TwoPhaseSaturated={5000},
-    x_CHF=0.6) "Quality of 0 to 0.95" annotation (Placement(transformation(extent={{80,-10},{100,10}})));
+    x_CHF=0.6) "Quality of 0 to 0.95, coefficient after dryout given" annotation (Placement(transformation(extent={{80,-10},{100,10}})));
+  TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region default_r(
+    redeclare package Medium = R134a,
+    nHT=1,
+    states={mixture_r},
+    Ts_wall={R134a.temperature(mixture_r) + 20},
+    Ts_fluid={R134a.temperature(mixture_r)},
+    vs={400/R134a.density(mixture_r)},
+    dimensions={0.01},
+    crossAreas={7.854e-5},
+    dlengths={1},
+    roughnesses={1e-5},
+    alpha_TwoPhaseSaturated={5000},
+    x_CHF=0.6) "The same with the default coefficient after dryout" annotation (Placement(transformation(extent={{80,-40},{100,-20}})));
   Wall nearCritical(state=Water.setState_pT(200e5 + 20.5e5*time, 636), T_wall=666) "Liquid, the mean of 651 K is vapor: the limit fades out";
   Wall steamRich(state=mixture(0.9), T_wall=sat.Tsat + 0.03*time) "Mixture of much vapor with a wall just above saturation";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=15, x={liquid.h.mediums_film[1].d,liquid.h.alphas[1],vapor.h.mediums_film[1].d,vapor.h.alphas[1],wet.h.mediums_film[1].d,
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=16, x={liquid.h.mediums_film[1].d,liquid.h.alphas[1],vapor.h.mediums_film[1].d,vapor.h.alphas[1],wet.h.mediums_film[1].d,
         dry.h.mediums_film[1].d,supercritical.h.mediums_film[1].d,boiling.alphas[1],cooled.alphas[1],slow.alphas[1],
-        heated_r.mediums_film[1].d,cooled_r.mediums_film[1].d,boiling_r.alphas[1],nearCritical.h.mediums_film[1].d,steamRich.h.mediums_film[1].d})
+        heated_r.mediums_film[1].d,cooled_r.mediums_film[1].d,boiling_r.alphas[1],nearCritical.h.mediums_film[1].d,steamRich.h.mediums_film[1].d,default_r.alphas[1]})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
@@ -124,10 +140,10 @@ cools to 440 K. x[5], x[6]: density of the film of a mixture with a quality of 0
 film above the critical pressure. x[8]: coefficient of <code>Alphas_TwoPhase_5Region</code> with a wall 60 K above saturation while the quality rises from 0 to 0.95.</p>
 <p>x[9], x[10]: the same model from a quality of 0.5 to 1.1, with a wall 20 K colder than the fluid and <code>dx_CHF</code> = 0.15, and at 100 kg/(m2.s), where the limit of 0.9 for
 the default of <code>x_CHF</code> counts. x[11] to x[13]: R134a, which has no state for a pressure and a temperature within 1 K of saturation: density of the film of heated liquid
-and of cooled vapor from 8 to 14 bar, and the coefficient of <code>Alphas_TwoPhase_5Region</code> at 10 bar with a given boiling coefficient. x[14]: density of the film of liquid water with a mean temperature of
+and of cooled vapor from 8 to 14 bar, and the coefficient of <code>Alphas_TwoPhase_5Region</code> at 10 bar with given coefficients for boiling and after dryout, there that of vapor; x[16]: the same with the default after dryout. x[14]: density of the film of liquid water with a mean temperature of
 651 K from 200 to 220.5 bar, where the limit fades out near the critical pressure. x[15]: density of the film of a mixture with a quality of 0.9 with a wall 0 to 0.03 K above
 saturation.</p>
 <p>Status: validated (reference: the film at the mean of wall and fluid temperature, but on the fluid's side of saturation, by the distance that the mean is past it, from 0.1 to 1.05 K, with the properties of CoolProp,
-and the correlations of Petukhov, Chen and Kon'kov written out outside Modelica).</p>
+and the correlations of Petukhov, Chen, Kon'kov and Groeneveld and Delorme written out outside Modelica).</p>
 </html>"));
 end Film_Saturation;

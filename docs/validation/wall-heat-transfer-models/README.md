@@ -65,42 +65,51 @@ Above $x_{th}$ = 0 `Var_smooth` of the pipe models is the void fraction, so a `H
 has no `HT_smooth`, and `HeatAndMassTransfer`'s `Alphas_TwoPhase_5Region` has the fixed range -0.04 to 0. In the models
 `Alphas_TwoPhase_5Region` the boiling coefficient is at least the laminar one of the liquid, so heat still flows when the flow stops.
 
-`Alphas_TwoPhase_3Region` and `Alphas_TwoPhase_5Region` change from boiling to vapor at the steam quality at
+`Alphas_TwoPhase_3Region`, `_4Region` and `_5Region` leave boiling at the steam quality at
 dryout, `x_CHF`, within `dx_CHF` = 0.1. The default of `x_CHF` is Kon'kov's quality
-([heat-transfer-correlations](../heat-transfer-correlations/README.md)) for 500 kW/m², at most 0.9. The models with one surface in `DistributedPipe_1D` use the same rule. In the 3 and 5 region models `x_CHF` acts as at most 1 - `dx_CHF`, so that dry steam has the vapor coefficient.
-
-While the quality $x$ is below 1, the vapor coefficient is that of Dittus and Boelter with the properties of saturated vapor and the velocity of the homogeneous
-mixture (the form of Dougall and Rohsenow):
-
-$$\alpha = 0.023 \left[\frac{G D}{\mu_v}\left(x + (1 - x)\frac{\rho_v}{\rho_l}\right)\right]^{0.8} Pr_v^{0.4}\, \frac{\lambda_v}{D}$$
+([heat-transfer-correlations](../heat-transfer-correlations/README.md)) for 500 kW/m², at most 0.9. The models with one surface in `DistributedPipe_1D` use the same rule. In the 3 and 5 region
+models `x_CHF` acts as at most 1 - `dx_CHF`, so that dry steam has the vapor coefficient.
 
 A wall more than 2 K colder than the fluid does not dry out before a quality of 0.9: vapor condenses on it. The value there is the convective part of Chen's coefficient.
+
+After dryout all of them use `alphas_PostCHF`, and from there they change to the vapor coefficient at a quality of 0.95, within 0.05. The default of `alphas_PostCHF` is the correlation of Groeneveld and
+Delorme, which accounts for steam that is hotter than the drops. With the mass flux $G$, the quality at equilibrium $x$, the homogeneous void fraction $a$, saturated steam (index $v$) and steam at the mean of
+wall and saturation temperature (index $f$):
+
+$$q = 0.008348\, \frac{\lambda_f}{D}\left[\frac{G D}{\mu_f}\left(x_a + \frac{\rho_a}{\rho_l}(1 - x_a)\right)\right]^{0.8774} Pr_f^{0.6112}\,(T_w - T_a), \qquad x_a = \frac{x\, h_{fg}}{h_a - h_l}$$
+
+$$h_a = h_v + h_{fg}\, e^{-\tan\psi}\, e^{-(3a)^{-4}}, \qquad \psi = 0.13864\, Pr_v^{0.2031} \left(\frac{G D x}{\mu_v a}\right)^{0.20006} \left(\frac{q D c_{p,v}}{\lambda_v h_{fg}}\right)^{-0.09232} (1.3072 - 1.0833 x + 0.8455 x^2)$$
+
+$T_a$ and $\rho_a$ are the temperature and the density of steam of the enthalpy $h_a$, and the coefficient is $q/(T_w - T_{sat})$. The function solves for $q$. It takes $T_a$ and $\rho_a$ from steam at saturation, at the wall
+and halfway between. The wall counts as at least 2 K above saturation and at most `T_wall_max` (1073 K), the quality as at least 0.05. In the 5 region models the coefficient is at least the laminar one of steam.
+
+While the quality is below 1, the vapor coefficient is that of Dittus and Boelter with the properties of saturated vapor and the velocity of the homogeneous mixture (the form of Dougall and Rohsenow). It
+is also the coefficient after dryout in `Alphas_TwoPhase_3Region_CHFtransition`:
+
+$$\alpha = 0.023 \left[\frac{G D}{\mu_v}\left(x + (1 - x)\frac{\rho_v}{\rho_l}\right)\right]^{0.8} Pr_v^{0.4}\, \frac{\lambda_v}{D}$$
 
 How far these values are from references (all calculated with the equations of the models and the properties of CoolProp):
 
 | Case | Reference | Model over reference |
 | --- | --- | --- |
-| After dryout, vapor value of `Alphas_TwoPhase_3Region` and `_5Region`, 8 mm, 500 to 3000 kg/(m² s), wall 100 to 600 K above saturation | look-up table for film boiling, 2001 | mean 1.9 at 1 to 5 bar, 1.6 at 10 to 34 bar, 1.9 at 50 to 90 bar, 3.4 at 130 to 170 bar |
-| The same, post-CHF value of `Alphas_TwoPhase_4Region` | the same | mean 1.4 at 10 to 34 bar, 1.0 at 50 to 90 bar, 1.3 at 130 to 170 bar; 5.6 at 1 to 5 bar, far below the range of its correlation |
+| Default after dryout, 8 mm, 500 to 3000 kg/(m² s), quality 0.4 to 0.8, wall 100 to 600 K above saturation | look-up table for film boiling, 2001 | mean 1.4 at 1 to 5 bar, 0.9 at 10 to 34 bar, 1.0 at 50 to 90 bar, 1.1 at 130 to 170 bar |
+| Saturated vapor at the velocity of the mixture, the same conditions | look-up table for film boiling, 2001 | mean 2.2 at 1 to 5 bar, 1.6 at 10 to 34 bar, 2.0 at 50 to 90 bar, 3.7 at 130 to 170 bar |
+| Groeneveld's formula (`alpha_Groeneveld`), the same conditions | the same | mean 1.9 at 10 to 34 bar, 1.1 at 50 to 90 bar, 1.4 at 130 to 170 bar; 7.4 at 1 to 5 bar, far below the range of its correlation |
 | Condensation, 1 to 88 bar, 200 to 1500 kg/(m² s), 10 to 40 mm, quality 0.2 to 0.8 | Shah's correlation of 1979 | 0.83 to 1.05, mean 0.96 |
 
-The vapor value is too high because the vapor between the droplets is hotter than saturation.
+The value of saturated vapor is too high because the vapor between the droplets is hotter than saturation.
 
 Shah's correlation, with the liquid part of the flow in $Re_{ls} = G(1-x)D/\mu_l$ and the reduced pressure $p_r$ up to about 0.4:
 
 $$\alpha = 0.023\, Re_{ls}^{0.8} Pr_l^{0.4} \frac{\lambda_l}{D} \left(1 + \frac{3.8}{Z^{0.95}}\right), \qquad Z = \left(\frac{1}{x} - 1\right)^{0.8} p_r^{0.4}$$
 
-## Four regions
+## Groeneveld's formula
 
-`Alphas_TwoPhase_4Region` changes from boiling to post-CHF at the quality `x_CHF` of the models above, and
-from post-CHF to vapor at 0.95, within 0.05. The post-CHF coefficient is
-Groeneveld's, with the mass flux $G$, the quality $x$ and the homogeneous void fraction $\varepsilon$:
+`alpha_Groeneveld` can be given as `alphas_PostCHF`. With the Prandtl number $Pr_{v,w}$ of vapor at the wall temperature it is
 
-$$\alpha = 0.00327 \left(\frac{G D}{\mu_v} \frac{x}{\varepsilon}\right)^{0.9} Pr_{v,w}^{1.32}\, Y^{-1.5}\, \frac{\lambda_v}{D}, \qquad Y = 1 - 0.1 \left[\left(\frac{\rho_l}{\rho_v} - 1\right)(1 - x)\right]^{0.4}$$
+$$\alpha = 0.00327 \left(\frac{G D}{\mu_v} \frac{x}{a}\right)^{0.9} Pr_{v,w}^{1.32}\, Y^{-1.5}\, \frac{\lambda_v}{D}, \qquad Y = 1 - 0.1 \left[\left(\frac{\rho_l}{\rho_v} - 1\right)(1 - x)\right]^{0.4}$$
 
-$Pr_{v,w}$ is the Prandtl number of vapor at the wall temperature, or that of saturated vapor up to a wall 1 K above saturation, joined smoothly
-over the next kelvin; above `T_wall_max`, the limit of the medium's transport data, it stays constant. The exponent
-of the source is 0.901, which gives a coefficient about 1 % higher. The correlation is for 34 to 215 bar; below that it
+The exponent of the source is 0.901, which gives a coefficient about 1 % higher. The formula is for 34 to 215 bar; below that it
 is an extrapolation, and $Y$, which falls below 0 at low pressure, is held at 0.25 (reached at about 10 bar). At 5 bar the coefficient then reaches 2 to 3 times that
 of dry steam at the same mass flux, at a quality around 0.5.
 
@@ -123,10 +132,14 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow` | heat flow with an added resistance, and Gnielinski's correlation, while the flow stops and reverses | matches within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.McCarthyWolf_HotWall` | air at 300 and 350 K with walls of 320 to 1200 K, two segments and two surfaces, three parallel pipes; both models; 30 m/s forward, through zero, to 30 m/s backward | Nusselt numbers up to 120 and heat flows from -763 to 4487 W match the formula by hand within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.McCarthyWolf_Coefficients` | the function `Nu_McCarthyWolf` in `HeatAndMassTransfer.ClosureRelations`: Reynolds numbers 1e4 to 2e5, wall at one to four times the gas temperature, coefficients of the source and others | the formula by hand within 1e-5 |
-| `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change with a given quality at dryout, with a hot and a cold wall; post-CHF coefficient with walls above, below and far above saturation at 70 bar, downward flow, and with the properties of water at 5 bar; walls just below and just above saturation at 190 bar; status of the function | changes within 1e-4; coefficient within 1.4 % with the steam properties of CoolProp |
+| `TRANSFORMTest.Fluid.ClosureRelations.PostCHF_FourRegions` | where the four regions change with a given quality at dryout, with a hot and a cold wall; default coefficient after dryout with a wall 250 K above saturation and at 1150 K at 70 bar, and a wall 20 K below it, which stays wet; Groeneveld's formula for downward flow and with the properties of water at 5 bar; walls just below and just above saturation at 190 bar; status of the function | changes within 1e-4; coefficients within the limits of the test (up to 3 %) with the steam properties of CoolProp |
 | `TRANSFORMTest.Fluid.ClosureRelations.Dryout_Regions` | the 3, 4 and 5 region models with default coefficients from a quality of 0.05 to 1.05: 70 bar with a hot and a cold wall, 10 bar with reversed flow, the models with one surface at 1 and 155 bar, and the end of boiling at high quality: `x_CHF` = 0.95, `dx_CHF` = 0.15 with a cold wall, and the limit of 0.9 at a low mass flux | matches the equations written out outside Modelica within 1.8 %, at 155 bar within 3.4 % (steam properties of CoolProp) |
-| the same | the 4 region model after dryout at 70, 100 and 150 bar, against the look-up table for film boiling | 1.11, 1.00 and 1.29 times the table |
-| the same | condensation at 10 bar, 300 kg/(m² s), 20 mm and a quality of 0.7, against Shah's correlation | 0.96 times the correlation |
+| the same | the 4 region model after dryout at 70, 100 and 150 bar, against the look-up table for film boiling | 1.09, 1.01 and 1.16 times the table |
+| `TRANSFORMTest.Fluid.ClosureRelations.Dryout_OwnCoefficient` | the first six cases of the test above with `alphas_PostCHF` given: saturated vapor with 3 and 5 regions, Groeneveld's formula with 4 | matches the equations written out outside Modelica within 2 %, for Groeneveld's formula and at 155 bar within 5 % |
+| `TRANSFORMTest.Fluid.ClosureRelations.Dryout_Limits` | region models with the default after dryout from a quality of 0.7 to 0.88: 167.5 bar with a wall 20 K colder than the fluid, where the tables for water would stop the run; a wall at 1000 K with `T_wall_max` = 800 K at 70 bar, in a pipe and at a wall alone; laminar vapor at 8 kg/(m² s); a wall 200 K hotter at 155 bar | matches the equations written out outside Modelica within 1.5 %, at 167.5 bar within 3.3 % (steam properties of CoolProp) |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.PropertyTemperature_Water` | density of water at a few thousandths of a kelvin from saturation at 167 bar and from the upper boundary of the tables at 185 and 725 bar, and at 350 °C and 200 bar, with the temperature from `propertyTemperature` | matches CoolProp within 0.03 %; the temperature moves by at most 0.03 K at 185 bar, at 160 bar not at all |
+| `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.FilmBoiling_GroeneveldDelorme` | the function alone: water at 5, 70 and 160 bar with a wall 20 to 500 K above saturation, a quality of -0.1 to 1.1, a flow that stops and reverses, a wall 50 K below to 50 K above saturation; R134a at 10 bar | matches the published equations, solved outside Modelica with the properties of CoolProp, within 3 % |
+| `Dryout_Regions` | condensation at 10 bar, 300 kg/(m² s), 20 mm and a quality of 0.7, against Shah's correlation | 0.96 times the correlation |
 | `TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_Regions` | the 3, 4 and 5 region models with default coefficients from liquid at a thermodynamic quality of -0.05 to a void fraction of 0.05, with walls 3 to 20 K above saturation: 10 bar with reversed flow and two walls, 70 bar, 1 bar with laminar and 10 bar with turbulent liquid in the 5 region model, and the models with one surface at 2 and 155 bar | matches the equations written out outside Modelica within 0.9 %, at 155 bar within 4 % (steam properties of CoolProp) |
 | `TRANSFORMTest.Fluid.ClosureRelations.BoilingStart_LiquidAtRest` | the three models `Alphas_TwoPhase_5Region` without flow, from a quality of -0.05 to 0.01, at 1, 20 and 60 bar with the wall 3 to 9 K below saturation: no convection and no boiling | keeps the laminar coefficient, 4.36 $\lambda/D$ or 3.66 $\lambda/D$ in the model of `HeatAndMassTransfer`, within 0.6 % (conductivity of CoolProp) |
 | `TRANSFORMTest.Fluid.ClosureRelations.CriticalHeatFlux_EachSurface` | `Alphas_TwoPhase_3Region_CHFtransition` at 70 bar, 2000 kg/(m² s) and a quality of 0.7 and 0.8: a wall 1.2 K above saturation, below the critical heat flux of 267 and 197 kW/m², beside one 100 K above it, in changed order and with different areas, and a hot wall alone; a wall beside a surface without area; the start of boiling at 1 bar | each wall has the boiling or the vapor coefficient of its own heat flux, within 0.8 % of the equations; the start of boiling within 1e-3 |
@@ -135,12 +148,13 @@ $x m/\tau$, and the liquid out of a vapor region, $(1 - x) m/\tau$.
 | `TRANSFORMTest.Fluid.ClosureRelations.WallHeat_TurbulentCorrelations` | `Nus_DittusBoelter_Simple`, and `Nu_DittusBoelter`, `Nu_SiederTate` and `Nu_Laminar` in `Nus_SinglePhase_2Region_modelBased`: water at 20 and 25 bar with walls from 40 K cooler to 100 K warmer, forward, at rest and backward | Nusselt numbers and heat flows by the equations with IAPWS-IF97 properties within 4e-3; most of the difference is the conductivity of water, for which the two programs use different formulas |
 | `TRANSFORMTest.Fluid.ClosureRelations.WallState_GasMixture` | hydrogen in nitrogen, 2 and 20 % by mass, in a medium whose default is 50 %, with a wall 0.01 and 100 K warmer: the viscosity at the wall for `Nu_SiederTate` | within 5 % (2 % hydrogen) and 8 % (20 %) of the formula of Wilke with tabulated viscosities; the Nusselt number at the first wall within 5 % of the equation with tabulated properties, that at the second is regression-locked only |
 
-Not covered by a test: the message for tubes that touch, and the quality at which a real channel changes from post-CHF to vapor.
+Not covered by a test: the message for tubes that touch, and the quality at which a real channel changes to the coefficient of dry vapor.
 
 ## References
 
 - Grimison, E. D. *Transactions of the ASME* 59, 583-594, 1937. https://doi.org/10.1115/1.4020557
 - Groeneveld, D. C. et al. *Nuclear Engineering and Design* 237, 1909-1922, 2007 (look-up table for the critical heat flux). https://doi.org/10.1016/j.nucengdes.2007.02.014
+- Groeneveld, D. C. and Delorme, G. G. J. *Nuclear Engineering and Design* 36, 17-26, 1976; equations as in *FRAPTRAN 1.4*, NUREG/CR-7023, Vol. 1, Appendix D, 2011.
 - *Thermohydraulic Relationships for Advanced Water Cooled Reactors*. IAEA-TECDOC-1203, 2001 (Groeneveld, eq. 25; Dougall and Rohsenow; look-up table for film boiling).
 - Shah, M. M. *Inventions* 7(4), 114, 2022 (his correlation of 1979, eq. 1). https://doi.org/10.3390/inventions7040114
 - McCarthy, J. R. and Wolf, H. *The Heat Transfer Characteristics of Gaseous Hydrogen and Helium*. RR-60-12, 1960. https://www.osti.gov/biblio/4842792

@@ -13,7 +13,7 @@ still too cold to boil, and probably slow uptake of gas at a metal surface.
 | [Pressurizer: water pushed in and drawn off](pressurizer/README.md) | within 0.024 MPa of a rise of 0.153, and 0.007 MPa of a fall of 0.052, while water flows; later up to 0.045 MPa | ✅ agrees, **if** the wall can take heat and the exchange at the water surface is off |
 | [Molten salt reactor: delayed neutrons that drift](molten-salt-pump/README.md) | lost reactivity 0.28 % or 0.12 %, depending on what counts as core; measured 0.21 %. The decay after a pump stop agrees; after a start the model is seconds too fast | 🟡 brackets the measurement |
 | [Rod bundle cooled by steam alone](rod-bundle-steam/README.md) | standard choice: within about 130 K at higher flow, 255 to 620 K too hot at low flow. Formula of the report with radiation switched on: within 130 K at all flows | 🟡 use the formula on the page |
-| [Rod bundle after dryout](rod-bundle-film-boiling/README.md) | up to a steam quality of 0.9: 4-region model 63 to 107 % of the measured coefficient; 5-region model 1.4 to 2.8 times at all qualities | 🟡 use the 4-region model and set where dryout is |
+| [Rod bundle after dryout](rod-bundle-film-boiling/README.md) | up to a steam quality of 0.9: the default after dryout gives 53 to 101 % of the measured coefficient, Groeneveld's formula 63 to 107 %; steam as hot as the drops 1.4 to 2.8 times at all qualities | 🟡 set where dryout is; most rods come out too hot |
 | [Steam bubbles in water that is too cold to boil](subcooled-boiling/README.md) | no steam where 16 to 38 % was measured; well into boiling within 0.17, typically 0.08 | 🔴 effect is missing |
 | [Deuterium through a palladium membrane](deuterium-palladium/README.md) | same as the code TMAP8 with the same uptake law; with textbook data 3 to 8 times too high in the range of the data, up to 90 times below it | 🔴 probably the speed of the surface is missing |
 
@@ -27,7 +27,7 @@ The rod bundle counts as one experiment with two kinds of test, so there are eig
 | a pressurizer or another tank with steam above water | connect the wall in the steam to a wall with heat capacity |
 | liquid fuel that circulates | give the kinetics model the moderated core only; the lost reactivity is then about a third too high |
 | steam between rods, above all at a Reynolds number below about 4000 | use the formula with the steam properties at the rod, set `lambda` too, and switch on `use_RadHT`. Below a Reynolds number at the rod of 2000 it is outside its published range, though it came close here |
-| tubes or rods after dryout | use `Alphas_TwoPhase_4Region`, and set `x_CHF` to the steam quality at dryout less `dx_CHF` |
+| tubes or rods after dryout | use one of the boiling models `Alphas_TwoPhase_3Region`, `_4Region` or `_5Region`, and set `x_CHF` to the steam quality at dryout less `dx_CHF` |
 | boiling where the first bubbles matter | the library is not enough yet |
 | thin metal walls in hydrogen, deuterium or tritium at low pressure | expect a flow that is far too high |
 
