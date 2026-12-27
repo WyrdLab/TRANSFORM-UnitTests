@@ -1,11 +1,11 @@
 # Rod bundle after dryout
 
 **In short:** when the water film on a hot rod has dried out, only steam with drops cools it, and the rod gets several hundred kelvin hotter.
-Up to a steam quality of 0.9, `Alphas_TwoPhase_4Region`, which uses Groeneveld's formula there, gives 63 to 107 % of the measured
-heat transfer coefficient. `Alphas_TwoPhase_5Region` gives 1.4 to 2.8 times the measured one, so its rods are 100 to 245 K too cold. **For
-rods or tubes after dryout, use the 4-region model, and set its `x_CHF` to the steam quality at which the rods dry out, less `dx_CHF` (0.1).** The change to the dryout formula is spread over
+Up to a steam quality of 0.9, the default of the boiling models after dryout (Groeneveld and Delorme) gives 53 to 102 % of the measured
+heat transfer coefficient, so most rods come out too hot, by 115 K on average. Groeneveld's older formula, which can be given instead, is a little closer here: 63 to 107 % and 58 K. The coefficient of
+steam that is as hot as the drops is 1.4 to 2.8 times the measured one, and its rods are 100 to 245 K too cold. **Set `x_CHF` to the steam quality at which the rods dry out, less `dx_CHF` (0.1).** The change to the dryout formula is spread over
 `x_CHF` ± `dx_CHF`, so with the dryout quality itself, 8 of the 26 levels would still come out 240 to 400 K too cold. The default of `x_CHF` is made for other conditions: here it would keep
-14 of the 26 levels partly in boiling, with rods 200 to 430 K too cold.
+14 of the 26 levels partly in boiling, with rods 190 to 430 K too cold.
 
 ![Calculated over measured heat transfer coefficient, and calculated against measured rod temperature](figure.svg)
 
@@ -25,45 +25,48 @@ reliably, or because fewer than eight dry rods were measured there. Rods at one 
 | --- | --- |
 | Dryout | `x_CHF` = 0.2, below every measured quality, so that all levels count as dried out |
 | Given | pressure, mass flux, heat flux, steam quality (from the heat balance of the report) and measured surface temperature |
-| `Alphas_TwoPhase_4Region` | Groeneveld's formula up to a quality of 0.9; from 0.9 to 1 it changes gradually to Dittus-Boelter for steam |
-| `Alphas_TwoPhase_5Region` | Dittus-Boelter for steam at the speed of the mixture, known as Dougall-Rohsenow |
+| Default after dryout | the formula of Groeneveld and Delorme in `Alphas_TwoPhase_4Region`, up to a quality of 0.9; from 0.9 to 1 it changes gradually to Dittus-Boelter for steam |
+| Groeneveld | his formula given as `alphas_PostCHF` in the same model |
+| Steam as hot as the drops | Dittus-Boelter for steam at the speed of the mixture, known as Dougall-Rohsenow, given as `alphas_PostCHF` in `Alphas_TwoPhase_5Region` |
 | Rod temperature in the figure | saturation temperature plus the measured heat flux over the calculated coefficient |
 
 $$\alpha_{Groeneveld} = 0.00327\,\frac{\lambda_v}{D_h}\left(\frac{G D_h}{\mu_v}\left[x+\frac{\rho_v}{\rho_l}(1-x)\right]\right)^{0.9} Pr_w^{1.32}\,Y^{-1.5}, \qquad
 Y = 1-0.1\left[\left(\frac{\rho_l}{\rho_v}-1\right)(1-x)\right]^{0.4}$$
 
-Index v is saturated steam, l saturated water, and w steam at the wall temperature. Nothing was fitted.
+The equations of Groeneveld and Delorme are on the page of the [wall models](../../wall-heat-transfer-models/README.md). Index v is saturated steam, l saturated water, and w steam at the wall temperature. Nothing was fitted.
 
 ## Results
 
 | | Levels | Coefficient, calculated / measured: mean (lowest to highest) | Rod temperature, calculated − measured: mean (lowest to highest) |
 | --- | --- | --- | --- |
-| 4-region model, quality below 0.9 | 19 | 0.88 (0.63 to 1.07) | +58 K (−22 to +237 K) |
-| 4-region model, quality above 0.9 | 7 | 1.42 (0.78 to 2.40) | −49 K (−147 to +111 K) |
-| 5-region model, all | 26 | 2.13 (1.35 to 2.79) | −178 K (−245 to −103 K) |
+| Default, quality below 0.9 | 19 | 0.78 (0.53 to 1.02) | +115 K (−7 to +358 K) |
+| Default, quality above 0.9 | 7 | 1.44 (0.77 to 2.40) | −54 K (−147 to +115 K) |
+| Groeneveld, quality below 0.9 | 19 | 0.88 (0.63 to 1.07) | +58 K (−22 to +237 K) |
+| Groeneveld, quality above 0.9 | 7 | 1.42 (0.78 to 2.40) | −49 K (−147 to +111 K) |
+| Steam as hot as the drops, all | 26 | 2.13 (1.35 to 2.79) | −178 K (−245 to −103 K) |
 
-- **Below a quality of 0.9** the 4-region model is mostly on the safe side: its rods are too hot. The largest errors are at the lowest flows and
+- **Below a quality of 0.9** the default is on the safe side: its rods are too hot. The largest errors are at the lowest flows and
   pressures.
-- **Above 0.9** its change to pure steam raises the coefficient too early. Groeneveld's formula alone would stay at 0.72 to 1.03 of
+- **Above 0.9** the change to pure steam raises the coefficient too early. The formula of Groeneveld and Delorme alone would stay at 0.72 to 1.07 of
   the measurement there.
-- **The 5-region model** assumes that drops and steam have the same temperature. In the experiment the steam is hotter than the drops, so it cools the rods
+- **Steam as hot as the drops** is not what the experiment shows: the steam is hotter, so it cools the rods
   less. The report finds the same for this formula: up to 2.5 times too high.
+- **In tubes** the default is closer than Groeneveld's formula, above all at low pressure: see the comparison with a look-up table on the page of the [wall models](../../wall-heat-transfer-models/README.md).
 
-The report also calculates both formulas for each measurement. TRANSFORM agrees with those numbers within 5 %: 1 to 5 % above
-them, because the steam properties differ slightly.
+The report also calculates the three formulas for each measurement. For the two older ones TRANSFORM lies 1 to 5 % above those numbers, for the default 3 to 9 % (levels below a quality of 0.9),
+because the steam properties differ.
 
 ## What this comparison does not show
 
 - Where dryout starts. The tests begin after it; in TRANSFORM the quality at dryout is an input (`x_CHF`).
-- Rods that calculate their own temperature at high pressure. With water from `Modelica.Media`, a model with a wall above 1073 K at more than 10 MPa stops, because the
-  steam properties end there. Here the wall is therefore given.
+- Rods that calculate their own temperature. Here the wall is given.
 - Spacer grids, which cool the rods right behind them. TRANSFORM has no such effect.
 
 ## Tests
 
 | Test | What it checks |
 | --- | --- |
-| `TRANSFORMTest.Experiments.RodBundle_FilmBoiling` | both coefficients against the values of the report for the same formulas, within 5 % (Groeneveld up to a quality of 0.9); the rod temperatures stay as calculated here |
+| `TRANSFORMTest.Experiments.RodBundle_FilmBoiling` | the coefficients against the values of the report for the same formulas: steam as hot as the drops and Groeneveld within 5 %, the default within 10 % (the last two up to a quality of 0.9); the rod temperatures stay as calculated here |
 
 ## References
 
