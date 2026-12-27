@@ -1,8 +1,8 @@
 # Rod bundle after dryout
 
 **In short:** when the water film on a hot rod has dried out, only steam with drops cools it, and the rod gets several hundred kelvin hotter.
-Up to a steam quality of 0.9, the default of the boiling models after dryout (Groeneveld and Delorme) gives 53 to 102 % of the measured
-heat transfer coefficient, so most rods come out too hot, by 115 K on average. Groeneveld's older formula, which can be given instead, is a little closer here: 63 to 107 % and 58 K. The coefficient of
+Up to a steam quality of 0.9, the default of the boiling models after dryout (Groeneveld and Delorme) gives 53 to 101 % of the measured
+heat transfer coefficient, so most rods come out too hot, by 120 K on average. Groeneveld's older formula, which can be given instead, is a little closer here: 63 to 107 % and 58 K. The coefficient of
 steam that is as hot as the drops is 1.4 to 2.8 times the measured one, and its rods are 100 to 245 K too cold. **Set `x_CHF` to the steam quality at which the rods dry out, less `dx_CHF` (0.1).** The change to the dryout formula is spread over
 `x_CHF` ± `dx_CHF`, so with the dryout quality itself, 8 of the 26 levels would still come out 240 to 400 K too cold. The default of `x_CHF` is made for other conditions: here it would keep
 14 of the 26 levels partly in boiling, with rods 190 to 430 K too cold.
@@ -39,8 +39,8 @@ The equations of Groeneveld and Delorme are on the page of the [wall models](../
 
 | | Levels | Coefficient, calculated / measured: mean (lowest to highest) | Rod temperature, calculated − measured: mean (lowest to highest) |
 | --- | --- | --- | --- |
-| Default, quality below 0.9 | 19 | 0.78 (0.53 to 1.02) | +115 K (−7 to +358 K) |
-| Default, quality above 0.9 | 7 | 1.44 (0.77 to 2.40) | −54 K (−147 to +115 K) |
+| Default, quality below 0.9 | 19 | 0.77 (0.53 to 1.01) | +120 K (−5 to +359 K) |
+| Default, quality above 0.9 | 7 | 1.44 (0.77 to 2.40) | −53 K (−147 to +116 K) |
 | Groeneveld, quality below 0.9 | 19 | 0.88 (0.63 to 1.07) | +58 K (−22 to +237 K) |
 | Groeneveld, quality above 0.9 | 7 | 1.42 (0.78 to 2.40) | −49 K (−147 to +111 K) |
 | Steam as hot as the drops, all | 26 | 2.13 (1.35 to 2.79) | −178 K (−245 to −103 K) |
@@ -53,7 +53,7 @@ The equations of Groeneveld and Delorme are on the page of the [wall models](../
   less. The report finds the same for this formula: up to 2.5 times too high.
 - **In tubes** the default is closer than Groeneveld's formula, above all at low pressure: see the comparison with a look-up table on the page of the [wall models](../../wall-heat-transfer-models/README.md).
 
-The report also calculates the three formulas for each measurement. For the two older ones TRANSFORM lies 1 to 5 % above those numbers, for the default 3 to 9 % (levels below a quality of 0.9),
+The report also calculates the three formulas for each measurement. For the two older ones TRANSFORM lies 1 to 5 % above those numbers, for the default 3 to 8 % (levels below a quality of 0.9),
 because the steam properties differ.
 
 ## What this comparison does not show
