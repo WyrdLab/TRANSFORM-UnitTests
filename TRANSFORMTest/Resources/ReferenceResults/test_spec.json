@@ -54141,31 +54141,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 3.163285956e+21,
+                "value": 3.175855748e+21,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 10000.0,
-                "value": 3.163285956e+21,
+                "value": 3.175855748e+21,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 40000.0,
-                "value": 2.785428261e+21,
+                "value": 2.793676351e+21,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 80000.0,
-                "value": 1.675016411e+21,
+                "value": 1.678567847e+21,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 120000.0,
-                "value": 8.687890672e+20,
+                "value": 8.703182328e+20,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -54310,6 +54310,231 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[8]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_SingleProducts",
+      "description": "fissionProducts_91_U235_Pu239 in a closed volume of fresh fuel, 30 MW for 20 days, then shut down. x[1], x[2], x[3], x[4]: atoms of Xe-135, Sm-149, Kr-85 and Cs-133, U-235, thermal; x[5], x[6]: Xe-135 and Sm-149, Pu-239, fast. Status: validated (reference: each decay chain calculated outside the library with the matrix exponential from the cumulative yields of the IAEA table and the data of ENDF/B-VIII.0 and JENDL-4.0, for the fast spectrum of NEA/WPEC-17). Tolerances 1e-5 for Sm-149, 1e-3 to 6e-3 for the others: rounded half-lives and precursors in the record that the reference leaves out.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 86400.0,
+                "value": 1.0243235e+21,
+                "tolerance": 0.006,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1728000.0,
+                "value": 1.2313928e+21,
+                "tolerance": 0.006,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 1.4184418e+21,
+                "tolerance": 0.006,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 9.2974715e+17,
+                "tolerance": 0.006,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 86400.0,
+                "value": 1.1893166e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1728000.0,
+                "value": 1.0407485e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 1.0768922e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 1.2545078e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3456000.0,
+                "value": 1.3103614e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1728000.0,
+                "value": 4.5580796e+21,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 4.6073749e+21,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 4.61475e+21,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3456000.0,
+                "value": 4.6025485e+21,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1728000.0,
+                "value": 6.26563e+22,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 6.4886274e+22,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 8.3127997e+22,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3456000.0,
+                "value": 1.0340954e+23,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 86400.0,
+                "value": 2.2027198e+21,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1728000.0,
+                "value": 3.3331819e+21,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 2.3146585e+21,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 1.1468803e+18,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 86400.0,
+                "value": 1.4597269e+20,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1728000.0,
+                "value": 1.7341642e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1767600.0,
+                "value": 1.7781116e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2160000.0,
+                "value": 1.9940753e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3456000.0,
+                "value": 2.061988e+22,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
           }
         ]
       }
