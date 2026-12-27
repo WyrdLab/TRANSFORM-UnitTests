@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.Dryout_OwnCoefficient",
   "status": "active",
   "date_added": "2026-12-27T14:18:49.924876+00:00",
-  "last_updated": "2026-12-27T15:55:14.705069+00:00",
+  "last_updated": "2026-12-27T22:21:56.275449+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-27T15:54:55+00:00"
+    "run_started": "2026-12-27T22:21:40+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.159186936,
-      "backend": 0.28900821199999993,
-      "simcode": 0.133860992,
-      "templates": 0.600935748,
-      "compile": 2.082282254,
-      "simulation": 0.083050961,
-      "total": 3.348480146,
-      "translation_wall": 3.27,
-      "sim_wall": 0.08,
+      "frontend": 0.177408639,
+      "backend": 0.264106175,
+      "simcode": 0.08945773700000001,
+      "templates": 0.597838651,
+      "compile": 1.950978442,
+      "simulation": 0.08942704700000001,
+      "total": 3.169357279,
+      "translation_wall": 3.08,
+      "sim_wall": 0.09,
       "other_wall": 0.32,
-      "total_wall": 3.67
+      "total_wall": 3.49
     },
     "translation": {
       "continuous_time_states": 0

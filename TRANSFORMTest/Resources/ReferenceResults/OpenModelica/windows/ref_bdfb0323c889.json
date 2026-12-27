@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Film_Saturation",
   "status": "active",
   "date_added": "2026-12-24T14:10:01.781307+00:00",
-  "last_updated": "2026-12-27T16:06:24.556741+00:00",
+  "last_updated": "2026-12-27T22:23:23.305968+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-27T16:05:59+00:00"
+    "run_started": "2026-12-27T22:23:07+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 1.0348781,
-      "backend": 1.6050579,
-      "simcode": 1.8160818,
-      "templates": 0.324989,
-      "compile": 5.571115,
-      "simulation": 1.3492428,
-      "total": 11.7022127,
-      "translation_wall": 10.35,
-      "sim_wall": 1.35,
-      "other_wall": 0.05,
-      "total_wall": 11.75
+      "frontend": 0.919764,
+      "backend": 1.5773407,
+      "simcode": 1.7406467,
+      "templates": 0.397033,
+      "compile": 5.7340692,
+      "simulation": 1.527905,
+      "total": 11.8977204,
+      "translation_wall": 10.37,
+      "sim_wall": 1.53,
+      "other_wall": 0.29,
+      "total_wall": 12.19
     },
     "translation": {
       "continuous_time_states": 0

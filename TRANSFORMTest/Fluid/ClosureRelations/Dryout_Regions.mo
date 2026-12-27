@@ -244,10 +244,10 @@ equation
   connect(wall_e[8].port, slow4.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-120},{60,-120}}, color={191,0,0}));
   connect(wall_e[9].port, slow5.heatPorts[1, 1]) annotation (Line(points={{80,0},{70,0},{70,-140},{60,-140}}, color={191,0,0}));
   connect(wall_e[10].port, slow_single5.heatPorts[1]) annotation (Line(points={{80,0},{70,0},{70,-160},{60,-160}}, color={191,0,0}));
-  annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
+  annotation (experiment(StopTime=1.2, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the region models <code>Alphas_TwoPhase_3Region</code>, <code>_4Region</code> and <code>_5Region</code> with their default
-coefficients, while the thermodynamic quality of water rises from 0.05 to 1.05.</p>
+coefficients, while the thermodynamic quality of water rises from 0.05 to 1.25.</p>
 <p>x[1], x[2]: 70 bar and 1200 kg/(m2.s) with a wall 40 K above the fluid, where the pipe dries out at a quality near 0.6, and with a wall 20 K below it,
 which stays wet up to 0.9. x[3]: the same fluid with a post-CHF coefficient and a wall 200 K above it. x[4]: 10 bar, reversed flow. x[5], x[6]: the models with one
 surface at 1 and 155 bar. x[7] to x[9]: coefficient of the four-region model after dryout, divided by the value of the look-up table for film boiling, at 70, 100 and
