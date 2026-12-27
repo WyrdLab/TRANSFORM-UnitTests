@@ -79584,43 +79584,43 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 305.9751434,
+                "value": 305.3373185,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 311.9502868,
+                "value": 309.6450617,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.96,
-                "value": 323.9005736,
+                "value": 316.1707633,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 323.9005736,
+                "value": 316.1707633,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.04,
-                "value": 360.4397706,
+                "value": 363.5316947,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.5,
-                "value": 365.2198853,
+                "value": 366.1419753,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2.0,
-                "value": 367.6099426,
+                "value": 367.8650726,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -79653,6 +79653,207 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[7]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.HeatedResistance_Wall",
+      "description": "Two resistances on PartialResistance_wHeat behind a large conductance, whose flow stops at 1 s and reverses: temperature of the leaving water (x[1]) and of the heat port (x[2]) with a wall of 320 K, and temperature of the heat port (x[3]) and enthalpy of the leaving fluid (x[4]) where a wall of 500 K boils water at 10 bar. Relative 1e-6 for x[1] and x[2], 1e-4 for x[3], 3e-4 for x[4]. Status: validated (reference: heat balance by hand for x[1] and x[2]; solved with CoolProp for x[3] and x[4]).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 315.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 317.1428571,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.96,
+                "value": 319.7368421,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 319.9999667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.04,
+                "value": 320.1315789,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 321.4285714,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 322.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 315.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 317.1428571,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.96,
+                "value": 319.7368421,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 319.9999667,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.04,
+                "value": 320.1315789,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 321.4285714,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 322.5,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 453.02801,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 453.02801,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.96,
+                "value": 491.33658,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 499.99781,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.04,
+                "value": 491.16379,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 450.81123,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 448.50045,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1175234.04,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1644926.06,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.96,
+                "value": 2871316.18,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 2891213.32,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.04,
+                "value": 2871111.27,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.5,
+                "value": 1645834.49,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 1177054.54,
+                "tolerance": 0.0003,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }
