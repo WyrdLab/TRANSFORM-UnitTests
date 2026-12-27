@@ -87,8 +87,8 @@ The losses act at once, so a steady-state start includes them. Coefficients left
 out of the equations.
 
 When the loss of a segment is about 1000 times its friction or more, the simulation can stall with the default
-`from_dp = true`; set `from_dp = false` in the flow model. When it stalls as the flow comes to rest, use a tighter
-tolerance (1e-5 or less).
+`from_dp = true`; set `from_dp = false` in the flow model. When it stalls as the flow comes to rest or
+turns around, as it can in a boiling pipe, choose the solver Esdirk45a in Dymola; in OpenModelica a tolerance of 1e-6 or less can help.
 
 ![The minor loss near zero flow, and MinorLoss_Law and MinorLoss_SteadyStart against their hand values in Dymola and OpenModelica](minor-loss.svg)
 
@@ -112,6 +112,7 @@ tolerance (1e-5 or less).
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Law` | water pipes at 3 kg/s each way: four whose coefficients add up to 20 (a to b) and 50 (b to a), on every segment, on one segment of 4 parallel pipes, with a two-phase flow model, and in `GenericPipe`; one that widens and fills with hot water after the reversal; and 1 mm channels with 1e-4 kg/s each | the minor loss is within 0.1 % of $\sum K\,\dot m^2/(2\rho A^2)$ in both directions, within 5 Pa in the widening pipe and within 1.5 Pa in the channels (the smoothing may add 1.25 Pa in both) |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_SteadyStart` | two water pipes with coefficients 50 and 80 on each of 11 segments between two pressures, with steady and dynamic momentum, started in steady state; then the pressures swap and the flow reverses | flow at the start and after the reversal within 0.3 % of a hand calculation with the Colebrook friction factor |
 | `TRANSFORMTest.Fluid.Pipes.MinorLoss_Rest` | two wide pipes (0.3 m), one with air and one with water, with coefficients 2 and 5 on every segment; the flow goes forward, reverses and comes to rest | the solvers reach the end, where the flow is zero; the minor loss exceeds the hand formula by at most the 1.25 Pa the smoothing may add |
+| `TRANSFORMTest.Fluid.Pipes.Boiling_FlowThroughRest` | a vertical boiling tube (water at 70 bar, 8 m of 10 mm, 5 volumes, 27 kW/m²) with `TwoPhase_Developed_2Region_NumStable`, whose flow falls from 1000 kg/(m²·s) upward through zero to 500 kg/(m²·s) downward, with Esdirk45a in Dymola and a tolerance of 1e-6. Tracks the enthalpy taken up at both ends, flow and wall temperature in the middle and the pressure at the bottom | the solvers pass zero flow; in steady flow the water takes up $\dot Q/\dot m - gL$ upward (86.32 kJ/kg) and $\dot Q/\dot m + gL$ downward (172.88 kJ/kg), within 0.04 kJ/kg; otherwise regression-locked |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_StaticHead` | the functions with static head of `LaminarAndQuadraticTurbulent_MSL` (water in a rough pipe that rises by 3 m, laminar oil that falls by 2 m) and `LaminarTurbulent_ReynoldsRelation` (Blasius friction and a form loss); other density and viscosity at each end; pressure drop from the flow and flow from the pressure drop, forward and backward; the derivative of `Re_of_fLDplusK_Re2`, at rest too | the laws of Hagen-Poiseuille, of fully rough pipes and of Blasius plus the weight of the fluid that enters, by hand, within 1e-6; the derivatives within 1e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_QuadraticSmoothPipe` | `LaminarAndQuadraticTurbulent_MSL` at a relative roughness of 1e-6 and 1e-3: loss from the flow and flow from the loss for Reynolds numbers from 1000 to 8000 | the laws of Hagen and Poiseuille and of fully rough pipes, and the lowest cubic polynomial between them that rises everywhere, outside Modelica, within 1e-6; the loss never falls |
 | `TRANSFORMTest.Fluid.Pipes.UpwardFlow_WarmBelow` | 0.05 kg/s of water up a pipe of 8 m with 6 volumes and `continuousFlowReversal`, the inlet temperature swinging by 5 K, so that the lighter water is below half of the time | the simulation finishes; pressure drop and temperatures match six stirred volumes solved outside Modelica, within 2 Pa and 0.03 K from 100 s on |
@@ -120,9 +121,9 @@ tolerance (1e-5 or less).
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd` | a pipe that rises by 4 m from water at 20 °C to water at 90 °C, the flow from 0.2 kg/s up to 0.16 kg/s down: the five flow models with upstream properties and `continuousFlowReversal`, and `SinglePhase_Developed_2Region_Simple` | friction and static head of the water that flows, by hand with properties of IAPWS-IF97: within 1e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_JoinedLaws` | flow from the pressure drop in `LaminarTurbulent_MSLDetailed` across the end of the transition, both ways; Serghides' formula where its three estimates agree | no step, and the cubic transition and Colebrook's equation solved outside Modelica: within 1e-6 (with 0.27 for 1/3.7 as the function has it, which changes the Reynolds number by 1e-4); the friction factor within 1e-5 |
 
-The `MinorLoss`, `Friction` and `TwoPhaseFriction` tests and `VoidFraction_SlipRatio` have an outside reference or a hand calculation; `NaturalCirculation` and the `UpstreamScheme` tests are regression-locked: no outside reference. The mean-property setting of
+The `MinorLoss`, `Friction` and `TwoPhaseFriction` tests, `VoidFraction_SlipRatio` and the steady parts of `Boiling_FlowThroughRest` have an outside reference or a hand calculation; `NaturalCirculation` and the `UpstreamScheme` tests are regression-locked: no outside reference. The mean-property setting of
 `SinglePhase_ReynoldsRelation_NumStable` is checked against Hagen-Poiseuille and Blasius flow by
 `TRANSFORMTest.Fluid.ClosureRelations.ReynoldsRelation_Pipe` ([Reynolds relation friction](../reynolds-relation/README.md)).
-Not covered by a test: reversing two-phase flow.
+Reversing two-phase flow is covered by `Boiling_FlowThroughRest` only, and its pressure drop is regression-locked there: no outside reference.
 
 ![Loop mass flow of NaturalCirculation with mean properties, Dymola and OpenModelica](figure.svg)
