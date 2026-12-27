@@ -67,12 +67,15 @@ has no `HT_smooth`, and `HeatAndMassTransfer`'s `Alphas_TwoPhase_5Region` has th
 
 `Alphas_TwoPhase_3Region`, `_4Region` and `_5Region` leave boiling at the steam quality at
 dryout, `x_CHF`, within `dx_CHF` = 0.1. The default of `x_CHF` is Kon'kov's quality
-([heat-transfer-correlations](../heat-transfer-correlations/README.md)) for 500 kW/m², at most 0.9. The models with one surface in `DistributedPipe_1D` use the same rule. In the 3 and 5 region
-models `x_CHF` acts as at most 1 - `dx_CHF`, so that dry steam has the vapor coefficient.
+([heat-transfer-correlations](../heat-transfer-correlations/README.md)) for 500 kW/m², at most 0.9. The models with one surface in `DistributedPipe_1D` use the same rule. `x_CHF` acts as at most
+1 - `dx_CHF`, so that boiling has ended at a quality of 1.
 
 A wall more than 2 K colder than the fluid does not dry out before a quality of 0.9: vapor condenses on it. The value there is the convective part of Chen's coefficient.
 
-After dryout all of them use `alphas_PostCHF`, and from there they change to the vapor coefficient at a quality of 0.95, within 0.05. The default of `alphas_PostCHF` is the correlation of Groeneveld and
+After dryout all of them use `alphas_PostCHF`, and from there they change to the vapor coefficient at a thermodynamic quality of 1 to 1.2, with `alphas_PostCHF` held at its value for a quality of 1. Beyond a
+quality of 1 the heat balance leaves no water, but next to a hot wall the steam is hotter than at equilibrium, so drops are left: at 44 to 134 bar the rods of a bundle still show the coefficient after
+dryout there ([rod bundle after dryout](../experiments/rod-bundle-film-boiling/README.md)). Steam that is cooled by the wall has neither, so there the change is at 0.9 to 1; it passes from one place to the
+other while the wall is 0 to 2 K colder than the fluid. Above the critical pressure the steam coefficient acts. The default of `alphas_PostCHF` is the correlation of Groeneveld and
 Delorme, which accounts for steam that is hotter than the drops. With the mass flux $G$, the quality at equilibrium $x$, the homogeneous void fraction $a$, saturated steam (index $v$) and steam at the mean of
 wall and saturation temperature (index $f$):
 
