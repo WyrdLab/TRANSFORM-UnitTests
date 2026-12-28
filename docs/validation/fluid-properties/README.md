@@ -129,6 +129,14 @@ $x = (h - h_l)/(h_v - h_l)$, the void fraction $\alpha$ of the chosen model and 
 
 $$\alpha = \frac{x\,\rho_l}{x\,\rho_l + S\,(1 - x)\,\rho_v}$$
 
+## Carbon dioxide
+
+`CarbonDioxide_ph` reads temperature, density, entropy, viscosity and thermal conductivity from tables over pressure and specific enthalpy. The tables are cubic splines through values of CoolProp (equation of state of Span and Wagner, viscosity of Laesecke and Muzny, conductivity of Huber and others). There is one table on each side of the boiling line, below the critical pressure $p_c$ and above it, and one for gas below 5.3 bar. With the enthalpy $h_e(p)$ of the boiling line (above $p_c$ the critical enthalpy) and $h_f(p)$ at the far end, the coordinates are
+
+$$u = \left|\ln\frac{p}{p_c}\right|^{1/3}, \qquad x = \frac{1}{5}\ln\left(1 + (e^5 - 1)\,\frac{h - h_e(p)}{h_f(p) - h_e(p)}\right)$$
+
+so that no spline crosses the boiling line and the points lie close together at it and at the critical point. The derivatives of density are those of the splines. A mixture follows from the two sides of the boiling line. States from other pairs of variables are found with Newton's method.
+
 ## R134a
 
 `R134a_ph` solves the equation of state of Tillner-Roth and Baehr, $p(\rho, T)$, for the density with Newton's method. Below the critical temperature the equation has further solutions between liquid and vapor, which are no states of the fluid. For a liquid
@@ -166,6 +174,8 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 0.8 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.3 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
 | `TRANSFORMTest.Media.Fluids.OilViscosity_Tables` | viscosity of `LinearDOWTHERM_A_95C` from 15 to 405 °C, `TableBasedTherminol66` from 0 to 380 °C and `EngineOilUnused` from 260 to 400 K, `Lithium_Incompressible` from 455 to 1500 K and `Sodium_Incompressible` from 400 to 1500 K | within 3.5 %, 3.5 % and 1.5 % of the tables of the suppliers and of Bejan |
 | `TRANSFORMTest.Media.Fluids.HotWater_Properties` | density and viscosity of water at 15.5 MPa from 300 to 600 K; density of `LinearWaterHot_pT` at 550 K from 10 to 22 MPa | within 0.2 % and 0.1 % of IAPWS; within 0.05 % |
+| `TRANSFORMTest.Media.Fluids.CarbonDioxide_States` | Carbon dioxide: density of gas at 1 bar, density at 40 bar from liquid to vapor, density and velocity of sound at 80 bar from 295 to 325 K, viscosity at 250 bar, an ideal compressor from 80 bar and 306 K to 250 bar | CoolProp, within 0.001 % for the first two densities and the enthalpy and 0.01 % for the others |
+| `TRANSFORMTest.Media.Fluids.CarbonDioxide_HeatedVessel` | Carbon dioxide of 600 kg/m³ in a closed vessel, heated from a mixture at 250 K to 315 K: pressure, temperature, density and entropy | CoolProp from density and energy, within 0.01 %; the density stays within 0.0001 % |
 | `TRANSFORMTest.Media.Fluids.R134a_PressureTemperature` | R134a from pressure and temperature: density, enthalpy and heat capacity at 8 bar through the boiling point; density of liquid at 39.5 bar up to 1 K below it; density of liquid through the critical pressure; heat capacity exactly at the boiling point; time derivatives of density and enthalpy for a changing pressure and temperature | within 1e-5 of CoolProp, the time derivatives within 1e-4 of its differences |
 | `TRANSFORMTest.Media.Fluids.R134a_StoredPhase` | R134a of 8 bar from pressure and enthalpy, 200 to 450 kJ/kg: the stored phase by default and with `smoothModel = true` | 1 for liquid and vapor and 2 between the enthalpies of saturated liquid and vapor (243.6 and 415.5 kJ/kg, CoolProp); 0, not known, with `smoothModel = true`; the same density |
 | `TRANSFORMTest.Media.Fluids.R134a_EntropyAndCriticalPoint` | R134a: liquid of 35 bar from its entropy, an ideal compressor from 2 bar and 268 K to 4 to 12 bar, the derivatives of density by enthalpy and by pressure at 40.57 bar, and the time derivatives of the outlet enthalpy and of the entropy | Temperature, enthalpy and derivatives of CoolProp |

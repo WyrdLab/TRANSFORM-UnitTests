@@ -2567,6 +2567,22 @@
         "unitTests.x[5]"
       ],
       "description": "Listed here because the number of tracked values is an expression in the model."
+    },
+    {
+      "model": "TRANSFORM.Examples.SupercriticalCO2.Examples.SCO2Loop",
+      "variables": [
+        "PCHX.tube.mediums[20].T",
+        "RHX_1.tube.mediums[20].T",
+        "RHX_3.shell.mediums[20].T",
+        "RHX_1.shell.mediums[20].p",
+        "AuxHeating.port_a.m_flow"
+      ],
+      "description": "Supercritical carbon dioxide loop: temperatures behind the salt heat exchanger and two recuperators, the pressure and the mass flow rate. Status: regression-locked only.",
+      "backends": {
+        "OpenModelica": {
+          "timeout": 900
+        }
+      }
     }
   ]
 }
