@@ -69,12 +69,12 @@ equation
     __OpenModelica_simulationFlags(noHomotopyOnFirstTry="()"),
     Documentation(info="<html>
 <p>Validation test of a vertical pipe in which steam condenses, at the default tolerance of 1e-4. Steam at 70 bar and 700 K enters the bottom of a tube (10 mm, 8 m, 10 volumes, two-phase flow model) with 300 kg/(m2.s). The cooling of the wall rises to 200 kW/m2 between 20 and 120 s. The volumes then pass from steam to a boiling mixture, and the last one to water.</p>
-<p>The test uses the two settings that the help of the pipe names for this: <code>smoothModel = true</code> in the medium and <code>useUpstreamScheme = false</code> in the flow model. Without them the run stands still when the last volume reaches the boiling line.</p>
+<p>The test uses the two settings that the help of the pipe names for this: <code>smoothModel = true</code> in the medium and <code>useUpstreamScheme = false</code> in the flow model. With neither of them the run stands still when the last volume reaches the boiling line.</p>
 <ul>
 <li>x[1]: enthalpy that the steam has given up at the top. In steady flow it is q*pi*D*L/m_flow + g*L.</li>
 <li>x[2]: flow out of the top over the flow into the bottom; -1 in steady flow.</li>
 <li>x[3], x[4]: wall temperature of the volumes 5 and 10. In steady flow the wall is q/alpha = 100 K colder than the fluid.</li>
-<li>x[5]: pressure drop.</li>
+<li>x[5]: pressure drop. The last half volume counts with the mean density of the water inside and the steam of the boundary.</li>
 </ul>
 <p>Status: validated for x[1] to x[4] at 300 s (reference: heat and mass balance, with the properties of CoolProp), regression-locked otherwise.</p>
 </html>"));
