@@ -23,6 +23,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
   HM.Alphas_TwoPhase_3Region three(
     redeclare package Medium = Medium,
     nSurfaces=2,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -33,6 +34,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     Ts_start={560}) "One wall 40 K hotter, one 20 K colder than the fluid" annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
   HM.Alphas_TwoPhase_4Region four(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -43,6 +45,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     Ts_start={560}) "Wall 200 K hotter" annotation (Placement(transformation(extent={{-60,10},{-40,30}})));
   HM.Alphas_TwoPhase_5Region five(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[2]},
     vs={-G[2]/Medium.density(state[2])},
     dimensions={D[2]},
@@ -53,6 +56,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     Ts_start={450}) "Reversed flow, wall 30 K hotter" annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
   HS.Alphas_TwoPhase_3Region three_single(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[3]},
     vs={G[3]/Medium.density(state[3])},
     dimensions={D[3]},
@@ -63,6 +67,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     Ts_start={370}) "Model with one surface, wall 15 K hotter" annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
   HS.Alphas_TwoPhase_5Region five_single(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[4]},
     vs={G[4]/Medium.density(state[4])},
     dimensions={D[4]},
@@ -109,6 +114,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
   parameter Real G_slow(unit="kg/(m2.s)")=100 "Mass flux for which the correlation gives a quality above 0.9";
   HM.Alphas_TwoPhase_3Region late(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -153,6 +159,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     dx_CHF=0.15) "Wide change, wall 20 K colder" annotation (Placement(transformation(extent={{40,-50},{60,-30}})));
   HM.Alphas_TwoPhase_5Region late5(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -164,6 +171,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     x_CHF={0.95}) "Dryout given at 0.95, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-70},{60,-50}})));
   HM.Alphas_TwoPhase_3Region slow(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G_slow/Medium.density(state[1])},
     dimensions={D[1]},
@@ -175,6 +183,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-90},{60,-70}})));
   HS.Alphas_TwoPhase_3Region slow_single(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G_slow/Medium.density(state[1])},
     dimensions={D[1]},
@@ -186,6 +195,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-110},{60,-90}})));
   HM.Alphas_TwoPhase_4Region slow4(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G_slow/Medium.density(state[1])},
     dimensions={D[1]},
@@ -197,6 +207,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-130},{60,-110}})));
   HM.Alphas_TwoPhase_5Region slow5(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G_slow/Medium.density(state[1])},
     dimensions={D[1]},
@@ -208,6 +219,7 @@ model Dryout_Regions "Region models of a boiling pipe: end of boiling, coefficie
     dx_CHF=0.05) "Correlation above 0.9, wall 40 K hotter" annotation (Placement(transformation(extent={{40,-150},{60,-130}})));
   HS.Alphas_TwoPhase_5Region slow_single5(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G_slow/Medium.density(state[1])},
     dimensions={D[1]},
@@ -247,12 +259,12 @@ equation
   annotation (experiment(StopTime=1.2, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the region models <code>Alphas_TwoPhase_3Region</code>, <code>_4Region</code> and <code>_5Region</code> with their default
-coefficients, while the thermodynamic quality of water rises from 0.05 to 1.25.</p>
+coefficients, while the thermodynamic quality of water rises from 0.05 to 1.25. <code>x_low = 0</code> says that the pipe has wet steam elsewhere, so beyond a quality of 1 drops are left at a hot wall.</p>
 <p>x[1], x[2]: 70 bar and 1200 kg/(m2.s) with a wall 40 K above the fluid, where the pipe dries out at a quality near 0.6, and with a wall 20 K below it,
 which stays wet up to 0.9. x[3]: the same fluid with a post-CHF coefficient and a wall 200 K above it. x[4]: 10 bar, reversed flow. x[5], x[6]: the models with one
 surface at 1 and 155 bar. x[7] to x[9]: coefficient of the four-region model after dryout, divided by the value of the look-up table for film boiling, at 70, 100 and
 150 bar. x[10]: coefficient at a wall 15 K below saturation, where vapor condenses, divided by the value of Shah's correlation.</p>
-<p>x[11] to x[20], at 70 bar: dry steam has the vapor coefficient whatever ends boiling. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
+<p>x[11] to x[20], at 70 bar: boiling has ended at a quality of 1, whatever <code>x_CHF</code> and <code>dx_CHF</code> are. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
 <code>dx_CHF</code> = 0.15 with a wall 20 K below it, in the model with several surfaces and in those with one. x[16] to x[20]: 100 kg/(m2.s), where the correlation gives a
 quality above 0.9 and the limit of 0.9 counts, with <code>dx_CHF</code> = 0.05.</p>
 <p>Status: validated (reference: x[1] to x[6] and x[11] to x[20] the correlations of Chen, Kon'kov, Dittus and Boelter, and Groeneveld and Delorme and their joins written out outside Modelica with the

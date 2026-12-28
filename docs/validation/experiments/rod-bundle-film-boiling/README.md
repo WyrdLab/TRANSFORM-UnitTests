@@ -24,10 +24,11 @@ reliably, or because fewer than eight dry rods were measured there. Rods at one 
 | Part | How it is calculated |
 | --- | --- |
 | Dryout | `x_CHF` = 0.2, below every measured quality, so that all levels count as dried out |
+| Origin of the steam | `x_low` = 0: it comes from boiling water below, so drops can be left beyond a quality of 1 |
 | Fluid temperature | that of the heat balance: the boiling point up to a quality of 1, above it that of superheated steam |
 | Given | pressure, mass flux, heat flux, steam quality (from the heat balance of the report) and measured surface temperature |
-| Default after dryout | the formula of Groeneveld and Delorme in `Alphas_TwoPhase_4Region`; from a quality of 1 to 1.2 it changes gradually to Dittus-Boelter for steam |
-| Groeneveld | his formula given as `alphas_PostCHF` in the same model |
+| Default after dryout | the formula of Groeneveld and Delorme in `Alphas_TwoPhase_5Region`; from a quality of 1 to 1.2 it changes gradually to Dittus-Boelter for steam |
+| Groeneveld | his formula given as `alphas_PostCHF` in `Alphas_TwoPhase_4Region` |
 | Steam as hot as the drops | Dittus-Boelter for steam at the speed of the mixture, known as Dougall-Rohsenow, given as `alphas_PostCHF` in `Alphas_TwoPhase_5Region` |
 | Rod temperature in the figure | fluid temperature plus the measured heat flux over the calculated coefficient |
 

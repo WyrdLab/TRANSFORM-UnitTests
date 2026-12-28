@@ -35,22 +35,22 @@ model RodBundle_FilmBoiling "Rods after dryout, cooled by steam with drops: 41 l
   Four fourRegions(
     redeclare package Medium = Medium,
     states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
-    x_CHF={0.2}, Ts_start={900}) annotation (Placement(transformation(extent={{-10,20},{10,40}})));
+    x_CHF={0.2}, x_low=0, Ts_start={900}) annotation (Placement(transformation(extent={{-10,20},{10,40}})));
   HM.Alphas_TwoPhase_5Region defaults(
     redeclare package Medium = Medium,
     states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
-    x_CHF={0.2}, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-80},{10,-60}})));
+    x_CHF={0.2}, x_low=0, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-80},{10,-60}})));
   Five fiveRegions(
     redeclare package Medium = Medium,
     states={state}, vs={Gs[k]/Medium.density(state)}, dimensions={D_h}, crossAreas={A}, dlengths={1}, roughnesses={1e-6}, surfaceAreas=[S],
-    x_CHF={0.2}, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
+    x_CHF={0.2}, x_low=0, Ts_start={800}) annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
   Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature wall[3](each T=Ts[k]) "Measured surface temperature" annotation (Placement(transformation(extent={{-60,-10},{-40,10}})));
 equation
   connect(wall[1].port, fourRegions.heatPorts[1, 1]);
   connect(wall[2].port, fiveRegions.heatPorts[1, 1]);
   connect(wall[3].port, defaults.heatPorts[1, 1]);
   annotation (Documentation(info="<html>
-<p>The rods have dried out, and steam with drops cools them. Each second is one measured level of the bundle: <code>k</code> is its number. From level 27 on the heat balance gives a quality above 1. The heat transfer models get the measured surface temperature and the pressure, mass flux and steam quality of the report. Their coefficients are compared with the measured one.</p>
+<p>The rods have dried out, and steam with drops cools them. Each second is one measured level of the bundle: <code>k</code> is its number. From level 27 on the heat balance gives a quality above 1; <code>x_low = 0</code> says that the steam comes from boiling water below. The heat transfer models get the measured surface temperature and the pressure, mass flux and steam quality of the report. Their coefficients are compared with the measured one.</p>
 <ul>
 <li><code>defaults</code>: the default after dryout, the formula of Groeneveld and Delorme.</li>
 <li><code>fourRegions</code>: the formula of Groeneveld from 1969, given as <code>alphas_PostCHF</code>.</li>

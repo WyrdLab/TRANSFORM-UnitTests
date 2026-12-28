@@ -40,6 +40,7 @@ model Dryout_OwnCoefficient "Region models of a boiling pipe with a coefficient 
   Three three(
     redeclare package Medium = Medium,
     nSurfaces=2,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -50,6 +51,7 @@ model Dryout_OwnCoefficient "Region models of a boiling pipe with a coefficient 
     Ts_start={560}) "One wall 40 K hotter, one 20 K colder than the fluid" annotation (Placement(transformation(extent={{-60,40},{-40,60}})));
   Four four(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[1]},
     vs={G[1]/Medium.density(state[1])},
     dimensions={D[1]},
@@ -60,6 +62,7 @@ model Dryout_OwnCoefficient "Region models of a boiling pipe with a coefficient 
     Ts_start={560}) "Wall 200 K hotter" annotation (Placement(transformation(extent={{-60,10},{-40,30}})));
   Five five(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[2]},
     vs={-G[2]/Medium.density(state[2])},
     dimensions={D[2]},
@@ -70,6 +73,7 @@ model Dryout_OwnCoefficient "Region models of a boiling pipe with a coefficient 
     Ts_start={450}) "Reversed flow, wall 30 K hotter" annotation (Placement(transformation(extent={{-60,-20},{-40,0}})));
   ThreeSingle three_single(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[3]},
     vs={G[3]/Medium.density(state[3])},
     dimensions={D[3]},
@@ -80,6 +84,7 @@ model Dryout_OwnCoefficient "Region models of a boiling pipe with a coefficient 
     Ts_start={370}) "Model with one surface, wall 15 K hotter" annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
   FiveSingle five_single(
     redeclare package Medium = Medium,
+    x_low=0,
     states={state[4]},
     vs={G[4]/Medium.density(state[4])},
     dimensions={D[4]},

@@ -17,6 +17,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     alphas_PostCHF=[300,300],
     alphas_SinglePhaseVapor=[40,40],
     x_CHF={0.7},
+    x_low=0,
     states={Medium.setState_ph(p, (0.5 - 0.5*time)*Medium.bubbleEnthalpy(sat) + (0.5 + 0.5*time)*Medium.dewEnthalpy(sat))},
     vs={1},
     dimensions={D},
@@ -28,6 +29,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
   HM.Alphas_TwoPhase_4Region postCHF(
     redeclare package Medium = Medium,
     nSurfaces=3,
+    x_low=0,
     states={state},
     vs={-G/Medium.density(state)},
     dimensions={D},
@@ -55,6 +57,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     each x_CHF={0.65},
     each dx_CHF=0.15,
     each alphas_PostCHF=[300],
+    each x_low=0,
     each states={state},
     each vs={G/Medium.density(state)},
     each dimensions={D},
