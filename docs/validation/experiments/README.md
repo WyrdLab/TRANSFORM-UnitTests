@@ -3,8 +3,8 @@
 Seven published experiments, rebuilt with the library and compared with what was measured. Each page says what was done, how close TRANSFORM comes, and what that means for your own model.
 
 **The short version:** the flow of two oil loops driven by heat comes out within 9 %; a water loop agrees too, but its thermometers were too coarse for a close check. The pressure of a small pressurizer follows the measurement within a sixth of its rise while water flows, and within a third afterwards. Delayed neutrons that drift are off by a third to a half in size, because the kinetics model
-does not weight where a neutron is born, but the change over time after a pump stop is right. **Three things work only with the right choice** (steam at low flow in a rod bundle, rods after dryout, a pressurizer), and **two effects are missing**: bubbles in water that is
-still too cold to boil, and probably slow uptake of gas at a metal surface.
+does not weight where a neutron is born, but the change over time after a pump stop is right. **Four things work only with the right choice** (steam at low flow in a rod bundle, rods after dryout, a pressurizer, bubbles in water that is
+still too cold to boil), and **one effect is probably missing**: slow uptake of gas at a metal surface.
 
 | Experiment | How close | Verdict |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ still too cold to boil, and probably slow uptake of gas at a metal surface.
 | [Molten salt reactor: delayed neutrons that drift](molten-salt-pump/README.md) | lost reactivity 0.28 % or 0.12 %, depending on what counts as core; measured 0.21 %. The decay after a pump stop agrees; after a start the model is seconds too fast | 🟡 brackets the measurement |
 | [Rod bundle cooled by steam alone](rod-bundle-steam/README.md) | standard choice: within about 130 K at higher flow, 255 to 620 K too hot at low flow. Formula of the report with radiation switched on: within 130 K at all flows | 🟡 use the formula on the page |
 | [Rod bundle after dryout](rod-bundle-film-boiling/README.md) | up to a steam quality of 0.9: the default after dryout gives 53 to 101 % of the measured coefficient, Groeneveld's formula 63 to 107 %; steam as hot as the drops 1.4 to 2.8 times at all qualities | 🟡 set where dryout is; most rods come out too hot |
-| [Steam bubbles in water that is too cold to boil](subcooled-boiling/README.md) | no steam where 16 to 38 % was measured; well into boiling within 0.17, typically 0.08 | 🔴 effect is missing |
+| [Steam bubbles in water that is too cold to boil](subcooled-boiling/README.md) | pipe model: no steam where 16 to 38 % was measured. With two functions that you call yourself: within 0.11, at 3 MPa within 0.20 | 🟡 use the functions on the page; pressure loss and density do not know this steam |
 | [Deuterium through a palladium membrane](deuterium-palladium/README.md) | same as the code TMAP8 with the same uptake law; with textbook data 3 to 8 times too high in the range of the data, up to 90 times below it | 🔴 probably the speed of the surface is missing |
 
 The rod bundle counts as one experiment with two kinds of test, so there are eight pages.
