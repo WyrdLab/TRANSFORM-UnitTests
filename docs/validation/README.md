@@ -81,7 +81,7 @@ How close the library comes to seven published experiments is summed up on
 | [Experiment: pressurizer, water pushed in and drawn off](experiments/pressurizer/README.md) | `Fluid.Volumes.Pressurizer` | `TRANSFORMTest.Experiments.Pressurizer_Surge` |
 | [Experiment: molten salt reactor, delayed neutrons that drift](experiments/molten-salt-pump/README.md) | `Nuclear.ReactorKinetics.PointKinetics_L1_atomBased_external`, trace substances in `Fluid.Pipes.GenericPipe_MultiTransferSurface` | `TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop` |
 | [Experiment: two coupled loops driven by heat](experiments/coupled-loops/README.md) | `Fluid.Pipes.GenericPipe_MultiTransferSurface`, `HeatExchangers.GenericDistributed_HX`, `ShellAndTubeHX` | `TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation` |
-| [Experiment: steam bubbles in water that is too cold to boil](experiments/subcooled-boiling/README.md) | `alphaV_Homogeneous_wSlipRatio`, `Fluid.Pipes.GenericPipe_MultiTransferSurface` | `TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare` |
+| [Experiment: steam bubbles in water that is too cold to boil](experiments/subcooled-boiling/README.md) | `x_SubcooledBoiling`, `alphaV_DriftFlux`, `alphaV_Homogeneous_wSlipRatio`, `Fluid.Pipes.GenericPipe_MultiTransferSurface` | `TRANSFORMTest.Experiments.SubcooledBoiling_SteamShare`, `TRANSFORMTest.Fluid.ClosureRelations.VoidFraction_SubcooledBoiling` |
 
 Interactive figures are plain HTML files beside each page (`index.html`): open one in a browser from a
 local checkout. GitHub shows their source, not the figure.
