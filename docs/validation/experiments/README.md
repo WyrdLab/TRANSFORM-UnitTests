@@ -9,7 +9,7 @@ still too cold to boil, and probably slow uptake of gas at a metal surface.
 | Experiment | How close | Verdict |
 | --- | --- | --- |
 | [Water loop driven by heat](water-loop/README.md) | temperature rise within 1.2 K in 49 states; the rise is only 0.6 to 6.5 K, and the thermometers were good to 1.1 K | ✅ agrees, but the test is coarse |
-| [Two coupled oil loops driven by heat](coupled-loops/README.md) | upper flow within 1.7 %, lower flow within 8.5 %, in 25 states; other data for the oil move the result by 2 % | ✅ agrees |
+| [Two coupled oil loops driven by heat](coupled-loops/README.md) | upper flow within 2.5 %, lower flow within 7.4 %, in 25 states; other data for the oil move the result by 2 % | ✅ agrees |
 | [Pressurizer: water pushed in and drawn off](pressurizer/README.md) | within 0.024 MPa of a rise of 0.153, and 0.007 MPa of a fall of 0.052, while water flows; later up to 0.045 MPa | ✅ agrees, **if** the wall can take heat and the exchange at the water surface is off |
 | [Molten salt reactor: delayed neutrons that drift](molten-salt-pump/README.md) | lost reactivity 0.28 % or 0.12 %, depending on what counts as core; measured 0.21 %. The decay after a pump stop agrees; after a start the model is seconds too fast | 🟡 brackets the measurement |
 | [Rod bundle cooled by steam alone](rod-bundle-steam/README.md) | standard choice: within about 130 K at higher flow, 255 to 620 K too hot at low flow. Formula of the report with radiation switched on: within 130 K at all flows | 🟡 use the formula on the page |
