@@ -2,7 +2,8 @@ within TRANSFORMTest.Fluid.Pipes;
 model Condensing_BoilingLine "Volumes of a cooled vertical pipe pass the boiling line at a tolerance of 1e-4"
   extends TRANSFORM.Icons.Example;
   import SI = Modelica.Units.SI;
-  package Medium = Modelica.Media.Water.StandardWater (smoothModel=true);
+  replaceable package Medium = Modelica.Media.Water.StandardWater (smoothModel=true)
+    constrainedby Modelica.Media.Interfaces.PartialTwoPhaseMedium;
   parameter Integer nV=10 "Number of volumes";
   parameter SI.Length D=0.01 "Diameter";
   parameter SI.Length L=8 "Length and height";
