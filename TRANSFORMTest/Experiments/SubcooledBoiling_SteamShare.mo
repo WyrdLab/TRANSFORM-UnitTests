@@ -19,7 +19,11 @@ model SubcooledBoiling_SteamShare "Steam share along a heated tube, from cold wa
     // steady flow: the outlet of volume i has the enthalpy of the volume, so it belongs to the height i*L/nV
     Real x=Modelica.Math.Vectors.interpolate({i*L/nV for i in 0:nV}, cat(1, {(h_in - h_l)/(h_v - h_l)}, {(pipe.mediums[i].h - h_l)/(h_v - h_l) for i in 1:nV}), z) "Quality at z from the heat balance; negative below boiling";
     TRANSFORM.Units.VoidFraction alpha=TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.alphaV_Homogeneous_wSlipRatio(
-        max(x, 0), Medium.bubbleDensity(Medium.setSat_p(p)), Medium.dewDensity(Medium.setSat_p(p)), 1) "Steam share of the cross section at z";
+        max(x, 0), Medium.bubbleDensity(Medium.setSat_p(p)), Medium.dewDensity(Medium.setSat_p(p)), 1) "Steam share of the cross section at z, water and steam in equilibrium";
+    final parameter Medium.ThermodynamicState liquid=Medium.setBubbleState(Medium.setSat_p(p)) "Boiling water";
+    TRANSFORM.Units.VoidFraction alpha_wall=TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.alphaV_DriftFlux(
+        TRANSFORM.Fluid.ClosureRelations.VoidFraction.Functions.x_SubcooledBoiling(x, heating*q, G, D, Medium.thermalConductivity(liquid), Medium.specificHeatCapacityCp(liquid), h_v - h_l),
+        G, Medium.density(liquid), Medium.dewDensity(Medium.setSat_p(p)), Medium.surfaceTension(Medium.setSat_p(p))) "The same with the steam that forms at the wall before the water boils, faster than the water";
     TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface pipe(
       redeclare package Medium = Medium,
       redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D.StraightPipe (nV=nV, dimension=D, length=L, dheight=L),
