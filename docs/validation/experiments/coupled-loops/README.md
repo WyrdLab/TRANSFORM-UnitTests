@@ -1,6 +1,6 @@
 # Two coupled oil loops driven by heat alone
 
-**In short:** heat drives the oil round two loops that share a heat exchanger. TRANSFORM gives the flow of the upper loop **within 1.7 %, and that of the lower loop within 8.5 %, in all
+**In short:** heat drives the oil round two loops that share a heat exchanger. TRANSFORM gives the flow of the upper loop **within 2.5 %, and that of the lower loop within 7.4 %, in all
 25 steady states**. Other reasonable data for the oil or the cooler move the upper flow by 2 %, so trust the result to a few percent, not to the last digit. With a pressure loss that a formula from tests gives,
 **check which pipe the velocity in the formula belongs to**: here the wrong choice would cost 18 % of the flow.
 
@@ -33,19 +33,19 @@ The fan of the cooler holds the oil behind it at 35, 40 or 46 °C.
 
 ## Results
 
-| Difference to the measured flow | Average | Scatter (rms) | Lowest | Highest |
+| Difference to the measured flow | Average | Scatter around it | Lowest | Highest |
 | --- | --- | --- | --- | --- |
-| Upper loop, 25 states | −0.1 % | 0.7 % | −1.7 % | +1.2 % |
-| Lower loop, 25 states | +2.0 % | 3.3 % | −1.6 % | +8.5 % |
+| Upper loop, 25 states | +1.4 % | 0.5 % | +0.2 % | +2.5 % |
+| Lower loop, 25 states | +1.8 % | 2.7 % | −2.5 % | +7.4 % |
 
-- **What the choices are worth.** With the viscosity of the report, which is 12 to 13 % lower than that of TRANSFORM at 46 to 60 °C, the upper flow is 2.3 % too high on average. With the whole
-  vertical run of the cooler cold, it is about 1.8 % too high (calculated by hand).
+- **What the choices are worth.** With the viscosity of the report, which is 4 to 6 % lower than that of the maker of the oil, used here, at 45 to 65 °C, the upper flow is 2.3 % too high on average. With the whole
+  vertical run of the cooler cold, it is about 3.3 % too high.
 - **The heat exchanger is not confirmed by this test.** The oil enters its shell at 69 to 180 °C. The report found its own calculated oil temperature too high there and raised the heat transfer to
   match the measurement. Better heat transfer would make this oil colder and the lower flow smaller.
 - **The largest differences** are at the highest power with 40 and 46 °C behind the cooler. There the measured lower flow stops rising or falls; the calculated one goes on.
 - **For comparison:** the system code SAM reaches 0.04 % on average (scatter 0.5 %) when each loop is calculated alone, and 0.4 % (2.5 %) and 1.2 % (2.8 %) for the two together (upper and lower). Its heat losses and
   its heat exchanger were adjusted to the tests.
-- **Uncertainty of the measurement.** The report shows it for the lower flow. The calculated flow lies inside in 20 of 24 states.
+- **Uncertainty of the measurement.** The report shows it for the lower flow. The calculated flow lies inside in 19 of 24 states.
 - **The number of volumes** does not matter: 2, 3 or 4 in each straight run give the same averages within 0.3 %.
 
 ## What this means for a model
@@ -61,7 +61,7 @@ The fan of the cooler holds the oil behind it at 35, 40 or 46 °C.
 
 | Test | What it checks |
 | --- | --- |
-| `TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation` | the flow of the upper loop in 25 states within 2.5 % and that of the lower loop within 9 % of the measured ones |
+| `TRANSFORMTest.Experiments.CoupledLoops_NaturalCirculation` | the flow of the upper loop in 25 states within 3 % and that of the lower loop within 9 % of the measured ones |
 
 ## References
 
