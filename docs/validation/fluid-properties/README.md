@@ -3,8 +3,7 @@
 This page covers fluid data in `TRANSFORM.Media` that are checked against published values: the thermal
 conductivity of helium-xenon mixtures, constants and relations of some molten salts and liquid metals, the
 property functions of heat transfer fluids, and functions of the base packages `PartialLinearFluid`, `PartialSimpleMedium_other` and
-`TableBased` in `Interfaces.Fluids`, the heat stored by the liquids with constant properties, and the
-states of the refrigerant R134a.
+`TableBased` in `Interfaces.Fluids`, and the heat stored by the liquids with constant properties.
 
 ## Helium-xenon mixtures
 
@@ -129,12 +128,6 @@ $x = (h - h_l)/(h_v - h_l)$, the void fraction $\alpha$ of the chosen model and 
 
 $$\alpha = \frac{x\,\rho_l}{x\,\rho_l + S\,(1 - x)\,\rho_v}$$
 
-## R134a
-
-`R134a_ph` solves the equation of state of Tillner-Roth and Baehr, $p(\rho, T)$, for the density with Newton's method. Below the critical temperature the equation has further solutions between liquid and vapor, which are no states of the fluid. For a liquid
-the pressure rises ever faster with density, so an iteration that starts at a density above the one sought comes down to it and cannot pass into that range. A state is liquid for $T \le T_{sat}(p)$ and vapor above. The enthalpy of the liquid is kept 0.01 J/kg
-below that of the saturated liquid and that of the vapor 0.01 J/kg above that of the saturated vapor, so that a state at the boiling point counts as one phase.
-
 ## Vapor pressure and diffusion
 
 The vapor pressure of Therminol 66 is $1000 \exp(17.6371 - 9094.51/(\vartheta + 340))$ Pa with $\vartheta$ in °C. `PowerLawTemperature` gives a diffusion coefficient $D = D_0 T^n$; its data for tritium
@@ -166,7 +159,6 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 0.8 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.3 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
 | `TRANSFORMTest.Media.Fluids.OilViscosity_Tables` | viscosity of `LinearDOWTHERM_A_95C` from 15 to 405 °C, `TableBasedTherminol66` from 0 to 380 °C and `EngineOilUnused` from 260 to 400 K, `Lithium_Incompressible` from 455 to 1500 K and `Sodium_Incompressible` from 400 to 1500 K | within 3.5 %, 3.5 % and 1.5 % of the tables of the suppliers and of Bejan |
 | `TRANSFORMTest.Media.Fluids.HotWater_Properties` | density and viscosity of water at 15.5 MPa from 300 to 600 K; density of `LinearWaterHot_pT` at 550 K from 10 to 22 MPa | within 0.2 % and 0.1 % of IAPWS; within 0.05 % |
-| `TRANSFORMTest.Media.Fluids.R134a_PressureTemperature` | R134a from pressure and temperature: density, enthalpy and heat capacity at 8 bar through the boiling point; density of liquid at 39.5 bar up to 1 K below it; heat capacity exactly at the boiling point at 400 to 600 Pa | within 1e-5 of CoolProp |
 | `TRANSFORMTest.Media.Fluids.MolarMasses` | molar masses of seven mixtures | within 0.2 % of the sums over the composition |
 | `TRANSFORMTest.Media.Fluids.TableBased_MolarMass` | `molarMass` of sodium, lithium and Therminol 66, molar mass and gas constant in `BaseProperties`, `massFraction` of sodium, lithium and engine oil | standard atomic masses within 2e-4, the supplier's 252 g/mol |
 | `TRANSFORMTest.Media.BaseProperties_Water` | `BaseProperties1Phase` for water at 150 bar and 320 to 520 K; `BaseProperties2Phase` for water at 70 bar from liquid to steam with a slip ratio of 2.5 | CoolProp and the equations above: enthalpy, density, quality and void fraction within 1e-5, heat capacity 5e-5, temperature 1e-4, viscosity 0.5 %, conductivity 1 %; viscosity at 70 bar, also of mixtures, within 1e-3 of the IAPWS equation of 1985, written out outside Modelica |

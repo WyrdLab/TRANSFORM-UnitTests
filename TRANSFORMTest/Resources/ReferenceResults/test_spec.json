@@ -91577,7 +91577,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.R134a_PressureTemperature",
-      "description": "States of TRANSFORM.Media.Fluids.R134a.R134a_ph from pressure and temperature: density (x[1]), specific enthalpy (x[2]) and heat capacity (x[3]) at 8 bar from 3 K below saturation to 3 K above it; density of liquid at 39.5 bar, 97 % of the critical pressure, 21 to 1 K below saturation (x[4]); heat capacity exactly at saturation from 400 to 600 Pa (x[5]). Relative 1e-5. Status: validated (reference: CoolProp, calculated outside Modelica).",
+      "description": "States of TRANSFORM.Media.Fluids.R134a.R134a_ph from pressure and temperature: density (x[1]), specific enthalpy (x[2]) and heat capacity (x[3]) at 8 bar from 3 K below saturation to 3 K above it; density of liquid at 39.5 bar, 97 % of the critical pressure, 21 to 1 K below saturation (x[4]); heat capacity exactly at saturation from 400 to 600 Pa (x[5]); density of liquid at 365 K while the pressure passes the critical one (x[6]); time derivatives of density and enthalpy at 8 bar and 280 K (x[7], x[9]) and at 60 bar and 350 K (x[8], x[10]); heat capacity of saturated liquid (x[11]). Relative 1e-5, derivatives and x[11] 1e-4. Status: validated (reference: CoolProp, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -91775,6 +91775,222 @@
                 "time": 1,
                 "value": 1184.398,
                 "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.1,
+                "value": 865.0303,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.455,
+                "value": 865.3971,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.46,
+                "value": 865.4023,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 865.4435,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.9,
+                "value": 865.8545,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0,
+                "value": -68.68029,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": -70.73236,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": -73.07509,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": -75.77117,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": -78.90392,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0,
+                "value": -104.3555,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": -112.2493,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": -122.0308,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": -134.4731,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": -150.8286,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 0,
+                "value": 27158.1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 27472.25,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 27816.38,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 28196.79,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 28621.85,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0,
+                "value": 32578.17,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 33530.43,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 34686.94,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 36132.47,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 38006.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1452.686,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 1457.903,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 1463.129,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 1468.368,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1,
+                "value": 1473.622,
+                "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
             ]
