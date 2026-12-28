@@ -9,9 +9,11 @@ model R134a_PressureTemperature "R134a from pressure and temperature through the
   Medium.ThermodynamicState liquid=Medium.setState_pT(p[2], T_sat[2] - 21 + 20*time) "Liquid at 97 % of the critical pressure";
   Medium.ThermodynamicState saturated=Medium.setState_pT(p_low, Medium.saturationTemperature(p_low)) "Exactly at the boiling point";
   Medium.ThermodynamicState critical=Medium.setState_pT(40.5e5 + 0.2e5*time, 365) "Liquid while the pressure passes the critical one";
-  Medium.ThermodynamicState moving[2]=Medium.setState_pT({8e5 + 1e4*time,60e5 + 1e5*time}, {280 + 20*time,350 + 20*time}) "Liquid, and above the critical pressure";
+  SI.Pressure p_moving[2]={8e5 + 1e4*time,60e5 + 1e5*time};
+  SI.Temperature T_moving[2]={280 + 20*time,350 + 20*time} "Liquid, and above the critical pressure";
   Medium.ThermodynamicState bubble=Medium.setBubbleState(Medium.setSat_p(p[1] + 1e5*time)) "Saturated liquid";
-  Real d_moving[2]=Medium.density(moving), h_moving[2]=Medium.specificEnthalpy(moving);
+  SI.Density d_moving[2]=Medium.density_pT(p_moving, T_moving);
+  SI.SpecificEnthalpy h_moving[2]=Medium.specificEnthalpy_pT(p_moving, T_moving);
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={Medium.density(boiling),Medium.specificEnthalpy(boiling),Medium.specificHeatCapacityCp(boiling),
         Medium.density(liquid),Medium.specificHeatCapacityCp(saturated),
         Medium.density(critical),der(d_moving[1]),der(d_moving[2]),der(h_moving[1]),der(h_moving[2]),Medium.specificHeatCapacityCp(bubble)}) annotation (Placement(transformation(extent={{80,80},{100,100}})));
