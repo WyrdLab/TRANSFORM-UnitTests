@@ -109,7 +109,7 @@ The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
   2.2 (about 219 bar). In between the density of the film still jumps, at a wall temperature that depends on the pressure; at higher pressure the film takes the mean
   temperature and the jump is where that passes saturation.
 - `Alphas_TwoPhase_5Region` changes from liquid to boiling at qualities of -0.04 to 0 and from boiling to vapor at `x_CHF`, within `dx_CHF` = 0.1. The
-  default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. A wall more than 2 K colder than the fluid keeps the boiling value up to 0.9. `x_CHF` acts as at most 1 - `dx_CHF`,
+  default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. On a wall colder than saturation vapor condenses ([condensation in a channel](../wall-heat-transfer-models/README.md#boiling-dryout-and-condensation-in-a-channel)). `x_CHF` acts as at most 1 - `dx_CHF`,
   so that boiling has ended at a quality of 1.
 
 ## Liquid metals

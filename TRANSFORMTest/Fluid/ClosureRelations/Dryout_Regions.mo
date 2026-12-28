@@ -261,7 +261,7 @@ equation
 <p>Validation test for the region models <code>Alphas_TwoPhase_3Region</code>, <code>_4Region</code> and <code>_5Region</code> with their default
 coefficients, while the thermodynamic quality of water rises from 0.05 to 1.25. <code>x_low = 0</code> says that the pipe has wet steam elsewhere, so beyond a quality of 1 drops are left at a hot wall.</p>
 <p>x[1], x[2]: 70 bar and 1200 kg/(m2.s) with a wall 40 K above the fluid, where the pipe dries out at a quality near 0.6, and with a wall 20 K below it,
-which stays wet up to 0.9. x[3]: the same fluid with a post-CHF coefficient and a wall 200 K above it. x[4]: 10 bar, reversed flow. x[5], x[6]: the models with one
+where the steam condenses. x[3]: the same fluid with a post-CHF coefficient and a wall 200 K above it. x[4]: 10 bar, reversed flow. x[5], x[6]: the models with one
 surface at 1 and 155 bar. x[7] to x[9]: coefficient of the four-region model after dryout, divided by the value of the look-up table for film boiling, at 70, 100 and
 150 bar. x[10]: coefficient at a wall 15 K below saturation, where vapor condenses, divided by the value of Shah's correlation.</p>
 <p>x[11] to x[20], at 70 bar: boiling has ended at a quality of 1, whatever <code>x_CHF</code> and <code>dx_CHF</code> are. x[11], x[15]: <code>x_CHF</code> = 0.95 with a wall 40 K above the fluid. x[12] to x[14]:
