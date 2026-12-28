@@ -1,9 +1,8 @@
 within TRANSFORMTest.HeatAndMassTransfer.HeatTransfer;
-model PropertyTemperature_R134a "R134a beside a wall that passes the boiling point: the medium gives no state within 1 K of it"
+model WallAtBoilingPoint_R134a "R134a beside a wall that passes the boiling point"
   extends TRANSFORM.Icons.Example;
-  package Medium = Modelica.Media.R134a.R134a_ph;
+  package Medium = TRANSFORM.Media.Fluids.R134a.R134a_ph;
   package Surfaces = TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface;
-  function T_call = TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.propertyTemperature;
   function Nu_shell = TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.SinglePhase.ExternalFlow.Nu_BellDelaware_BaffledShell;
   package Shell = TRANSFORM.Fluid.ClosureRelations.PressureLoss.Functions.HeatExchangers.BellDelawareSTHX_ShellSide;
   parameter TRANSFORM.Fluid.ClosureRelations.Geometry.Records.BaffledShell shell(D_i=0.597, D_l=0.59, H=0.1345, nBaffles=8, S=0.25, S_E_a=0.315, d_o=0.025, d_B=0.026,
@@ -36,13 +35,12 @@ model PropertyTemperature_R134a "R134a beside a wall that passes the boiling poi
     states={vapor,Medium.setState_pT(p_out, 340)}, vs={0,0}, Ts_wall={T_wall,T_wall}, dimensions={0.025,0.025}, crossAreas={0.15,0.15}, perimeters={20,20}, dlengths={1}, roughnesses={0,0},
     dheights={0}, ps_held=zeros(0), ds_held=zeros(0), hs_held=zeros(0)) "Flow of vapor at 340 K through a baffled shell" annotation (Placement(transformation(extent={{-60,-80},{-40,-60}})));
   SI.Pressure p_out(start=p) "Pressure behind the shell";
-  parameter SI.PressureDifference dp_side[2]={Shell.dp_of_m_flow(shell, Medium.density(vapor), Medium.dynamicViscosity(vapor), Medium.dynamicViscosity(
-    Medium.setState_pT(p, T_sat + side)), 10) for side in {-1.001,1.001}} "Loss with the viscosity on the two sides of the boiling point";
+  SI.PressureDifference dp_wall=Shell.dp_of_m_flow(shell, Medium.density(vapor), Medium.dynamicViscosity(vapor), Medium.dynamicViscosity(Medium.setState_pT(p, T_wall)), 10)
+    "Loss of the published equations with the viscosity at the wall";
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature wall[3](each use_port=true) annotation (Placement(transformation(extent={{0,10},{-20,30}})));
   Modelica.Blocks.Sources.RealExpression T_ext[3](each y=T_wall) annotation (Placement(transformation(extent={{40,10},{20,30}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={T_call(p, T_wall, true) - T_wall,gas.alphas[1, 1],wet.alphas[1, 1],tubes.Nus[1, 1]/Nu_shell(
-        shell, tubes.Res_shell[1], tubes.Prs[1], tubes.Prs[1]),Medium.temperature(film.states_film[1]) - T_sat,shellFlow.dps_f[1]/(if dT < 0 then
-        dp_side[1] else dp_side[2])})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={gas.alphas[1, 1],wet.alphas[1, 1],tubes.Nus[1, 1]/Nu_shell(
+        shell, tubes.Res_shell[1], tubes.Prs[1], tubes.Prs[1]),Medium.temperature(film.states_film[1]) - T_sat,shellFlow.dps_f[1]/dp_wall})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   shellFlow.m_flows[1] = 10;
@@ -52,11 +50,10 @@ equation
   connect(wall[3].port, tubes.heatPorts[1, 1]) annotation (Line(points={{-20,20},{-30,20},{-30,-10},{-40,-10}}, color={191,0,0}));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for R134a at 8 bar beside a wall that warms up from 3 K below saturation to 3 K above it. The medium stops the run for a pressure and a temperature within 1 K of saturation; the temperature for its
-properties is then 1.001 K from it.</p>
-<p>x[1]: shift of the temperature by <code>propertyTemperature</code>. x[2]: vapor at 340 K in a pipe, correlation of Sieder and Tate with the viscosity at the wall. x[3]: mixture of a quality of 0.4 in a pipe, given
-coefficients of boiling and of condensation. x[4]: vapor at 340 K in a baffled shell, effect of the Prandtl number at the wall. x[5]: film temperature above saturation of the mixture in the model for a wall alone. x[6]: friction loss of vapor in the baffled shell over that with
-the viscosity 1.001 K from saturation, 1 while the wall is within 1 K of it.</p>
-<p>Status: validated (reference: the shift by definition; the published equations with the properties of CoolProp; the given coefficients).</p>
+<p>Validation test for R134a at 8 bar beside a wall that warms up from 3 K below saturation to 3 K above it. The properties at the wall change from those of the liquid to those of the vapor there.</p>
+<p>x[1]: vapor at 340 K in a pipe, correlation of Sieder and Tate with the viscosity at the wall. x[2]: mixture of a quality of 0.4 in a pipe, given
+coefficients of boiling and of condensation. x[3]: vapor at 340 K in a baffled shell, effect of the Prandtl number at the wall. x[4]: film temperature above saturation of the mixture in the model for a wall alone. x[5]: friction loss of vapor in the baffled shell over that
+of the published equations with the viscosity at the wall.</p>
+<p>Status: validated (reference: the published equations with the properties of CoolProp; the given coefficients).</p>
 </html>"));
-end PropertyTemperature_R134a;
+end WallAtBoilingPoint_R134a;

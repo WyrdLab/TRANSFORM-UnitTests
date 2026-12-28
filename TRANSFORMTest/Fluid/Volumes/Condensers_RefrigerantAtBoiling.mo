@@ -2,7 +2,7 @@ within TRANSFORMTest.Fluid.Volumes;
 model Condensers_RefrigerantAtBoiling "Condensers cooled by a refrigerant that flows in close to its boiling point"
   extends TRANSFORM.Icons.Example;
   package Medium = Modelica.Media.Water.StandardWater;
-  package Coolant = Modelica.Media.R134a.R134a_ph;
+  package Coolant = TRANSFORM.Media.Fluids.R134a.R134a_ph;
   package Steel = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_7990_cp_500;
   parameter SI.Pressure p_cool[2]={7e5,15e5};
   parameter SI.SpecificEnthalpy h_l[2]=Coolant.bubbleEnthalpy(Coolant.setSat_p(p_cool)) "Coolant at its boiling point";
@@ -89,8 +89,7 @@ equation
   connect(condenserold[2].drain_cool, outlet[4].ports[1]) annotation (Line(points={{11,-2},{30,-2},{30,-50},{60,-50}}, color={0,127,255}));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-07, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for <code>TRANSFORM.Fluid.Volumes.Condenser2</code> and <code>Condenserold</code> with R134a of 7 bar as the coolant that flows in at 3 K below the boiling point, comes closer and is wet from 0.5 s on, and with R134a of about 15 bar that flows in 60 K below the boiling point, which passes the temperature of the wall. The medium gives
-no state for a pressure and a temperature within 1 K of the boiling point.</p>
+<p>Validation test for <code>TRANSFORM.Fluid.Volumes.Condenser2</code> and <code>Condenserold</code> with R134a of 7 bar as the coolant that flows in at 3 K below the boiling point, comes closer and is wet from 0.5 s on, and with R134a of about 15 bar that flows in 60 K below the boiling point, which passes the temperature of the wall.</p>
 <p>x[1]: heat flow rate to the coolant of the <code>Condenser2</code> in 1e5 W. x[2]: the same of the <code>Condenserold</code>. x[3], x[4]: the same two at 15 bar.</p>
 <p>Status: validated (reference: coolant that heats up along the tube and then boils at a constant temperature beside a wall of constant temperature, laminar heat transfer coefficient of the VDI Heat Atlas, calculated outside Modelica with
 the R134a properties of CoolProp).</p>
