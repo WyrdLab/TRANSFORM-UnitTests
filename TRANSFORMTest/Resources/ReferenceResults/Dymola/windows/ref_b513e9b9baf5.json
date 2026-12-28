@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.Dryout_OwnCoefficient",
   "status": "active",
   "date_added": "2026-12-27T16:06:43.157848+00:00",
-  "last_updated": "2026-12-27T16:06:43.157848+00:00",
+  "last_updated": "2026-12-27T22:30:39.528936+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "windows",
-    "run_started": "2026-12-27T16:05:59+00:00"
+    "run_started": "2026-12-27T22:30:12+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.018,
+      "cpu_time_integration": 0.017,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -40,18 +40,18 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 595,
-      "scalar_equations": 595,
+      "scalar_unknowns": 606,
+      "scalar_equations": 606,
       "original_components": 58,
-      "original_variables": 686,
-      "original_unknowns_scalars": 595,
+      "original_variables": 696,
+      "original_unknowns_scalars": 606,
       "original_equations": 386,
       "nontrivial_equations": 300,
       "constants": 235,
       "free_parameters": 44,
       "parameter_depending": 6,
       "outputs": 2,
-      "time_varying_variables": 273,
+      "time_varying_variables": 284,
       "alias_variables": 196,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
@@ -73,10 +73,10 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.06,
+      "translation_wall": 2.78,
       "sim_wall": 0.11,
-      "other_wall": 0.08,
-      "total_wall": 3.25
+      "other_wall": 0.05,
+      "total_wall": 2.94
     }
   },
   "diagnostics": [
@@ -508,22 +508,22 @@
         3725.17188,
         3729.98413,
         3732.86597,
-        3740.43579,
-        3929.80542,
-        4365.19189,
-        4896.4209,
-        5457.82422,
-        6039.25879,
-        6630.2207,
-        7156.50342,
-        7430.78271,
-        7497.31982,
-        7242.08496,
-        7019.49658,
-        6819.49902,
-        6638.92383,
-        6474.92236,
-        6474.92236
+        3733.5647,
+        3731.75391,
+        3727.00024,
+        3718.70557,
+        3706.00391,
+        3687.55615,
+        3661.0835,
+        3622.06909,
+        3558.52417,
+        3314.67969,
+        3307.12769,
+        3307.28198,
+        3359.76172,
+        3484.49414,
+        3656.61279,
+        3656.61279
       ]
     },
     {

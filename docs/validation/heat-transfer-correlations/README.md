@@ -110,7 +110,7 @@ The coefficient belongs to $T_{sat} - T_{wall}$, also for superheated vapor.
   temperature and the jump is where that passes saturation.
 - `Alphas_TwoPhase_5Region` changes from liquid to boiling at qualities of -0.04 to 0 and from boiling to vapor at `x_CHF`, within `dx_CHF` = 0.1. The
   default of `x_CHF` is Kon'kov's quality for 500 kW/m², at most 0.9. A wall more than 2 K colder than the fluid keeps the boiling value up to 0.9. `x_CHF` acts as at most 1 - `dx_CHF`,
-  so that dry steam has the vapor value.
+  so that boiling has ended at a quality of 1.
 
 ## Liquid metals
 

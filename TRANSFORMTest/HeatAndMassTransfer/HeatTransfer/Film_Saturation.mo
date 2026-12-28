@@ -34,6 +34,7 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
   TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region boiling(
     redeclare package Medium = Water,
     nHT=1,
+    x_low=0,
     states={mixture(0.95*time)},
     Ts_wall={sat.Tsat + 60},
     Ts_fluid={sat.Tsat},
@@ -42,7 +43,7 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
     crossAreas={7.854e-5},
     dlengths={1},
     roughnesses={1e-5}) "Quality of 0 to 0.95" annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
-  // Dry steam has the vapor coefficient, whatever ends boiling
+  // Boiling has ended at a quality of 1, whatever x_CHF and dx_CHF are
   Water.ThermodynamicState steam=mixture(0.5 + 0.6*time) "Quality of 0.5 to 1.1";
   TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region cooled(
     redeclare package Medium = Water,
@@ -59,6 +60,7 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
   TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region slow(
     redeclare package Medium = Water,
     nHT=1,
+    x_low=0,
     states={steam},
     Ts_wall={Water.temperature(steam) + 60},
     Ts_fluid={Water.temperature(steam)},
@@ -116,6 +118,7 @@ model Film_Saturation "The film at a wall stays liquid or vapor, like the fluid,
   TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Alphas_TwoPhase_5Region default_r(
     redeclare package Medium = R134a,
     nHT=1,
+    x_low=0,
     states={mixture_r},
     Ts_wall={R134a.temperature(mixture_r) + 20},
     Ts_fluid={R134a.temperature(mixture_r)},
