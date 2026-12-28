@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Models.Examples.check_Alphas_TwoPhase_5Region",
   "status": "active",
   "date_added": "2026-04-29T20:03:14.959231+00:00",
-  "last_updated": "2026-12-26T00:23:24.889898+00:00",
+  "last_updated": "2026-12-28T03:19:03.263439+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 0.0001,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-26T00:21:37+00:00"
+    "run_started": "2026-12-28T03:17:25+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0139,
+      "cpu_time_integration": 0.0152,
       "result_points": 502,
       "accepted_steps": 19,
       "f_evaluations": 19,
@@ -40,18 +40,18 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 295,
-      "scalar_equations": 295,
+      "scalar_unknowns": 309,
+      "scalar_equations": 309,
       "original_components": 38,
-      "original_variables": 354,
-      "original_unknowns_scalars": 295,
-      "original_equations": 165,
-      "nontrivial_equations": 113,
-      "constants": 108,
+      "original_variables": 362,
+      "original_unknowns_scalars": 309,
+      "original_equations": 169,
+      "nontrivial_equations": 116,
+      "constants": 109,
       "free_parameters": 22,
       "parameter_depending": 66,
       "outputs": 2,
-      "time_varying_variables": 84,
+      "time_varying_variables": 97,
       "alias_variables": 117,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 3.58,
+      "translation_wall": 2.91,
       "sim_wall": 0.05,
-      "other_wall": 0.05,
-      "total_wall": 3.68
+      "other_wall": 0.08,
+      "total_wall": 3.04
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.01425199955701828,
-      "min": 0.0003389999910723418,
-      "max": 0.01425199955701828
+      "final": 0.015554999932646751,
+      "min": 0.00038400001358240843,
+      "max": 0.015554999932646751
     },
     {
       "name": "EventCounter",
@@ -643,13 +643,13 @@
         8367.93359,
         8417.64648,
         8466.40234,
-        8514.15625,
-        8557.18848,
-        8585.73438,
-        8596.9082,
-        8592.92188,
-        8576.23633,
-        8548.29883,
+        8514.2168,
+        8560.59766,
+        8601.2002,
+        8631.20508,
+        8649.16895,
+        8655.43652,
+        8621.09766,
         8555.77637,
         9005.6709,
         9608.97363,
@@ -1135,14 +1135,14 @@
         8247.2002,
         8296.61133,
         8345.07422,
-        8392.59766,
-        8438.34863,
-        8476.26855,
-        8500.77344,
-        8511.35254,
-        8509.38672,
-        8496.10938,
-        8472.18945,
+        8392.59961,
+        8439.78809,
+        8486.76367,
+        8528.29102,
+        8560.10059,
+        8580.89453,
+        8589.90625,
+        8475.13477,
         8798.79004,
         9361.49902,
         10078.416,

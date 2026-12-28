@@ -15,6 +15,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     alphas_SinglePhaseLiquid=[7,7],
     alphas_NucleateBoiling=[5000,5000],
     alphas_PostCHF=[300,300],
+    alphas_Condensation=[6000,6000],
     alphas_SinglePhaseVapor=[40,40],
     x_CHF={0.7},
     x_low=0,
@@ -57,6 +58,7 @@ model PostCHF_FourRegions "Four regions of a heated pipe: where each coefficient
     each x_CHF={0.65},
     each dx_CHF=0.15,
     each alphas_PostCHF=[300],
+    each alphas_Condensation=[6000],
     each x_low=0,
     each states={state},
     each vs={G/Medium.density(state)},
@@ -107,13 +109,13 @@ equation
     Documentation(info="<html>
 <p>Validation test for <code>Alphas_TwoPhase_4Region</code> and <code>alpha_Groeneveld</code> with water at 70 bar.</p>
 <p>x[1]: coefficient while the quality goes from 0.5 to 1.25, with 5000, 300 and 40 W/(m2.K) for boiling, post-CHF and vapor: it changes at the given
-quality at dryout, 0.7, and at 1.1. x[13]: the same with a wall 20 K colder than the fluid: it changes at 0.9 and at 0.95. x[2], x[4]: default post-CHF coefficient at a quality of 0.6 with a wall 250 K above saturation and at 1150 K, where
-it is that of a wall at 1073 K. x[3]: coefficient with a wall 20 K below saturation, which stays wet. x[5]: result of the function with given properties and reversed flow. x[6]: the same with the properties of
+quality at dryout, 0.7, and at 1.1. x[13]: the same with a wall 20 K colder than the fluid, 6000 W/(m2.K) for condensation: that acts up to a quality of 1; beyond it, superheated steam gives a part of the heat with its own coefficient, until the wall is warmer than saturation. x[2], x[4]: default post-CHF coefficient at a quality of 0.6 with a wall 250 K above saturation and at 1150 K, where
+it is that of a wall at 1073 K. x[3]: coefficient with a wall 20 K below saturation, where steam condenses. x[5]: result of the function with given properties and reversed flow. x[6]: the same with the properties of
 water at 5 bar, where the factor <code>Y</code> is held at 0.25. x[7], x[8]: status of the function, forward and reversed; the mass flux is inside the limits, the
 density ratio is not. x[9]: post-CHF coefficient of water at rest at 190 bar with a wall 0.5 K below saturation, zero. x[10], x[11]: coefficient at a
-quality of 0.6 with dryout at 0.65 and a half width of 0.15, with a wall 250 K above and 20 K below saturation; the cold one does not dry out. x[12]: ratio of the post-CHF
+quality of 0.6 with dryout at 0.65 and a half width of 0.15, with a wall 250 K above and 20 K below saturation; the cold one has the coefficient of condensation. x[12]: ratio of the post-CHF
 coefficients at 190 bar with walls 0.9 and 1.9 K above saturation, 1: a wall counts as at least 2 K hotter.</p>
 <p>Status: validated (reference: the smooth step between the coefficients on both sides of each change, and Groeneveld's
-correlation by hand, and for x[2] to x[4] the correlations of Groeneveld and Delorme and of Chen written out outside Modelica; steam properties of another code).</p>
+correlation by hand, for x[2] and x[4] the correlation of Groeneveld and Delorme and for x[3] that of Shah of 1979, written out outside Modelica; steam properties of another code).</p>
 </html>"));
 end PostCHF_FourRegions;

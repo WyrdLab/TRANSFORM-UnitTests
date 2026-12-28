@@ -21,7 +21,7 @@ model CriticalQuality "Critical quality of Biasi, and the change from boiling to
       redeclare package Medium = Water,
       nHT=1,
       states={state},
-      Ts_wall={Water.temperature(state) + 5},
+      Ts_wall={Water.temperature(state) + 15},
       Ts_fluid={Water.temperature(state)},
       vs={5},
       dimensions={0.01},
