@@ -91999,6 +91999,75 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Media.Fluids.R134a_StoredPhase",
+      "description": "Phase stored in a state of R134a at 8 bar from pressure and enthalpy (200 to 450 kJ/kg): 1 for liquid and vapor and 2 for the mixture by default (x[1]), 0 with smoothModel = true (x[2]); the density is the same (x[3]). Status: validated (reference: enthalpies of saturated liquid and vapor at 8 bar of CoolProp, definition of smoothModel).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.1,
+                "value": 1,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 2,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.95,
+                "value": 1,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.1,
+                "value": 0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.95,
+                "value": 0,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.5,
+                "value": 0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Media.Fluids.ConstantLiquids_StoredHeat",
       "description": "Volumes of sodium, FLiBe, NaF-NaBF4 and lead-lithium with constant properties that are heated (x[1] to x[4]), and a volume of FLiBe that is flushed with cooler FLiBe (x[5]): temperatures, relative 1e-5. Status: validated (reference: energy balance of a liquid of constant density, by hand).",
       "metrics": {
@@ -108284,6 +108353,86 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Pipes.Boiling_BoilingLine_R134a",
+      "description": "R134a at 8 bar and 290 K boils in a heated vertical pipe (10 mm, 4 m, 10 volumes, constant coefficient 2000 W/(m2.K), up to 15 kW/m2) at tolerance 1e-4, with useUpstreamScheme = false in the flow model. At 300 s: x[1] enthalpy given up = -q*pi*D*L/m_flow + g*L; x[2] outlet over inlet flow = -1; x[3], x[4] wall temperature of the volumes 5 and 10 = saturation temperature at their pressure plus q/alpha. x[5]: pressure drop. Status: validated for x[1] to x[4] at 300 s (reference: heat and mass balance, saturation temperature of CoolProp), regression-locked otherwise.",
+      "simulation": {
+        "timeout": 240
+      },
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 300.0,
+                "value": -79960.8,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 300.0,
+                "value": -1.0,
+                "tolerance": 0.002,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 300.0,
+                "value": 312.249,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 300.0,
+                "value": 312.037,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]",
+            "tolerance": 0.003
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]",
+            "tolerance": 0.003
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]",
+            "tolerance": 0.003
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]",
+            "tolerance": 0.003
           }
         ]
       }
