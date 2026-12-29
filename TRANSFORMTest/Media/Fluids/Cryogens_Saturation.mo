@@ -6,7 +6,8 @@ model Cryogens_Saturation "Helium, nitrogen, hydrogen and parahydrogen from tabl
     replaceable package Medium = Modelica.Media.Interfaces.PartialTwoPhaseMedium "Fluid";
     parameter SI.Temperature T_a "Temperature at the start";
     parameter SI.Temperature T_b "Temperature at the end";
-    SI.Temperature T=T_a + (T_b - T_a)*time "Boiling temperature";
+    parameter SI.Time t_end=1 "Time at which T_b is reached";
+    SI.Temperature T=T_a + (T_b - T_a)*time/t_end "Boiling temperature";
     Medium.SaturationProperties sat=Medium.setSat_T(T) "Saturation";
     Real sigma=1e3*Medium.surfaceTension(sat) "Surface tension in mN/m";
     Real r=1e3*Medium.saturationPressure(T)*Medium.fluidConstants[1].molarMass/(Modelica.Constants.R*T*Medium.bubbleDensity(sat))
