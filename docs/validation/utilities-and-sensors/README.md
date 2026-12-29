@@ -29,7 +29,7 @@
   $\frac{y_a + y_b}{2} + \frac{y_a - y_b}{4} (3 x - x^3)$, $x = \dot m/\dot m_{small}$. A one port sensor shows the mixture of all fluid that arrives at its connection.
   One port and relative sensors take no fluid and leave what other components see unchanged; at rest they show a mixture of the streams that can arrive. The shares of the streams in it are then not defined
   and may differ between tools; only if all streams have the same state is the reading certain.
-- Sensors, fittings, turbines, compressors, pumps without storage and the ports of walls hold no fluid or solid. They give the enthalpy, pressure or temperature at their ports no start value, because it is the state of the volume beside them: the start value of that volume counts.
+- Sensors, fittings, turbines, compressors, pumps without storage the ports of walls and the wall side of a pipe hold no fluid or solid. They give the enthalpy, pressure or temperature at their ports no start value, because it is the state of the volume beside them: the start value of that volume counts.
 
 ## Tests
 
@@ -53,6 +53,7 @@
 | `TRANSFORMTest.Fluid.Sensors.StartTemperature_BesideSensor` | volumes that are part of another model, with guessed start values, beside `TemperatureTwoPort`, `MassFlowRate`, `Elbow` and `Turbine_SinglePhase_Stodola` | at time 0 the start temperature of each volume, within 0.01 K; after that regression only |
 | `TRANSFORMTest.Fluid.Machines.StartValues_BesideMachines` | the same beside `SteamTurbine`, `Turbine_SinglePhase_Stodola`, a compressor on `PartialCompressor` and `Pump_Controlled`: temperature before and pressure after the machine | at time 0 the start values of each volume, within 0.01 K and 0.01 %; after that regression only |
 | `TRANSFORMTest.HeatExchangers.StartValues_BesideParts` | the same beside `EffectivenessNTU_HX` and at the liquid port of `Separator`: pressure; solids beside `SimpleWall`, `SimpleWall_Cylinder` and `SimpleWall_noMedia`: temperature | at time 0 the start values of each volume and solid, within 0.01 K and 0.01 %; after that regression only |
+| `TRANSFORMTest.Fluid.Pipes.StartTemperature_WallBesidePipe` | solids of 500 K at the heat ports of `GenericPipe` and `GenericPipe_MultiTransferSurface` with water of 360 K, and the inner layer of the wall in `GenericPipe_withWall` | at time 0 the start temperature of each solid, within 0.02 K; after that regression only |
 | `TRANSFORMTest.Blocks.Hold_Decay` | `CheckEquality` of two signals that come near each other; two `AssertEquality` that must not stop the run | by hand within 1e-5 |
 
 `Sensors_HeatAndTemperature` and `RelativeTemperature_Signs` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
