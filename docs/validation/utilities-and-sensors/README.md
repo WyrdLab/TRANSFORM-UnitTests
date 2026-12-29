@@ -29,6 +29,7 @@
   $\frac{y_a + y_b}{2} + \frac{y_a - y_b}{4} (3 x - x^3)$, $x = \dot m/\dot m_{small}$. A one port sensor shows the mixture of all fluid that arrives at its connection.
   One port and relative sensors take no fluid and leave what other components see unchanged; at rest they show a mixture of the streams that can arrive. The shares of the streams in it are then not defined
   and may differ between tools; only if all streams have the same state is the reading certain.
+- Two port sensors, the fittings and the turbines hold no fluid. They give the enthalpy that passes through them no start value, because it is the state of the volume beside them: the start value of that volume counts.
 
 ## Tests
 
@@ -49,6 +50,7 @@
 | `TRANSFORMTest.Fluid.Sensors.Sensors_WaterWithTraces` | water with two trace substances, 350 K forward and 420 K backward: `PressureTemperatureTwoPort`, `SpecificEnthalpyTwoPort`, `SpecificEntropyTwoPort`, `TraceSubstancesTwoPort`, `TraceSubstancesTwoPort_multi` with a wide `m_flow_small`, `RelativePressure`, `Density`, `SpecificEnthalpy` | the state of the boundary the water comes from, IAPWS-IF97 outside Modelica, within 1e-5 to 2e-4; the cubic between both sides in the band of small flow within 1e-5 |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_GasMixture` | a flue gas of six components that joins another stream, forward and backward: `MassFlowRate`, `MassFractionsTwoPort_multi`, and at the junction `MassFractions`, `Density`, `PressureTemperature` | balances of mass, substances and energy and the ideal gas law by hand within 1e-5 |
 | `TRANSFORMTest.Fluid.Sensors.Sensors_ZeroFlow` | water that flows forward, rests for 1 s and flows back; at rest all streams of a node have the same state, which differs from the default state of the sensors: `SpecificEnthalpy` and `TraceSubstances` together beside a source, `Temperature` at a node of three streams, `RelativeTemperature` between two nodes, two port sensors beside them, and a node of four streams that never stops | balances of energy and of the trace substance at each node, by hand with IAPWS-IF97 outside Modelica, within 1e-5, temperatures within 1e-4 and the difference within 0.05 K |
+| `TRANSFORMTest.Fluid.Sensors.StartTemperature_BesideSensor` | volumes that are part of another model, with guessed start values, beside `TemperatureTwoPort`, `MassFlowRate`, `Elbow` and `Turbine_SinglePhase_Stodola` | at time 0 the start temperature of each volume, within 0.01 K; after that regression only |
 | `TRANSFORMTest.Blocks.Hold_Decay` | `CheckEquality` of two signals that come near each other; two `AssertEquality` that must not stop the run | by hand within 1e-5 |
 
 `Sensors_HeatAndTemperature` and `RelativeTemperature_Signs` hold the sign of the signal. They do not prove the correction of its declaration, a lower limit of zero and degC as display unit: with these,
