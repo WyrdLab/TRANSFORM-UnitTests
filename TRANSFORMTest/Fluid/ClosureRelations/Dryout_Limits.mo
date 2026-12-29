@@ -1,7 +1,7 @@
 within TRANSFORMTest.Fluid.ClosureRelations;
-model Dryout_Limits "Region models after dryout: water tables near saturation, highest wall temperature, laminar vapor, hot wall at high pressure"
+model Dryout_Limits "Region models after dryout: water near saturation above 165 bar, highest wall temperature, laminar vapor, hot wall at high pressure"
   extends TRANSFORM.Icons.Example;
-  package Medium = Modelica.Media.Water.StandardWater;
+  package Medium = TRANSFORM.Media.Fluids.Water.Water_ph;
   package HM = TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D_MultiTransferSurface;
   package HS = TRANSFORM.Fluid.ClosureRelations.HeatTransfer.Models.DistributedPipe_1D;
   Real x=0.7 + 0.18*time "Thermodynamic quality";
@@ -14,7 +14,7 @@ model Dryout_Limits "Region models after dryout: water tables near saturation, h
   algorithm
     state := Medium.setState_ph(p, (1 - x)*Medium.bubbleEnthalpy(sat) + x*Medium.dewEnthalpy(sat));
   end mixture;
-  // At the first pressure the tables for water fail 1 K above saturation, where the coefficient after dryout is taken for a cold wall
+  // At the first pressure Modelica.Media.Water.StandardWater finds no density 1 K above saturation, where the coefficient after dryout is taken for the second wall
   parameter SI.Pressure p[3]={16747150,70e5,155e5};
   parameter SI.Length D=0.01;
   Medium.ThermodynamicState state[3]={mixture(p[i], x) for i in 1:3};
@@ -111,9 +111,9 @@ equation
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for the default coefficient after dryout in the region models, tube of 10 mm, while the quality of water rises from 0.7 to 0.88.</p>
-<p>x[1]: 167.5 bar, 1000 kg/(m2.s), wall 20 K colder than the fluid: 1 K above saturation the tables for water stop the run without <code>propertyTemperature</code>, and also at the second wall of this model, 10 mK above saturation. x[2] to x[4]: 70 bar, 1000 kg/(m2.s), wall
+<p>x[1]: 167.5 bar, 1000 kg/(m2.s), wall 20 K colder than the fluid, where condensation acts, and a second wall 10 mK above saturation. At this pressure <code>Modelica.Media.Water.StandardWater</code> would stop the run. x[2] to x[4]: 70 bar, 1000 kg/(m2.s), wall
 at 1000 K with <code>T_wall_max</code> = 800 K, in a model with several surfaces, in one with a single surface and at a wall without a pipe. x[5], x[6]: 70 bar, 8 kg/(m2.s), where laminar vapor gives the larger
 coefficient. x[7]: 155 bar, 2500 kg/(m2.s), wall 200 K hotter than the fluid.</p>
-<p>Status: validated (reference: the correlations of Chen, Kon'kov, and Groeneveld and Delorme and their joins written out outside Modelica with the steam properties of CoolProp; x[5], x[6] a Nusselt number of 4.36 by hand).</p>
+<p>Status: validated (reference: the correlations of Chen, Kon'kov, Shah, and Groeneveld and Delorme and their joins written out outside Modelica with the steam properties of CoolProp; x[5], x[6] a Nusselt number of 4.36 by hand).</p>
 </html>"));
 end Dryout_Limits;
