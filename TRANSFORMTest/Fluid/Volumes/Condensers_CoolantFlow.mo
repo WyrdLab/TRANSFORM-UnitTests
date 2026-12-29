@@ -71,7 +71,11 @@ model Condensers_CoolantFlow "Condensers whose coolant turns round, stops, or be
     each nPorts=1) annotation (Placement(transformation(extent={{80,-60},{60,-40}})));
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={turning.medium.p/1e4,noEvent(max(turning.Tcool_in, turning.Tcool_out)),stopping.medium.p/1e4,stopping.Tcool_out,warming.medium.p/1e4,
         warming.Tcool_out}) annotation (Placement(transformation(extent={{80,80},{100,100}})));
+  discrete Modelica.Units.SI.Time t_point(start=0, fixed=true) "Last multiple of 5 s: an event there gives an exact output point at each time that is checked; OpenModelica can leave out the regular ones after another event";
 equation
+  when sample(5, 5) then
+    t_point = time;
+  end when;
   coolant.m_flow_in = {10 - 22*min(1, time/150),8*max(0, 1 - time/60),0.5};
   coolant.T_in = {290,285,290 + 60*time/200};
   connect(steam[1].ports[1], turning.portSteamFeed) annotation (Line(points={{-40,50},{-30,50},{-30,57},{-7,57}}, color={0,127,255}));
