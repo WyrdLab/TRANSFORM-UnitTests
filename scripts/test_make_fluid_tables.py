@@ -164,6 +164,16 @@ int main(void) {
             self.assertEqual((rc, mine.read_text(), os.listdir(d)), (1, "made by hand", ["NH3.mo"]))
             self.assertIn("--overwrite", err)
 
+    @unittest.skipIf(os.name == "nt", "uses a shell script")
+    def test_compiler_outside_the_path(self):
+        # a compiler that needs a program next to it, as gcc on Windows needs its libraries
+        with tempfile.TemporaryDirectory() as d:
+            for name, text in (("my-cc", 'exec my-helper "$@"'), ("my-helper", 'exec gcc "$@"')):
+                (Path(d) / name).write_text("#!/bin/sh\n" + text + "\n")
+                (Path(d) / name).chmod(0o755)
+            rc, _, err = command("--new", "Ammonia", "--package", "MyLib.NH3", "--out", Path(d) / "out", CC=str(Path(d) / "my-cc"))
+        self.assertEqual(rc, 0, err)
+
     def test_no_compiler(self):
         with tempfile.TemporaryDirectory() as d:
             rc, _, err = command("--new", "Argon", "--package", "MyLib.Argon", "--out", d, CC="no-such-compiler")
