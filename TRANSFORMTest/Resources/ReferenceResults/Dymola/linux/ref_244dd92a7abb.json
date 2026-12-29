@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Sensors.StartTemperature_BesideSensor",
   "status": "active",
   "date_added": "2026-12-29T00:55:03.653993+00:00",
-  "last_updated": "2026-12-29T00:55:03.653993+00:00",
+  "last_updated": "2026-12-29T02:06:09.453458+00:00",
   "simulation": {
     "stop_time": 20.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-29T00:54:54+00:00"
+    "run_started": "2026-12-29T02:05:37+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0139,
+      "cpu_time_integration": 0.0181,
       "result_points": 202,
       "accepted_steps": 145,
       "f_evaluations": 287,
@@ -100,18 +100,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 4.51,
-      "sim_wall": 0.06,
-      "other_wall": 0.05,
-      "total_wall": 4.62
+      "translation_wall": 7.19,
+      "sim_wall": 0.07,
+      "other_wall": 0.22,
+      "total_wall": 7.49
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.014464999549090862,
-      "min": 0.0006009999779053032,
-      "max": 0.014464999549090862
+      "final": 0.01894400082528591,
+      "min": 0.000846999988425523,
+      "max": 0.01894400082528591
     },
     {
       "name": "EventCounter",

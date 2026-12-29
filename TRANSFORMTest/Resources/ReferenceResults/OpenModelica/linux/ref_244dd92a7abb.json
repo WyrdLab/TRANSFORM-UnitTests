@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Sensors.StartTemperature_BesideSensor",
   "status": "active",
   "date_added": "2026-12-29T00:55:06.342229+00:00",
-  "last_updated": "2026-12-29T00:55:06.342229+00:00",
+  "last_updated": "2026-12-29T02:05:51.385035+00:00",
   "simulation": {
     "stop_time": 20.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.0",
     "os": "linux",
-    "run_started": "2026-12-29T00:54:54+00:00"
+    "run_started": "2026-12-29T02:05:34+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.353642373,
-      "backend": 0.401192146,
-      "simcode": 0.051332020000000006,
-      "templates": 0.705136443,
-      "compile": 2.879401926,
-      "simulation": 0.20586145900000002,
-      "total": 4.596810802,
-      "translation_wall": 4.39,
-      "sim_wall": 0.21,
-      "other_wall": 0.31,
-      "total_wall": 4.91
+      "frontend": 0.52913562,
+      "backend": 0.547466406,
+      "simcode": 0.08914965300000001,
+      "templates": 0.5912981350000001,
+      "compile": 4.153920969,
+      "simulation": 0.305626823,
+      "total": 6.216810663,
+      "translation_wall": 5.91,
+      "sim_wall": 0.31,
+      "other_wall": 0.49,
+      "total_wall": 6.71
     },
     "translation": {
       "continuous_time_states": 9
