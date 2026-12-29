@@ -44,7 +44,7 @@ model Cryogens_HeatedVessel "Helium, nitrogen, hydrogen and parahydrogen in clos
     "Pressure in bar and temperature of each fluid"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (
-    experiment(StopTime=200, Interval=2, Tolerance=1e-07, __Dymola_Algorithm="Dassl"),
+    experiment(StopTime=200, Interval=2, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>The pressure and the enthalpy are the state variables, so that the mass and the energy are kept only if the derivatives of the density are right. Each fluid starts as a boiling mixture and passes its critical pressure.</p>
 <ul>

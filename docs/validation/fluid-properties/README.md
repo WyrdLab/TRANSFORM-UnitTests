@@ -129,13 +129,37 @@ $x = (h - h_l)/(h_v - h_l)$, the void fraction $\alpha$ of the chosen model and 
 
 $$\alpha = \frac{x\,\rho_l}{x\,\rho_l + S\,(1 - x)\,\rho_v}$$
 
-## Carbon dioxide, helium, nitrogen and hydrogen
+## Water, carbon dioxide, helium, nitrogen and hydrogen
 
-`CarbonDioxide_ph`, `Helium_ph`, `Nitrogen_ph`, `Hydrogen_ph` and `ParaHydrogen_ph` read temperature, density, entropy, viscosity and thermal conductivity from tables over pressure and specific enthalpy. The tables are cubic splines through values of CoolProp; the help of each package names its equations. There is one table on each side of the boiling line, below the critical pressure $p_c$ and above it. Carbon dioxide has one more for gas below 5.3 bar, which ends 0.2 to 0.5 K above the temperature at which solid forms. With the enthalpy $h_e(p)$ of the boiling line (above $p_c$ that at the critical entropy), $h_f(p)$ at the far end and a constant $a$ between 2.5 and 9 for each side, the coordinates are
+`Water_ph`, `CarbonDioxide_ph`, `Helium_ph`, `Nitrogen_ph`, `Hydrogen_ph` and `ParaHydrogen_ph` read temperature, density, entropy, viscosity and thermal conductivity from tables over pressure and specific enthalpy. The tables are cubic splines through values of CoolProp; the help of each package names its equations. There is one table on each side of the boiling line, below the critical pressure $p_c$ and above it. Carbon dioxide has one more for gas below 5.3 bar, which ends 0.2 to 0.5 K above the temperature at which solid forms. With the enthalpy $h_e(p)$ of the boiling line (above $p_c$ that at the critical entropy), $h_f(p)$ at the far end and a constant $a$ between 2.5 and 9 for each side, the coordinates are
 
 $$u = \left|\ln\frac{p}{p_c}\right|^{1/3}, \qquad x = \frac{1}{a}\ln\left(1 + (e^a - 1)\,\frac{h - h_e(p)}{h_f(p) - h_e(p)}\right)$$
 
 so that no spline crosses the boiling line and the points lie close together at it and at the critical point. The derivatives of density are those of the splines. A mixture follows from the two sides of the boiling line. States from other pairs of variables are found with Newton's method. The time derivatives of temperature, density and entropy use the splines, those of the other properties a small difference in pressure and enthalpy.
+
+The table of water starts at -1 °C at all pressures, so that 0 °C lies inside; at low pressure the liquid is there a little below its freezing point. It begins at 620 Pa and the medium at 1000 Pa: in the last interval of the pressure the splines are not exact enough for the compressibility of cold water. Its source is the scientific formulation of water, IAPWS-95. `Modelica.Media.Water.StandardWater` has the industrial formulation, IAPWS-IF97. Both, calculated outside Modelica at the same pressure and temperature:
+
+| Region | Largest difference in density | Specific enthalpy | Heat capacity | 99 % of the states |
+| --- | --- | --- | --- | --- |
+| Liquid below 220.64 bar | 0.012 % | 0.24 kJ/kg | 0.4 % | 0.002 %, 0.23 kJ/kg, 0.11 % |
+| Steam up to 1073 K, below 220.64 bar | 0.03 % | 0.40 kJ/kg | 0.5 % | 0.010 %, 0.32 kJ/kg, 0.10 % |
+| Steam, 1073 to 2273 K, up to 100 bar | 0.003 % | 0.16 kJ/kg | 0.07 % | 0.002 %, 0.13 kJ/kg, 0.06 % |
+| 220.64 to 1000 bar, up to 1073 K | 0.24 % | 1.9 kJ/kg | 4.9 % | 0.037 %, 0.40 kJ/kg, 0.36 % |
+| Near the critical point: 188 to 254 bar and 617 to 677 K, left out above | 1.9 % | 11 kJ/kg | 5.2 % | 0.72 %, 4.1 kJ/kg, 4.1 % |
+
+The grid has 320 pressures from 0.01 bar on and 330 temperatures up to 1073 K, with 60 more above. The conductivity of `StandardWater` comes from an older formula; for steam at 70 bar it lies about 2 % below that of the tables at 610 to 660 K.
+
+The tables themselves, read with the C code of the library at 62 000 states between 0.01 and 1000 bar, differ from CoolProp by at most 0.0014 K, 0.0007 % in density, 0.05 % in viscosity, 0.12 % in conductivity (0.3 % near the critical point) and 0.03 % in heat capacity.
+
+Where boiling starts and ends, the slopes of temperature and density over the enthalpy jump. A solver can stay at such a kink for thousands of steps when a volume moves slowly along it. The kink is rounded: with $u = h - h_e$ and $S = (u + w)^2/(4w)$, a property for $|u| < w$ is
+
+$$y(h) = y_1(h_e + u - S) + y_2(h_e + S) - y(h_e)$$
+
+with $y_1$ on the side of smaller enthalpy and $y_2$ on the other. The derivatives are exactly those of the value. The change is largest at the kink, where one side is taken $w/4$ further. Where boiling ends $w$ is 10 J/kg. Where it starts, a little heat makes much vapor at low pressure, so $w$ follows from the largest relative change of the density, $\varepsilon$ = 0.0005:
+
+$$\frac{1}{w} = \frac{1}{10\ \mathrm{J/kg}} + \frac{v_v - v_l}{4\,\varepsilon\,v_l\,(h_v - h_l)}$$
+
+For water this is 9 J/kg at 40 bar, 2 J/kg at 1 bar and 0.04 J/kg at 0.01 bar. The temperature changes by 0.0014 K at most. Within 0.005 % of the critical pressure the properties are straight lines in the pressure between both sides.
 
 Two parts of the equations for helium are calculated when the tables are made. Between 100 and 110 K the viscosity goes over linearly from the formula for low temperatures to that for high ones (NIST Technical Note 1334). Next to the critical point, where $W = (\Delta T/0.2)^2 + (\Delta\rho/0.25)^2 < 1$ with the relative distances $\Delta T$ and $\Delta\rho$ from it, the conductivity of Hands and Arp uses the compressibility of the scaled equation of state
 
@@ -180,6 +204,13 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.LinearMedia_Sources` | density and Prandtl number of 16 linear liquids over 60 K, and of four other sodium and Therminol 66 media | density within 0.5 % of the sources (glycol 0.8 %; hot water 0.5 % at 550 K and 4.5 % at 580 K, not compared at 610 K, where its straight line is 12.3 % high), Prandtl number within 1 % (solar salt 5.5 % at 450 °C and 3 % above 480 °C, constant sodium 5 %); for glycol, sodium and water the Prandtl number is only locked against change |
 | `TRANSFORMTest.Media.Fluids.OilViscosity_Tables` | viscosity of `LinearDOWTHERM_A_95C` from 15 to 405 °C, `TableBasedTherminol66` from 0 to 380 °C and `EngineOilUnused` from 260 to 400 K, `Lithium_Incompressible` from 455 to 1500 K and `Sodium_Incompressible` from 400 to 1500 K | within 3.5 %, 3.5 % and 1.5 % of the tables of the suppliers and of Bejan |
 | `TRANSFORMTest.Media.Fluids.HotWater_Properties` | density and viscosity of water at 15.5 MPa from 300 to 600 K; density of `LinearWaterHot_pT` at 550 K from 10 to 22 MPa | within 0.2 % and 0.1 % of IAPWS; within 0.05 % |
+| `TRANSFORMTest.Media.Fluids.Water_States` | Water: density of steam at 1 bar to 2250 K, density from liquid to steam at 10 bar, density and velocity of sound at 250 bar, viscosity and conductivity at 500 bar, an ideal turbine from 100 to 0.05 bar, density of liquid from 0 to 20 °C | CoolProp: densities, velocity of sound and enthalpy within 0.002 %, viscosity 0.1 %, conductivity 0.02 %; liquid 0.0001 % |
+| `TRANSFORMTest.Media.Fluids.Water_StandardWater` | Water at 1, 155 and 300 bar from liquid to steam, minus `Modelica.Media.Water.StandardWater` at the same pressure and enthalpy | at the times compared: temperature within 0.2 K, density 0.05 %, entropy 0.3 J/(kg K), viscosity 0.5 %, conductivity 2.5 % |
+| `TRANSFORMTest.Media.Fluids.Water_HeatedAndCooled` | Water of 20, 322 and 600 kg/m³ in closed vessels, heated from a mixture and cooled back to it: all liquid evaporates, the critical point is passed, the vapor disappears | CoolProp from density and energy: pressure within 0.03 %, temperature 0.003 % |
+| `TRANSFORMTest.Media.Fluids.Water_Derivatives` | Water: the time derivatives of temperature, entropy, enthalpy from pressure and temperature, a mixture from density and temperature, density of saturated steam, viscosity and conductivity, integrated again | CoolProp, within 0.002 % |
+| `TRANSFORMTest.Media.Fluids.Water_SaturationAndLimits` | Water: surface tension, boiling pressure and density of boiling liquid from 280 to 640 K; both ends of the range | IAPWS R1-76 and CoolProp, within 0.002 % |
+| `TRANSFORMTest.Media.Fluids.Water_Edges` | Water: derivative of the density across the start of boiling at 40 bar; density across the critical pressure and pressure and enthalpy of cold liquid across its density maximum, from their integrated time derivatives; pressure of liquid below 273.35 K from its density; isentropic exponent and heat capacity of a mixture; pressure in a closed vessel with cold liquid; density of just boiling liquid at 1 to 10 kPa, from its temperature and back from density and temperature; pressure at 517 bar and 755 K from density and temperature | CoolProp, and for the start of boiling the straight line between its two slopes: density within 0.002 %, derivative 0.01 kg/m³ per kJ/kg, pressures 0.1 bar at 105 and 517 bar, 0.25 kPa at 4 to 100 kPa and 5 Pa in the vessel; density in the vacuum 0.1 % |
+| `TRANSFORMTest.Fluid.Pipes.Boiling_WaterFromTables` | Water at 70 bar in a heated pipe from liquid to steam and in a cooled one from steam to liquid | the same pipes with `StandardWater`: outlets within 0.2 K, walls 0.5 K, 5 K at the hot end (880 K) |
 | `TRANSFORMTest.Media.Fluids.CarbonDioxide_States` | Carbon dioxide: density of gas at 1 bar from 196 K on, density at 40 bar from liquid to vapor, density and velocity of sound at 80 bar from 295 to 325 K, viscosity at 250 bar, an ideal compressor from 80 bar and 306 K to 250 bar | CoolProp, within 0.001 % for the first two densities and the enthalpy and 0.01 % for the others |
 | `TRANSFORMTest.Media.Fluids.CarbonDioxide_Derivatives` | Carbon dioxide: the time derivatives of temperature, entropy, enthalpy from pressure and temperature, saturation values, viscosity, conductivity and velocity of sound, integrated again | CoolProp, within 0.001 %; the conductivity and the velocity of sound within 0.01 % |
 | `TRANSFORMTest.Media.Fluids.CarbonDioxide_HeatedVessel` | Carbon dioxide of 600 kg/m³ in a closed vessel, heated from a mixture at 250 K to 315 K: pressure, temperature, density and entropy | CoolProp from density and energy, within 0.01 %; the density stays within 0.001 % |
