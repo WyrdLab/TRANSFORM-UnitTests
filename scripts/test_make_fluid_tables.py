@@ -190,6 +190,12 @@ class Refused(unittest.TestCase):
         self.assertIn("no equation for the thermal conductivity of HydrogenSulfide",
                       self.refused("--new", "HydrogenSulfide", "--package", "MyLib.H2S"))
 
+    def test_pressure_next_to_freezing(self):
+        # the search for the pressure from density and temperature must not end where isobutane is frozen
+        with tempfile.TemporaryDirectory() as folder:
+            rc, _, stderr = command("--new", "IsoButane", "--package", "MyLib.IsoButane", "--out", Path(folder) / "out")
+        self.assertEqual(rc, 0, stderr)
+
     def test_unknown_name(self):
         self.assertIn("no pure fluid with the name Amonia", self.refused("--new", "Amonia", "--package", "MyLib.A"))
 
