@@ -197,8 +197,9 @@ error (no `TRANSFORM/package.mo`). Unit tests:
 
 `scripts/test_make_fluid_tables.py` tests the command of the library that makes a fluid
 from tables, `TRANSFORM/Resources/python/make_fluid_tables.py --new`: a fluid passes its
-comparison with CoolProp, mixtures and fluids without viscosity are refused, a damaged table
-is found, and the table of nitrogen comes out as it is in the library. Run it when the script
+comparison with CoolProp, mixtures and fluids without viscosity are refused, a damaged table,
+a wrong constant and a wrong function call are found, files that are there already stay, and the
+table of nitrogen comes out as it is in the library. Run it when the script
 or the C reader `TRANSFORM_FluidTables.h` changes. It needs a C compiler and no Modelica tool:
 
 ```bash

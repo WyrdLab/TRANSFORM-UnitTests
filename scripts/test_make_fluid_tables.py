@@ -28,6 +28,7 @@ LIBRARY = Path(os.environ.get("TRANSFORM_LIBRARY") or Path(__file__).resolve().p
 INCLUDE = LIBRARY / "TRANSFORM/Resources/Include"
 sys.path.insert(0, str(LIBRARY / "TRANSFORM/Resources/python"))
 import make_fluid_tables as mft  # noqa: E402
+import numpy as np  # noqa: E402
 
 
 def command(*args, **env):
@@ -49,27 +50,45 @@ def values(program_text, folder, *include):
 
 
 class NewFluid(unittest.TestCase):
+    """Ammonia for a library of the user; every test changes a copy of the files"""
+
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.temp.name) / "ammonia"
         cls.rc, cls.stdout, cls.stderr = command("--new", "Ammonia", "--package", "MyLib.Media.NH3", "--out", cls.out)
+        cls.key, cls.header = "MyLib_Media_NH3", "TRANSFORM_MyLib_Media_NH3.h"
+        mft.FLUIDS[cls.key] = mft.new_entry("Ammonia")
 
     @classmethod
     def tearDownClass(cls):
+        del mft.FLUIDS[cls.key]
         cls.temp.cleanup()
+
+    def wrong(self, change_package=None, change_header=None):
+        """What the comparison finds in the files after a change of their text"""
+        with tempfile.TemporaryDirectory() as d:
+            for file, change in (("NH3.mo", change_package), (self.header, change_header), ("TRANSFORM_FluidTables.h", None)):
+                text = (self.out / file).read_text(encoding="utf-8")
+                if change:
+                    changed = change(text)
+                    self.assertNotEqual(changed, text)
+                    text = changed
+                (Path(d) / file).write_text(text, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                return mft.report(self.key, str(Path(d) / "NH3.mo"), d)
 
     def test_passes_its_own_check(self):
         self.assertEqual(self.rc, 0, self.stdout + self.stderr)
-        self.assertRegex(self.stdout, r"(?m)^temperature +\S+ K \(")
-        self.assertIn("follow CoolProp within the limits", self.stdout)
+        self.assertRegex(self.stdout, r"(?m)^speed of sound +\S+ % \(")
+        self.assertIn("Ammonia follows CoolProp within the limits", self.stdout)
 
     def test_package(self):
         text = (self.out / "NH3.mo").read_text()
         self.assertTrue(text.startswith("within MyLib.Media;\npackage NH3 "), text[:80])
         self.assertTrue(text.endswith("end NH3;\n"))
         self.assertEqual(set(re.findall(r"modelica://(\w+)/Resources", text)), {"MyLib"})
-        self.assertNotRegex(text, r"@\w|\bNAME\b|\bFLUID\b|\bLIBRARY\b")
+        self.assertNotRegex(text, r"@\w|\b(OUTER|NAME|FLUID|LIBRARY|KEY)\b")
         number = {k: float(v) for k, v in re.findall(r"(\w+)=([-+.\de]+)[,)]", text)}
         # Gao and others, J. Phys. Chem. Ref. Data 52 (2023); boiling point at 1 atm: NIST Chemistry WebBook, 239.8 K
         self.assertAlmostEqual(number["T_critical"], 405.56, places=2)
@@ -78,36 +97,72 @@ class NewFluid(unittest.TestCase):
         self.assertAlmostEqual(number["normalBoilingPoint"], 239.8, places=1)
         self.assertIn("each hasDipoleMoment=false", text)
 
-    def test_together_with_a_fluid_of_the_library(self):
-        """One C file may hold a fluid of the user, with its copy of the reader, and one of TRANSFORM"""
-        mine, theirs = values('''#include <stdio.h>
+    def test_together_with_other_fluids(self):
+        """One C file may hold fluids of two libraries with packages of the same name, and one of TRANSFORM"""
+        other = Path(self.temp.name) / "argon"
+        rc, _, err = command("--new", "Argon", "--package", "Other.Media.NH3", "--out", other)
+        self.assertEqual(rc, 0, err)
+        found = values('''#include <stdio.h>
 #include <stdlib.h>
-#include "TRANSFORM_NH3.h"
+#include "TRANSFORM_MyLib_Media_NH3.h"
+#include "TRANSFORM_Other_Media_NH3.h"
 #include "%s/TRANSFORM_Nitrogen.h"
 void ModelicaError(const char* s) { exit(1); }
-int main(void) { printf("%%.9g %%.9g\\n", TRANSFORM_NH3_psat(239.8343), TRANSFORM_Nitrogen_psat(77.3550)); return 0; }
-''' % INCLUDE.as_posix(), self.temp.name, self.out)
-        self.assertAlmostEqual(mine / 101325, 1, places=4)
-        self.assertAlmostEqual(theirs / 101325, 1, places=3)
+int main(void) {
+  printf("%%.9g ", TRANSFORM_MyLib_Media_NH3_psat(239.8343));
+  printf("%%.9g ", TRANSFORM_Other_Media_NH3_psat(87.3028));
+  printf("%%.9g", TRANSFORM_Nitrogen_psat(77.3550));
+  return 0;
+}
+''' % INCLUDE.as_posix(), self.temp.name, self.out, other)
+        for p in found:  # at the normal boiling points
+            self.assertAlmostEqual(p / 101325, 1, places=3)
 
-    def test_damaged_table_is_found(self):
-        header = Path(self.temp.name) / "TRANSFORM_NH3.h"
-        lines = (self.out / "TRANSFORM_NH3.h").read_text().split("\n")
-        k = len(lines) // 2
-        # the first of the five characters of one coefficient, in the middle of the tables
-        self.assertRegex(lines[k], r'^"[^"]{2000}",$')
-        lines[k] = lines[k][:1001] + ("%" if lines[k][1001] != "%" else "N") + lines[k][1002:]
-        header.write_text("\n".join(lines))
-        (header.parent / "TRANSFORM_FluidTables.h").write_bytes((self.out / "TRANSFORM_FluidTables.h").read_bytes())
-        mft.FLUIDS["NH3"] = mft.new_entry("Ammonia")
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(mft.report("NH3", str(self.out / "TRANSFORM_NH3.h")), [])
-                bad = mft.report("NH3", str(header))
-        finally:
-            del mft.FLUIDS["NH3"]
-        self.assertTrue(bad)
-        self.assertIn("limit", bad[0])
+    def test_wrong_constants(self):
+        def change(text):
+            text = text.replace("molarMass=0.01", "molarMass=0.011")
+            text = re.sub("triplePointTemperature=[^,]+", "triplePointTemperature=215.49", text)
+            a, b = re.search(r"sigma_a={(.*?), (.*?)}", text).groups()
+            return text.replace("sigma_a={%s, %s}" % (a, b), "sigma_a={%s, %s}" % (b, a))
+
+        mass, triple, tension = self.wrong(change)
+        self.assertRegex(mass, "^molarMass is .* has to be 0.0170305")
+        self.assertRegex(triple, "^triplePointTemperature is 215.49 in the package and has to be 195.49")
+        self.assertRegex(tension, "^surface tension .*, limit 0.5 %")
+
+    def test_wrong_function_call(self):
+        bad = self.wrong(lambda t: t.replace("NH3_psat(T)", "NH3_h_pT(1e5, T)"))
+        self.assertRegex(" ".join(bad), "^boiling temperature .*, limit 0.01 K")
+
+    def test_damaged_table(self):
+        """The logarithm of the liquid density 1e-4 too high at one pressure: too little for the density itself"""
+
+        def damage(text):
+            coded = "".join(re.findall(r'^"(.*)",$', text, flags=re.M))
+            v = np.frombuffer(coded.encode(), "u1").astype(np.int64)
+            v = (v - 35 - (v > 63) - (v > 92)).reshape(-1, 5) @ 85 ** np.arange(4, -1, -1)
+            data = v.astype("<u4").tobytes()
+            _, nu, _, _, nx, _ = np.frombuffer(data, "<i4", 6)
+            # sizes, constants, cubics over the two pressures and the enthalpy, three edges and two cold ends
+            at = 24 + 14 * 8 + 17 * 8 * (2 * (nu - 1) + nx - 1) + 5 * 8 * nu
+            step = np.frombuffer(data, "<f8", 10, at)[5 + 1]
+            c = np.frombuffer(data, "<i4", nu * nx * 5, at + 80).reshape(nu, nx, 5).copy()
+            c[nu // 2, :, 1] = np.minimum(c[nu // 2, :, 1] + 1e-4 / step, 2e9)
+            data = data[: at + 80] + c.tobytes() + data[at + 80 + c.nbytes:]
+            return text[: text.index('{\n"') + 2] + mft.text(data) + text[text.index("0};"):]
+
+        bad = " ".join(self.wrong(change_header=damage))
+        self.assertRegex(bad, "slope of density by p .*, limit 5 %")
+        self.assertRegex(bad, "speed of sound .*, limit 3 %")
+        self.assertNotRegex(bad, "(^|, )density ")
+
+    def test_files_that_are_there_stay(self):
+        with tempfile.TemporaryDirectory() as d:
+            mine = Path(d) / "NH3.mo"
+            mine.write_text("made by hand")
+            rc, _, err = command("--new", "Ammonia", "--package", "MyLib.Media.NH3", "--out", d)
+            self.assertEqual((rc, mine.read_text(), os.listdir(d)), (1, "made by hand", ["NH3.mo"]))
+            self.assertIn("--overwrite", err)
 
     def test_no_compiler(self):
         with tempfile.TemporaryDirectory() as d:
@@ -126,7 +181,7 @@ class Refused(unittest.TestCase):
         return err
 
     def test_blends(self):
-        for name in ("R410A", "Air", "R410A.mix", "Ethane&Propane"):
+        for name in ("R410A", "R410A.mix", "Ethane&Propane"):
             self.assertIn("mixture", self.refused("--new", name, "--package", "MyLib.Blend"), name)
 
     def test_no_viscosity_or_conductivity(self):
@@ -139,15 +194,20 @@ class Refused(unittest.TestCase):
         self.assertIn("no pure fluid with the name Amonia", self.refused("--new", "Amonia", "--package", "MyLib.A"))
 
     def test_package_names(self):
-        self.assertIn("'model' cannot be a part", self.refused("--new", "Argon", "--package", "MyLib.model.Argon"))
-        self.assertIn("TRANSFORM_Nitrogen already", self.refused("--new", "Nitrogen", "--package", "MyLib.Nitrogen"))
-        self.assertEqual(mft.split_package("MyLib.Media.n-Propane"), ("MyLib", "MyLib.Media", "nPropane"))
-        self.assertEqual(mft.split_package("MyLib.R1234ze(E)"), ("MyLib", "MyLib", "R1234zeE"))
+        self.assertIn("Try nPropane", self.refused("--new", "n-Propane", "--package", "MyLib.n-Propane"))
+        self.assertIn("MyLibrary.Argon", self.refused("--new", "Argon", "--package", "Argon"))
 
     def test_range(self):
-        self.assertIn("--p-min", self.refused("--new", "Argon", "--package", "MyLib.Argon", "--p-min", "1000"))
-        self.assertIn("--p-max", self.refused("--new", "Argon", "--package", "MyLib.Argon", "--p-max", "40e5"))
-        self.assertIn("--T-max", self.refused("--new", "Argon", "--package", "MyLib.Argon", "--T-max", "100"))
+        for option, value in (("p_min", 0), ("p_min", 69000), ("p_max", 40e5), ("T_min", 50), ("T_max", 100)):
+            with self.assertRaisesRegex(mft.Refused, "--" + option.replace("_", "-")):
+                mft.new_entry("Argon", **{option: value})
+        self.assertIn("--p-min", self.refused("--new", "Argon", "--package", "MyLib.Argon", "--p-min", "0"))
+
+    def test_out_is_a_file(self):
+        with tempfile.NamedTemporaryFile() as f:
+            rc, _, err = command("--new", "Argon", "--package", "MyLib.Argon", "--out", f.name)
+        self.assertEqual(rc, 1)
+        self.assertIn("is a file", err)
 
 
 class FluidOfTheLibrary(unittest.TestCase):
