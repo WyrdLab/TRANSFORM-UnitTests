@@ -192,3 +192,18 @@ python3 scripts/check_package_files.py --library PATH
 Exit codes: `0` pass; `1` one or more such folders or faults (each is printed); `2` setup
 error (no `TRANSFORM/package.mo`). Unit tests:
 `python3 -m unittest scripts/test_check_package_files.py`.
+
+## Command for a new fluid
+
+`scripts/test_make_fluid_tables.py` tests the command of the library that makes a fluid
+from tables, `TRANSFORM/Resources/python/make_fluid_tables.py --new`: a fluid passes its
+comparison with CoolProp, mixtures and fluids without viscosity are refused, a damaged table
+is found, and the table of nitrogen comes out as it is in the library. Run it when the script
+or the C reader `TRANSFORM_FluidTables.h` changes. It needs a C compiler and no Modelica tool:
+
+```bash
+uv run --no-project --python 3.12 --with coolprop==8.2.0 --with numpy --with scipy --with pytest \
+    pytest scripts/test_make_fluid_tables.py
+```
+
+The library is `../TRANSFORM-Library`, or the folder in `TRANSFORM_LIBRARY`.
