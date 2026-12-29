@@ -141,7 +141,7 @@ Two parts of the equations for helium are calculated when the tables are made. B
 
 $$x = \frac{\Delta T}{\Delta\rho^{1/\beta}}, \qquad h(x) = E_1\left(1 + \frac{x}{x_0}\right)\left[1 + E_2\left(1 + \frac{x}{x_0}\right)^{2\beta}\right]^{(\gamma - 1)/(2\beta)}$$
 
-With them, conductivity and viscosity agree with the NIST Chemistry WebBook within 0.001 % at 1129 states, 59 of them in this region. Just below the critical temperature the WebBook gives no conductivity there.
+With them, conductivity and viscosity agree with the NIST Chemistry WebBook within 0.001 % at 1129 states, 59 of them in this region. Below the critical temperature and up to 0.06 K above it the WebBook gives no conductivity there.
 
 ## R134a
 
@@ -188,6 +188,9 @@ fluoride in FLiBe are $D_0$ = 6.4854e-26 m²/s and $n$ = 5.7227 (Stempien, 2015,
 | `TRANSFORMTest.Media.Fluids.Hydrogen_States` | Hydrogen: density of gas at 1 bar, density from liquid to vapor at 5 bar, density and velocity of sound above the critical pressure, viscosity and conductivity at 100 bar, an ideal compressor from 20 to 400 bar | CoolProp: densities, velocity of sound and enthalpy within 0.001 %, viscosity 0.001 %, conductivity 0.01 % |
 | `TRANSFORMTest.Media.Fluids.ParaHydrogen_States` | Parahydrogen: density of gas at 1 bar, density from liquid to vapor at 5 bar, density and velocity of sound above the critical pressure, viscosity and conductivity at 100 bar, an ideal pump from 1.2 to 100 bar | CoolProp: densities, velocity of sound and enthalpy within 0.001 %, viscosity 0.001 %, conductivity 0.01 % |
 | `TRANSFORMTest.Media.Fluids.Cryogens_HeatedVessel` | the four fluids in closed vessels, heated from a mixture to above the critical point: pressure and temperature | CoolProp from density and energy, within 0.002 % |
+| `TRANSFORMTest.Media.Fluids.Cryogens_Derivatives` | time derivatives of pressure and enthalpy from density and temperature (carbon dioxide gas, helium above its critical pressure, a mixture of nitrogen) and of the slopes of hydrogen's saturation densities, integrated again | CoolProp, within 0.001 % |
+| `TRANSFORMTest.Media.Fluids.Cryogens_Saturation` | the four fluids from the cold to near the critical point: surface tension, density of an ideal gas at the boiling pressure over that of the liquid | CoolProp, within 0.004 % |
+| `TRANSFORMTest.Media.Fluids.Cryogens_Limits` | the four fluids from 2 to 400 bar: lowest specific enthalpy, mean heat capacity from 300 K to the highest | CoolProp at the temperature of the cold end, within 0.01 % |
 | `TRANSFORMTest.Media.Fluids.R134a_PressureTemperature` | R134a from pressure and temperature: density, enthalpy and heat capacity at 8 bar through the boiling point; density of liquid at 39.5 bar up to 1 K below it; density of liquid through the critical pressure; heat capacity exactly at the boiling point; time derivatives of density and enthalpy for a changing pressure and temperature | within 1e-5 of CoolProp, the time derivatives within 1e-4 of its differences |
 | `TRANSFORMTest.Media.Fluids.R134a_StoredPhase` | R134a of 8 bar from pressure and enthalpy, 200 to 450 kJ/kg: the stored phase by default and with `smoothModel = true` | 1 for liquid and vapor and 2 between the enthalpies of saturated liquid and vapor (243.6 and 415.5 kJ/kg, CoolProp); 0, not known, with `smoothModel = true`; the same density |
 | `TRANSFORMTest.Media.Fluids.R134a_EntropyAndCriticalPoint` | R134a: liquid of 35 bar from its entropy, an ideal compressor from 2 bar and 268 K to 4 to 12 bar, the derivatives of density by enthalpy and by pressure at 40.57 bar, and the time derivatives of the outlet enthalpy and of the entropy | Temperature, enthalpy and derivatives of CoolProp |
