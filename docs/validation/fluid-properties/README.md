@@ -159,7 +159,7 @@ with $y_1$ on the side of smaller enthalpy and $y_2$ on the other. The derivativ
 
 $$\frac{1}{w} = \frac{1}{10\ \mathrm{J/kg}} + \frac{v_v - v_l}{4\,\varepsilon\,v_l\,(h_v - h_l)}$$
 
-For water this is 9 J/kg at 40 bar, 2 J/kg at 1 bar and 0.04 J/kg at 0.01 bar. The temperature changes by 0.0013 K at most. Within 0.005 % of the critical pressure the properties are straight lines in the pressure between both sides.
+For water this is 9 J/kg at 40 bar, 2 J/kg at 1 bar and 0.04 J/kg at 0.01 bar. The temperature changes by 0.0014 K at most. Within 0.005 % of the critical pressure the properties are straight lines in the pressure between both sides.
 
 Two parts of the equations for helium are calculated when the tables are made. Between 100 and 110 K the viscosity goes over linearly from the formula for low temperatures to that for high ones (NIST Technical Note 1334). Next to the critical point, where $W = (\Delta T/0.2)^2 + (\Delta\rho/0.25)^2 < 1$ with the relative distances $\Delta T$ and $\Delta\rho$ from it, the conductivity of Hands and Arp uses the compressibility of the scaled equation of state
 
