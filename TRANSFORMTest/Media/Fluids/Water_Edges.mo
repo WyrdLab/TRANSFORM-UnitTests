@@ -17,9 +17,9 @@ model Water_Edges "Water from tables: at the boiling line, the critical pressure
   Medium.ThermodynamicState boiling=Medium.setState_pT(p_low, Medium.saturationTemperature(p_low)) "Liquid at its boiling temperature";
   Medium.ThermodynamicState near=Medium.setState_ph(p_low, Medium.bubbleEnthalpy(Medium.setSat_p(p_low)) - 0.05) "Liquid just before it boils";
   Medium.BaseProperties vessel(p(start=1500, fixed=true), T(start=280, fixed=true), preferredMediumStates=true) "Closed vessel with cold liquid that is heated";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=12, x={1e3/40*der(d_line),x[1],x[2],x[3],Medium.pressure(Medium.setState_dT(999.79, 272.3 + 0.8*time))/1e3,Medium.isentropicExponent(steam),
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=13, x={1e3/40*der(d_line),x[1],x[2],x[3],Medium.pressure(Medium.setState_dT(999.79, 272.3 + 0.8*time))/1e3,Medium.isentropicExponent(steam),
         Medium.isentropicExponent(mixture),Medium.specificHeatCapacityCp(mixture),1e6*Medium.density_derh_p(bubble),vessel.p/1e3,boiling.d,
-        Medium.density(Medium.setState_dT(near.d, near.T))})
+        Medium.density(Medium.setState_dT(near.d, near.T)),Medium.pressure(Medium.setState_dT(314.48 - 1.78*time, 754.8 + 0.1*time))/1e5})
     "See the documentation"
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 initial equation
@@ -42,6 +42,7 @@ equation
 <li>x[10]: pressure in kPa of cold liquid in a closed vessel that starts at 1.5 kPa and 280 K and is heated by 0.2 K.</li>
 <li>x[11]: density of liquid at its boiling temperature, 1 to 10 kPa.</li>
 <li>x[12]: density of liquid 0.05 J/kg before it boils at these pressures, back from its density and temperature.</li>
+<li>x[13]: pressure in bar above the critical point from density and temperature, 314.48 to 312.7 kg/m3 at 754.8 to 754.9 K.</li>
 </ul>
 <p>Status: validated (reference: CoolProp, equation of state of Wagner and Pru&szlig;; x[1] the straight line between its two slopes, x[8] the mean of its two values).</p>
 </html>"));

@@ -113267,7 +113267,7 @@
     },
     {
       "model": "TRANSFORMTest.Media.Fluids.Water_Edges",
-      "description": "Water from tables: derivative of the density at the start of boiling (x[1]), density across the critical pressure from its integrated derivative (x[2]), pressure and enthalpy of cold liquid across its density maximum from their integrated derivatives (x[3], x[4]), pressure of liquid colder than 273.35 K from density and temperature (x[5]), isentropic exponent of steam and of a mixture (x[6], x[7]), heat capacity of a mixture (x[8]), derivative of the density of boiling liquid (x[9]), pressure in a closed vessel with cold liquid (x[10]), density of liquid at its boiling temperature in a vacuum (x[11]) and of liquid just before it boils, back from density and temperature (x[12]). Status: validated (reference: CoolProp).",
+      "description": "Water from tables: derivative of the density at the start of boiling (x[1]), density across the critical pressure from its integrated derivative (x[2]), pressure and enthalpy of cold liquid across its density maximum from their integrated derivatives (x[3], x[4]), pressure of liquid colder than 273.35 K from density and temperature (x[5]), isentropic exponent of steam and of a mixture (x[6], x[7]), heat capacity of a mixture (x[8]), derivative of the density of boiling liquid (x[9]), pressure in a closed vessel with cold liquid (x[10]), density of liquid at its boiling temperature in a vacuum (x[11]) and of liquid just before it boils, back from density and temperature (x[12]), and pressure above the critical point from density and temperature (x[13]). Status: validated (reference: CoolProp).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -113843,6 +113843,54 @@
                 "time": 1.0,
                 "value": 989.83328,
                 "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[13]",
+            "points": [
+              {
+                "time": 0.15,
+                "value": 517.61691,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.4,
+                "value": 517.22514,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.48,
+                "value": 517.0998,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.52,
+                "value": 517.03713,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.6,
+                "value": 516.91181,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.85,
+                "value": 516.52028,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 516.28542,
+                "tolerance": 0.1,
                 "tolerance_mode": "abs"
               }
             ]
