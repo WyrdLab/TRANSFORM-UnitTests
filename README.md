@@ -193,6 +193,18 @@ Exit codes: `0` pass; `1` one or more such folders or faults (each is printed); 
 error (no `TRANSFORM/package.mo`). Unit tests:
 `python3 -m unittest scripts/test_check_package_files.py`.
 
+## Heights around closed loops
+
+`scripts/test_check_loops.py` tests the command of the library that checks the heights around closed
+fluid loops, `TRANSFORM/Resources/python/check_loops.py`, on short flattened models: loops that close and
+loops that do not, branches, heat exchangers, vessels, side ports, sensors, heights that cannot be known,
+the formulas it reads, and the exit codes. Python 3 only:
+
+```bash
+python3 scripts/test_check_loops.py                     # library at ../TRANSFORM-Library
+python3 scripts/test_check_loops.py --library PATH
+```
+
 ## Command for a new fluid
 
 `scripts/test_make_fluid_tables.py` tests the command of the library that makes a fluid
