@@ -219,6 +219,28 @@ class Refused(unittest.TestCase):
                 mft.new_entry("Argon", **{option: value})
         self.assertIn("--p-min", self.refused("--new", "Argon", "--package", "MyLib.Argon", "--p-min", "0"))
 
+    def test_advice(self):
+        # a smaller range is advised only where it can help
+        away = "viscosity 3 % (400 bar, 300 K), limit 2 %"
+        critical = "conductivity 14 % (46 bar, 190.6 K), limit 5 %, next to the critical point"
+        constant = "p_max is 1 in the package and has to be 2"
+        for bad in ([away], ["CoolProp gives no state at 3.0 % of the points"], [critical, away]):
+            self.assertIn("a smaller range may do", mft.advice(bad), bad)
+        for bad in ([critical], [constant], [constant, critical]):
+            self.assertEqual("", mft.advice(bad), bad)
+
+    def test_default_pressure_in_range(self):
+        key = "Advice_SF6"
+        mft.FLUIDS[key] = mft.new_entry("SulfurHexafluoride")
+        try:
+            package = mft.package_text(key, "MyLib.SF6")
+            self.assertEqual([], mft.constants(key, package))
+            wrong = re.sub(r"p_default=[^,]*,", "p_default=1000.0,", package)
+            self.assertNotEqual(package, wrong)
+            self.assertTrue(any(x.startswith("p_default") for x in mft.constants(key, wrong)))
+        finally:
+            del mft.FLUIDS[key]
+
     def test_out_is_a_file(self):
         with tempfile.NamedTemporaryFile() as f:
             rc, _, err = command("--new", "Argon", "--package", "MyLib.Argon", "--out", f.name)

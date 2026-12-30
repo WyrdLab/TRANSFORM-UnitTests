@@ -115397,6 +115397,87 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Media.Fluids.FluidTables_Edges",
+      "description": "Fluids from tables: liquid carbon dioxide at 5.3 bar from its density and temperature, and a surface tension with negative terms next to the critical temperature. Status: validated (reference: CoolProp for x[1], the correlation calculated by hand for x[2]).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 80.347543,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 80.494064,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 80.640598,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 80.787147,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 80.933709,
+                "tolerance": 0.0005,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.0844012,
+                "tolerance": 4e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.25,
+                "value": 2.8387658,
+                "tolerance": 3e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 1.6927349,
+                "tolerance": 2e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.75,
+                "value": 0.68679587,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": 0.0,
+                "tolerance": 1e-09,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
