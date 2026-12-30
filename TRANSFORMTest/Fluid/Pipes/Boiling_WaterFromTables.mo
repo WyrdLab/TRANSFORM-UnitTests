@@ -32,7 +32,7 @@ equation
     connect(heat[i].port, pipe[i].heatPorts[:, 1]);
   end for;
   annotation (
-    experiment(StopTime=200, Interval=2, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
+    experiment(StopTime=200, Interval=2, Tolerance=1e-07, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>One pipe turns liquid into superheated steam, the other superheated steam into liquid, at 70 bar.</p>
 <ul>
