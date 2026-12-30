@@ -115480,6 +115480,147 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Pipes.HighRiser_Start",
+      "description": "Six vertical water pipes (D 0.05 m, height 100 m, 4 volumes, 27 degC) between 12 bar at the bottom and 2 bar at the top, started in steady state; the pressure at the bottom rises to 13 bar from 5 to 10 s. The pipes cover the forms of the flow equation of SinglePhase_Developed_2Region_NumStable: properties of the upstream volume, mean of two volumes, constant, each with the flow from the pressure drop and the reverse. x[1..6] are the mass flow rates. In OpenModelica the start begins from the simplified equations of homotopy. Status: validated (reference: hand calculation with the static head and the Colebrook friction factor: 1.979 kg/s at the start, 4.922 kg/s at the end, within 0.3 %).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.97914,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 4.92216,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.LiquidMetal_RodBundleModels",
       "description": "Nusselt numbers of sodium along rod bundles in Nus_SinglePhase_2Region_modelBased, from rest to 5 m/s forward and 3 m/s backward: Borishanskii, Graber and Rieger, Kazimi and Carelli, Schad (modified) and a power law with a constant (x[1] to x[5]), heat flow of a wall (x[6]), relative 1e-5. Status: validated (reference: the published equations, calculated outside Modelica).",
       "metrics": {
