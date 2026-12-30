@@ -31,8 +31,17 @@ $$p_i - p_{i+1} = \Delta p_{fric}(\dot m_i;\ \bar\rho_i,\ \bar\mu_i) + g\,\Delta
 The pressure difference is then a smooth function of the flow through zero, with no switch and no
 band; use it for natural circulation and for low or reversing flow with a static head. In both
 two-phase models the mean is that of the mixture viscosities of the two volumes (below).
-The simplified branch of the start-up homotopy is the same in both settings. `allowFlowReversal` does
-not change the choice.
+`allowFlowReversal` does not change the choice between the two settings.
+
+A tool may begin its search for the start from simpler equations (`homotopy`), the same in both settings:
+
+$$p_i - p_{i+1} = \frac{\Delta p_{nom}}{n}\,\frac{\dot m_i}{\dot m_{nom}} + g\,\Delta z_i\,\rho_{nom}$$
+
+$\Delta p_{nom}$ is the friction loss of the pipe at `m_flow_nominal`, at least `dp_small`, and $n$ the number of flow
+segments. Where only one steady flow fits the boundaries, the start does not depend on these equations. A boiling riser between two
+pressures can have several; the simplified equations then decide which one the tool finds, and it may be a downward flow. With
+`noHomotopyOnFirstTry` OpenModelica begins from the start values instead.
+`HighRiser_Start` and `Pump_FourQuadrant_NaturalCirculation` start from the simplified equations in OpenModelica.
 
 ## Two-phase friction
 
@@ -97,6 +106,7 @@ turns around, as it can in a boiling pipe, choose the solver Esdirk45a in Dymola
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORM.Fluid.Examples.NaturalCirculation` | a closed water loop (riser and downcomer of 10 volumes, mean properties, expansion tank) heated in the riser, then left to stagnate, then heated in the downcomer so the flow reverses, then left to stagnate again. Tracks the riser bottom pressure, the downcomer bottom temperature, the tank level and the loop flow | the loop flow passes through zero three times without a solver stop, in Dymola and OpenModelica, which agree (figure) |
+| `TRANSFORMTest.Fluid.Pipes.HighRiser_Start` | six vertical water pipes of 100 m between 12 bar and 2 bar, then 13 bar, in each form of the flow equation of `SinglePhase_Developed_2Region_NumStable`; OpenModelica starts from the simplified equations | 1.979 kg/s at the start and 4.922 kg/s at the end by hand calculation with Colebrook, within 0.3 % |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_NaturalCirculation` | the same loop with 40 volumes per pipe and the mean-property setting given in the test itself. Tracks the loop flow, the riser top and downcomer bottom temperatures and the riser bottom pressure | runs to 1000 s through both stagnations and the reversal; loop flow 0.0230 kg/s with the riser heated (300 s), -0.0226 kg/s with the downcomer heated (700 s); Dymola and OpenModelica agree within a normalised RMS difference of 1.6e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_TwoPhaseForced` | `TwoPhase_Developed_2Region_NumStable` with mean properties in two heated vertical pipes (2 m, 1 cm, 10 and 20 volumes), water at 70 bar entering 19 K subcooled; the heat ramps to 15 kW, so the upper part boils, then the flow falls from 0.05 to 0.02 kg/s. Tracks the inlet pressure and outlet density of each pipe | pressure drop over the pipe 15.2 kPa subcooled (100 s), 5.9 kPa at the end; outlet density falls from 775 to 208 kg/m³ with boiling and to 79 kg/m³ at the low flow; the 10- and 20-volume pipes differ by at most 0.34 kPa and 1.0 kg/m³; Dymola and OpenModelica agree within 8e-5 |
 | `TRANSFORMTest.Fluid.ClosureRelations.UpstreamScheme_DynamicMomentum` | `SinglePhase_Developed_2Region_NumStable` with mean properties, dynamic momentum and `from_dp = false` (pressure difference computed from the flow) in two heated vertical pipes (2 m, 1 cm, 5 and 10 volumes), water at 5 bar entering at 300 K; the heat ramps to 5 kW, then the flow falls from 0.05 to 0.02 kg/s. Tracks the inlet pressure and the pressure of a middle volume of each pipe | pressure drop over the pipe 21.06 kPa cold (5 s), 20.90 kPa heated (45 s), 19.53 kPa at the low flow (100 s); the 5- and 10-volume pipes differ by at most 19 Pa; Dymola and OpenModelica agree within 6e-5 |

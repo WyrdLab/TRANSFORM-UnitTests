@@ -145,10 +145,6 @@ equation
   connect(motor.flange, inertia.flange_a);
   connect(inertia.flange_b, pump.shaft);
   annotation (experiment(StopTime=1500, Interval=1, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
-    // OpenModelica (1.27) starts with global homotopy whenever a model contains homotopy()
-    // (here through the pipes' flow models), and that start fails on this loop (IF97 called with
-    // negative pressures); a start without homotopy works. Dymola ignores this flag.
-    __OpenModelica_simulationFlags(noHomotopyOnFirstTry="()"),
     Documentation(info="<html>
 <p>Regression test: <code>TRANSFORM.Fluid.Machines.Pump_FourQuadrant</code> on a shaft in a closed
 loop heated below and cooled above: after a motor trip the flow settles into natural circulation
