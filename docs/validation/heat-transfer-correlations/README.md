@@ -125,6 +125,9 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | Rod bundle (Kazimi and Carelli, `Nu_FFTF`) | $4 + 0.16\, (P/D)^5 + 0.33\, (P/D)^{3.8} (Pe/100)^{0.86}$ |
 | Rod bundle (Schad, `Nu_modifiedSchad`), $Pe$ at least 150 | $4.496\, (-16.15 + 24.96\, P/D - 8.55\, (P/D)^2) (Pe/150)^{0.3}$ |
 
+In a pipe the rod bundle equations are the choices `Nu_LiquidMetal_Borishanskii`, `Nu_LiquidMetal_GraberRieger`, `Nu_LiquidMetal_FFTF` and `Nu_LiquidMetal_modifiedSchad` of
+`Nus_SinglePhase_2Region_modelBased`; `Nu_PowerLaw` is $A\,Re^{\alpha} Pr^{\beta} + D$ with numbers of your own.
+
 ## Tests
 
 | Test | What it checks | Result |
@@ -134,6 +137,7 @@ With the Peclet number $Pe = Re\,Pr$ and the pitch-to-diameter ratio $P/D$:
 | the same | 11 measured critical powers of a bundle of 2 x 2 rods at 12 to 13 MPa | at the measured power the critical heat flux is 1.10 times the local one, average of the tests |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_Nusselt` | the three liquid metal equations at Peclet numbers of 150 to 4000 | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.LiquidMetal_RodBundles` | `Nu_Borishanskii`, `Nu_FFTF` and `Nu_modifiedSchad` at Peclet numbers of 50 to 1000 and pitch-to-diameter ratios of 1.12 to 1.42 | matches the equations written out outside Modelica within 1e-6 |
+| `TRANSFORMTest.Fluid.ClosureRelations.LiquidMetal_RodBundleModels` | the four rod bundle equations and a power law with a constant, picked in `Nus_SinglePhase_2Region_modelBased`, with sodium from rest to 5 m/s forward and 3 m/s backward | matches the equations written out outside Modelica within 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.Obsolete_Copies` | two older models of `Fluid.Pipes_Obsolete`: `Overall_Evaporation_smoothed` (liquid, boiling and vapor) and `GraberRieger` | matches the equations written out outside Modelica within 1 % and 1e-5 |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality` | `Biasi_quality` for boiling lengths of 0.2 to 2.2 m where the low quality branch decides (70 and 120 bar, 3000 and 5000 kg/(m² s)) and of 1 to 11 m where the high quality branch decides, also below 300 kg/(m² s), where it holds alone; `Alphas_TwoPhase_5Region` with constant coefficients, also after dryout, its start of boiling and `x_CHF` of 0.3 and 0.9 | matches the published flux solved with the heat balance outside Modelica within 1e-3; the coefficient given for each region |
 | `TRANSFORMTest.HeatAndMassTransfer.HeatTransfer.CriticalQuality_Limits` | `Biasi_quality` for diameters of 2.1 to 13 mm and for a flow of 2000 to -2000 kg/(m² s); `EPRI_quality` and `EPRI_flux` without flow; `alpha_Groeneveld` (film boiling) from no steam to a quality of 0.2 | matches the published correlations written out outside Modelica, for Biasi solved with the heat balance, within 2e-4 |

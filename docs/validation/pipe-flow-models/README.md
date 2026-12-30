@@ -68,6 +68,16 @@ with the flow over the whole transition: 6238 at a relative roughness of 1e-6, a
 Its friction factor is that of an infinite Reynolds number; `LaminarTurbulent_MSLDetailed` follows the
 Reynolds number, with the equation of Swamee and Jain for the pressure drop from the flow and that of Colebrook for the flow from the pressure drop.
 
+## Rod bundles with wire spacers
+
+`SinglePhase_WireWrappedRodBundle` is for the flow along the rods of a hexagonal bundle with a wire wound around each rod (Cheng and Todreas, form of 2018).
+With $\psi = \log(Re/Re_l)/\log(Re_t/Re_l)$ between laminar ($Re_l = 320 \cdot 10^{P/D-1}$) and turbulent flow ($Re_t = 10^4 \cdot 10^{0.7(P/D-1)}$):
+
+$$f = \frac{C_l}{Re}\ (Re \le Re_l), \qquad f = \frac{C_t}{Re^{0.18}}\ (Re \ge Re_t), \qquad f = \frac{C_l}{Re}(1-\psi)^{1/3}(1-\psi^7) + \frac{C_t}{Re^{0.18}}\psi^{1/3}$$
+
+$C_l$ and $C_t$ of an interior, edge or corner channel come from the bare channel and the drag and the swirl of the wire. In a bundle all channels have the same pressure drop.
+$\psi^{1/3}$ is computed as $\psi^2\,((1+10^{-4})/(\psi^2+10^{-4}))^{5/6}$, because its infinite slope at $Re_l$ stops solvers. In the tested bundle $f$ is at most 5 % lower for that close to $Re_l$, 1 % at 1.1 $Re_l$ and 0.1 % at 1.5 $Re_l$. With wide gaps and a short lead ($P/D$ = 1.4, lead of 8 diameters) it is up to 40 % lower close to $Re_l$ and 6 % at 1.1 $Re_l$.
+
 ## Loss coefficients (`Ks_ab`, `Ks_ba`)
 
 Every flow segment $i$ can have a loss coefficient for each direction, zero by default. Its pressure drop
@@ -122,6 +132,7 @@ turns around, as it can in a boiling pipe, choose the solver Esdirk45a in Dymola
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_FlowFromPressure` | the same pipe with `from_dp = true`, the cold water below: the pressure drop falls from 45 to 33 kPa; the five flow models | flow up and down by hand with the friction factor of Colebrook, within 2e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_ColdAndWarmEnd` | a pipe that rises by 4 m from water at 20 °C to water at 90 °C, the flow from 0.2 kg/s up to 0.16 kg/s down: the five flow models with upstream properties and `continuousFlowReversal`, and `SinglePhase_Developed_2Region_Simple` | friction and static head of the water that flows, by hand with properties of IAPWS-IF97: within 1e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_JoinedLaws` | flow from the pressure drop in `LaminarTurbulent_MSLDetailed` across the end of the transition, both ways; Serghides' formula where its three estimates agree | no step, and the cubic transition and Colebrook's equation solved outside Modelica: within 1e-6 (with 0.27 for 1/3.7 as the function has it, which changes the Reynolds number by 1e-4); the friction factor within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_WireWrappedRodBundle` | friction factor of an interior, an edge and a corner channel and of a bundle of 61 rods (EBR-II, assembly XX09) at Reynolds numbers of 100 to 100 000, the pressure drop of the bundle with sodium in all three regimes, and the friction factor of a bundle of bare rods with a pitch of 1.05 diameters | matches the equations written out outside Modelica within 1e-5; the subchannel module of MOOSE gives the same laminar factors (0.8511, 0.9949 and 0.9596 at a Reynolds number of 100) |
 
 The `MinorLoss`, `Friction` and `TwoPhaseFriction` tests, `VoidFraction_SlipRatio` and the steady parts of `Boiling_FlowThroughRest`, `Condensing_BoilingLine` and `Boiling_BoilingLine_R134a` have an outside reference or a hand calculation; `NaturalCirculation` and the `UpstreamScheme` tests are regression-locked: no outside reference. The mean-property setting of
 `SinglePhase_ReynoldsRelation_NumStable` is checked against Hagen-Poiseuille and Blasius flow by
