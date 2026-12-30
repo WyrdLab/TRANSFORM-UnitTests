@@ -115304,6 +115304,99 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Tee_SteadyStart",
+      "description": "Two tees of 90 degrees with losses and steady balances, water between two pressures. Relative 1e-5: flow into the dividing tee (x[1]) and into the straight leg of the combining tee (x[2]). Absolute 0.02 K: temperature of the mixture (x[3]). Status: validated (reference: equations of Crane, resistances and energy balance solved outside Modelica with CoolProp).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 1.159148,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5,
+                "value": 2.163705,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10,
+                "value": 3.165369,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.742511,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5,
+                "value": 1.681242,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10,
+                "value": 2.619945,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": 319.5017,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5,
+                "value": 324.2405,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10,
+                "value": 326.0341,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
     }
   ]
 }
