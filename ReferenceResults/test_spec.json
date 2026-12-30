@@ -2583,6 +2583,14 @@
           "timeout": 900
         }
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.Examples.Condenser_Test",
+      "backends": {
+        "OpenModelica": {
+          "timeout": 240
+        }
+      }
     }
   ]
 }
