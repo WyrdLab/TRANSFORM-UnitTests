@@ -2062,6 +2062,9 @@
     },
     {
       "model": "TRANSFORM.Fluid.Pipes.Examples.GenericPipe_MultiTransferSurface.WorkEnergyEquationVerification",
+      "simulation": {
+        "timeout": 240
+      },
       "variables": [
         "tank.state_liquid.T",
         "tank1.state_liquid.T",
@@ -2578,6 +2581,9 @@
         "AuxHeating.port_a.m_flow"
       ],
       "description": "Supercritical carbon dioxide loop: temperatures behind the salt heat exchanger and two recuperators, the pressure and the mass flow rate. Status: regression-locked only.",
+      "simulation": {
+        "timeout": 240
+      },
       "backends": {
         "OpenModelica": {
           "timeout": 900
