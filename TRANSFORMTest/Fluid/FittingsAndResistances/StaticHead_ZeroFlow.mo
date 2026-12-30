@@ -12,7 +12,7 @@ model StaticHead_ZeroFlow
     annotation (Placement(transformation(extent={{-80,-10},{-60,10}})));
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT warm[5](redeclare each package Medium = Medium, each p=p_top, each T=350, each nPorts=1)
     annotation (Placement(transformation(extent={{80,-10},{60,10}})));
-  TRANSFORM.Fluid.FittingsAndResistances.ElevationChange rise[3](redeclare each package Medium = Medium, each dheight=height)
+  TRANSFORM.Fluid.FittingsAndResistances.ElevationChange rise[3](redeclare each package Medium = Medium, each dheight=height, each use_arrivingFluid=true)
     annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
   TRANSFORM.Fluid.FittingsAndResistances.NominalLoss loss(redeclare package Medium = Medium, dp_nominal=1e4, m_flow_nominal=2, d_nominal=990)
     annotation (Placement(transformation(extent={{0,70},{20,90}})));

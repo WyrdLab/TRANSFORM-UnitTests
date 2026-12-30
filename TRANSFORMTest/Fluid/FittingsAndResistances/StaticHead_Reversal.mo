@@ -15,7 +15,7 @@ model StaticHead_Reversal
         dimension_avg=0.04, dlength=8, angle=Modelica.Constants.pi/6),
     K_ab=1.5,
     K_ba=2.5) "Rises by 4 m" annotation (Placement(transformation(extent={{-10,20},{10,40}})));
-  TRANSFORM.Fluid.FittingsAndResistances.ElevationChange down(redeclare package Medium = Medium, dheight=-6) "Falls by 6 m"
+  TRANSFORM.Fluid.FittingsAndResistances.ElevationChange down(redeclare package Medium = Medium, dheight=-6, use_arrivingFluid=true) "Falls by 6 m"
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT swing(redeclare package Medium = Medium, use_p_in=true, p_in=1e6 + 5e5*cos(Modelica.Constants.pi*time), T=440, nPorts=1) "From 15 to 5 bar"
     annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));

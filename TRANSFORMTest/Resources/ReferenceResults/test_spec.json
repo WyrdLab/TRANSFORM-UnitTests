@@ -14218,6 +14218,87 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatExchangers.Simple_HX_EqualStartPressures",
+      "description": "Equal start pressures of Simple_HX (x[1] to x[3]) and Simple_HX_A (x[4] to x[6]). Pressure drops at the end, relative 1e-3, and heat flow at the end, relative 1e-4. Status: validated (reference: 1 Pa/(kg/s), or 1 Pa over the start flow above 1 kg/s, times the flow, and heat balance of well-mixed volumes with the steam tables, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.3,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.4,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 26122.45,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.3,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.2,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 33378.51,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatExchangers.Simple_HX_ReversedStart",
       "description": "Preset pressure drops of Simple_HX (x[1], x[2]) and Simple_HX_A (x[4], x[5]) with negative start flows and with start flows of zero of Simple_HX (x[7], x[8]) and Simple_HX_A (x[9], sum of both), relative 1e-6; x[3], x[6]: heat flow at the end, relative 1e-4. Status: validated (reference: preset resistance times flow, and heat balance of well-mixed volumes, by hand).",
       "metrics": {
@@ -114850,6 +114931,181 @@
       },
       "simulation": {
         "timeout": 240
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.Fittings_MoistAir",
+      "description": "Moist air of 310 K with 20 g/kg of water and of 290 K with 5 g/kg, pressure difference from 100 to -100 Pa and back. Flow through NominalLoss (x[1]) and density of the arriving air in SpecifiedResistance (x[2]) at 0, 10 and 20 s by hand, relative 1e-4; water content of a SimpleVolume between two resistances (x[3]). Status: validated for x[1] and x[2] (reference: ideal gas law with the gas constants of air and steam, quadratic pressure loss); x[3] regression-locked only.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.0962371,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": -0.0999015,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.0962371,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.111389,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 1.197637,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 1.111389,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.FittingsAndResistances.ElevationChange_BetweenVolumes",
+      "description": "Three ElevationChange (3 m down, 3 m down, 1.5 m up) join a tank with water of 2 bar and 72 degC directly to a heated volume whose energy starts in steady state; a valve leads on. Flow through the first (x[1]) and enthalpy of its volume (x[2]), reversed flow through the second (x[3]), enthalpy of the third volume (x[4]); a fourth one with a mixture of helium and xenon, flow (x[5]): at the start by hand, relative 1e-4. Status: validated (reference: density*gravity*height, the line of the valve and the steady heat balance of the volumes, with IAPWS-IF97 properties, and the ideal gas law; regression-locked on the way).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0,
+                "value": 34.11788,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0,
+                "value": 401573.6,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0,
+                "value": -21.88212,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0,
+                "value": 344703.5,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0,
+                "value": 0.0392681,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Condenser_ManyTubes",
+      "description": "Condenser whose tubes (31.4 m3) and liquid (5.0 m3) need more space than the shell (35.3 m3) has. The space of the vapor is not used, so it runs with a warning: level (x[1]) and pressure (x[2], 0.1 bar). Status: regression-locked only.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          }
+        ]
       }
     }
   ]
