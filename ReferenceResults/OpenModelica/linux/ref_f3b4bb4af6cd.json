@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Nuclear.ReactorKinetics.Examples.DecayHeat_Comparison",
   "status": "active",
   "date_added": "2026-12-31T06:03:35.905780+00:00",
-  "last_updated": "2026-12-31T06:03:35.905780+00:00",
+  "last_updated": "2026-12-31T06:24:33.396224+00:00",
   "simulation": {
     "stop_time": 10.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:03:29+00:00"
+    "run_started": "2026-12-31T06:24:26+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.23563481600000002,
-      "backend": 0.119675976,
-      "simcode": 0.021070851,
-      "templates": 0.21948628999999997,
-      "compile": 0.552137164,
-      "simulation": 0.021336507,
-      "total": 1.169469857,
-      "translation_wall": 1.15,
+      "frontend": 0.2442781599999999,
+      "backend": 0.143119411,
+      "simcode": 0.027329613000000003,
+      "templates": 0.198450452,
+      "compile": 0.607700919,
+      "simulation": 0.022611876000000003,
+      "total": 1.243627756,
+      "translation_wall": 1.22,
       "sim_wall": 0.02,
       "other_wall": 0.18,
-      "total_wall": 1.35
+      "total_wall": 1.42
     },
     "translation": {
       "continuous_time_states": 0

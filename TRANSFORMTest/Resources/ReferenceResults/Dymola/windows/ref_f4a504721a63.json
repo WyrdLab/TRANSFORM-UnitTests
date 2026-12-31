@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityBalance",
   "status": "active",
   "date_added": "2026-12-31T06:02:23.357306+00:00",
-  "last_updated": "2026-12-31T06:02:23.357306+00:00",
+  "last_updated": "2026-12-31T06:23:16.878320+00:00",
   "simulation": {
     "stop_time": 3000.0,
     "tolerance": 1e-08,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2026-12-31T06:02:02+00:00"
+    "run_started": "2026-12-31T06:22:55+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.002,
+      "cpu_time_integration": 0.003,
       "result_points": 603,
       "accepted_steps": 374,
       "f_evaluations": 761,
@@ -104,18 +104,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.02,
-      "sim_wall": 0.11,
-      "other_wall": 0.03,
-      "total_wall": 3.16
+      "translation_wall": 2.61,
+      "sim_wall": 0.09,
+      "other_wall": 0.3,
+      "total_wall": 3.0
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.004999999888241291,
+      "final": 0.006000000052154064,
       "min": 0.0020000000949949026,
-      "max": 0.004999999888241291
+      "max": 0.006000000052154064
     },
     {
       "name": "EventCounter",

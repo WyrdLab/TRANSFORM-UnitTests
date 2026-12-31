@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange",
   "status": "active",
   "date_added": "2026-12-31T05:49:29.602372+00:00",
-  "last_updated": "2026-12-31T06:14:12.778628+00:00",
+  "last_updated": "2026-12-31T06:23:07.591148+00:00",
   "simulation": {
     "stop_time": 6000000.0,
     "tolerance": 1e-08,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:14:04+00:00"
+    "run_started": "2026-12-31T06:22:57+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.409579903,
-      "backend": 0.495906165,
-      "simcode": 0.07564879099999999,
-      "templates": 0.27813428700000004,
-      "compile": 0.741088176,
-      "simulation": 0.2911691,
-      "total": 2.291662435,
-      "translation_wall": 2.0,
-      "sim_wall": 0.29,
-      "other_wall": 0.27,
-      "total_wall": 2.56
+      "frontend": 0.40806341500000004,
+      "backend": 0.43725523,
+      "simcode": 0.089798549,
+      "templates": 0.304370782,
+      "compile": 1.092370024,
+      "simulation": 0.3046985139999999,
+      "total": 2.6367420299999997,
+      "translation_wall": 2.33,
+      "sim_wall": 0.3,
+      "other_wall": 0.33,
+      "total_wall": 2.96
     },
     "translation": {
       "continuous_time_states": 200

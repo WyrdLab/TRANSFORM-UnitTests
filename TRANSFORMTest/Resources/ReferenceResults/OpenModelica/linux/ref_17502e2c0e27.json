@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard",
   "status": "active",
   "date_added": "2026-12-31T05:49:29.603773+00:00",
-  "last_updated": "2026-12-31T06:14:12.782481+00:00",
+  "last_updated": "2026-12-31T06:23:07.593409+00:00",
   "simulation": {
     "stop_time": 9.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:14:04+00:00"
+    "run_started": "2026-12-31T06:22:57+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.635302121,
-      "backend": 0.29964356200000003,
-      "simcode": 0.07591918399999997,
-      "templates": 0.450332116,
-      "compile": 0.892916403,
-      "simulation": 0.025884155000000002,
-      "total": 2.380734919,
-      "translation_wall": 2.35,
+      "frontend": 0.7271979989999999,
+      "backend": 0.464663425,
+      "simcode": 0.11782376300000001,
+      "templates": 0.44855212499999997,
+      "compile": 0.912748619,
+      "simulation": 0.029782946,
+      "total": 2.700930579,
+      "translation_wall": 2.67,
       "sim_wall": 0.03,
-      "other_wall": 0.26,
-      "total_wall": 2.64
+      "other_wall": 0.35,
+      "total_wall": 3.05
     },
     "translation": {
       "continuous_time_states": 0

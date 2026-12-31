@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown",
   "status": "active",
   "date_added": "2026-12-31T05:49:29.606127+00:00",
-  "last_updated": "2026-12-31T06:14:12.785808+00:00",
+  "last_updated": "2026-12-31T06:23:07.596705+00:00",
   "simulation": {
     "stop_time": 174000.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:14:04+00:00"
+    "run_started": "2026-12-31T06:22:57+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.024478321,
-      "backend": 0.016086543000000002,
-      "simcode": 0.005013246000000001,
-      "templates": 0.015409550000000001,
-      "compile": 0.5414564900000001,
-      "simulation": 0.032956789,
-      "total": 0.635872816,
-      "translation_wall": 0.6,
-      "sim_wall": 0.03,
-      "other_wall": 0.26,
-      "total_wall": 0.9
+      "frontend": 0.051419330000000006,
+      "backend": 0.030707383,
+      "simcode": 0.008911703,
+      "templates": 0.022492649,
+      "compile": 0.4385729279999999,
+      "simulation": 0.016986258,
+      "total": 0.569255737,
+      "translation_wall": 0.55,
+      "sim_wall": 0.02,
+      "other_wall": 0.36,
+      "total_wall": 0.93
     },
     "translation": {
       "continuous_time_states": 7
