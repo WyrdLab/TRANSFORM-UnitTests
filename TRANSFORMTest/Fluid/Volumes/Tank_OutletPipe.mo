@@ -11,6 +11,7 @@ model Tank_OutletPipe "Tank that drains through a falling pipe until its level r
     diameters={0.05},
     redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.Volume_withLevel.Cylinder (length=3, r_inner=0.5),
     level_start=1.6,
+    p_start=1e5,
     T_start=300,
     massDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial) annotation (Placement(transformation(extent={{-60,0},{-20,40}})));
   TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface pipe(

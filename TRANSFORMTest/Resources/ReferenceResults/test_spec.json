@@ -116676,7 +116676,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tank_Shapes",
-      "description": "Level (x[1] to x[4], relative 1e-4) of four tanks that each get 10 liters per second: sphere, upright cylinder with hemispheres, lying cylinder, and a cone frustum below a cylinder from the table of areas; wetted wall of the last one (x[5]) and liquid surface of the second (x[6]). Status: validated (reference: cross-section integrated over the height and solved for the level outside Modelica).",
+      "description": "Level (x[1] to x[4], relative 1e-4) of four tanks that each get 10 liters per second: sphere, upright cylinder with hemispheres, lying cylinder, and a cone frustum below a cylinder from the table of areas; wetted wall of the last one (x[5]) and liquid surface of the second (x[6]); level of a fifth tank that starts at a height of the table (x[7]). Status: validated (reference: cross-section integrated over the height and solved for the level outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -116859,6 +116859,36 @@
                 "tolerance_mode": "rel"
               }
             ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 0.65758369,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 1.04919334,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 1.625,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 2.475,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }
@@ -117018,7 +117048,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tank_RaisedOutlet",
-      "description": "Three tanks with an opening whose lower edge is 1 m above the bottom: levels (x[1] to x[3], absolute 1e-4 m), outflow of the first two (x[4], x[5], relative 0.005) and covered share of the first opening (x[6], relative 0.005). The first two drain until the level reaches the opening, the third is fed through it. Status: validated (reference: mass balance with the head loss of the velocity in the covered part, segment of a circle, solved outside Modelica).",
+      "description": "Three tanks with an opening whose lower edge is 1 m above the bottom: levels (x[1] to x[3], absolute 1e-4 m), outflow of the first two (x[4], x[5], relative 0.005) and covered share of the first opening (x[6], relative 0.005). The first two drain until the level reaches the opening, the third is fed through it. Pressure at a dry opening without flow, that of the gas (x[7], absolute 1 Pa). Status: validated (reference: mass balance with the head loss of the velocity in the covered part, segment of a circle, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -117235,6 +117265,36 @@
                 "value": 0.00070246953,
                 "tolerance": 0.005,
                 "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 101000.0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 104000.0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 112000.0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 300.0,
+                "value": 130000.0,
+                "tolerance": 1.0,
+                "tolerance_mode": "abs"
               }
             ]
           }
