@@ -42,6 +42,9 @@
       }
     },
     {
+      "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_twoTubePasses"
+    },
+    {
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_wallR",
       "comparison": {
         "tolerance": 0.001
