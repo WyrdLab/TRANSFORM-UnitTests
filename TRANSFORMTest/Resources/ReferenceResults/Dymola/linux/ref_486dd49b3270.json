@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.SolidBlocks_Heated",
   "status": "active",
   "date_added": "2026-12-31T05:25:01.901321+00:00",
-  "last_updated": "2026-12-31T05:53:35.914812+00:00",
+  "last_updated": "2026-12-31T19:11:34.504658+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-06,
@@ -12,8 +12,8 @@
   },
   "sampling": {
     "setting": "all",
-    "source_points": 218,
-    "stored_points": 218,
+    "source_points": 220,
+    "stored_points": 220,
     "precision": "single"
   },
   "provenance": {
@@ -25,35 +25,35 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:53:22+00:00"
+    "run_started": "2026-12-31T19:11:20+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00334,
-      "result_points": 218,
+      "cpu_time_integration": 0.00388,
+      "result_points": 220,
       "accepted_steps": 294,
       "f_evaluations": 491,
       "jacobian_evaluations": 160,
-      "state_events": 8,
+      "state_events": 9,
       "step_events": 0,
       "model_time_events": 0,
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 92,
-      "scalar_equations": 92,
+      "scalar_unknowns": 98,
+      "scalar_equations": 98,
       "original_components": 17,
-      "original_variables": 114,
-      "original_unknowns_scalars": 92,
+      "original_variables": 116,
+      "original_unknowns_scalars": 98,
       "differentiated_variables": 7,
-      "original_equations": 74,
-      "nontrivial_equations": 44,
+      "original_equations": 76,
+      "nontrivial_equations": 46,
       "constants": 57,
       "free_parameters": 23,
       "parameter_depending": 9,
       "outputs": 2,
       "continuous_time_states": 5,
-      "time_varying_variables": 26,
+      "time_varying_variables": 32,
       "alias_variables": 19,
       "mixed_systems": 0,
       "numerical_jacobians": 3,
@@ -90,24 +90,24 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.34,
-      "sim_wall": 0.02,
-      "other_wall": 0.02,
-      "total_wall": 2.38
+      "translation_wall": 3.04,
+      "sim_wall": 0.03,
+      "other_wall": 0.08,
+      "total_wall": 3.16
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.003579000011086464,
-      "min": 0.00023099999816622585,
-      "max": 0.003579000011086464
+      "final": 0.004098000004887581,
+      "min": 0.0001990000018849969,
+      "max": 0.004098000004887581
     },
     {
       "name": "EventCounter",
-      "final": 19.0,
+      "final": 20.0,
       "min": 2.0,
-      "max": 19.0
+      "max": 20.0
     }
   ],
   "n_vars": 6,
@@ -179,6 +179,8 @@
     32.0,
     32.5,
     33.0,
+    33.4241829,
+    33.4241829,
     33.4241829,
     33.4241829,
     33.5,
@@ -406,6 +408,8 @@
         701.384949,
         705.633667,
         705.633667,
+        705.633667,
+        705.633667,
         706.391174,
         711.372559,
         716.329468,
@@ -629,6 +633,8 @@
         677.625854,
         682.744812,
         687.845276,
+        692.157898,
+        692.157898,
         692.157898,
         692.157898,
         692.927368,
@@ -856,6 +862,8 @@
         782.818298,
         788.040833,
         788.040833,
+        788.040833,
+        788.040833,
         788.973145,
         795.113708,
         801.240295,
@@ -1079,6 +1087,8 @@
         585.741638,
         589.85376,
         593.957886,
+        597.433472,
+        597.433472,
         597.433472,
         597.433472,
         598.054077,
@@ -1306,6 +1316,8 @@
         1492.82263,
         1494.0,
         1494.0,
+        1494.0,
+        1494.0,
         1494.21045,
         1495.59766,
         1496.98413,
@@ -1462,6 +1474,8 @@
       "name": "unitTests.x[6]",
       "expression": "regions",
       "values": [
+        111.0,
+        111.0,
         111.0,
         111.0,
         111.0,

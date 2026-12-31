@@ -28,7 +28,7 @@ model SolidBlocks_Heated "Blocks of metal fuel, boron carbide, concrete and bery
     V=1e-3,
     Q_gen=1.8e4) "Goes into the change of structure at 1494 to 1560 K" annotation (Placement(transformation(extent={{-20,-80},{0,-60}})));
   // Each region starts with an event. Without the events the solver can step over the heat of the change of structure
-  Real regions=uzr.material.region + 10*upuzr.material.region + 100*beryllium.material.region "Regions of the three materials that change their structure";
+  Real regions=111 + sum({(if uzr.material.above[i] then 1 else 0) + (if upuzr.material.above[i] then 10 else 0) + (if beryllium.material.above[i] then 100 else 0) for i in 1:3}) "Regions of the three materials that change their structure";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={uzr.material.T,upuzr.material.T,b4c.material.T,concrete.material.T,beryllium.material.T,regions})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=100, Interval=0.5, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),

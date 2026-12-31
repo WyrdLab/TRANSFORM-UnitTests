@@ -16,7 +16,7 @@ Beryllium changes its structure at 1527 K. The heat this takes, 760 kJ/kg, is sp
 enthalpy, so both contain it. At 1560 K, the melting point, all of it is taken up.
 
 The metal fuels `UZr` and `UPuZr` do the same with their changes of structure, 20 kJ/kg at 940 to 1000 K and about 30 kJ/kg at 600 to 650 °C. A solver could step over such a narrow range and lose its heat. In
-these materials and in beryllium, `BaseProperties` has the variable `region`, which changes at the start, the middle and the end of the range and so makes the solver stop there. The rods of `Cylinder_FD` do not use it.
+these materials and in beryllium, the constant `Ts_event` holds the start, the middle and the end of the range. Volumes, divided solids and the rods of `Cylinder_FD` compare their temperatures with it, which makes the solver stop there.
 
 `PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
 
@@ -105,6 +105,7 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.ZircHydride_Properties` | heat capacity, enthalpy and conductivity of zirconium hydride from 300 to 900 K | all within the differences given |
 | `TRANSFORMTest.Media.Solids.MetalFuels_Properties` | density, heat capacity, enthalpy and conductivity of the metal fuels from 300 to 1300 K; heat capacity and conductivity of other contents | equations within 1e-4; measured values within 12 % |
 | `TRANSFORMTest.Media.Solids.BoronCarbideConcrete_Properties` | boron carbide from 300 to 2600 K, concrete from 20 to 940 °C | all within the differences given |
+| `TRANSFORMTest.Media.Solids.MetalFuels_RodHeatedAndCooled` | temperature of metal fuel in a rod of `Cylinder_FD` and in the three solids of `ModelicaMethod`, heated and cooled through the change of structure | energy balance solved outside Modelica, within 3e-4 |
 | `TRANSFORMTest.Media.Solids.SolidBlocks_Heated` | temperature of blocks of the metal fuels, boron carbide, concrete and beryllium heated with constant power, through the changes of structure; the regions of the three that change | energy balance solved outside Modelica, within 3e-4 and 1e-5 |
 | `TRANSFORMTest.Media.Solids.Beryllium_StructureChange` | temperature of a block of beryllium heated through its change of structure, with a tolerance of 1e-3 | energy balance solved outside Modelica, within 0.5 % |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
