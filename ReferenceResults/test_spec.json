@@ -309,6 +309,17 @@
       ]
     },
     {
+      "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.DecayHeat_Comparison",
+      "variables": [
+        "y_trace",
+        "y_uranium",
+        "y_mixed"
+      ],
+      "comparison": {
+        "description": "regression lock; the record of the standard is checked by TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard"
+      }
+    },
+    {
       "model": "TRANSFORM.Examples.MoltenSaltReactor.Components.Examples.DRACS_Test",
       "simulation": {
         "timeout": 240,
