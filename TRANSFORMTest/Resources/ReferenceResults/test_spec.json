@@ -116582,8 +116582,8 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Summary_TemperatureProfiles",
-      "description": "Temperature profiles in the summary of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Conduction_TemperatureProfiles",
+      "description": "Temperature profiles of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [

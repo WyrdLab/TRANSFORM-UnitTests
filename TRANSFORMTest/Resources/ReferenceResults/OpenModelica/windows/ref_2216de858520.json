@@ -1,8 +1,8 @@
 {
-  "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Summary_TemperatureProfiles",
+  "model_id": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Conduction_TemperatureProfiles",
   "status": "active",
-  "date_added": "2026-12-31T02:09:33.464814+00:00",
-  "last_updated": "2026-12-31T03:13:25.491470+00:00",
+  "date_added": "2026-12-31T03:26:21.109138+00:00",
+  "last_updated": "2026-12-31T03:26:21.109138+00:00",
   "simulation": {
     "stop_time": 60000.0,
     "tolerance": 1e-06,
@@ -19,27 +19,27 @@
   "provenance": {
     "backend": "OpenModelica",
     "backend_name": "OpenModelica",
-    "tool_version": "OpenModelica 1.27.2",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
     "library_versions": {
       "Modelica": "4.1.0"
     },
     "dstf_version": "1.8.1",
-    "os": "linux",
-    "run_started": "2026-12-31T03:13:17+00:00"
+    "os": "windows",
+    "run_started": "2026-12-31T03:26:14+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.088684751,
-      "backend": 0.35221920900000003,
-      "simcode": 0.032262209,
-      "templates": 0.3732229349999999,
-      "compile": 0.694212909,
-      "simulation": 0.029484542000000002,
-      "total": 1.570249317,
-      "translation_wall": 1.54,
-      "sim_wall": 0.03,
+      "frontend": 0.0791338,
+      "backend": 0.5666349,
+      "simcode": 0.0632683,
+      "templates": 0.1286272,
+      "compile": 1.5343388,
+      "simulation": 0.1253237,
+      "total": 2.4980266,
+      "translation_wall": 2.37,
+      "sim_wall": 0.13,
       "other_wall": 0.28,
-      "total_wall": 1.85
+      "total_wall": 2.78
     },
     "translation": {
       "continuous_time_states": 14
@@ -654,7 +654,7 @@
     {
       "index": 1,
       "name": "unitTests.x[1]",
-      "expression": "ring.summary.Ts_1[1]",
+      "expression": "ring.Ts_1[1]",
       "values": [
         326.09830361026536,
         390.7861380289594,
@@ -1263,7 +1263,7 @@
     {
       "index": 2,
       "name": "unitTests.x[2]",
-      "expression": "ring.summary.Ts_1[3]",
+      "expression": "ring.Ts_1[3]",
       "values": [
         405.00000000000006,
         401.267572579694,
@@ -1872,7 +1872,7 @@
     {
       "index": 3,
       "name": "unitTests.x[3]",
-      "expression": "ring.summary.Ts_2[2]",
+      "expression": "ring.Ts_2[2]",
       "values": [
         380.4588723456188,
         380.94643900123253,
@@ -2481,7 +2481,7 @@
     {
       "index": 4,
       "name": "unitTests.x[4]",
-      "expression": "sector.summary.Ts_1[2]",
+      "expression": "sector.Ts_1[2]",
       "values": [
         400.6451612903227,
         396.44765409134914,
@@ -3090,7 +3090,7 @@
     {
       "index": 5,
       "name": "unitTests.x[5]",
-      "expression": "sector.summary.Ts_2[1]",
+      "expression": "sector.Ts_2[1]",
       "values": [
         366.39710576718454,
         402.78076861035373,
@@ -3699,7 +3699,7 @@
     {
       "index": 6,
       "name": "unitTests.x[6]",
-      "expression": "sector.summary.Ts_3[2]",
+      "expression": "sector.Ts_3[2]",
       "values": [
         388.28992072480185,
         388.62750483686636,
