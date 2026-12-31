@@ -96665,63 +96665,6 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatExchangers.TubePasses_TwoPipes",
-      "description": "One shell pass and two tube passes built from two pipes, water with constant properties and coefficients, at 1000 s. x[1], x[2]: heat flow with 5 and 10 volumes along the shell; x[3]: temperature where the tubes turn, 5 volumes (relative 1e-5); x[4]: heat flow continued to volumes of size zero (relative 3e-3). Status: validated (reference: x[1] to x[3] heat balances of the volumes, solved outside Modelica; x[4] effectiveness of one shell pass and two tube passes, Incropera and DeWitt, chapter 11).",
-      "metrics": {
-        "combinator": "and",
-        "children": [
-          {
-            "metric": "points",
-            "variable": "unitTests.x[1]",
-            "points": [
-              {
-                "time": 1000.0,
-                "value": 104675.8156,
-                "tolerance": 1e-05,
-                "tolerance_mode": "rel"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "unitTests.x[2]",
-            "points": [
-              {
-                "time": 1000.0,
-                "value": 107521.7573,
-                "tolerance": 1e-05,
-                "tolerance_mode": "rel"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "unitTests.x[3]",
-            "points": [
-              {
-                "time": 1000.0,
-                "value": 334.683348,
-                "tolerance": 1e-05,
-                "tolerance_mode": "rel"
-              }
-            ]
-          },
-          {
-            "metric": "points",
-            "variable": "unitTests.x[4]",
-            "points": [
-              {
-                "time": 1000.0,
-                "value": 110565.793,
-                "tolerance": 0.003,
-                "tolerance_mode": "rel"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
       "model": "TRANSFORMTest.HeatExchangers.Distributed_FluidsAtRest",
       "description": "GenericDistributed_HX, GenericDistributed_HX_withMass and GenericDistributed_HX_Rwall start with both fluids at rest and without heat transfer, then flows and heat transfer start; two exchangers in parallel with four tubes, three volumes in counter flow. x[1] to x[3]: heat flow into the shell side of the three at the end, 500 s (relative 2e-3, 2e-3 and 1e-5); x[4], x[6]: resistance between shell and wall of the first and the third; x[5]: between tube and wall of the second (relative 1e-5); x[7]: conductance between shell and wall of the first, 0 at the start (absolute 1e-6 W/K) and at the end. Status: validated at 500 s (reference: thermal resistances and balances of the volumes, solved outside Modelica).",
       "metrics": {
@@ -116727,6 +116670,228 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Conduction_TemperatureProfiles",
+      "description": "Temperature profiles of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Steady plate whose first layer has no mass: x[7]: this layer, both volumes counted equally, x[8]: first row, only the layer with mass (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 326.0983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 405.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 380.45887,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.64516,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 366.39711,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 388.28992,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 330.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 30000.0,
+                "value": 355.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 380.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 30000.0,
+                "value": 450.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 500.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.TubePasses_TwoPipes",
+      "description": "One shell pass and two tube passes built from two pipes, water with constant properties and coefficients, at 1000 s. x[1], x[2]: heat flow with 5 and 10 volumes along the shell; x[3]: temperature where the tubes turn, 5 volumes (relative 1e-5); x[4]: heat flow continued to volumes of size zero (relative 3e-3). Status: validated (reference: x[1] to x[3] heat balances of the volumes, solved outside Modelica; x[4] effectiveness of one shell pass and two tube passes, Incropera and DeWitt, chapter 11).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1000.0,
+                "value": 104675.8156,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1000.0,
+                "value": 107521.7573,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1000.0,
+                "value": 334.683348,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1000.0,
+                "value": 110565.793,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }

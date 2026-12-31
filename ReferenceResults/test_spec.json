@@ -2175,12 +2175,12 @@
         "description": "regression lock; the example holds no RELAP data. Before the 10 % flow step at 2000 s the temperatures agree within 1e-6 with inlet enthalpy plus heat minus g*dz (CoolProp's IF97) and the pressure drops (static head plus Colebrook) within 1e-4 by hand; The response in between is not verified. Scored from 1500 s, tolerance 1e-3 of the window range, because the film coefficient (half Chen's correlation, whose boiling part is zero here, with a wrong flow factor) is suspect; replacing it by Dittus-Boelter moves no scored variable by more than 7e-4. Wall temperature and wall heat flow are not tracked"
       },
       "simulation": {
-        "tolerance": 1e-06,
+        "tolerance": 5e-07,
         "timeout": 240
       },
       "backends": {
         "OpenModelica": {
-          "timeout": 900
+          "timeout": 1500
         }
       },
       "metrics": {
