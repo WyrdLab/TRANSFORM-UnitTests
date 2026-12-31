@@ -2520,7 +2520,10 @@
         "upperPlenum.medium.T",
         "lowerPlenum_outer.medium.T",
         "IHX[1].tube.mediums[1].T",
-        "IHTS[1].AHX[1].AHX.shell.port_a.m_flow"
+        "IHTS[1].AHX[1].AHX.shell.port_a.m_flow",
+        "lowerPlenum_outer.port_b[1].p",
+        "IHTS[1].pump.port_b.p",
+        "DRACS[1].pump.port_b.p"
       ],
       "backends": {
         "OpenModelica": {
