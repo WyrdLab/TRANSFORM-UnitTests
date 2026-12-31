@@ -1,7 +1,7 @@
 within TRANSFORMTest.Fluid.TraceSubstances;
 model ColdTrap_Balance "Separator whose fractions follow the temperature, with a volume that collects the substances"
   extends TRANSFORM.Fluid.TraceComponents.Examples.ColdTrap_Test(unitTests(n=5, x=cat(1, trap.port_b.C_outflow*1e6, {1e6*(sum(store.mC) + sum(cooler.mC) + left)})));
-  Real left(start=0, fixed=true) "Amount that has left through the outlet";
+  Real left(start=0, fixed=true, nominal=1e-6) "Amount that has left through the outlet";
 equation
   der(left) = -trap.port_b.m_flow*sum(trap.port_b.C_outflow);
   annotation (experiment(StopTime=1200, Tolerance=1e-6, __Dymola_Algorithm="Dassl"),
