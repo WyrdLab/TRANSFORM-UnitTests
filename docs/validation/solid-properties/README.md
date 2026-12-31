@@ -16,7 +16,7 @@ Beryllium changes its structure at 1527 K. The heat this takes, 760 kJ/kg, is sp
 enthalpy, so both contain it. At 1560 K, the melting point, all of it is taken up.
 
 The metal fuels `UZr` and `UPuZr` do the same with their changes of structure, 20 kJ/kg at 940 to 1000 K and 39 kJ/kg at 600 to 650 °C. A solver could step over such a narrow range and lose its heat. In
-these materials and in beryllium, `BaseProperties` has the variable `region`, which changes at the start, the middle and the end of the range and so makes the solver stop there.
+these materials and in beryllium, `BaseProperties` has the variable `region`, which changes at the start, the middle and the end of the range and so makes the solver stop there. The rods of `Cylinder_FD` do not use it.
 
 `PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
 
@@ -61,7 +61,7 @@ $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
 | UPuZr, 18.4 and 14.7 % plutonium | conductivity | measured, INL/EXT-15-36520 Rev. 3, Table 33 | 200 to 900 °C | within 12 % and 10 % |
 | B4C | heat capacity, enthalpy | NIST-JANAF, table C-008 | 400 / 600 / 1000 to 2600 K | within 2.5 % / 1 % / 0.2 % |
 | B4C | conductivity | NUREG/CR-6150, Vol. 4, Eqs. 8-8 and 8-9 | 300 to 2600 K | none, same equations |
-| Concrete | heat capacity, enthalpy, conductivity | NUREG/CR-7031, Eqs. 2.118 to 2.121 and 2.87 | 20 to 940 °C | none, same equations |
+| Concrete | heat capacity, enthalpy, conductivity | NUREG/CR-7031, Eqs. 2.118 to 2.121 and 2.87; Eq. 2.120 with 1000 where 900 is printed, so that it joins Eq. 2.119 | 20 to 940 °C | none, same equations |
 | B4C, concrete | density | PNNL-15870 | constant | none |
 | Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |

@@ -34,7 +34,7 @@ model SolidBlocks_Heated "Blocks of metal fuel, boron carbide, concrete and bery
   annotation (experiment(StopTime=100, Interval=0.5, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test: five blocks of 1 litre are heated evenly with 18 to 60 kW, from 25 &deg;C, beryllium from 1400 K.</p>
-<p>x[1] to x[4]: temperature [K] of U-10Zr, U-15Pu-10Zr, boron carbide, concrete and beryllium. x[6]: number of the region of U-10Zr, of U-15Pu-10Zr times 10 and of beryllium times 100. The solver has to stop at every start of a region; otherwise it can pass over the heat of a change of structure.</p>
+<p>x[1] to x[5]: temperature [K] of U-10Zr, U-15Pu-10Zr, boron carbide, concrete and beryllium. x[6]: number of the region of U-10Zr, of U-15Pu-10Zr times 10 and of beryllium times 100. The solver has to stop at every start of a region; otherwise it can pass over the heat of a change of structure.</p>
 <p>Status: validated (reference: energy balance, mass at 25 &deg;C times enthalpy equals the heat supplied, solved for the temperature outside Modelica; the regions follow from these temperatures).</p>
 </html>"));
 end SolidBlocks_Heated;

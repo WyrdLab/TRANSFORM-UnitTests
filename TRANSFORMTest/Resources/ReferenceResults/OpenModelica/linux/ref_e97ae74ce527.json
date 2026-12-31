@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Beryllium_StructureChange",
   "status": "active",
   "date_added": "2026-12-31T05:32:23.654875+00:00",
-  "last_updated": "2026-12-31T05:32:23.654875+00:00",
+  "last_updated": "2026-12-31T05:53:30.553334+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.001,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:32:17+00:00"
+    "run_started": "2026-12-31T05:53:23+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.012341952000000002,
-      "backend": 0.019276008,
-      "simcode": 0.0040712330000000005,
-      "templates": 0.01416763,
-      "compile": 0.32377229700000004,
-      "simulation": 0.014137765,
-      "total": 0.387881847,
-      "translation_wall": 0.37,
+      "frontend": 0.007010000000000001,
+      "backend": 0.011707897,
+      "simcode": 0.0032171020000000003,
+      "templates": 0.015219978,
+      "compile": 0.5043906920000001,
+      "simulation": 0.011557593000000001,
+      "total": 0.553198112,
+      "translation_wall": 0.54,
       "sim_wall": 0.01,
-      "other_wall": 0.27,
-      "total_wall": 0.66
+      "other_wall": 0.3,
+      "total_wall": 0.85
     },
     "translation": {
       "continuous_time_states": 1

@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.SolidBlocks_Heated",
   "status": "active",
   "date_added": "2026-12-31T05:24:58.495070+00:00",
-  "last_updated": "2026-12-31T05:28:55.923134+00:00",
+  "last_updated": "2026-12-31T05:53:30.567683+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:28:49+00:00"
+    "run_started": "2026-12-31T05:53:23+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.027894304,
-      "backend": 0.086803579,
-      "simcode": 0.047370590000000004,
-      "templates": 0.060781699,
-      "compile": 0.377870617,
-      "simulation": 0.017627644,
-      "total": 0.618500068,
-      "translation_wall": 0.6,
+      "frontend": 0.015579393,
+      "backend": 0.046825298,
+      "simcode": 0.012310985,
+      "templates": 0.048491645,
+      "compile": 0.37087124799999993,
+      "simulation": 0.017764196,
+      "total": 0.51196032,
+      "translation_wall": 0.49,
       "sim_wall": 0.02,
-      "other_wall": 0.3,
-      "total_wall": 0.92
+      "other_wall": 0.03,
+      "total_wall": 0.54
     },
     "translation": {
       "continuous_time_states": 5

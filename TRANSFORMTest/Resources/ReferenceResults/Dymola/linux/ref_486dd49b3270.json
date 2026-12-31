@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.SolidBlocks_Heated",
   "status": "active",
   "date_added": "2026-12-31T05:25:01.901321+00:00",
-  "last_updated": "2026-12-31T05:28:59.608362+00:00",
+  "last_updated": "2026-12-31T05:53:35.914812+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:28:49+00:00"
+    "run_started": "2026-12-31T05:53:22+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00326,
+      "cpu_time_integration": 0.00334,
       "result_points": 218,
       "accepted_steps": 294,
       "f_evaluations": 491,
@@ -90,18 +90,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.36,
+      "translation_wall": 2.34,
       "sim_wall": 0.02,
-      "other_wall": 0.03,
-      "total_wall": 2.41
+      "other_wall": 0.02,
+      "total_wall": 2.38
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0034759999252855778,
-      "min": 0.00021300000662449747,
-      "max": 0.0034759999252855778
+      "final": 0.003579000011086464,
+      "min": 0.00023099999816622585,
+      "max": 0.003579000011086464
     },
     {
       "name": "EventCounter",
