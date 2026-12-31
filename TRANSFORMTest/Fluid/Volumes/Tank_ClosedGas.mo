@@ -9,7 +9,7 @@ model Tank_ClosedGas "Closed tanks: one is fed until little gas is left, one is 
     redeclare package Medium = Simple,
     nPorts=1,
     redeclare model Geometry = Shapes.Cylinder (length=2, r_inner=0.5),
-    closedGas=true,
+    use_closedGas=true,
     p_start=1e5,
     level_start=0.4,
     T_start=300,
@@ -18,7 +18,7 @@ model Tank_ClosedGas "Closed tanks: one is fed until little gas is left, one is 
     redeclare package Medium = Water,
     nPorts=1,
     redeclare model Geometry = Shapes.Cylinder_hemisphericalHeads (length=0, r_inner=1),
-    closedGas=true,
+    use_closedGas=true,
     n_gas=1.4,
     p_start=30e5,
     level_start=1,
@@ -28,7 +28,7 @@ model Tank_ClosedGas "Closed tanks: one is fed until little gas is left, one is 
     redeclare package Medium = Simple,
     nPorts=1,
     redeclare model Geometry = Shapes.Cylinder (length=5, r_inner=0.5),
-    closedGas=true,
+    use_closedGas=true,
     p_start=1e5,
     level_start=4,
     T_start=300,
@@ -77,9 +77,9 @@ equation
   connect(R_drain.port_b, drained.ports[1]) annotation (Line(points={{57,-30},{50,-30},{50,0},{70,0},{70,10}}, color={0,127,255}));
   annotation (experiment(StopTime=600, Interval=1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for <code>closedGas</code> of <code>Tank</code>.</p>
+<p>Validation test for <code>use_closedGas</code> of <code>Tank</code>.</p>
 <p>x[1], x[2]: level in m and gas pressure in bar of a tank that is fed from 200 bar until 0.4 % of it is left for the gas. x[3], x[4]: the same for a sphere of water at 30 bar that takes in 5 kg/s for 300 s and gives it off again, with gas that is compressed fast
-(<code>n_gas = 1.4</code>). x[5], x[6]: the same for a tank that drains into 1 bar while the pressure of its gas falls. x[7]: pressure in bar of a gas volume above a tank with <code>closedGas = false</code>, which starts at its own <code>p_start</code> and is compressed without heat transfer.</p>
+(<code>n_gas = 1.4</code>). x[5], x[6]: the same for a tank that drains into 1 bar while the pressure of its gas falls. x[7]: pressure in bar of a gas volume above a tank with <code>use_closedGas = false</code>, which starts at its own <code>p_start</code> and is compressed without heat transfer.</p>
 <p>Status: validated (reference: balances of mass and energy with the gas law, solved outside Modelica).</p>
 </html>"));
 end Tank_ClosedGas;

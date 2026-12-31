@@ -117513,7 +117513,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tank_ClosedGas",
-      "description": "Tank with closedGas: fed from 200 bar until 0.4 % of it is left for the gas, level and gas pressure in bar (x[1], x[2]); the same for a sphere of water at 30 bar that is filled and emptied fast (x[3], x[4]) and for a tank that drains into 1 bar (x[5], x[6]); pressure of a gas volume above a Tank without closedGas that starts at 3 bar (x[7]), relative 1e-5, x[4] 1e-4: the little gas left magnifies the density of the water. Status: validated (reference: balances of mass and energy with the gas law, solved outside Modelica).",
+      "description": "Tank with use_closedGas: fed from 200 bar until 0.4 % of it is left for the gas, level and gas pressure in bar (x[1], x[2]); the same for a sphere of water at 30 bar that is filled and emptied fast (x[3], x[4]) and for a tank that drains into 1 bar (x[5], x[6]); pressure of a gas volume above a Tank without use_closedGas that starts at 3 bar (x[7]), relative 1e-5, x[4] 1e-4: the little gas left magnifies the density of the water. Status: validated (reference: balances of mass and energy with the gas law, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
