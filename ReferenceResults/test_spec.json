@@ -1189,6 +1189,21 @@
       }
     },
     {
+      "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.waterTankPumpTest",
+      "variables": [
+        "circulator.m_flow",
+        "circulator.omega",
+        "circulator.tau",
+        "tank.level"
+      ],
+      "comparison": {
+        "description": "A TurboPump fills a tank against a growing level, then its torque falls and the water flows back while the pump still turns forwards. Flow, speed and torque of the pump and the level are compared with the baseline, simulation tolerance 1e-6. Regions 1, 2 and 8 of the pump map are reached. Status: regression-locked only."
+      },
+      "simulation": {
+        "tolerance": 1e-06
+      }
+    },
+    {
       "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.Pump_Controlled_Test",
       "variables": [
         "unitTests.x[1]",

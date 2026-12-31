@@ -16,6 +16,7 @@ model MoltenSalt_PumpStartStop "Delayed neutrons drift out of the core when the 
     parameter SI.Time taus[:] "Time that the salt stays in each part of the core at full flow";
     parameter Real shares[size(taus, 1)] "Share of the fissions in each part of the core";
     parameter SI.Time tau_loop "Time in the rest of the circuit";
+    parameter Boolean use_worth=false "= true to let a neutron count as much as the flux where it is born, false to count all the same";
     parameter Integer nPart=5 "Volumes in each part of the core";
     parameter Integer nLoop=12 "Volumes in the rest of the circuit";
     parameter Real speed_min=1e-3 "Flow left when the pump stands still, over full flow; at exactly zero the solver does not get on";
@@ -26,13 +27,14 @@ model MoltenSalt_PumpStartStop "Delayed neutrons drift out of the core when the 
     parameter Real Cs_start[nCore,6]={{kinetics.betas_start[j]/kinetics.lambdas_start[j]*kinetics.nu_bar_start*kinetics.Q_nominal/kinetics.w_f_start*shares[div(i - 1, nPart) + 1]
         /(V_flow*taus[div(i - 1, nPart) + 1]*Medium.density_pTX(1.5e5, T, Medium.X_default)) for j in 1:6} for i in 1:nCore} "Precursors per kg of salt at rest: as many decay as are made";
     input Real speed "Flow over full flow";
-    Real loss=kinetics.Beta - sum(kinetics.lambdas[j]*sum(core.mCs[:, j]) for j in 1:6)*kinetics.w_f_start/(kinetics.nu_bar_start*kinetics.Q_nominal)
+    Real loss=kinetics.Beta - sum(kinetics.lambdas[j]*sum(kinetics.weights .* core.mCs[:, j]) for j in 1:6)*kinetics.w_f_start/(kinetics.nu_bar_start*kinetics.Q_nominal)
       "Reactivity that the rod has to add to hold the power";
     Real Q_ratio=kinetics.Q_fission/kinetics.Q_nominal "Power over its start value; 1 while the rod holds the reactor critical";
     TRANSFORM.Nuclear.ReactorKinetics.PointKinetics_L1_atomBased_external kinetics(
       nV=nCore, Q_nominal=10, Lambda_start=2.6e-4,
       redeclare record Data = Precursors,
       SF_Q_fission={shares[div(i - 1, nPart) + 1]/nPart for i in 1:nCore},
+      importances={if use_worth then shares[div(i - 1, nPart) + 1]/taus[div(i - 1, nPart) + 1] else 1 for i in 1:nCore},
       energyDynamics=TRANSFORM.Types.Dynamics.FixedInitial,
       Vs=core.Vs, mCs=core.mCs, rho_input=loss) "Point kinetics with the precursors of the core volumes";
     TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface core(
@@ -68,6 +70,7 @@ model MoltenSalt_PumpStartStop "Delayed neutrons drift out of the core when the 
         t_off + 6,0.13; t_off + 7,0.1; t_off + 8,0.085; t_off + 9,0.065; t_off + 10,0.05; t_off + 11,0.03; t_off + 12,0; t_off + 200,0]) "Measured speed of the fuel pump";
   Circuit channels(taus={8.46}, shares={1}, tau_loop=16.73, nPart=12, nLoop=20, speed=speed.y[1]) "Core: only the graphite with its fuel channels";
   Circuit vessel(taus={4.58,8.46,4.24}, shares={0.03,0.91,0.06}, tau_loop=7.91, speed=speed.y[1]) "Core: lower plenum, channels, upper plenum";
+  Circuit vesselWorth(use_worth=true, taus={4.58,8.46,4.24}, shares={0.03,0.91,0.06}, tau_loop=7.91, speed=speed.y[1]) "The same core; a neutron counts as much as the flux where it is born";
   discrete Real loss_before[2](each start=1, each fixed=true) "Reactivity just before the pump stops: channels, vessel";
   Real share_channels=if time > t_off - 1 then channels.loss/loss_before[1] else 0 "After the stop: reactivity over its value before, core = channels";
   Real share_vessel=if time > t_off - 1 then vessel.loss/loss_before[2] else 0 "After the stop: reactivity over its value before, core = channels and plenums";
