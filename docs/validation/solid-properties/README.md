@@ -15,7 +15,7 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 Beryllium changes its structure at 1527 K. The heat this takes, 760 kJ/kg, is spread over 33 K to both sides with `Math.spliceTanh`, and the heat capacity is the derivative of that
 enthalpy, so both contain it. At 1560 K, the melting point, all of it is taken up.
 
-The metal fuels `UZr` and `UPuZr` do the same with their changes of structure, 20 kJ/kg at 940 to 1000 K and 39 kJ/kg at 600 to 650 °C. A solver could step over such a narrow range and lose its heat. In
+The metal fuels `UZr` and `UPuZr` do the same with their changes of structure, 20 kJ/kg at 940 to 1000 K and about 30 kJ/kg at 600 to 650 °C. A solver could step over such a narrow range and lose its heat. In
 these materials and in beryllium, `BaseProperties` has the variable `region`, which changes at the start, the middle and the end of the range and so makes the solver stop there. The rods of `Cylinder_FD` do not use it.
 
 `PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
