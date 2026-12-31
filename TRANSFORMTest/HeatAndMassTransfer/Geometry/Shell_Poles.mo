@@ -3,7 +3,7 @@ model Shell_Poles "Conduction from pole to pole of a thin spherical shell: nothi
   extends TRANSFORM.Icons.Example;
   package Mat = TRANSFORM.Media.Solids.CustomSolids.Lambda_50_d_7990_cp_500;
   package Geo = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
-  package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
+  package DM = TRANSFORM.HeatAndMassTransfer.DiscretizedModels;
   import Modelica.Constants.pi;
   constant Integer n=6 "Volumes from pole to pole";
   model Shell "Insulated shell with the pattern cos(phi) at the start"

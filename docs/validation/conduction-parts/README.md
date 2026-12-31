@@ -1,6 +1,6 @@
 # Heat of a current, changing areas at a wall, and the finite difference cylinder
 
-This page covers parts of `TRANSFORM.HeatAndMassTransfer.DiscritizedModels`: the heat of an electric current
+This page covers parts of `TRANSFORM.HeatAndMassTransfer.DiscretizedModels`: the heat of an electric current
 (`BaseClasses.Dimensions_1/2/3.OhmicHeatGeneration`), and from the package `ClassicalMethod` the connection of zones of
 changing area to a wall (`Interfaces.VariableArea`), convection at an end face
 (`BoundaryConditions.Convection_constantArea_2DCyl`) and the cylinder `Cylinder_FD`.
@@ -60,7 +60,7 @@ In the `AxVolCentered` methods the first and the last node lie at the centers of
 
 ## Tests
 
-All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
+All in `TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels`.
 
 | Test | What it checks | Result |
 | --- | --- | --- |

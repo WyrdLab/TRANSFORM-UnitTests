@@ -631,7 +631,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.FuelTest",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Examples.FuelTest",
       "variables": [
         "Fuel.solutionMethod.Ts[1,25]",
         "Gap.solutionMethod.Ts[1,25]",
@@ -643,7 +643,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.Winding",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Examples.Winding",
       "variables": [
         "Winding.solutionMethod.Ts[10,1]",
         "Winding.solutionMethod.Ts[1,20]",
@@ -655,7 +655,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.Winding_VariableSpacing",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Examples.Winding_VariableSpacing",
       "variables": [
         "Winding.solutionMethod.Ts[30,1]",
         "Winding.solutionMethod.Ts[1,40]",
@@ -672,7 +672,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Examples.variableArea_Test3",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Examples.variableArea_Test3",
       "variables": [
         "Winding.solutionMethod.Ts[1,1]",
         "Winding.solutionMethod.Ts[30,2]",
@@ -684,7 +684,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Interfaces.Examples.ScalePower_Test",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Interfaces.Examples.ScalePower_Test",
       "variables": [
         "heatCapacitor_Right.T",
         "heatCapacitor_Left.T",
@@ -696,7 +696,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Figure_1_8_UniformThermalEnergyGeneration_Plane",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod.Examples.Figure_1_8_UniformThermalEnergyGeneration_Plane",
       "variables": [
         "wall.port_a1.Q_flow",
         "wall1.unitCell[1].T",
@@ -709,7 +709,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Winding_123D",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod.Examples.Winding_123D",
       "variables": [
         "winding.unitCell[6,3,1].T",
         "winding.unitCell[1,1,5].T",
@@ -726,7 +726,7 @@
       }
     },
     {
-      "model": "TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod.Examples.Winding_12D",
+      "model": "TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod.Examples.Winding_12D",
       "variables": [
         "winding.unitCell[5,1].T",
         "winding.unitCell[1,10].T",

@@ -1,6 +1,6 @@
 # Heat stored by walls and solid volumes
 
-The solids of `TRANSFORM.HeatAndMassTransfer` (`DiscritizedModels.Conduction_1D/2D/3D`, `HMTransfer_1D/2D/3D`, the volumes and
+The solids of `TRANSFORM.HeatAndMassTransfer` (`DiscretizedModels.Conduction_1D/2D/3D`, `HMTransfer_1D/2D/3D`, the volumes and
 walls in `Volumes`, and the finite difference cylinder `ClassicalMethod.Cylinder_FD` of the fuel models) store the heat of a
 fixed mass, also when the density falls with temperature or when the size changes in time.
 
@@ -46,7 +46,7 @@ $$T_{1,i} = \frac{\sum_j m_{ij} T_{ij}}{\sum_j m_{ij}}, \qquad T_{2,j} = \frac{\
 
 ## Tests
 
-All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
+All in `TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels`.
 
 | Test | What it checks | Result |
 | --- | --- | --- |

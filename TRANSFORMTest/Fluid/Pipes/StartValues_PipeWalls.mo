@@ -4,7 +4,7 @@ model StartValues_PipeWalls "Heated pipe walls with start values given for the r
   import Modelica.Fluid.Types.Dynamics;
   package Medium = TRANSFORM.Media.Fluids.Sodium.ConstantPropertyLiquidSodium (extraPropertiesNames={"Tritium"}, C_nominal={1e-3});
   package Mat = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_8000_cp_500;
-  package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_2;
+  package DM = TRANSFORM.HeatAndMassTransfer.DiscretizedModels.BaseClasses.Dimensions_2;
   package Geo = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.DistributedVolume_1D;
   parameter Real q(unit="W/m3")=2e6 "Heat source of the walls, 0.5 K/s";
   TRANSFORM.Fluid.Pipes.GenericPipe_wWall_wTraceMass pipe(

@@ -35,7 +35,7 @@ model Pressurizer_Surge "Water pushed into, and drawn from, a small tank of stea
       massDynamics=Dynamics.FixedInitial,
       p_start=p_start,
       Vfrac_liquid_start=level_start/H) "Water and steam" annotation (Placement(transformation(extent={{-20,-20},{20,20}})));
-    TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_1D wall(
+    TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_1D wall(
       redeclare package Material = TRANSFORM.Media.Solids.SS304,
       redeclare model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=10, length_x=s_wall, length_y=A_wall/w, length_z=w),
       energyDynamics=Dynamics.FixedInitial,

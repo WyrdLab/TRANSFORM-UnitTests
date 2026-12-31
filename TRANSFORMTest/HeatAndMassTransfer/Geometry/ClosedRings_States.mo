@@ -3,7 +3,7 @@ model ClosedRings_States "Closed rings of unequal sectors in 2-D and 3-D, for ea
   extends TRANSFORM.Icons.Example;
   package Mat = TRANSFORM.Media.Solids.CustomSolids.Lambda_50_d_7990_cp_500;
   package Geo = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
-  package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
+  package DM = TRANSFORM.HeatAndMassTransfer.DiscretizedModels;
   model Ring_3D "The ring as 3-D geometry with the sectors along dimension 1 or 3, which no shape of the library has"
     extends Geo.PartialGeometry_3D(final ns=if dim == 1 then {n,1,1} else {1,1,n}, final figure=2);
     parameter Integer dim(min=1, max=3) "Dimension of the sectors, 1 or 3";

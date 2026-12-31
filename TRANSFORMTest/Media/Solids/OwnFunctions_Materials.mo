@@ -35,7 +35,7 @@ model OwnFunctions_Materials "Materials whose conductivity or density a user rep
   parameter SI.Temperature T_b=600 "Temperature of the cold side";
   Real s=time/t_unit "Input, from 0 to 1";
   SI.Temperature T=600 + 900*s "Temperature for the functions";
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_1D plate(
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_1D plate(
     redeclare package Material = Fuel,
     redeclare model Geometry = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models.Plane_1D (nX=4, length_x=0.01, length_y=2, length_z=0.5),
     T_a1_start=640,

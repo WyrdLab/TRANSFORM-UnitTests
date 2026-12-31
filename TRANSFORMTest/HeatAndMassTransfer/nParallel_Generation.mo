@@ -3,7 +3,7 @@ model nParallel_Generation "Heat and mass generation in solids with nParallel ab
   extends TRANSFORM.Icons.Example;
   package Mat = TRANSFORM.Media.Solids.CustomSolids.Lambda_1_d_7990_cp_500;
   package Geo = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
-  package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
+  package DM = TRANSFORM.HeatAndMassTransfer.DiscretizedModels;
   package BC = TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat;
   parameter Real q_ppp = 1e6 "Heat generation per unit volume [W/m3]";
   parameter Real n_ppp = 1 "Mass generation per unit volume [mol/(m3.s)]";

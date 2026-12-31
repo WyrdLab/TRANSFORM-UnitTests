@@ -27,7 +27,7 @@ model Sphere_3D_UnequalCounts
   parameter Integer nPhi=6;
   parameter SI.Temperature T0=500;
   parameter SI.TemperatureDifference dT=100;
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_3D shell(
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_3D shell(
     redeclare package Material = Mat,
     redeclare model Geometry = Geo.Sphere_3D(nR=1, nTheta=nTheta, nPhi=nPhi, r_inner=0.99, r_outer=1.01),
     Ts_start={{{T0 + dT*sin((k - 0.5)*pi/nPhi)*cos((j - 0.5)*2*pi/nTheta) for k in 1:nPhi} for j in 1:nTheta}})

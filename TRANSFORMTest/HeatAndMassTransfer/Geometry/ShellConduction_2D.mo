@@ -15,12 +15,12 @@ model ShellConduction_2D
   parameter SI.TemperatureDifference dT=100;
   final parameter Real rate=2*50/(7990*500*1^2) "Exact decay rate, 1/s (shell radius 1 m)";
 
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_2D phi_shell(
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_2D phi_shell(
     redeclare package Material = Mat,
     redeclare model Geometry = Geo.Sphere_2D_r_phi(nR=1, nPhi=nPhi, r_inner=0.99, r_outer=1.01),
     Ts_start={{T0 + dT*cos((k - 0.5)*pi/nPhi) for k in 1:nPhi}})
     "Whole shell, split from pole to pole; all ports unconnected (insulated)";
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_2D thetaPhi_shell(
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_2D thetaPhi_shell(
     redeclare package Material = Mat,
     redeclare model Geometry = Geo.Sphere_2D_theta_phi(nTheta=nTheta, nPhi=nPhi2, r_inner=0.99, r_outer=1.01),
     Ts_start={{T0 + dT*sin((k - 0.5)*pi/nPhi2)*cos((j - 0.5)*2*pi/nTheta) for k in 1:nPhi2} for j in 1:nTheta})

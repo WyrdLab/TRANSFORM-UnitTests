@@ -18,7 +18,7 @@ side; pumps took it away on the other. They measured the steady flow through the
 | --- | --- |
 | Gas before the foil | the measured pressure |
 | Uptake and release at the two surfaces | `HeatAndMassTransfer.Resistances.Mass.SolubilityInterface`: equilibrium, atoms in the metal $C = K\,p^{\,n}$ |
-| Palladium | `HeatAndMassTransfer.DiscritizedModels.HMTransfer_1D`, 5 layers, steady, one temperature |
+| Palladium | `HeatAndMassTransfer.DiscretizedModels.HMTransfer_1D`, 5 layers, steady, one temperature |
 | Chamber behind the foil | pumped at 0.1 m³/s |
 
 It is calculated twice, with two sets of data for the uptake:
