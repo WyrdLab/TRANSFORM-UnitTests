@@ -116676,7 +116676,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels",
-      "description": "TriangularSubChannel, center, edge and corner, pitch 12 to 15 mm: x[1] to x[3]: flow area, x[4] to x[6]: hydraulic diameter, x[7], x[8]: flow area and heated surface of the 42 channels between 19 pins over those of the hexagonal duct, times 1 to 2, x[9]: flow area with wires, relative 1e-6. Status: validated (reference: polygons and circles by hand).",
+      "description": "TriangularSubChannel, center, edge and corner, pitch 12 to 15 mm: x[1] to x[3]: flow area, x[4] to x[6]: hydraulic diameter, x[7], x[8]: flow area and heated surface of the 42 channels between 19 pins over those of the hexagonal duct, times 1 to 2, x[9], x[10]: flow area and wetted perimeter with wires, x[11]: wall of the duct, relative 1e-6. Status: validated (reference: polygons and circles by hand).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -116999,6 +116999,78 @@
               {
                 "time": 1.0,
                 "value": 0.003068756642,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[10]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.8986725615,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.9137347393,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.9287969172,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.943859095,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.9589212728,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[11]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.1924974226,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.25,
+                "value": 0.2075596004,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 0.2226217783,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.75,
+                "value": 0.2376839561,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 0.2527461339,
                 "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
@@ -117460,31 +117532,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 348.8230859,
+                "value": 348.4654083,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 349.9359019,
+                "value": 349.5731921,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 351.048718,
+                "value": 350.6809759,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 352.1615341,
+                "value": 351.7887597,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 353.2743501,
+                "value": 352.8965435,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117496,31 +117568,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 331.3234382,
+                "value": 333.2337041,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 331.6889422,
+                "value": 333.6220669,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 332.0544462,
+                "value": 334.0104297,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 332.4199502,
+                "value": 334.3987925,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 332.7854542,
+                "value": 334.7871553,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117568,31 +117640,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 342.4886916,
+                "value": 342.6029773,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 343.1108645,
+                "value": 343.2537217,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 343.7330374,
+                "value": 343.904466,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 344.3552103,
+                "value": 344.5552103,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 344.9773832,
+                "value": 345.2059547,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117604,31 +117676,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 328.8145618,
+                "value": 326.8189101,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 329.5929908,
+                "value": 327.5635848,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 330.3714197,
+                "value": 328.3082595,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 331.1498487,
+                "value": 329.0529343,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 331.9282777,
+                "value": 329.797609,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117640,31 +117712,31 @@
             "points": [
               {
                 "time": 0.0,
-                "value": 134719.1151,
+                "value": 193167.761,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.25,
-                "value": 136920.4867,
+                "value": 196357.7279,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.5,
-                "value": 139121.8584,
+                "value": 199547.6948,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 0.75,
-                "value": 141323.2301,
+                "value": 202737.6617,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1.0,
-                "value": 143524.6017,
+                "value": 205927.6285,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }

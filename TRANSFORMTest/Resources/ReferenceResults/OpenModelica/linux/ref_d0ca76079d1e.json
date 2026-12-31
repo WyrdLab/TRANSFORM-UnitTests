@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.CoreSubchannels.Assembly_DuctShapes",
   "status": "active",
   "date_added": "2026-12-31T06:10:57.116213+00:00",
-  "last_updated": "2026-12-31T06:10:57.116213+00:00",
+  "last_updated": "2026-12-31T06:55:36.560244+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,20 +25,20 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:10:44+00:00"
+    "run_started": "2026-12-31T06:55:22+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0052223270000000006,
-      "backend": 0.013865971000000001,
-      "simcode": 0.003240826,
-      "templates": 0.013970943000000001,
-      "compile": 0.422640689,
-      "simulation": 0.01495332,
-      "total": 0.474022308,
-      "translation_wall": 0.46,
-      "sim_wall": 0.01,
-      "other_wall": 0.26,
+      "frontend": 0.006238801,
+      "backend": 0.016492673,
+      "simcode": 0.003763114,
+      "templates": 0.017952537,
+      "compile": 0.401976494,
+      "simulation": 0.015234339000000001,
+      "total": 0.46179740700000005,
+      "translation_wall": 0.45,
+      "sim_wall": 0.02,
+      "other_wall": 0.28,
       "total_wall": 0.74
     },
     "translation": {

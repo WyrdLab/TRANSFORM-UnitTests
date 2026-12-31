@@ -25,14 +25,14 @@ model TriangularLattice_Channels "Center, edge and corner channel of a triangula
     length=2,
     rs_outer={0.005}) "Duct with two rings of pins around the center pin";
   Real n[3]={24,12,6} "Number of channels of each kind in this duct";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=9, x={bare[1].crossArea,bare[2].crossArea,bare[3].crossArea,bare[1].dimension,bare[2].dimension,bare[3].dimension,
-        n*bare.crossArea/duct.crossArea*(1 + time),n*bare.surfaceArea[1]/duct.surfaceArea[1]*(1 + time),n*wired.crossArea})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=11, x={bare[1].crossArea,bare[2].crossArea,bare[3].crossArea,bare[1].dimension,bare[2].dimension,bare[3].dimension,
+        n*bare.crossArea/duct.crossArea*(1 + time),n*bare.surfaceArea[1]/duct.surfaceArea[1]*(1 + time),n*wired.crossArea,n*wired.perimeter,n*bare.perimeter_duct})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>TriangularSubChannel</code>: the three channels of a triangular lattice with pins of 10 mm, whose pitch grows from 12 to 15 mm and whose distance to the wall from 7 to 10.5 mm.</p>
 <p>x[1], x[2], x[3]: flow area at the center, edge and corner. x[4], x[5], x[6]: hydraulic diameter of the same, in which the wall counts as wetted. x[7], x[8]: flow area and heated surface of all 42 channels between 19
-pins over those of the hexagonal duct from <code>Assembly</code>, multiplied by a factor that rises from 1 to 2. x[9]: flow area of the 42 channels when each pin carries a wire of 1.8 mm.</p>
+pins over those of the hexagonal duct from <code>Assembly</code>, multiplied by a factor that rises from 1 to 2. x[9]: flow area of the 42 channels when each pin carries a wire of 1.8 mm. x[10]: wetted perimeter of the same. x[11]: part of the wall in all 42 channels.</p>
 <p>Status: validated (reference: areas and perimeters by hand; the channels of a whole duct add up to the duct without its pins).</p>
 </html>"));
 end TriangularLattice_Channels;

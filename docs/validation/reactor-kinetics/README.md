@@ -280,7 +280,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
-| `TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels` | area and hydraulic diameter of the three channels while the pitch grows; their sum over a duct with 19 pins, bare and with wires | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels` | area and hydraulic diameter of the three channels while the pitch grows; their sums over a duct with 19 pins, bare and with wires, and the wall of this duct | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Assembly_DuctShapes` | six duct shapes that grow | area and perimeter of the polygons, within 1e-6 |
 | `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_DuctWall` | the three core models with heat through the duct | heat balance of each volume, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Assembly_PowerProfile` | a square duct that grows and a hexagonal one with wire wrap and pins that grow, both with some pins without fuel; `GenericPowerProfile` | by hand, within 1e-6 |
