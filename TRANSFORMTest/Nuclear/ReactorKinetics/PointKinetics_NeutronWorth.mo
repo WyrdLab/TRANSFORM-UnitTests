@@ -71,7 +71,7 @@ equation
 each volume keeps its own precursors, and the power stays where it is, whatever the neutrons are worth. Then the flow starts, the precursors move, and the power falls.
 The volumes hold xenon-135, and the reactivity from outside makes up for it.
 In the model with a list of isotopes, captures in xenon-135 and uranium-235 release energy, so that the energy per fission neutron differs between the volumes by up to 17 %; as xenon decays
-there, the power rises by 0.03 % before the flow starts.</p>
+there, the power rises by 0.09 % before the flow starts.</p>
 <p>x[1], x[2]: fission power over that at the start, without and with a list of isotopes. x[3], x[4]: weight of the delayed neutrons of the first and of the third volume. x[5]: fission power of a third model without a power
 balance over time, below critical with a neutron source, with the precursors of the first.</p>
 <p>Status: validated (reference: neutrons counted with their worth and precursors balanced in atoms, written separately and integrated with scipy).</p>

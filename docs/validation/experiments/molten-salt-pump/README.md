@@ -2,7 +2,7 @@
 
 **In short:** in a reactor with liquid fuel, part of the delayed neutrons is lost, because the salt carries their precursors out of the core. In the Molten Salt
 Reactor Experiment this cost 0.212 % of reactivity. TRANSFORM gives **0.28 % when only the graphite channels count as core, and 0.12 % when the two plenums count fully as well**:
-the measurement lies between. With every part of the vessel weighted by its neutron flux it gives 0.25 %, or up to 0.29 % with another shape of the flux along the channels. After the pump stops, the loss dies away as measured, from 5 s on within 8 % of its start value. **After the pump starts, the calculated loss comes too early.**
+the measurement lies between. With every part of the vessel weighted by its neutron flux it gives 0.25 % for a flux that is flat along the channels; the exact calculation gives 0.26 to 0.29 %, depending on that shape. After the pump stops, the loss dies away as measured, from 5 s on within 8 % of its start value. **After the pump starts, the calculated loss comes too early.**
 
 ![Reactivity over time after the pump starts and after it stops, measured and calculated](figure.svg)
 
@@ -31,7 +31,7 @@ so that the power stayed the same. The movement of the rod shows how much reacti
 | Measured loss | from the position of the control rod: 0.212 % is the change from pump off to pump on, and every inch in between counts the same |
 
 **Unless it is told otherwise, the kinetics model counts a delayed neutron the same wherever it is born in the volumes given to it.** In the real reactor, one from a plenum is worth less than one from
-the middle of the core. That is why the first two choices bracket the measurement. Choice 3 takes the worth to be proportional to the flux. It uses the published shares and times only, and takes the flux as flat along the channels; that shape was not published with them.
+the middle of the core. That is why the first two choices bracket the measurement. Choice 3 takes the worth to be proportional to the flux. It uses the published shares and times only, and takes the flux as flat along the channels.
 
 ## Results
 
@@ -55,6 +55,7 @@ the middle of the core. That is why the first two choices bracket the measuremen
   | --- | --- |
   | flat | 0.256 % |
   | half a sine wave, 20 % longer than the channels at each end | 0.257 % |
+  | the same, 13 % longer, the shape in ORNL-TM-0380 | 0.263 % |
   | the same, 10 % longer | 0.266 % |
   | the same, zero at the ends | 0.291 % |
 
@@ -82,6 +83,7 @@ The exact calculation gives 0.290 %, 0.118 % and 0.256 % with the pump running, 
 
 - B. E. Prince, S. J. Ball, J. R. Engel, P. N. Haubenreich, T. W. Kerlin. *Zero-Power Physics Experiments on the Molten-Salt Reactor Experiment.* ORNL-4233, Oak Ridge National Laboratory, 1968.
   Loss: section 3.6. Precursor data: Table 2. Pump and rod over time: Figures 22 to 24, read from the figures.
+- P. N. Haubenreich. *Prediction of Effective Yields of Delayed Neutrons in MSRE.* ORNL-TM-0380, Oak Ridge National Laboratory, 1962. Shape of the flux along the channels.
 - S. J. Ball, T. W. Kerlin. *Stability Analysis of the Molten-Salt Reactor Experiment.* ORNL-TM-1070, Oak Ridge National Laboratory, 1965. Times in the circuit.
 - E. L. Compere. *Fission Product Behavior in the Molten Salt Reactor Experiment.* ORNL-4865, Oak Ridge National Laboratory, 1975. Volumes and fission shares of the plenums, as cited in
   D. de Wet, M. S. Greenwood, *Status Report on the MSRE TRANSFORM Model*, ORNL/TM-2019/1359.
