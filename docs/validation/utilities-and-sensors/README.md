@@ -20,6 +20,8 @@
 - `TRANSFORM.Fluid.Sensors.MassFractionsTwoPort` gives the mass fraction of one substance on the side the
   fluid comes from. The substance is one of the independent mass fractions `Xi` of the medium; in a medium
   where these are reduced by one, the last substance cannot be chosen.
+- `TRANSFORM.Fluid.BoundaryConditions.Boundary_px` and `MassFlowSource_x` give off fluid of the specific enthalpy $h_{liq}(p) + x\,(h_{vap}(p) - h_{liq}(p))$ for a vapor quality $x$, with the values of the
+  saturation at the pressure of their port. The equation also holds for $x$ below 0 and above 1.
 - `TRANSFORM.HeatAndMassTransfer.Sensors.HeatFlowRate` sits in the path of a heat flow and passes it on unchanged, at one temperature.
   `RelativeTemperature` gives $T_a - T_b$ and takes no heat. The sensor of the same name in `TRANSFORM.Fluid.Sensors` does this for the fluids that arrive at two connections,
   or $T_b - T_a$ with `refPort_a = false`. All these differences may be negative.
@@ -39,6 +41,7 @@
 | `TRANSFORMTest.Fluid.Sensors.MassFractionsTwoPort_Substance` | moist air and a flue gas of six components, flow in both directions; a medium whose last substance has the name of the first | the mass fraction of the boundary the fluid comes from, within 1e-6 |
 | `TRANSFORMTest.HeatAndMassTransfer.Sensors_HeatAndTemperature` | a heat flow through a resistance that turns, with a second path that the sensor must not see; a temperature difference that changes its sign (see below) | temperature difference over resistance by hand within 1e-6 |
 | `TRANSFORMTest.Fluid.Sensors.RelativeTemperature_Signs` | water of 290 to 330 K beside water of 310 K, both directions of the difference (see below) | by hand within 1e-6 |
+| `TRANSFORMTest.Fluid.Boundaries.Boundaries_VaporQuality` | the two boundaries with a vapor quality, water and R134a: quality from -0.2 to 1.2 at a fixed pressure, and 0.3 while the pressure rises to 43 and 23 bar | IAPWS-IF97 and the equation of state of R134a in CoolProp, within 1e-5 |
 | `TRANSFORMTest.Utilities.MolarMass_Mixtures` | seven gases, in equal parts at the start, and a salt of LiF, NaF and KF; sums that are not exactly 1 as rounded numbers | standard atomic weights by hand within 1e-4 |
 | `TRANSFORMTest.PeriodicTable.MolarMass_Formulas` | formulas with a number before Eu and Er and with numbers of two digits; zinc and lead; a formula with spaces between its parts | standard atomic weights by hand within 2e-6 |
 | `TRANSFORMTest.Utilities.Visualizers.Displays_Limits` | dots whose values fall to zero or below on logarithmic axes; a color scale that is upside down and one with equal ends; names with running numbers from `Strings.fillNumString` | by hand within 1e-5 |
