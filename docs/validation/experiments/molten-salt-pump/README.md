@@ -2,7 +2,7 @@
 
 **In short:** in a reactor with liquid fuel, part of the delayed neutrons is lost, because the salt carries their precursors out of the core. In the Molten Salt
 Reactor Experiment this cost 0.212 % of reactivity. TRANSFORM gives **0.28 % when only the graphite channels count as core, and 0.12 % when the two plenums count fully as well**:
-the measurement lies between. **With the plenums counted by the neutron flux in them it gives 0.25 %.** After the pump stops, the loss dies away as measured, from 5 s on within 8 % of its start value. **After the pump starts, the calculated loss comes too early.**
+the measurement lies between. With every part of the vessel weighted by its neutron flux it gives 0.25 %, or up to 0.29 % with another shape of the flux along the channels. After the pump stops, the loss dies away as measured, from 5 s on within 8 % of its start value. **After the pump starts, the calculated loss comes too early.**
 
 ![Reactivity over time after the pump starts and after it stops, measured and calculated](figure.svg)
 
@@ -31,7 +31,7 @@ so that the power stayed the same. The movement of the rod shows how much reacti
 | Measured loss | from the position of the control rod: 0.212 % is the change from pump off to pump on, and every inch in between counts the same |
 
 **Unless it is told otherwise, the kinetics model counts a delayed neutron the same wherever it is born in the volumes given to it.** In the real reactor, one from a plenum is worth less than one from
-the middle of the core. That is why the first two choices bracket the measurement. Choice 3 takes the worth to be proportional to the flux. It uses the published shares and times only; nothing is fitted.
+the middle of the core. That is why the first two choices bracket the measurement. Choice 3 takes the worth to be proportional to the flux. It uses the published shares and times only, and takes the flux as flat along the channels; that shape was not published with them.
 
 ## Results
 
@@ -49,15 +49,24 @@ the middle of the core. That is why the first two choices bracket the measuremen
   make both lower: 0.33 % and 0.16 %. In the real loop, the salt mixes too.
 - **The start is too fast** in the model: the measured loss begins about 3 s later. The salt flow was not measured. The model lets it follow the pump speed at once, but the
   salt has to be set in motion first.
-- **For comparison:** the report's own calculation gives 0.30 % with the channels only, and 0.222 % with the plenums weighted by how much a neutron born there is worth, from a calculation of the fast adjoint flux. Weights from the fission shares are a first estimate: they make a neutron from a plenum
-  count too little, because the plenums hold no graphite and few fissions, but still many fast neutrons.
+- **The flux along the channels matters** for choice 3. The exact calculation, for the same shares:
+
+  | Flux along the channels | Lost reactivity |
+  | --- | --- |
+  | flat | 0.256 % |
+  | half a sine wave, 20 % longer than the channels at each end | 0.257 % |
+  | the same, 10 % longer | 0.266 % |
+  | the same, zero at the ends | 0.291 % |
+
+  All are above the measurement, by 21 to 37 %. The flat case with the five mixed volumes per part of the test gives 0.247 %.
+- **For comparison:** the report's own calculation gives 0.30 % with the channels only, and 0.222 % with the plenums weighted by how much a neutron born there is worth, from a calculation of the fast adjoint flux. Weights from the fission shares are only a first estimate.
 
 The exact calculation gives 0.290 %, 0.118 % and 0.256 % with the pump running, and for the first two the same decay after the stop within 0.005.
 
 ## What this means for a model
 
-- Give the kinetics model the whole vessel, with the worth of a neutron in each part (`importances`). With weights from the fission shares the lost reactivity is a sixth too high; an adjoint flux from a neutronics code should do better.
-- Without weights, give it the graphite region only. The loss is then about a third too high.
+- Give the kinetics model the whole vessel, with the worth of a neutron in each part (`importances`). Take the worth from the adjoint flux of a neutronics code. Weights from the fission shares gave a loss that is 21 to 37 % too high, not clearly better than the channels alone.
+- Without an adjoint flux, give it the graphite region only. The loss is then about a third too high.
 - Do not add the plenums at full weight: that hides almost half of the loss.
 - When the flow stops, the change over time is good with either choice. When it starts, the calculated loss comes seconds too early. Setting the salt in motion slowly explains only part of that: a hand calculation
   with a time constant of 3 s still gives 0.14 % after 5 s, against 0.05 % measured.
