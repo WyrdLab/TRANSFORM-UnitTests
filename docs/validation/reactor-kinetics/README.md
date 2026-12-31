@@ -242,6 +242,19 @@ With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius
 
 The channels of a box with $n \times n$ pins add up to the box without its pins.
 
+## Channels of a triangular lattice
+
+The center channel is the triangle between three pins, the edge channel the rectangle between two pins and the wall, the corner channel the kite between one pin and two walls that meet at 120°. The area of each polygon less the half, half and sixth of a
+pin in it is the flow area. The $6k^2$, $6k$ and 6 channels of a hexagonal duct with $k$ rings of pins must add up to the duct less its pins, and with wires also less the wires.
+
+## Wall of the duct with heat
+
+In steady flow the water of volume $i$ takes up the heat of the pins and gives off that of the wall:
+
+$$\dot m c_p (T_i - T_{i-1}) = s_i Q - \frac{T_i - T_w}{\frac{1}{\alpha S} + R}$$
+
+$S$ is the surface of the duct in one volume for all channels, $R$ a resistance outside of it and $T_w$ the temperature behind this. For a heated wall the last term is the given heat.
+
 ## Fuel assembly in a duct
 
 `Assembly` has the area and perimeter of the empty duct of the width $w$ over the flats, $A = w^2$ and $U = 4 w$ for a square, $A = \frac{\sqrt 3}{2} w^2$ and $U = 2 \sqrt 3\,w$ for a hexagon, and in it $n$ fuel pins with a wire of the
@@ -304,6 +317,9 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels` | area and hydraulic diameter of the three channels while the pitch grows; their sums over a duct with 19 pins, bare and with wires, and the wall of this duct | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Assembly_DuctShapes` | six duct shapes that grow | area and perimeter of the polygons, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_DuctWall` | the three core models with heat through the duct | heat balance of each volume, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Assembly_PowerProfile` | a square duct that grows and a hexagonal one with wire wrap and pins that grow, both with some pins without fuel; `GenericPowerProfile` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_SparseAndDense` | `PointKinetics_L1_powerBased_sparseMatrix` that solves for the power, and `PointKinetics_L1_powerBased` with the same fuel, after a step of reactivity: xenon, a feedback, a neutron source, decay heat, changed $\beta$ and $\Lambda$; `FissionProducts_withDecayHeat` with two changed energies | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
