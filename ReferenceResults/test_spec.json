@@ -1144,6 +1144,9 @@
       ]
     },
     {
+      "model": "TRANSFORM.HeatAndMassTransfer.Examples.PoolBelowCoverGas"
+    },
+    {
       "model": "TRANSFORM.Fluid.Machines.Examples.PumpTests.simpleHomologous",
       "variables": [
         "circulator.m_flow",
