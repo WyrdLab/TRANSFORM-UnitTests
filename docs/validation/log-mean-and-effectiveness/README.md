@@ -5,7 +5,8 @@ This page covers the log mean temperature difference that `TRANSFORM.HeatExchang
 the effectiveness of a shell and tube exchanger with several shell passes
 (`EffectivenessNTU_Relations.ShellAndTube`), counter flow with equal heat capacity rates
 (`EffectivenessNTU_Relations.ConcentricTube`), all arrangements when one fluid boils or condenses, and the
-steady exchanger built on these relations (`EffectivenessNTU_HX`).
+steady exchanger built on these relations (`EffectivenessNTU_HX`). It also has the test of the exchangers of
+mixed volumes, `Simple_HX` and `Simple_HX_A`, without heat transfer.
 
 ## Equations
 
@@ -82,6 +83,7 @@ For two streams the reference of the tests is the solution of $C_1 T_1' = -UA (T
 | `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_Arrangements` | counter flow with the hot fluid on either side, parallel flow, one and two shell passes and cross flow in its three forms, while the rates change places ($C_r$ from 0.6 through 1 to 0.63, NTU 1.4 to 2.3; with a mixed stream $C_r$ 0.3 to 0.8) | matches the temperature equations of the streams, solved outside Modelica, within 1e-6. The formula for both streams unmixed is an approximation: a temperature field on a grid gives up to 1 % less or 0.6 % more |
 | `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_RestAndReversal` | one stream stops and reverses, on either side, in counter and parallel flow and with one shell pass; both reversed; the other fluid becomes the hotter one; wet steam that evaporates | zero at rest and at equal inlets; heat flow and the temperature from the enthalpy at the port where the fluid leaves match the temperature equations of the actual direction within 1e-6; the wet steam within 1e-4 |
 | `TRANSFORMTest.HeatExchangers.EffectivenessNTU_HX_PressureLoss` | outlet temperature of wet steam that loses 3 bar in `EffectivenessNTU_HX`, on side 1 and on side 2, in both flow directions | saturation temperature at the outlet pressure (IAPWS-IF97) within 0.01 K |
+| `TRANSFORMTest.HeatExchangers.SimpleHX_NoHeatTransfer` | `Simple_HX` with a conductance and `Simple_HX_A` with heat transfer coefficients that are zero at the start and then constant; counter flow, three volumes each | no heat flow at the start; the steady one matches the balances of the volumes, solved outside Modelica, within 1e-5 |
 | `HeatExchangers.Examples.EffectivenessNTU_HX_Test` | the oil cooler of Incropera, Example 11.1, with a rising oil flow, by `EffectivenessNTU_HX` and `LMTD_HX_Q` | both give the same heat flow rate; at the start 8523 W and 60.0 and 40.2 °C (the book: 8524 W, 60 and 40.2 °C) |
 
 Not covered by a test: the warning for a fluid that boils or condenses in a part of the exchanger, more than two tube passes in a shell, one reversed stream with several shell passes, and flow that passes zero during a run in the `LMTD_HX_*` models.
