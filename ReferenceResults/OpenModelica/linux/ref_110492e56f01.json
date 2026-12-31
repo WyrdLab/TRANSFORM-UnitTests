@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Fluid.TraceComponents.Examples.ColdTrap_Test",
   "status": "active",
   "date_added": "2026-12-31T06:03:38.836668+00:00",
-  "last_updated": "2026-12-31T06:03:38.836668+00:00",
+  "last_updated": "2026-12-31T06:19:20.581429+00:00",
   "simulation": {
     "stop_time": 1200.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:03:32+00:00"
+    "run_started": "2026-12-31T06:19:14+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.086011189,
-      "backend": 0.07374797400000001,
-      "simcode": 0.014292336000000001,
-      "templates": 0.24933243700000002,
-      "compile": 0.637673849,
-      "simulation": 0.044204646,
-      "total": 1.105398573,
-      "translation_wall": 1.06,
-      "sim_wall": 0.04,
-      "other_wall": 0.18,
-      "total_wall": 1.29
+      "frontend": 0.08934320600000001,
+      "backend": 0.14775522000000002,
+      "simcode": 0.014552934000000002,
+      "templates": 0.166003814,
+      "compile": 0.6854828319999999,
+      "simulation": 0.04677983,
+      "total": 1.150059808,
+      "translation_wall": 1.1,
+      "sim_wall": 0.05,
+      "other_wall": 0.17,
+      "total_wall": 1.32
     },
     "translation": {
       "continuous_time_states": 12

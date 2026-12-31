@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Boundaries.Boundaries_VaporQuality",
   "status": "active",
   "date_added": "2026-12-31T06:03:12.615777+00:00",
-  "last_updated": "2026-12-31T06:04:12.440232+00:00",
+  "last_updated": "2026-12-31T06:18:29.082477+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:04:02+00:00"
+    "run_started": "2026-12-31T06:18:19+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.22367175500000003,
-      "backend": 0.080246814,
-      "simcode": 0.042259508,
-      "templates": 0.32677536,
-      "compile": 2.118506576,
-      "simulation": 0.29161534999999994,
-      "total": 3.083214139,
-      "translation_wall": 2.79,
-      "sim_wall": 0.29,
+      "frontend": 0.21126649500000003,
+      "backend": 0.082518978,
+      "simcode": 0.10908811800000001,
+      "templates": 0.3482290109999999,
+      "compile": 2.145945596,
+      "simulation": 0.27820173200000003,
+      "total": 3.175399133,
+      "translation_wall": 2.9,
+      "sim_wall": 0.28,
       "other_wall": 0.29,
-      "total_wall": 3.38
+      "total_wall": 3.46
     },
     "translation": {
       "continuous_time_states": 0
