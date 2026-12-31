@@ -96278,6 +96278,159 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatExchangers.Distributed_HeatFlows",
+      "description": "Heat flows in the summary of GenericDistributed_HX, GenericDistributed_HX_withMass and GenericDistributed_HX_Rwall: two exchangers in parallel with four tubes, three volumes in counter flow, the wall in balance with both fluids at the start, then hotter water into the tubes; heat into a second surface of the shell side of the first two; a fourth, GenericDistributed_HX_withMass without heat transfer to the shell side. x[1], x[2]: heat flow into the shell side and the tube side of the first; x[3], x[4]: of the second (relative 2e-3); x[5], x[6]: of the third (relative 1e-5); at 0 s and at the end, 400 s. x[7], x[8]: heat that the walls of the first and the second have taken up at 400 s (relative 3e-3); x[9]: of the fourth (relative 1e-5). Status: validated at 0 s and 400 s (reference: thermal resistances and balances of the volumes, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 88794.588,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 82132.995,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -88794.588,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": -82132.995,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 88794.588,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 82495.492,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -88794.588,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": -82495.492,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 88794.588,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 84397.741,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": -88794.588,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": -84397.741,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 179107.93,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 174745.557,
+                "tolerance": 0.003,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[9]",
+            "points": [
+              {
+                "time": 400.0,
+                "value": 207838.974,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs",
       "description": "LMTD_HX_Q in parallel flow with flows and UA0 that change with time, default start values. Heat flow x[1]: 9 and 2.3 kg/s of water, 362 and 356 K, 32 transfer units at the start; x[2]: 12 and 7 kg/s, 360 and 290 K, 190 transfer units; x[3]: 2.4 and 7 kg/s, both reversed, 310 and 356 K, 180 transfer units. At 0, 0.5 and 1 s (relative 1e-3). Status: validated (reference: effectiveness of parallel flow, calculated outside Modelica).",
       "metrics": {
