@@ -15,6 +15,9 @@ The tests check this for the materials listed as "enthalpy" below. The integrals
 Beryllium changes its structure at 1527 K. The heat this takes, 760 kJ/kg, is spread over 33 K to both sides with `Math.spliceTanh`, and the heat capacity is the derivative of that
 enthalpy, so both contain it. At 1560 K, the melting point, all of it is taken up.
 
+The metal fuels `UZr` and `UPuZr` do the same with their changes of structure, 20 kJ/kg at 940 to 1000 K and 39 kJ/kg at 600 to 650 °C. A solver could step over such a narrow range and lose its heat. In
+these materials and in beryllium, `BaseProperties` has the variable `region`, which changes at the start, the middle and the end of the range and so makes the solver stop there.
+
 `PartialSimpleAlloy_SplineBased` (molybdenum, tungsten) puts a cubic between two rows $i$ and $i+1$ of the table of the heat capacity, with the slopes $c'$ at the rows. `Math.csplineIntegral` integrates it: a whole interval of the width $\Delta$ gives
 
 $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
@@ -52,6 +55,14 @@ $$\frac{\Delta}{2}(c_i + c_{i+1}) + \frac{\Delta^2}{12}(c'_i - c'_{i+1})$$
 | UO2, 5 % porosity | density, heat capacity, conductivity, enthalpy | ORNL/TM-2000/351, Eqs. 4.1, 4.2 and 6.2 | 500 to 1500 K | none, same equations |
 | UC | density, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.80 to 2.84 | 400 to 1500 K | none, same equations |
 | UN | density at 1000 K, heat capacity, conductivity, enthalpy | IAEA-THPH, Eqs. 2.70 to 2.74 | 400 to 1500 K | none, same equations |
+| UZr, 10 % zirconium | density, heat capacity, enthalpy, conductivity | INL/EXT-15-36520 Rev. 3, Eqs. 8, 18, 28 and 39; Takahashi 1989, Table 3, above 1000 K | 300 to 1300 K | none, same equations |
+| UZr, 6 % zirconium | heat capacity | measured, Takahashi 1989, Table 3 | 300 to 1000 K | within 12 % |
+| UPuZr, 15 % plutonium, 10 % zirconium | density, heat capacity, enthalpy, conductivity | INL/EXT-15-36520 Rev. 3, Eqs. 8, 51 and 52, Tables 29 to 31; SAS4A manual, Eq. A10.2-1 | 300 to 1300 K | none, same equations |
+| UPuZr, 18.4 and 14.7 % plutonium | conductivity | measured, INL/EXT-15-36520 Rev. 3, Table 33 | 200 to 900 °C | within 12 % and 10 % |
+| B4C | heat capacity, enthalpy | NIST-JANAF, table C-008 | 400 / 600 / 1000 to 2600 K | within 2.5 % / 1 % / 0.2 % |
+| B4C | conductivity | NUREG/CR-6150, Vol. 4, Eqs. 8-8 and 8-9 | 300 to 2600 K | none, same equations |
+| Concrete | heat capacity, enthalpy, conductivity | NUREG/CR-7031, Eqs. 2.118 to 2.121 and 2.87 | 20 to 940 °C | none, same equations |
+| B4C, concrete | density | PNNL-15870 | constant | none |
 | Graphite | heat capacity | IAEA-THPH, Table 4.4 | 500 to 1500 K | within 3 % |
 | FOAMGLAS | conductivity | Owens Corning, data sheet | 10 to 204 °C | within 3 % |
 | FOAMGLAS | enthalpy | Owens Corning, heat capacity 0.77 kJ/(kg K) | 400 to 1400 K | none |
@@ -92,6 +103,10 @@ these. `evaluateWithRange` goes on along the tangent outside a range.
 | `TRANSFORMTest.Media.Solids.Rhenium_Conductivity` | conductivity of rhenium from 300 to 2600 K and its limit below 0 K | within 1 % |
 | `TRANSFORMTest.PeriodicTable.Elements_AtomicWeights` | molar mass, atomic number, number of natural isotopes | all within the differences given |
 | `TRANSFORMTest.Media.Solids.ZircHydride_Properties` | heat capacity, enthalpy and conductivity of zirconium hydride from 300 to 900 K | all within the differences given |
+| `TRANSFORMTest.Media.Solids.MetalFuels_Properties` | density, heat capacity, enthalpy and conductivity of the metal fuels from 300 to 1300 K; heat capacity and conductivity of other contents | equations within 1e-4; measured values within 12 % |
+| `TRANSFORMTest.Media.Solids.BoronCarbideConcrete_Properties` | boron carbide from 300 to 2600 K, concrete from 20 to 940 °C | all within the differences given |
+| `TRANSFORMTest.Media.Solids.SolidBlocks_Heated` | temperature of blocks of the metal fuels, boron carbide, concrete and beryllium heated with constant power, through the changes of structure; the regions of the three that change | energy balance solved outside Modelica, within 3e-4 and 1e-5 |
+| `TRANSFORMTest.Media.Solids.Beryllium_StructureChange` | temperature of a block of beryllium heated through its change of structure, with a tolerance of 1e-3 | energy balance solved outside Modelica, within 0.5 % |
 | `TRANSFORMTest.Media.Solids.Polynomials_Functions` | a cubic and a parabola fitted to five points, along a path through both ends of the range; an integral whose two limits change | polynomial by hand, least squares and difference quotients outside Modelica, within 1e-5 |
 | `TRANSFORMTest.Media.Solids.HastelloyN_HeatCapacity` | heat capacity and enthalpy of Hastelloy N from 100 to 700 °C | within 2 % and 1 % |
 
