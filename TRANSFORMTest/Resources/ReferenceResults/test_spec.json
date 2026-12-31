@@ -96572,6 +96572,123 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Summary_TemperatureProfiles",
+      "description": "Temperature profiles in the summary of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 326.0983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 405.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 380.45887,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.64516,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 366.39711,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 388.28992,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatExchangers.LMTD_HX_VaryingInputs",
       "description": "LMTD_HX_Q in parallel flow with flows and UA0 that change with time, default start values. Heat flow x[1]: 9 and 2.3 kg/s of water, 362 and 356 K, 32 transfer units at the start; x[2]: 12 and 7 kg/s, 360 and 290 K, 190 transfer units; x[3]: 2.4 and 7 kg/s, both reversed, 310 and 356 K, 180 transfer units. At 0, 0.5 and 1 s (relative 1e-3). Status: validated (reference: effectiveness of parallel flow, calculated outside Modelica).",
       "metrics": {
