@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.CoreSubchannels.Regions_DuctWall",
   "status": "active",
   "date_added": "2026-12-31T06:10:57.117565+00:00",
-  "last_updated": "2026-12-31T06:55:36.561941+00:00",
+  "last_updated": "2026-12-31T07:11:23.321431+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:55:22+00:00"
+    "run_started": "2026-12-31T07:11:08+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.724565879,
-      "backend": 2.620822442,
-      "simcode": 0.37635584599999994,
-      "templates": 1.813229468,
-      "compile": 2.081813162,
-      "simulation": 0.12396629699999995,
-      "total": 7.740902196,
-      "translation_wall": 7.62,
-      "sim_wall": 0.12,
-      "other_wall": 0.26,
-      "total_wall": 8.0
+      "frontend": 0.864987843,
+      "backend": 2.707204923,
+      "simcode": 0.288072294,
+      "templates": 2.080321611,
+      "compile": 2.421644581,
+      "simulation": 0.13400657900000001,
+      "total": 8.496385201,
+      "translation_wall": 8.36,
+      "sim_wall": 0.13,
+      "other_wall": 0.3,
+      "total_wall": 8.8
     },
     "translation": {
       "continuous_time_states": 0

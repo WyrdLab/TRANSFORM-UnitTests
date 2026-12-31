@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels",
   "status": "active",
   "date_added": "2026-12-31T06:10:57.118883+00:00",
-  "last_updated": "2026-12-31T06:55:36.564034+00:00",
+  "last_updated": "2026-12-31T07:11:23.323405+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:55:22+00:00"
+    "run_started": "2026-12-31T07:11:08+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.011005260000000001,
-      "backend": 0.027499285000000002,
-      "simcode": 0.0049065870000000004,
-      "templates": 0.014139443000000002,
-      "compile": 0.40602210399999994,
-      "simulation": 0.015434677,
-      "total": 0.479099835,
-      "translation_wall": 0.46,
+      "frontend": 0.010750260000000001,
+      "backend": 0.041765518,
+      "simcode": 0.0068948790000000005,
+      "templates": 0.015139588,
+      "compile": 0.409673677,
+      "simulation": 0.017364316,
+      "total": 0.5016846319999999,
+      "translation_wall": 0.48,
       "sim_wall": 0.02,
       "other_wall": 0.04,
-      "total_wall": 0.52
+      "total_wall": 0.55
     },
     "translation": {
       "continuous_time_states": 0

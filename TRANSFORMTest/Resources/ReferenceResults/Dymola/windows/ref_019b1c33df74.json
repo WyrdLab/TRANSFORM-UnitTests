@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.Collector_Matrix",
   "status": "active",
   "date_added": "2026-12-31T06:50:37.206162+00:00",
-  "last_updated": "2026-12-31T06:50:37.206162+00:00",
+  "last_updated": "2026-12-31T07:11:28.391571+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2026-12-31T06:50:14+00:00"
+    "run_started": "2026-12-31T07:11:06+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.001,
+      "cpu_time_integration": 0.0,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -73,17 +73,17 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.94,
+      "translation_wall": 2.47,
       "sim_wall": 0.08,
       "other_wall": 0.02,
-      "total_wall": 3.03
+      "total_wall": 2.56
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
       "final": 0.0010000000474974513,
-      "min": 0.0,
+      "min": 0.0010000000474974513,
       "max": 0.0010000000474974513
     },
     {

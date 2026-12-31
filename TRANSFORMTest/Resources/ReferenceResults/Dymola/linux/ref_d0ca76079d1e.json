@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.CoreSubchannels.Assembly_DuctShapes",
   "status": "active",
   "date_added": "2026-12-31T06:50:35.051897+00:00",
-  "last_updated": "2026-12-31T06:50:35.051897+00:00",
+  "last_updated": "2026-12-31T07:11:25.529960+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T06:50:16+00:00"
+    "run_started": "2026-12-31T07:11:08+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000551,
+      "cpu_time_integration": 0.000569,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 2.49,
-      "sim_wall": 0.03,
+      "translation_wall": 2.32,
+      "sim_wall": 0.02,
       "other_wall": 0.04,
-      "total_wall": 2.56
+      "total_wall": 2.39
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0007249999907799065,
-      "min": 0.00017100000695791095,
-      "max": 0.0007249999907799065
+      "final": 0.0007539999787695706,
+      "min": 0.00016900000628083944,
+      "max": 0.0007539999787695706
     },
     {
       "name": "EventCounter",
