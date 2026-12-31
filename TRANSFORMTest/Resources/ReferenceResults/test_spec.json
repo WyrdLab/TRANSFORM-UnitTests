@@ -117453,7 +117453,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Volumes.Tank_ClosedGas",
-      "description": "Tank with closedGas: fed from 5 bar until its gas holds the feed back, level and gas pressure in bar (x[1], x[2]); the same for a sphere of water at 30 bar that is filled and emptied fast (x[3], x[4]) and for a tank that drains into 1 bar until its liquid stays (x[5], x[6]), relative 1e-5, x[4] 1e-4: the little gas left magnifies the density of the water. Status: validated (reference: balances of mass and energy with the gas law, solved outside Modelica).",
+      "description": "Tank with closedGas: fed from 200 bar until 0.4 % of it is left for the gas, level and gas pressure in bar (x[1], x[2]); the same for a sphere of water at 30 bar that is filled and emptied fast (x[3], x[4]) and for a tank that drains into 1 bar (x[5], x[6]); pressure of a gas volume above a Tank without closedGas that starts at 3 bar (x[7]), relative 1e-5, x[4] 1e-4: the little gas left magnifies the density of the water. Status: validated (reference: balances of mass and energy with the gas law, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -117463,49 +117463,49 @@
             "points": [
               {
                 "time": 10.0,
-                "value": 0.4504182443,
+                "value": 0.4848025479,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 50.0,
-                "value": 0.6469407026,
+                "value": 0.8236912764,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 0.8788490579,
+                "value": 1.246178255,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 1.277043522,
+                "value": 1.991990898,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 290.0,
-                "value": 1.520243468,
+                "value": 1.991992213,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 350.0,
-                "value": 1.606813445,
+                "value": 1.991992213,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 450.0,
-                "value": 1.658139235,
+                "value": 1.991992213,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 600.0,
-                "value": 1.668539703,
+                "value": 1.991992213,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117517,49 +117517,49 @@
             "points": [
               {
                 "time": 10.0,
-                "value": 1.032536679,
+                "value": 1.055967985,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 50.0,
-                "value": 1.182505455,
+                "value": 1.360187141,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 100.0,
-                "value": 1.427104897,
+                "value": 2.122517705,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 200.0,
-                "value": 2.213134605,
+                "value": 199.772708,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 290.0,
-                "value": 3.335024944,
+                "value": 199.8055146,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 350.0,
-                "value": 4.069315135,
+                "value": 199.8055146,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 450.0,
-                "value": 4.680268003,
+                "value": 199.8055146,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 600.0,
-                "value": 4.827124143,
+                "value": 199.8055146,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
@@ -117776,6 +117776,60 @@
               {
                 "time": 600.0,
                 "value": 0.6830098545,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 3.016861033,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 50.0,
+                "value": 3.085959117,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 100.0,
+                "value": 3.176229239,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 200.0,
+                "value": 3.370983879,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 290.0,
+                "value": 3.564474959,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 350.0,
+                "value": 3.704324725,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 450.0,
+                "value": 3.959392532,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 600.0,
+                "value": 4.403152795,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
