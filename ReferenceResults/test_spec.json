@@ -2600,6 +2600,12 @@
           "timeout": 240
         }
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.Examples.Tank_Test",
+      "comparison": {
+        "description": "regression-locked only: level, temperature and outflow of the raised outlet; the methods are validated in TRANSFORMTest.Fluid.Volumes.Tank_Shapes, Tank_PortHeights and Tank_RaisedOutlet"
+      }
     }
   ]
 }

@@ -116673,6 +116673,783 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tank_Shapes",
+      "description": "Level (x[1] to x[4], relative 1e-4) of four tanks that each get 10 liters per second: sphere, upright cylinder with hemispheres, lying cylinder, and a cone frustum below a cylinder from the table of areas; wetted wall of the last one (x[5]) and liquid surface of the second (x[6]). Status: validated (reference: cross-section integrated over the height and solved for the level outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 0.30956838,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 0.55948718,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 0.92204874,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 1.5066968,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 0.434538,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 0.9073553,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 1.8357591,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 3.3388892,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 0.16891874,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 0.33436576,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 0.60142236,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 1.0177928,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 0.42017697,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 0.88130373,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 1.502,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 2.352,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 1.6982154,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 3.5124152,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 6.4367872,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 10.698055,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 17.0,
+                "value": 1.0449639,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 70.0,
+                "value": 1.1309734,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 175.0,
+                "value": 1.1309734,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 345.0,
+                "value": 1.1309734,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tank_PortHeights",
+      "description": "Level, temperature and concentration (x[1] to x[3], relative 1e-4, temperature absolute 0.01 K) of a tank that is heated, fed above the level and drained below it, and the pressure at ports 0, 1.5 and 4 m above the bottom (x[4] to x[6], absolute 5 Pa) while the level rises from 1 to 2.9 m. Status: validated (reference: balances of mass, energy and trace substance solved outside Modelica, static head by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 1.1918327,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 1.9591634,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 2.9183268,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 302.74179,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 320.37107,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 328.10101,
+                "tolerance": 0.01,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.0018345198,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 0.0033683296,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 0.0040408613,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 311636.3,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 319128.02,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 328492.69,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 300000.0,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 304482.98,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 313847.64,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 300000.0,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 300000.0,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 300000.0,
+                "tolerance": 5.0,
+                "tolerance_mode": "abs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tank_RaisedOutlet",
+      "description": "Three tanks with an opening whose lower edge is 1 m above the bottom: levels (x[1] to x[3], absolute 1e-4 m), outflow of the first two (x[4], x[5], relative 0.005) and covered share of the first opening (x[6], relative 0.005). The first two drain until the level reaches the opening, the third is fed through it. Status: validated (reference: mass balance with the head loss of the velocity in the covered part, segment of a circle, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 1.1559454,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 1.0296089,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 1.0081416,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 300.0,
+                "value": 1.00301,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 400.0,
+                "value": 1.0022236,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 1.5748461,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 1.5016976,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 1.3225812,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 300.0,
+                "value": 1.0105958,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 400.0,
+                "value": 1.0006702,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.83197211,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 40.0,
+                "value": 0.92788845,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 1.1543387,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 300.0,
+                "value": 1.3958203,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 400.0,
+                "value": 1.4498257,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 49.797729,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 2.8557834,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 120.0,
+                "value": 0.23752082,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 300.0,
+                "value": 0.033228274,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 0.018199168,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 7.8062157,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 7.4491281,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 120.0,
+                "value": 6.5747388,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 300.0,
+                "value": 1.6422493,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 0.032480222,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.36091216,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.033419914,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 120.0,
+                "value": 0.0048995629,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 300.0,
+                "value": 0.0011056733,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 400.0,
+                "value": 0.00070246953,
+                "tolerance": 0.005,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tank_Content",
+      "description": "Temperature (x[1], absolute 0.05 K) and level (x[2], relative 1e-4) of water that is heated from inside while the pressure over it rises from 1 to 101 bar; steam fraction and level of humid air (x[3], x[4], relative 1e-4); concentration in a tank with a trace substance from a source, the port and a flow (x[5]), and the molar concentration at the port (x[6], relative 1e-4). Status: validated (reference: balance of enthalpy with IAPWS-IF97 of CoolProp, ideal gas and mixing, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 308.84291,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 330.50557,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 344.0154,
+                "tolerance": 0.05,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 1.1303951,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 1.6551669,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 2.3122527,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.0044167451,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 0.0057244066,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 0.0068372431,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 1.0552225,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 1.2761127,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 1.5522254,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 0.0012607913,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 0.0018970839,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 0.0022907343,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 6.2761306,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 500.0,
+                "value": 9.4435507,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000.0,
+                "value": 11.403115,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Volumes.Tank_OutletPipe",
+      "description": "Level (x[1], absolute 1 mm) of a tank that drains through a pipe of 10 m that falls 1 m, until it reaches the opening 1 m above the bottom, and the outflow (x[2], relative 0.01) before the flow turns laminar. Status: validated (reference: head against Darcy friction by Colebrook and the loss in the covered part of the opening, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 1.4602466,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60.0,
+                "value": 1.2008739,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 120.0,
+                "value": 1.0011159,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1000.0,
+                "value": 1.0000017,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 20.0,
+                "value": 5.3375686,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 4.8136307,
+                "tolerance": 0.01,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

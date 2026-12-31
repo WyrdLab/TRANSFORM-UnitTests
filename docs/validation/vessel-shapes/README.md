@@ -32,6 +32,8 @@ The liquid surface is $2 L \sqrt{z (2 r - z)}$ and the wetted wall $2 r L \arcco
 The shell and the flat ends of these cylinders have the thickness $s$, so with $r_o = r + s$ the outer surface is $2 \pi r_o (L + 2 s) + 2 \pi r_o^2$ and the volume of the wall
 $\pi r_o^2 (L + 2 s) - \pi r^2 L$.
 
+`Cylinder_hemisphericalHeads` of `Volume_withLevel` has a hemisphere below and above a straight part. A lower hemisphere filled to $z$ holds $\pi z^2 (r - z/3)$; the wetted wall is $2 \pi r z$ at every height of the vessel. `AreaTable` has a cross-section $A(z)$ that is linear between given heights: its volume is the integral of $A$, and its wetted wall, for a round vessel, that of $\sqrt{4 \pi A + (dA/dz)^2}$ plus the bottom.
+
 `level_meas` is $z$ less `level_0`. With the limits $z_{min}$ and $z_{max}$ of `level_meas`, by default the bottom and the top of the vessel, `level_meas_percentage` is
 $100\,(z_{meas} - z_{min})/(z_{max} - z_{min})$. The limits change only this value; the run stops when the vessel is empty.
 
@@ -45,5 +47,6 @@ $100\,(z_{meas} - z_{min})/(z_{max} - z_{min})$. The limits change only this val
 | `TRANSFORMTest.Fluid.Volumes.Geometry_Cylinders` | `SimpleCylinder` of both packages, and `Cylinder_wInternalPipe`, a horizontal vessel of 1.6 x 2 m with 50 tubes, while the liquid grows from 1 to 3 m³ | level, wetted wall, dry wall, liquid surface, vapor volume and area of the tubes by the equations above, solved for the level by bisection, within 1e-6 |
 | `TRANSFORMTest.Fluid.Volumes.Vessels_AreasAndLevels` | average areas of `Traditional`, `Integral` and `Traditional_topcap`; `level_meas_percentage` of a standing cylinder with `level_0` at a quarter of its height and of a lying one whose lower limit is above the bottom, filled from 5 to 95 % | volume over height, and the filled fraction, solved outside Modelica, within 1e-6 (lying cylinder 1e-5) |
 | `TRANSFORMTest.Fluid.Volumes.Geometry_CylinderVessels` | `Volume_withLevel.Cylinder`, upright 1.2 x 3 m and lying 1.4 x 2 m, and `TwoVolume_withLevel.Cylinder` through `Cylinder_wInternalPipe`, 1.8 x 1.5 m, with walls of 50 and 120 mm, while the liquid grows from 0.5 to 2.5 m³ | level, wetted wall, liquid surface, outer surface and volume of the wall, and inner area of the tubes by the equations above within 1e-6 |
+| `TRANSFORMTest.Fluid.Volumes.Tank_Shapes` | `Cylinder_hemisphericalHeads` as a sphere of 2 m and as a vessel of 1.2 x 4.2 m, `Cylinder` lying 1.4 x 3 m, `AreaTable` with a cone below a cylinder, each in a `Tank` that gets 10 L/s | level, wetted wall and liquid surface by the integral of the cross-section, solved for the level outside Modelica, within 1e-4 |
 
 Not covered by a test: a pressurizer whose level passes through the end of a cap while it runs.
