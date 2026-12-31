@@ -43,6 +43,9 @@ $$s = x^2 (3 - 2x), \qquad x = \frac{\dot m_c}{\dot m_s}, \qquad \frac{s}{\dot m
 
 so that both fluids together always hold what came in. In `SimpleSeparator` $s = 1$.
 
+The shares may depend on other variables. In the library example `ColdTrap_Test` each one is a smooth step around the trapping temperature of its substance, and a volume that takes `mC_flows_sep` as its source
+`mC_gen` holds what was removed.
+
 ## Tests
 
 A step of the concentration entering, through steady flow of 1 kg/s: one volume of mass $m$ and a pipe of
@@ -72,6 +75,7 @@ $$\frac{C - C_{in}}{C_{start} - C_{in}} = \left(1 + \frac{(\dot m_1 - \dot m_2)\
 | `Separators_StoppedFlow` | the same two separators while the water stops for 0.3 s and starts again | the same equations by hand, and the amounts removed, within 1e-6 |
 | `Separators_StoppedCarrier` | `TraceSeparator` while the helium stops for 0.3 s and starts again, with a constant quarter of `m_flow_small_carrier`, and with helium that never flows | the equations above by hand, and the amounts that left with water and helium, within 1e-6 |
 | `Separators_ReversedFlow` | `SimpleSeparator` and `TraceSeparator` with a reversed flow of the fluid or of the carrier, joined by another flow | nothing is separated; temperature and concentration of the mixture by hand within 1e-6 |
+| `ColdTrap_Balance` | the example `ColdTrap_Test`: helium with four substances cools from 300 to 29 K, and the separator removes 99, 98, 95 and 90 % of them below 120, 90, 65 and 40 K | concentrations before and after each step, and the amount in the collecting volume, the gas and the outflow together, by hand within 1e-4 |
 
 In `TRANSFORMTest.Fluid.Volumes`, `Pressurizer_Trace` checks the three pressurizers: surge water and spray into a vessel with subcooled liquid, steam out of a
 saturated one, and `Pressurizer_Simple` that fills or, with `SteadyStateInitial`, gives off as much as it takes in. The limit is 1e-4 (relative) of the mixing by
