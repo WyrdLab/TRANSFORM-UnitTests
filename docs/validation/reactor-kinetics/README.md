@@ -26,6 +26,39 @@ $$\rho = \beta + \omega \Lambda - \sum_j \frac{\beta_j \lambda_j}{\omega + \lamb
 | $\rho$ = +0.0025 | 1.978396 | 5.641593 |
 | $\rho$ = -0.005 | 0.494811 | 0.289385 |
 
+Below critical a neutron source holds the power at $Q = Q_{ext}/(-\rho)$. With a source of 1 mW and $\rho$ = -0.05 this is 20 mW. The reference for the fall to this level, two days there and the
+rise with $\rho$ = +0.001 is the matrix exponential of the equations.
+
+With feedbacks $\alpha_f$, $\alpha_c$, $\alpha_{in}$ of fuel, coolant and inlet, a core settles where $\rho = 0$. With the temperature differences $\Delta T_f$ of the fuel above the coolant and $\Delta T_c$ along the coolant at
+nominal power, the power $P$ at the flow $F$, both over their nominal values, follows from
+
+$$0 = A\,(P-1) + B\,(P/F - 1) + C\,\Delta T_{in} + \rho_{input}, \qquad A = \alpha_f \Delta T_f, \quad B = (\alpha_f+\alpha_c)\,\Delta T_c/2, \quad C = \alpha_f+\alpha_c+\alpha_{in}$$
+
+| Change | $P$ |
+| --- | --- |
+| Flow falls to 40 % | 0.76923 |
+| Inlet 30 K warmer | 0.68 |
+| Reactivity of 0.0008 added | 1.71111 |
+
+## Decay heat of the standard
+
+`decayHeat_94_ANS` holds the 23 terms $\alpha_{kn} e^{-\lambda_{kn} t}$ of ANSI/ANS-5.1 for each isotope $k$. The share of the fission power in the group $kn$ is $x_k (\alpha_{kn}/\lambda_{kn})/w_f$ with the energy $w_f$ of a fission without its decay heat. The terms
+for U-235 and Pu-239 are those of LA-7452-MS, Tables XI and XII. Those for U-238 and Pu-241, and the energies of a fission, are those of the reactor code VSOP; for U-238 a second program has the same terms. From 1 to 100 years after a fission the long-lived terms
+of the 2014 edition (NRC Regulatory Guide 3.54, Table 1) give 9 % less for U-238 at 1 year, 2.5 % less at 10 and 2 % more at 100, and for Pu-241 within 5 % the same.
+
+The sum over all fission products with the independent yields and decay data of ENDF/B-VIII.0 is an independent check. Heat after one fission times the time, in MeV:
+
+| $t$ | U-235, record | ENDF | U-238, record | ENDF | Pu-239, record | ENDF | Pu-241, record | ENDF |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 s | 0.7123 | 0.7014 | 1.3152 | 1.4024 | 0.5286 | 0.5003 | 0.8502 | 0.8357 |
+| 10 s | 1.5121 | 1.3942 | 1.8383 | 1.9720 | 1.1027 | 1.0547 | 1.5160 | 1.4818 |
+| 100 s | 1.2947 | 1.2222 | 1.5506 | 1.4044 | 1.0804 | 1.0449 | 1.3074 | 1.2837 |
+| 1000 s | 0.9588 | 0.9229 | 0.9273 | 0.9387 | 0.9505 | 0.8912 | 0.9559 | 0.9323 |
+| 1e4 s | 0.5897 | 0.5915 | 0.5319 | 0.5221 | 0.4790 | 0.4789 | 0.4798 | 0.4808 |
+| 1e5 s | 0.2579 | 0.2613 | 0.2458 | 0.2527 | 0.2496 | 0.2456 | 0.2322 | 0.2277 |
+| 1e6 s | 0.1606 | 0.1593 | 0.1592 | 0.1591 | 0.1616 | 0.1557 | 0.1534 | 0.1524 |
+| 1e7 s | 0.0983 | 0.0972 | 0.0912 | 0.0877 | 0.0859 | 0.0840 | 0.0805 | 0.0811 |
+
 ## Xenon
 
 With the fission rate $F = Q/w_f$ and the neutron flux $\phi = F/(\Sigma_f V)$, where $V$ is the volume of the fuel:
@@ -209,6 +242,19 @@ With the pitch $p$, the distance $g$ from the pin to the wall and the pin radius
 
 The channels of a box with $n \times n$ pins add up to the box without its pins.
 
+## Channels of a triangular lattice
+
+The center channel is the triangle between three pins, the edge channel the rectangle between two pins and the wall, the corner channel the kite between one pin and two walls that meet at 120°. The area of each polygon less the half, half and sixth of a
+pin in it is the flow area. The $6k^2$, $6k$ and 6 channels of a hexagonal duct with $k$ rings of pins must add up to the duct less its pins, and with wires also less the wires.
+
+## Wall of the duct with heat
+
+In steady flow the water of volume $i$ takes up the heat of the pins and gives off that of the wall:
+
+$$\dot m c_p (T_i - T_{i-1}) = s_i Q - \frac{T_i - T_w}{\frac{1}{\alpha S} + R}$$
+
+$S$ is the surface of the duct in one volume for all channels, $R$ a resistance outside of it and $T_w$ the temperature behind this. For a heated wall the last term is the given heat.
+
 ## Fuel assembly in a duct
 
 `Assembly` has the area and perimeter of the empty duct of the width $w$ over the flats, $A = w^2$ and $U = 4 w$ for a square, $A = \frac{\sqrt 3}{2} w^2$ and $U = 2 \sqrt 3\,w$ for a hexagon, and in it $n$ fuel pins with a wire of the
@@ -237,6 +283,10 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | Test | What it checks | Result |
 | --- | --- | --- |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown` | power through two days at a reactivity of -0.05 with a neutron source, then at +0.001 | matrix exponential, the logarithm within 0.001 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityBalance` | power at which a core with three feedbacks settles after a loss of flow, a warmer inlet and added reactivity | the values above within 1e-4 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard` | decay heat of `decayHeat_94_ANS` after one fission of each isotope, and after operation of a mixture with U-239 and Np-239 | sums of the standard within 1e-5; ENDF/B-VIII.0 within 9 % (U-235), 11 % (U-238), 7 % (Pu-239) and 3 % (Pu-241) |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange` | decay heat in the kinetics while plutonium replaces uranium, then after a shutdown; decay heat after a power history; energy of a fission while the shares change | exact solution within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_SingleProducts` | xenon-135, samarium-149, krypton-85 and cesium-133 of `fissionProducts_91_U235_Pu239` in fresh fuel, 20 days at 30 MW and 20 days after shutdown: U-235 with thermal fission, and xenon and samarium for Pu-239 with fast fission; heat of the gamma rays | each chain with the matrix exponential, samarium within 1e-5, the others within 1e-3 to 6e-3; gamma heat 5 and 20 days after shutdown within 2 % of that of all nuclides |
@@ -267,6 +317,9 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.CoreSubchannels.SquareLattice_Channels` | area, hydraulic diameter and heated surface of the three channels while the pitch grows | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.Dose_ParticleBeam` | a steady beam and one that fades | by hand, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Dose_TissueAndGamma` | electrons of C-14 in tissue with an activity that falls, gamma rays of Cs-137 from a source that moves away, both on top of a start value | by hand, within 5e-5 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.TriangularLattice_Channels` | area and hydraulic diameter of the three channels while the pitch grows; their sums over a duct with 19 pins, bare and with wires, and the wall of this duct | by hand, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Assembly_DuctShapes` | six duct shapes that grow | area and perimeter of the polygons, within 1e-6 |
+| `TRANSFORMTest.Nuclear.CoreSubchannels.Regions_DuctWall` | the three core models with heat through the duct | heat balance of each volume, within 1e-5 |
 | `TRANSFORMTest.Nuclear.Assembly_PowerProfile` | a square duct that grows and a hexagonal one with wire wrap and pins that grow, both with some pins without fuel; `GenericPowerProfile` | by hand, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_SparseAndDense` | `PointKinetics_L1_powerBased_sparseMatrix` that solves for the power, and `PointKinetics_L1_powerBased` with the same fuel, after a step of reactivity: xenon, a feedback, a neutron source, decay heat, changed $\beta$ and $\Lambda$; `FissionProducts_withDecayHeat` with two changed energies | the balances integrated separately, within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_Steady` | the steady balance (`traceDynamics = SteadyState`) | see [Steady trace substance balances](../steady-trace-balances/README.md) |
