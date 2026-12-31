@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.Beryllium_StructureChange",
   "status": "active",
   "date_added": "2026-12-31T05:33:55.208753+00:00",
-  "last_updated": "2026-12-31T05:33:55.208753+00:00",
+  "last_updated": "2026-12-31T05:54:44.640091+00:00",
   "simulation": {
     "stop_time": 100.0,
     "tolerance": 0.001,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2026-12-31T05:33:34+00:00"
+    "run_started": "2026-12-31T05:54:24+00:00"
   },
   "statistics": {
     "simulation": {
@@ -82,8 +82,8 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.17,
-      "sim_wall": 0.11,
+      "translation_wall": 3.19,
+      "sim_wall": 0.09,
       "other_wall": 0.03,
       "total_wall": 3.31
     }
@@ -91,9 +91,9 @@
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0020000000949949026,
-      "min": 0.0,
-      "max": 0.0020000000949949026
+      "final": 0.003000000026077032,
+      "min": 0.0010000000474974513,
+      "max": 0.003000000026077032
     },
     {
       "name": "EventCounter",

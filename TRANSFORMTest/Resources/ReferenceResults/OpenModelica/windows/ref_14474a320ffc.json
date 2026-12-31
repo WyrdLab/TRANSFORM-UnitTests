@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Media.Solids.BoronCarbideConcrete_Properties",
   "status": "active",
   "date_added": "2026-12-31T05:33:43.270414+00:00",
-  "last_updated": "2026-12-31T05:33:43.270414+00:00",
+  "last_updated": "2026-12-31T05:54:33.392571+00:00",
   "simulation": {
     "stop_time": 23.0,
     "tolerance": 1e-06,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2026-12-31T05:33:35+00:00"
+    "run_started": "2026-12-31T05:54:24+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0086558,
-      "backend": 0.0088546,
-      "simcode": 0.0025289,
-      "templates": 0.0114991,
-      "compile": 0.9058883,
-      "simulation": 0.0865805,
-      "total": 1.0247987,
-      "translation_wall": 0.94,
-      "sim_wall": 0.09,
-      "other_wall": 0.04,
-      "total_wall": 1.06
+      "frontend": 0.0099297,
+      "backend": 0.0087451,
+      "simcode": 0.0022077,
+      "templates": 0.0096912,
+      "compile": 0.8662739,
+      "simulation": 0.0759122,
+      "total": 0.9736283,
+      "translation_wall": 0.9,
+      "sim_wall": 0.08,
+      "other_wall": 0.03,
+      "total_wall": 1.0
     },
     "translation": {
       "continuous_time_states": 0
