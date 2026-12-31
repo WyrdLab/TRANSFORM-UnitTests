@@ -8646,6 +8646,147 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.TubeBank_BriggsYoung",
+      "description": "FlowAcrossFinnedTubeBundles_BriggsYoung: air at 310 K across two staggered banks of tubes with round fins, 4 m/s forward to 3 m/s backward; narrowest gap in the row, then on the diagonal. x[1], x[4]: coefficient on the fins; x[2], x[5]: coefficient for the outside of the tubes without fins; x[3], x[6]: heat flow from a wall 20 K warmer; at both ends of the run; x[7]: coefficient on the fins in air at rest; x[8]: coefficient for the outside of the tubes in a second segment with air at 2 m/s (relative 1e-4). Status: validated (reference: the correlation of Briggs and Young and the efficiency of a ring fin, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 68.0684,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 55.958,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1336.113,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 1132.046,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 13361.13,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 11320.46,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 74.1903,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 60.9908,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 741.067,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 637.753,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 7410.67,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1.0,
+                "value": 6377.53,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.155928,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[8]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 889.673,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.WallHeat_ZeroFlow",
       "description": "Heat flow from a pipe wall 40 K hotter than the air, flow forward (t = 0), at rest (t = 1.5 s) and backward (t = 3 s): Dittus-Boelter with an added resistance of 0.3 K/W (x[1]), zero at rest within 1e-6 W, and Gnielinski with 0.1 K/W (x[2]) with its Nusselt number (x[3]), laminar value 4.36 at rest; relative 1e-4. Status: validated (reference: the correlations and two resistances in series, by hand).",
       "metrics": {
