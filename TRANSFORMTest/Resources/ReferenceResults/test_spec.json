@@ -116045,6 +116045,103 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.PressureBooster_Rise",
+      "description": "Flow of four Pump_PressureBooster through a resistance each: pressure rise from p_nominal with a rising inlet pressure (x[1]), rise from the input through zero (x[2]), the same in a closed loop with a volume (x[3]), and a set outlet pressure with a rising inlet pressure (x[4]). Status: validated (reference: flow by hand from pressure difference over resistance, at the start and the end; regression-locked in between).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.6,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": 1.6,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.8,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": -0.6,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.4,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": -0.3,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.3,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 10.0,
+                "value": -0.1,
+                "tolerance": 0.0001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
     }
   ]
 }
