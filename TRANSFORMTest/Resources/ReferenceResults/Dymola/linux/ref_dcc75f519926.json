@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.ClosureRelations.TubeBank_Grimison",
   "status": "active",
   "date_added": "2026-12-24T02:45:44.057533+00:00",
-  "last_updated": "2026-12-24T02:45:44.057533+00:00",
+  "last_updated": "2026-12-31T03:04:59.658010+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -23,13 +23,13 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.8.0",
+    "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-24T02:44:38+00:00"
+    "run_started": "2026-12-31T03:04:36+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.000438,
+      "cpu_time_integration": 0.000535,
       "result_points": 102,
       "accepted_steps": 17,
       "f_evaluations": 17,
@@ -43,12 +43,12 @@
       "scalar_unknowns": 756,
       "scalar_equations": 756,
       "original_components": 128,
-      "original_variables": 1087,
+      "original_variables": 1088,
       "original_unknowns_scalars": 756,
-      "original_equations": 525,
-      "nontrivial_equations": 477,
+      "original_equations": 530,
+      "nontrivial_equations": 482,
       "constants": 619,
-      "free_parameters": 1215,
+      "free_parameters": 1216,
       "parameter_depending": 408,
       "outputs": 2,
       "time_varying_variables": 63,
@@ -73,18 +73,18 @@
       "linear_after_manipulation_max": 0
     },
     "timing": {
-      "translation_wall": 4.48,
-      "sim_wall": 0.05,
-      "other_wall": 0.09,
-      "total_wall": 4.62
+      "translation_wall": 4.6,
+      "sim_wall": 0.04,
+      "other_wall": 0.1,
+      "total_wall": 4.74
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0008099999977275729,
-      "min": 0.000371000001905486,
-      "max": 0.0008099999977275729
+      "final": 0.0009730000165291131,
+      "min": 0.00043899999582208693,
+      "max": 0.0009730000165291131
     },
     {
       "name": "EventCounter",
@@ -254,7 +254,7 @@
         39.26894,
         31.2964039,
         21.2331276,
-        0.0,
+        5.57991266,
         21.2331276,
         31.2964039,
         39.26894,
@@ -363,7 +363,7 @@
         21.1851101,
         16.5564499,
         10.8627806,
-        0.0,
+        4.03194332,
         10.8627806,
         16.5564499,
         21.1851101,
@@ -472,7 +472,7 @@
         24.0970135,
         18.6497726,
         12.0343485,
-        0.0,
+        3.19155002,
         12.0343485,
         18.6497726,
         24.0970135,
@@ -581,7 +581,7 @@
         24.4813423,
         18.9165173,
         12.172677,
-        0.0,
+        3.35041928,
         12.172677,
         18.9165173,
         24.4813423,
@@ -690,7 +690,7 @@
         39.26894,
         31.2964039,
         21.2331276,
-        0.0,
+        5.57991266,
         21.2331276,
         31.2964039,
         39.26894,
@@ -799,7 +799,7 @@
         24.4813423,
         18.9165173,
         12.172677,
-        0.0,
+        3.35041928,
         12.172677,
         18.9165173,
         24.4813423,
@@ -908,7 +908,7 @@
         21.1851101,
         16.5564499,
         10.8627806,
-        0.0,
+        4.03194332,
         10.8627806,
         16.5564499,
         21.1851101,
@@ -1017,7 +1017,7 @@
         19.5088654,
         14.664382,
         9.00199223,
-        0.0,
+        2.05234098,
         9.00199223,
         14.664382,
         19.5088654,

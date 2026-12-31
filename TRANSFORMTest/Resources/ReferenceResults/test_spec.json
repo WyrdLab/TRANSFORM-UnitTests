@@ -8647,7 +8647,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.ClosureRelations.TubeBank_BriggsYoung",
-      "description": "FlowAcrossFinnedTubeBundles_BriggsYoung: air at 310 K across two staggered banks of tubes with round fins, 4 m/s forward to 3 m/s backward; narrowest gap in the row, then on the diagonal. x[1], x[4]: coefficient on the fins; x[2], x[5]: coefficient for the outside of the tubes without fins; x[3], x[6]: heat flow from a wall 20 K warmer; at both ends of the run; x[7]: coefficient on the fins in air at rest; x[8]: coefficient for the outside of the tubes in a second segment with air at 2 m/s (relative 1e-4). Status: validated (reference: the correlation of Briggs and Young and the efficiency of a ring fin, calculated outside Modelica).",
+      "description": "FlowAcrossFinnedTubeBundles_BriggsYoung: air at 310 K across two staggered banks of tubes with round fins, 4 m/s forward to 3 m/s backward; narrowest gap in the row, then on the diagonal. x[1], x[4]: coefficient on the fins; x[2], x[5]: coefficient for the outside of the tubes without fins; x[3], x[6]: heat flow from a wall 20 K warmer; at both ends of the run; x[7]: coefficient on the fins in air at rest, where the correlation is held at a Reynolds number of 50 in the narrowest gap; x[8]: coefficient for the outside of the tubes in a second segment with air at 2 m/s (relative 1e-4). Status: validated (reference: the correlation of Briggs and Young and the efficiency of a ring fin, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -8765,7 +8765,7 @@
             "points": [
               {
                 "time": 1.0,
-                "value": 0.155928,
+                "value": 1.36648,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }
@@ -8779,6 +8779,99 @@
                 "time": 1.0,
                 "value": 889.673,
                 "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.TubeBank_StartAtRest",
+      "description": "Water across plain tubes (Grimison) and air across finned tubes (Briggs and Young), 60 K colder than the tube wall, at rest for 20 s and then with a flow that rises to its full value in 20 s. x[1], x[2]: alpha*D/(lambda*Pr^(1/3)) in the first volume of water and of air, at rest at 0 s (relative 1e-5); x[3], x[4]: outlet temperature of water (within 0.02 K) and of air (within 0.1 K) with full flow, at 100 s. x[5], x[6]: the functions for plain and for finned tubes with a Reynolds number of -100 (0 s) and 20 (60 s) in front of the bank, where 60 and 39 in the narrowest gap lie in the levelled range (relative 1e-6). Status: validated (reference: at rest the correlations at a Reynolds number of 50 in the narrowest gap; with full flow the balances of the three volumes with CoolProp properties, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.684437,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 1.751645,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 351.3815,
+                "tolerance": 0.02,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 100.0,
+                "value": 359.0033,
+                "tolerance": 0.1,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 12.8226687,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 5.5680905,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 4.4224767,
+                "tolerance": 1e-06,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 60.0,
+                "value": 1.9286037,
+                "tolerance": 1e-06,
                 "tolerance_mode": "rel"
               }
             ]

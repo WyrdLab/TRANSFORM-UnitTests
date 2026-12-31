@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.Examples.SinglePhase.ExternalFlow.check_Nu_Grimison_FlowAcrossTubeBanks",
   "status": "active",
   "date_added": "2026-11-13T01:51:00.992403+00:00",
-  "last_updated": "2026-11-13T01:51:00.992403+00:00",
+  "last_updated": "2026-12-31T03:05:17.307674+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 0.0001,
@@ -23,23 +23,23 @@
     "library_versions": {
       "Modelica": "4.1.0"
     },
-    "dstf_version": "1.6.0",
+    "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2026-11-13T01:39:20+00:00"
+    "run_started": "2026-12-31T03:05:11+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0079945,
-      "backend": 0.0230675,
-      "simcode": 0.0055661,
-      "templates": 0.0098972,
-      "compile": 1.3335856,
-      "simulation": 0.0931306,
-      "total": 1.4738212,
-      "translation_wall": 1.38,
-      "sim_wall": 0.09,
-      "other_wall": 0.26,
-      "total_wall": 1.73
+      "frontend": 0.0067103,
+      "backend": 0.0243697,
+      "simcode": 0.0059924,
+      "templates": 0.0134968,
+      "compile": 1.4691218,
+      "simulation": 0.1117315,
+      "total": 1.6323182,
+      "translation_wall": 1.52,
+      "sim_wall": 0.11,
+      "other_wall": 0.2,
+      "total_wall": 1.83
     },
     "translation": {
       "continuous_time_states": 0
@@ -218,7 +218,7 @@
       "name": "unitTests.x[1]",
       "expression": "y[1]",
       "values": [
-        0.0,
+        5.705533903140952,
         10.486280376660034,
         15.395439204625363,
         19.272881031762882,
@@ -380,8 +380,8 @@
         19.272881031762903,
         15.395439204625333,
         10.486280376660014,
-        0.0,
-        0.0
+        5.705533903140952,
+        5.705533903140952
       ]
     },
     {
@@ -389,7 +389,7 @@
       "name": "unitTests.x[2]",
       "expression": "y[2]",
       "values": [
-        0.0,
+        3.837796887513018,
         7.484653664964576,
         11.407696190339365,
         14.59692686362303,
@@ -551,8 +551,8 @@
         14.596926863623052,
         11.40769619033934,
         7.484653664964559,
-        0.0,
-        0.0
+        3.837796887513018,
+        3.837796887513018
       ]
     }
   ]
