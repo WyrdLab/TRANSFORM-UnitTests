@@ -117075,6 +117075,30 @@
                 "tolerance_mode": "rel"
               }
             ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[12]",
+            "points": [
+              {
+                "time": 0.2,
+                "value": 2.9600729e-05,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.5,
+                "value": 3.45901348e-05,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 0.9,
+                "value": 4.14114831e-05,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
           }
         ]
       }
