@@ -29,7 +29,7 @@ model PalladiumMembrane_Deuterium "Deuterium passes through thin hot palladium: 
       Ka={{1/(R*T_gas)},{1/(R*T_gas)}}, Kb={{K_fit},{K_clean}}, nb={{1/n},{2}}) "Surface before the membrane";
     TRANSFORM.HeatAndMassTransfer.Resistances.Mass.SolubilityInterface outside[2](
       Ka={{1/(R*T_gas)},{1/(R*T_gas)}}, Kb={{K_fit},{K_clean}}, nb={{1/n},{2}}) "Surface behind the membrane";
-    TRANSFORM.HeatAndMassTransfer.DiscritizedModels.HMTransfer_1D wall[2](
+    TRANSFORM.HeatAndMassTransfer.DiscretizedModels.HMTransfer_1D wall[2](
       each energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
       each T_a1_start=T,
       redeclare each package Material = TRANSFORM.Media.Solids.CustomSolids.Lambda_20_d_8000_cp_500,

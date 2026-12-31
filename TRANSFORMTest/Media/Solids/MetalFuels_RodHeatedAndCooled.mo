@@ -2,7 +2,7 @@ within TRANSFORMTest.Media.Solids;
 model MetalFuels_RodHeatedAndCooled "Metal fuel in a rod and in divided solids that store heat with the heat capacity, through the change of structure and back"
   extends TRANSFORM.Icons.Example;
   package Geo = TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
-  package DM = TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
+  package DM = TRANSFORM.HeatAndMassTransfer.DiscretizedModels;
   import Modelica.Constants.pi;
   import Modelica.Fluid.Types.Dynamics;
   parameter SI.Time period=1000 "Time of one heating and cooling";

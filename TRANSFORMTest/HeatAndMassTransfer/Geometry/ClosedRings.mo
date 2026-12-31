@@ -7,13 +7,13 @@ model ClosedRings "Rings of 6, 12, 13 and 24 sectors are closed: heat runs both 
     parameter Integer n "Sectors";
     parameter Integer nSink "Cooled sector";
     input SI.HeatFlowRate Q "Heat into sector 1";
-    TRANSFORM.HeatAndMassTransfer.DiscritizedModels.Conduction_1D ring(
+    TRANSFORM.HeatAndMassTransfer.DiscretizedModels.Conduction_1D ring(
       redeclare package Material = Mat,
       energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
       T_a1_start=300,
       redeclare model Geometry = Geo.Cylinder_1D_theta(nTheta=n, r_inner=0.1, r_outer=0.12, length_z=0.5),
       redeclare model InternalHeatModel =
-          TRANSFORM.HeatAndMassTransfer.DiscritizedModels.BaseClasses.Dimensions_1.GenericHeatGeneration (
+          TRANSFORM.HeatAndMassTransfer.DiscretizedModels.BaseClasses.Dimensions_1.GenericHeatGeneration (
            Q_gens={if i == 1 then Q else 0 for i in 1:n}));
     TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Heat.Temperature sink(T=300);
     SI.TemperatureDifference dT=ring.materials[1].T - 300 "Heated above cooled sector";

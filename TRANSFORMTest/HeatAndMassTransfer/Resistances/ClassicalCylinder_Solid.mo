@@ -4,7 +4,7 @@ model ClassicalCylinder_Solid
   extends TRANSFORM.Icons.Example;
   // A solid rod (r_inner = 0) 10 mm across and 1 m long; R_cond_radial is centre to surface,
   // 1/(4*pi*lambda*L). The rod is insulated and stays at its start temperature.
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.Cylinder_FD rod(
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.Cylinder_FD rod(
     r_inner=0,
     r_outer=0.005,
     length=1,
@@ -16,6 +16,6 @@ model ClassicalCylinder_Solid
   annotation (experiment(StopTime=1),
     Documentation(info="<html>
 <p>Regression test for the solid-rod radial resistance of
-<code>TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod</code> cylinders.</p>
+<code>TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod</code> cylinders.</p>
 </html>"));
 end ClassicalCylinder_Solid;

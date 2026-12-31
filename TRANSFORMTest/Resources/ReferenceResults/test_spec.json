@@ -576,7 +576,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Shells",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_Shells",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Heated",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_Heated",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_PowerStep",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_PowerStep",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -604,7 +604,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_2D3D",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_2D3D",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_MovingWall",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_MovingWall",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Axis",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_Axis",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFluxMass_Shell",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFluxMass_Shell",
       "variables": [
         "unitTests.x[1]",
         "unitTests.x[2]",
@@ -2951,7 +2951,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyWall_States",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.SteadyWall_States",
       "description": "A heat-conduction wall with a steady energy balance leaves the choice of states to the dynamic fluid. Water pipe, steady wall starting at 600 K, fluid at 500 K, 100 kW into the wall, inlet stepped 500 -> 520 K at 60 s. x[1]: outlet temperature, the fluid's start value 500 K at t = 0 (within 0.05 K). x[2]: outlet enthalpy at 55 s, inlet enthalpy plus 100 kW / 1 kg/s (within 5 J/kg). x[3]: heat from the wall to the fluid, 100 kW at every time. x[4]: outer wall temperature at the outlet, regression-locked only. Status: validated (reference: the fluid start values; h_out = h_in + Q/m_flow with h_in from IAPWS-IF97 at 500 K and 5.00-5.01 MPa, 975987.4-975989.7 J/kg).",
       "metrics": {
         "combinator": "and",
@@ -3002,7 +3002,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.SteadyTrace_Balances",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.SteadyTrace_Balances",
       "description": "Steady trace-substance balances in the conduction walls and solid volumes. Plane walls of 4 volumes (1-D, 2-D with only energyDynamics steady, 3-D) between C_a = 1 -> 2 mol/m3 (ramp over 10 s) and 0; solid volumes (UnitVolume_wTraceMass, _withMedia) fed 0.5 -> 1 mol/s and drained through R = 1 s/m3 to 2 mol/m3. x[1..3]: wall concentrations at x/L = 0.375, 0.625, 0.875, C_a times 0.625, 0.375, 0.125 (within 1e-6). x[4..5]: volume concentrations, 2 + feed*R (within 1e-6). x[6]: sum of the scaled amounts nCs_scaled = C*V/C_nominal of one volume of each class (relative 1e-6). Status: validated (reference: Fick's law and the volume balance, by hand).",
       "metrics": {
         "combinator": "and",
@@ -15919,7 +15919,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.OhmicHeat_2D3D",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.OhmicHeat_2D3D",
       "description": "Heat of a current of 50 to 100 A through a bar divided in one, two and three dimensions (x[1] to x[3], relative 1e-6) and along the radius of a disk, in 2-D with ten volumes (x[4], relative 5e-4, the error of ten volumes is 1.4e-4) and in 3-D with two (x[5], relative 1e-6). Status: validated (reference: resistance rho*L/A and rho*ln(r2/r1)/(2*pi*b), by hand; x[5] the sum over two volumes).",
       "metrics": {
         "combinator": "and",
@@ -16038,7 +16038,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.VariableArea_Balance",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.VariableArea_Balance",
       "description": "ClassicalMethod.Interfaces.VariableArea between two zones and four wall areas (x[1] to x[4] heat into the wall areas, x[5] heat out of the zones) and between four zones and two wall areas (x[6], x[7] and x[8]), relative 1e-6. Status: validated (reference: mean wall temperature and shared heat by overlap, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -16271,7 +16271,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_EndFaces",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ClassicalCylinder_EndFaces",
       "description": "End faces of the ClassicalMethod cylinder. x[1], x[2]: areas of the nodes on the axis and at the edge, x[3], x[4]: heat through the end face of a rod and of a ring, x[5], x[6]: average temperatures of the top and bottom nodes, x[7]: top node on the axis; start values, relative 1e-6, then against the baseline. Status: validated (reference: areas of the rings, heat flows and averages of the start temperatures, by hand).",
       "metrics": {
         "combinator": "and",
@@ -16392,7 +16392,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_VariableConductivity",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ClassicalCylinder_VariableConductivity",
       "description": "Heated rod with a conductivity that rises with temperature. x[1], x[2]: exact temperature at the axis and at node 10 as the library example gives it, relative 1e-6, x[3], x[4]: the same from Cylinder_FD, relative 1e-3. Status: validated (reference: integral of the conductivity over temperature, solved by hand).",
       "metrics": {
         "combinator": "and",
@@ -19742,7 +19742,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.TotalHeat_UnequalVolumes",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.TotalHeat_UnequalVolumes",
       "description": "TotalHeatGeneration of 1200 to 2400 W in three parallel tubes divided in one, two and three dimensions into volumes of unequal size, outer surface at 300 K: temperatures of inner rings (x[1] to x[5]) and heat through the surface (x[6]); the same total spread by VolumetricHeatGeneration (x[7]). Relative 1e-6. Status: validated (reference: the resistances between the rings in series, outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -19905,7 +19905,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFluxMass_2D3D",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFluxMass_2D3D",
       "description": "ParabolicFluxMass in two and three dimensions with two substances: flow along the radius of a thick cylinder layer (x[1] to x[3]), average concentrations of slices of a tube with a uniform source along its axis (x[4] to x[6]) and of sectors of an arc with a uniform source around the axis (x[7], x[8]). Relative 1e-6; with ForwardDifferenceMass_1O the flows are off by 7 % and the concentrations by 0.4 to 2 %. Status: validated (reference: exact solutions, 2*pi*D*L*dC/ln(r_outer/r_inner) and the average of a parabola over a volume).",
       "metrics": {
         "combinator": "and",
@@ -48861,7 +48861,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_UO2Pulse",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.FixedMass_UO2Pulse",
       "description": "Fuel rods of uranium dioxide in a power pulse, density falling with temperature and mass fixed: temperature of the inner and outer volume of Conduction_1D (x[1], x[2]) and at the axis of Cylinder_FD (x[3]), temperature of an insulated UnitVolume_withMedia that gets 4.6 GJ/m3 (x[4]), relative 2e-4; mass of the first rod (x[5]), relative 1e-6. Status: validated (reference: separate solution of the heat balances of volumes and nodes of fixed mass; x[4] and x[5] by hand).",
       "metrics": {
         "combinator": "and",
@@ -49028,7 +49028,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_ChangingSize",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.FixedMass_ChangingSize",
       "description": "Insulated steel cylinders that get 1 MW each while their outer radius goes from 60 mm to 63, 57 and back to 60 mm: average temperature of Conduction_1D, _2D and _3D (x[1] to x[3]), concentration in HMTransfer_1D (x[4]), temperature of UnitVolume_withMedia, UnitVolume, SimpleWall_Cylinder and SimpleWall_noMedia (x[5] to x[8]) and of a rod of the same volume in Cylinder_FD (x[9]), relative 1e-4. Status: validated (reference: heat and mole balance of a fixed mass by hand).",
       "metrics": {
         "combinator": "and",
@@ -49343,7 +49343,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_HeatBalance",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.FixedMass_HeatBalance",
       "description": "Walls of steel (1-D), zirconium alloy (2-D) and uranium carbide (3-D), density falling with temperature, heated from 300 K to 900 K: heat taken over mass times rise of the specific enthalpy (x[1] to x[3], 1 within 1e-4) and heat taken in all (x[4] to x[6], relative 2e-4). Steel strips drawn at 2 mm/s from 1100 K through ten cooled volumes, in both directions: steady temperature of volumes 5 and 10 (x[7], x[8]) and of the last volume of the second strip (x[9]), relative 2e-4. Status: validated (reference: heat balance by hand; strips: separate solution of the steady heat balances of ten volumes).",
       "metrics": {
         "combinator": "and",
@@ -49550,7 +49550,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.FixedMass_GivenPower",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.FixedMass_GivenPower",
       "description": "Insulated solids of steel with a density that falls with temperature, from 900 K, 1 kW per kg in every volume, masses by hand from the sizes and the density at 25 degC: temperature of SimpleWall and SimpleWall_Cylinder (x[1], x[2]), lowest and highest temperature of Conduction_2D, Conduction_3D, Cylinder_FD and the tube wall of GenericDistributed_HX_withMass (x[3] to x[10]) and, with cp = 500 J/(kg.K), of ModelicaMethod.Conduction_1D, _12D and _123D (x[11] to x[16]), relative 5e-5. Status: validated (reference: specific enthalpy of the steel by hand).",
       "metrics": {
         "combinator": "and",
@@ -57580,7 +57580,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.BackwardDifference_HeatAndMass",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.BackwardDifference_HeatAndMass",
       "description": "BackwardDifference_1O and BackwardDifferenceMass_1O. Cosine profiles along an arc: temperature with 4 and 16 volumes (x[1], x[2]), first and second concentration (x[4], x[5]). Steady diffusion through unequal rings: molar flow rate in 1e-6 mol/s (x[3]). Steady shells of SS316: heat flow rate and temperature of a cylinder (x[6], x[7]), heat flow rate of a sphere with 3 and 24 layers (x[8], x[9]). Relative 1e-5, x[9] 1e-3. Status: validated (reference: the fading of a cosine profile on a grid; for the shells the integral of the conductivity and the steps in series, for x[9] the exact resistance of the sphere, by hand).",
       "metrics": {
         "combinator": "and",
@@ -57841,7 +57841,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.BackwardDifference_VaryingDiffusion",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.BackwardDifference_VaryingDiffusion",
       "description": "BackwardDifferenceMass_1O with diffusion coefficients that rise with the temperature along a plane wall. Five layers of unequal thickness: molar flow rates of two substances in 1e-6 mol/s (x[1], x[2]) and two concentrations (x[3], x[4]), relative 1e-4; 40 equal layers: molar flow rates (x[5], x[6]), relative 0.004. Status: validated (reference: the steps in series by hand; the integral of 1/D over the wall).",
       "metrics": {
         "combinator": "and",
@@ -58054,7 +58054,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Conduction",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod_Conduction",
       "description": "ModelicaMethod.Conduction_12D and Conduction_123D. Corner volume of insulated plates of 4 x 3 and 8 x 6 volumes (x[1], x[2]) and blocks of 3 x 2 x 4 and 4 x 4 x 6 volumes (x[3], x[4]) with a cosine profile. Steady walls of SS316 in unequal layers: heat flow rate and temperature of the second layer in 2-D (x[5], x[6]) and 3-D (x[7], x[8]). Steady walls with a heat source in unequal layers: temperature of the second layer (x[9]). Relative 1e-5. Status: validated (reference: the fading of a cosine profile on a grid; for the walls the integral of the conductivity and, for x[9], the resistances of the layers, by hand).",
       "metrics": {
         "combinator": "and",
@@ -58315,7 +58315,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_SteadyMethods",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ClassicalCylinder_SteadyMethods",
       "description": "Steady rods with a uniform heat source. NodeCentered_1DRadial: axis (x[1]) and a node inside (x[2]). AxVolCentered_1DRadial with Convection_FD: axis (x[3]) and heat into the coolant (x[4]). NodeCentered_1DAxial (x[5], x[6]) and AxVolCentered_1DAxial (x[7], x[8]) between two end temperatures: temperature inside and heat at one end. Relative 1e-6. Status: validated (reference: exact solution of steady conduction with a uniform source, by hand).",
       "metrics": {
         "combinator": "and",
@@ -58548,7 +58548,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_TransientMethods",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ClassicalCylinder_TransientMethods",
       "description": "Cooling tubes. Inner surface with NodeCentered_1DRadial (x[1], x[2]) and AxVolCentered_1DRadial (x[3], x[4]) with 5 and 20 nodes along the radius; cosine profile along the axis with NodeCentered_1DAxial (x[5], x[6], x[9]) and AxVolCentered_1DAxial (x[7], x[8]) with 4 and 16 nodes. Relative 1e-5. Status: validated (reference: the balances of the nodes solved by eigenvalues outside Modelica, which tend to the exact solution of the tube; the fading of a cosine profile on a grid).",
       "metrics": {
         "combinator": "and",
@@ -58809,7 +58809,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Classical_Interfaces",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.Classical_Interfaces",
       "description": "AxialPowToNodeVolHeat_2DCyl: heat source of two nodes (x[1], x[2]) and total power (x[3]). NodeToVolumeHeatPort: heat into the first node (x[4]), temperature of the second volume (x[5]), heat into the fourth (x[6]). ScalePower: temperature of a node in the same and in the reversed order (x[7], x[8]), heat into the sink (x[9]). Relative 1e-6. Status: validated (reference: mean values and heat balances, by hand and as a linear system outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -59070,7 +59070,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ParabolicFlux_Functions",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ParabolicFlux_Functions",
       "description": "fluxMoments of a ball layer (x[1], x[2]), parabolicFluxWeights of a solid ball in four layers (x[3] to x[5]), flow rates with parabolicFluxMatrix of a tube in four layers (x[6], x[7]), and ParabolicFluxLine of a tube that gets thicker (x[8], x[9]). Relative 1e-5. Status: validated (reference: the integrals over radius of a heat flow that is a parabola in the volume, by numerical integration outside Modelica, for x[1] to x[7] and for x[9] at the start; as the tube grows, x[8] and x[9] only repeat the scaling rule of the model).",
       "metrics": {
         "combinator": "and",
@@ -59331,7 +59331,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.DiffusionCoefficients_Volumes",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.DiffusionCoefficients_Volumes",
       "description": "ArrheniusMassDiffusionCoefficient for two substances in three volumes (x[1] to x[3]) and GenericMassDiffusionCoefficient, the same in every volume (x[4]) and another one in each (x[5], x[6]), in 1e-9 m2/s. Relative 1e-6. Status: validated (reference: the equation, by hand).",
       "metrics": {
         "combinator": "and",
@@ -94728,7 +94728,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_Ring",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod_Ring",
       "description": "Closed rings of five unequal sectors with ModelicaMethod.Conduction_1D (x[1], x[2]), Conduction_12D (x[3], x[4]) and Conduction_123D (x[5]), and a spherical shell from pole to pole (x[6]). Relative 1e-5. Status: validated (reference: network of the sectors, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -94941,7 +94941,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ModelicaMethod_RingStates",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ModelicaMethod_RingStates",
       "description": "The rings of ModelicaMethod_Ring with the states at the other ports: Conduction_1D (x[1], x[2]), Conduction_12D (x[3], x[4]) and Conduction_123D (x[5]), and a spherical shell from pole to pole with Conduction_123D (x[6]). Relative 1e-5. Status: validated (reference: network of the sectors, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -95154,7 +95154,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.VariableArea_EmptyZone",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.VariableArea_EmptyZone",
       "description": "VariableArea with zones that are empty for a while: heat into the first (x[1]), the last (x[2]) and the whole wall (x[3]), temperature of the first zone (x[4]), temperature of an empty middle zone (x[5]) and heat into the wall area at its border (x[6]). Relative 1e-6. Status: validated (reference: overlap of the zones and the wall areas, outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -95439,7 +95439,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.ClassicalCylinder_LargeTube",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.ClassicalCylinder_LargeTube",
       "description": "Cylinder_FD with sizes whose node positions are rounded: temperature of an evenly heated tube (x[1]) and its heat (x[2]), and temperature of an evenly heated rod whose volume centers are rounded to 1 mm (x[3]), and the average temperature and heat capacity of this rod (x[4], x[5]). Relative 1e-6. x[6]: average density and conductivity over those of the material, 2, relative 1e-6. Status: validated (reference: heat source over heat capacity, by hand).",
       "metrics": {
         "combinator": "and",
@@ -95634,7 +95634,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.StartValues_OneDirection",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.StartValues_OneDirection",
       "description": "Start temperatures and concentrations of Conduction_2D (x[1], x[2]), HMTransfer_2D (x[3]) and HMTransfer_3D (x[4], x[5]) with values given for the first direction only. Relative 1e-6. Status: validated (reference: mean of the given values and constant rates, by hand).",
       "metrics": {
         "combinator": "and",
@@ -107038,7 +107038,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.StartValues_2D3D",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.StartValues_2D3D",
       "description": "Conduction_2D and Conduction_3D of steel, 1 m thick and without connections, with another start temperature on each side: temperature of volumes on three edges (x[1] to x[3]), on two faces (x[4], x[5]) and in the middle (x[6]). Status: validated at the start (reference: the given values by hand, 300, 400, 600, 300 and 800 K, and their mean 550 K in the middle), regression-locked afterwards.",
       "metrics": {
         "combinator": "and",
@@ -118694,7 +118694,7 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Conduction_TemperatureProfiles",
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.Conduction_TemperatureProfiles",
       "description": "Temperature profiles of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Steady plate whose first layer has no mass: x[7]: this layer, both volumes counted equally, x[8]: first row, only the layer with mass (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
@@ -123416,6 +123416,39 @@
               {
                 "time": 3000.0,
                 "value": 1.711111111,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscretizedModels.OldPackageName",
+      "description": "Walls of 0.1 m and 1 m2 with 20 W/(m.K) between 300 and 400 K, built with the old name HeatAndMassTransfer.DiscritizedModels, deprecated in 1.5.0: heat that leaves a wall with 5 kW given inside (x[1]) and heat through a wall extended from the old name (x[2]), after 4000 s, relative 1e-4. Status: validated (reference: the given heat, and conductivity times area and temperature difference over thickness, by hand). Remove with the old name in 2.0.0.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 4000.0,
+                "value": 5000.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 4000.0,
+                "value": 20000.0,
                 "tolerance": 0.0001,
                 "tolerance_mode": "rel"
               }

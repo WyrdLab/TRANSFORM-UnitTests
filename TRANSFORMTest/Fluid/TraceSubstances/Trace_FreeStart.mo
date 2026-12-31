@@ -4,7 +4,7 @@ model Trace_FreeStart "Start values of trace substances and fission products wit
   // Each balance is written for an amount divided by a nominal value. A tool may choose this amount or the
   // concentration as state; the given start value must hold with both.
   import Modelica.Fluid.Types.Dynamics;
-  import TRANSFORM.HeatAndMassTransfer.DiscritizedModels;
+  import TRANSFORM.HeatAndMassTransfer.DiscretizedModels;
   import TRANSFORM.HeatAndMassTransfer.ClosureRelations.Geometry.Models;
   package Medium = Modelica.Media.Air.DryAirNasa (extraPropertiesNames={"Trace"}, C_nominal={1e-3});
   package Material = TRANSFORM.Media.Solids.CustomSolids.Lambda_1_d_7990_cp_500;
@@ -98,23 +98,23 @@ model Trace_FreeStart "Start values of trace substances and fission products wit
     specifyPower=true,
     V=V,
     SigmaF_start=15) "Constant power" annotation (Placement(transformation(extent={{-40,40},{-20,60}})));
-  DiscritizedModels.HMTransfer_1D wall_1D(
+  DiscretizedModels.HMTransfer_1D wall_1D(
     use_nCs_scaled=true,
     redeclare package Material = Material,
     redeclare model Geometry = Models.Plane_1D (nX=2, length_x=0.1, length_y=0.1, length_z=0.1),
-    redeclare model InternalMassModel = DiscritizedModels.BaseClasses.Dimensions_1.VolumetricMassGeneration (n_ppp={n_ppp}),
+    redeclare model InternalMassModel = DiscretizedModels.BaseClasses.Dimensions_1.VolumetricMassGeneration (n_ppp={n_ppp}),
     C_a1_start={C_start}) annotation (Placement(transformation(extent={{0,40},{20,60}})));
-  DiscritizedModels.HMTransfer_2D wall_2D(
+  DiscretizedModels.HMTransfer_2D wall_2D(
     use_nCs_scaled=true,
     redeclare package Material = Material,
     redeclare model Geometry = Models.Plane_2D (nX=2, nY=2, length_x=0.1, length_y=0.1, length_z=0.1),
-    redeclare model InternalMassModel = DiscritizedModels.BaseClasses.Dimensions_2.VolumetricMassGeneration (n_ppp={n_ppp}),
+    redeclare model InternalMassModel = DiscretizedModels.BaseClasses.Dimensions_2.VolumetricMassGeneration (n_ppp={n_ppp}),
     Cs_start=fill(C_start, 2, 2, 1)) annotation (Placement(transformation(extent={{40,40},{60,60}})));
-  DiscritizedModels.HMTransfer_3D wall_3D(
+  DiscretizedModels.HMTransfer_3D wall_3D(
     use_nCs_scaled=true,
     redeclare package Material = Material,
     redeclare model Geometry = Models.Plane_3D (nX=2, nY=2, nZ=2, length_x=0.1, length_y=0.1, length_z=0.1),
-    redeclare model InternalMassModel = DiscritizedModels.BaseClasses.Dimensions_3.VolumetricMassGeneration (n_ppp={n_ppp}),
+    redeclare model InternalMassModel = DiscretizedModels.BaseClasses.Dimensions_3.VolumetricMassGeneration (n_ppp={n_ppp}),
     Cs_start=fill(C_start, 2, 2, 2, 1)) annotation (Placement(transformation(extent={{80,40},{100,60}})));
   TRANSFORM.HeatAndMassTransfer.Volumes.UnitVolume_wTraceMass volume(
     V=2,

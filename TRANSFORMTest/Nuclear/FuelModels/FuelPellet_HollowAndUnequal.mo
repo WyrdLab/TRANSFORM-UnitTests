@@ -3,7 +3,7 @@ model FuelPellet_HollowAndUnequal
   "Fuel pins with a hollow pellet and with axial volumes of unequal height: heat flow and temperature rise"
   extends TRANSFORM.Icons.Example;
   import FM = TRANSFORM.Nuclear.FuelModels;
-  import BC = TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.BoundaryConditions;
+  import BC = TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.BoundaryConditions;
   import CS = TRANSFORM.Media.Solids.CustomSolids;
   parameter Real nP=3 "# of parallel pins";
   parameter SI.Temperature T_s=600 "Temperature of the outer surface";

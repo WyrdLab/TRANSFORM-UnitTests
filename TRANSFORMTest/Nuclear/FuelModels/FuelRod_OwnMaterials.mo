@@ -88,8 +88,8 @@ model FuelRod_OwnMaterials "Fuel rods with materials of the user, built directly
     T_start_2=T_s,
     T_start_3=T_s,
     Power_in=fill(10, 4)) "One rod without cooling, heated in the inner region";
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.BoundaryConditions.FixedTemperature_FD surface(nNodes=4, T=fill(T_s, 4)) "Cooled surface";
-  TRANSFORM.HeatAndMassTransfer.DiscritizedModels.ClassicalMethod.BoundaryConditions.Adiabatic_FD noFlow(nNodes=4) "Insulated surface";
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.BoundaryConditions.FixedTemperature_FD surface(nNodes=4, T=fill(T_s, 4)) "Cooled surface";
+  TRANSFORM.HeatAndMassTransfer.DiscretizedModels.ClassicalMethod.BoundaryConditions.Adiabatic_FD noFlow(nNodes=4) "Insulated surface";
   TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=4, x={-sum(cooled.heatPorts_b.Q_flow),cooled.region_1.solutionMethod.Ts[1, 2] - cooled.region_1.solutionMethod.Ts[end, 2],cooled.region_2.solutionMethod.Ts[1, 2] - T_s,insulated.region_3.solutionMethod.Ts[end, 3] - T_s})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
