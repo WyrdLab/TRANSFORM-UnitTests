@@ -96572,8 +96572,8 @@
       }
     },
     {
-      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Summary_TemperatureProfiles",
-      "description": "Temperature profiles in the summary of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
+      "model": "TRANSFORMTest.HeatExchangers.Distributed_FluidsAtRest",
+      "description": "GenericDistributed_HX, GenericDistributed_HX_withMass and GenericDistributed_HX_Rwall start with both fluids at rest and without heat transfer, then flows and heat transfer start; two exchangers in parallel with four tubes, three volumes in counter flow. x[1] to x[3]: heat flow into the shell side of the three at the end, 500 s (relative 2e-3, 2e-3 and 1e-5); x[4], x[6]: resistance between shell and wall of the first and the third; x[5]: between tube and wall of the second (relative 1e-5); x[7]: conductance between shell and wall of the first, 0 at the start (absolute 1e-6 W/K) and at the end. Status: validated at 500 s (reference: thermal resistances and balances of the volumes, solved outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -96582,16 +96582,10 @@
             "variable": "unitTests.x[1]",
             "points": [
               {
-                "time": 0.0,
-                "value": 326.0983,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60000.0,
-                "value": 391.27784,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "time": 500.0,
+                "value": 84397.741,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -96600,16 +96594,10 @@
             "variable": "unitTests.x[2]",
             "points": [
               {
-                "time": 0.0,
-                "value": 405.0,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60000.0,
-                "value": 391.27784,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "time": 500.0,
+                "value": 84397.741,
+                "tolerance": 0.002,
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -96618,16 +96606,10 @@
             "variable": "unitTests.x[3]",
             "points": [
               {
-                "time": 0.0,
-                "value": 380.45887,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60000.0,
-                "value": 391.27784,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "time": 500.0,
+                "value": 84397.741,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -96636,16 +96618,10 @@
             "variable": "unitTests.x[4]",
             "points": [
               {
-                "time": 0.0,
-                "value": 400.64516,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60000.0,
-                "value": 395.51983,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "time": 500.0,
+                "value": 0.00025505599854,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -96654,16 +96630,10 @@
             "variable": "unitTests.x[5]",
             "points": [
               {
-                "time": 0.0,
-                "value": 366.39711,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
-              },
-              {
-                "time": 60000.0,
-                "value": 395.51983,
-                "tolerance": 0.001,
-                "tolerance_mode": "abs"
+                "time": 500.0,
+                "value": 0.00022104853207,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
               }
             ]
           },
@@ -96672,16 +96642,73 @@
             "variable": "unitTests.x[6]",
             "points": [
               {
+                "time": 500.0,
+                "value": 0.00025505599854,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[7]",
+            "points": [
+              {
                 "time": 0.0,
-                "value": 388.28992,
+                "value": 0.0,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 3920.7076,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatExchangers.SimpleHX_NoHeatTransfer",
+      "description": "Simple_HX and Simple_HX_A without heat transfer at the start, then with a constant conductance: two streams of water in counter flow, three volumes each. x[1], x[2]: heat flow of the two, 0 at 10 s (absolute 1e-3 W) and at the end, 500 s (relative 1e-5). Status: validated (reference: balances of the volumes, solved outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.0,
                 "tolerance": 0.001,
                 "tolerance_mode": "abs"
               },
               {
-                "time": 60000.0,
-                "value": 395.51983,
+                "time": 500.0,
+                "value": 161199.787,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.0,
                 "tolerance": 0.001,
                 "tolerance_mode": "abs"
+              },
+              {
+                "time": 500.0,
+                "value": 161199.787,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
               }
             ]
           }
@@ -116550,6 +116577,123 @@
           {
             "metric": "nrmse",
             "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels.Summary_TemperatureProfiles",
+      "description": "Temperature profiles in the summary of Conduction_2D and Conduction_3D: insulated ring and sector of a ring, volumes of unequal size and density, given start temperatures. Ring: x[1], x[2]: first and last volume in radius, x[3]: second along the axis; sector: x[4]: second in radius, x[5]: first in angle, x[6]: second along the axis; at 0 s, and at 60000 s when the temperature is the same everywhere (absolute 0.001 K). Status: validated (reference: averages by mass of the start temperatures, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 326.0983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 405.0,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 380.45887,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 391.27784,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 400.64516,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 366.39711,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[6]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 388.28992,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 60000.0,
+                "value": 395.51983,
+                "tolerance": 0.001,
+                "tolerance_mode": "abs"
+              }
+            ]
           }
         ]
       }
