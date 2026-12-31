@@ -53,7 +53,7 @@ equation
 3 m/s backward. In the first bank the narrowest gap is in the row, with thin fins that conduct well. In the second it is on the diagonal, with thicker fins
 that conduct less. The third has the dimensions of the first and two segments, with air at rest and at 2 m/s.</p>
 <p>x[1], x[4]: coefficient on the fins. x[2], x[5]: coefficient for the outside of the tubes without fins. x[3], x[6]: heat flow from a wall 20 K
-warmer. x[7]: coefficient on the fins in air at rest. x[8]: coefficient for the outside of the tubes at 2 m/s.</p>
+warmer. x[7]: coefficient on the fins in air at rest, where the correlation is held at a Reynolds number of 50 in the narrowest gap. x[8]: coefficient for the outside of the tubes at 2 m/s.</p>
 <p>Status: validated (reference: the correlation of Briggs and Young and the efficiency of a ring fin, calculated outside Modelica).</p>
 </html>"));
 end TubeBank_BriggsYoung;
