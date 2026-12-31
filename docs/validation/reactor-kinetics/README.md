@@ -44,7 +44,7 @@ $$0 = A\,(P-1) + B\,(P/F - 1) + C\,\Delta T_{in} + \rho_{input}, \qquad A = \alp
 
 `decayHeat_94_ANS` holds the 23 terms $\alpha_{kn} e^{-\lambda_{kn} t}$ of ANSI/ANS-5.1 for each isotope $k$. The share of the fission power in the group $kn$ is $x_k (\alpha_{kn}/\lambda_{kn})/w_f$ with the energy $w_f$ of a fission without its decay heat. The terms
 for U-235 and Pu-239 are those of LA-7452-MS, Tables XI and XII. Those for U-238 and Pu-241, and the energies of a fission, are those of the reactor code VSOP; for U-238 a second program has the same terms. From 1 to 100 years after a fission the long-lived terms
-of the 2014 edition (NRC Regulatory Guide 3.54, Table 1) give 2 to 9 % less for U-238 and within 5 % the same for Pu-241.
+of the 2014 edition (NRC Regulatory Guide 3.54, Table 1) give 9 % less for U-238 at 1 year, 2.5 % less at 10 and 2 % more at 100, and for Pu-241 within 5 % the same.
 
 The sum over all fission products with the independent yields and decay data of ENDF/B-VIII.0 is an independent check. Heat after one fission times the time, in MeV:
 
@@ -273,7 +273,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown` | power through two days at a reactivity of -0.05 with a neutron source, then at +0.001 | matrix exponential, the logarithm within 0.001 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityBalance` | power at which a core with three feedbacks settles after a loss of flow, a warmer inlet and added reactivity | the values above within 1e-4 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard` | decay heat of `decayHeat_94_ANS` after one fission of each isotope, and after operation of a mixture with U-239 and Np-239 | sums of the standard within 1e-5; ENDF/B-VIII.0 within 9 % (U-235), 11 % (U-238), 7 % (Pu-239) and 3 % (Pu-241) |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange` | decay heat in the kinetics while plutonium replaces uranium, then after a shutdown | exact solution within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange` | decay heat in the kinetics while plutonium replaces uranium, then after a shutdown; decay heat after a power history | exact solution within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_CumulativeYield` | xenon-135 and xenon-135m of `fissionProducts_cut6_U235_Pu239` in a closed fuel volume, at steady power and after shutdown: U-235 and Pu-239 with thermal fission, with and without absorption, and a mixture with fast fission | the steady balance with the cumulative yields, then the matrix exponential, within 1e-6 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.FissionProducts_SingleProducts` | xenon-135, samarium-149, krypton-85 and cesium-133 of `fissionProducts_91_U235_Pu239` in fresh fuel, 20 days at 30 MW and 20 days after shutdown: U-235 with thermal fission, and xenon and samarium for Pu-239 with fast fission; heat of the gamma rays | each chain with the matrix exponential, samarium within 1e-5, the others within 1e-3 to 6e-3; gamma heat 5 and 20 days after shutdown within 2 % of that of all nuclides |

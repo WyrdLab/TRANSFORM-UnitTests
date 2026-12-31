@@ -117231,7 +117231,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange",
-      "description": "Point kinetics with decayHeat_94_ANS: shares of the fissions that go from uranium to plutonium in 4e6 s, shutdown at 5e6 s; decay heat (x[1]) and total power (x[2]) over the fission power, relative 1e-5. Status: validated (reference: exact solution of each group's balance, calculated outside Modelica).",
+      "description": "Point kinetics with decayHeat_94_ANS: shares of the fissions that go from uranium to plutonium in 4e6 s, shutdown at 5e6 s; decay heat over the fission power (x[1]); the same for a reactor that starts at its shutdown after a power history of 3e7 s (x[2]), relative 1e-5. Status: validated (reference: exact solution of each group's balance, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -117307,61 +117307,61 @@
             "points": [
               {
                 "time": 100000.0,
-                "value": 1.074046521,
+                "value": 0.005280882621,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 1000000.0,
-                "value": 1.072770075,
+                "value": 0.001953825311,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 2000000.0,
-                "value": 1.071365837,
+                "value": 0.001370694956,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 4000000.0,
-                "value": 1.068537263,
+                "value": 0.0009257736546,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 4500000.0,
-                "value": 1.068541357,
+                "value": 0.0008619226211,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 4990000.0,
-                "value": 1.068533214,
+                "value": 0.0008088321942,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 5010000.0,
-                "value": 0.01091324952,
+                "value": 0.0008068309618,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 5100000.0,
-                "value": 0.006262373343,
+                "value": 0.0007979700656,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 5500000.0,
-                "value": 0.003753920737,
+                "value": 0.000761219166,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               },
               {
                 "time": 6000000.0,
-                "value": 0.002907870556,
+                "value": 0.0007204288831,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }

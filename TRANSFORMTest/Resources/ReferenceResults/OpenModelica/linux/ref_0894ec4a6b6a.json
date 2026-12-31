@@ -2,9 +2,9 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown",
   "status": "active",
   "date_added": "2026-12-31T05:49:29.606127+00:00",
-  "last_updated": "2026-12-31T05:49:29.606127+00:00",
+  "last_updated": "2026-12-31T06:14:12.785808+00:00",
   "simulation": {
-    "stop_time": 174900.0,
+    "stop_time": 174000.0,
     "tolerance": 1e-06,
     "method": "dassl",
     "number_of_intervals": null,
@@ -12,8 +12,8 @@
   },
   "sampling": {
     "setting": "all",
-    "source_points": 1755,
-    "stored_points": 1755,
+    "source_points": 1746,
+    "stored_points": 1746,
     "precision": "double"
   },
   "provenance": {
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:49:21+00:00"
+    "run_started": "2026-12-31T06:14:04+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.034090252,
-      "backend": 0.020042219,
-      "simcode": 0.00393482,
-      "templates": 0.018763134,
-      "compile": 0.439780736,
-      "simulation": 0.016757873,
-      "total": 0.533516714,
-      "translation_wall": 0.52,
-      "sim_wall": 0.02,
-      "other_wall": 0.3,
-      "total_wall": 0.84
+      "frontend": 0.024478321,
+      "backend": 0.016086543000000002,
+      "simcode": 0.005013246000000001,
+      "templates": 0.015409550000000001,
+      "compile": 0.5414564900000001,
+      "simulation": 0.032956789,
+      "total": 0.635872816,
+      "translation_wall": 0.6,
+      "sim_wall": 0.03,
+      "other_wall": 0.26,
+      "total_wall": 0.9
     },
     "translation": {
       "continuous_time_states": 7
@@ -1792,16 +1792,7 @@
     173800.0,
     173900.0,
     174000.0,
-    174100.0,
-    174200.0,
-    174300.0,
-    174400.0,
-    174500.0,
-    174600.0,
-    174700.0,
-    174800.0,
-    174900.0,
-    174900.0
+    174000.0
   ],
   "variables": [
     {
@@ -3554,16 +3545,7 @@
         -0.42621413230185407,
         0.39612650903967794,
         1.2184671423801752,
-        2.040807786184354,
-        2.863148424736168,
-        3.6854890591775944,
-        4.5078296914545195,
-        5.330170322975824,
-        6.1525109547025005,
-        6.974851596152855,
-        7.797192235853414,
-        8.619532870985195,
-        8.619532870985195
+        1.2184671423801752
       ]
     }
   ]

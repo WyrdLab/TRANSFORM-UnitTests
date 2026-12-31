@@ -2,9 +2,9 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown",
   "status": "active",
   "date_added": "2026-12-31T05:49:35.816257+00:00",
-  "last_updated": "2026-12-31T05:49:35.816257+00:00",
+  "last_updated": "2026-12-31T06:02:18.811566+00:00",
   "simulation": {
-    "stop_time": 174900.0,
+    "stop_time": 174000.0,
     "tolerance": 1e-06,
     "method": "Dassl",
     "number_of_intervals": null,
@@ -12,8 +12,8 @@
   },
   "sampling": {
     "setting": "all",
-    "source_points": 1753,
-    "stored_points": 1753,
+    "source_points": 1744,
+    "stored_points": 1744,
     "precision": "single"
   },
   "provenance": {
@@ -25,15 +25,15 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:49:21+00:00"
+    "run_started": "2026-12-31T06:02:03+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00773,
-      "result_points": 1753,
-      "accepted_steps": 1438,
-      "f_evaluations": 2860,
-      "jacobian_evaluations": 101,
+      "cpu_time_integration": 0.00795,
+      "result_points": 1744,
+      "accepted_steps": 1211,
+      "f_evaluations": 2407,
+      "jacobian_evaluations": 100,
       "state_events": 0,
       "step_events": 0,
       "model_time_events": 2,
@@ -84,18 +84,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.08,
-      "sim_wall": 0.02,
-      "other_wall": 0.03,
-      "total_wall": 2.13
+      "translation_wall": 2.6,
+      "sim_wall": 0.03,
+      "other_wall": 0.04,
+      "total_wall": 2.67
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.00791999977082014,
-      "min": 0.00018099999579135329,
-      "max": 0.00791999977082014
+      "final": 0.008177000097930431,
+      "min": 0.00022400000307243317,
+      "max": 0.008177000097930431
     },
     {
       "name": "EventCounter",
@@ -1849,16 +1849,7 @@
     173800.0,
     173900.0,
     174000.0,
-    174100.0,
-    174200.0,
-    174300.0,
-    174400.0,
-    174500.0,
-    174600.0,
-    174700.0,
-    174800.0,
-    174900.0,
-    174900.0
+    174000.0
   ],
   "variables": [
     {
@@ -3608,17 +3599,8 @@
         -1.24856985,
         -0.426231354,
         0.396107137,
-        1.21844566,
-        2.04078412,
-        2.86312246,
-        3.68546104,
-        4.50779963,
-        5.33013773,
-        6.15247631,
-        6.97481489,
-        7.79715347,
-        8.61949158,
-        8.61949158
+        1.21844554,
+        1.21844554
       ]
     }
   ]

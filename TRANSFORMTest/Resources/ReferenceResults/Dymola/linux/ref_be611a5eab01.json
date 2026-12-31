@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange",
   "status": "active",
   "date_added": "2026-12-31T05:49:35.811460+00:00",
-  "last_updated": "2026-12-31T05:49:35.811460+00:00",
+  "last_updated": "2026-12-31T06:02:18.805784+00:00",
   "simulation": {
     "stop_time": 6000000.0,
     "tolerance": 1e-08,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2026-12-31T05:49:21+00:00"
+    "run_started": "2026-12-31T06:02:03+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0726,
+      "cpu_time_integration": 0.0646,
       "result_points": 603,
       "accepted_steps": 5077,
       "f_evaluations": 10215,
@@ -177,18 +177,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.83,
-      "sim_wall": 0.15,
+      "translation_wall": 2.81,
+      "sim_wall": 0.09,
       "other_wall": 0.04,
-      "total_wall": 3.02
+      "total_wall": 2.95
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.07363999634981155,
-      "min": 0.0009769999887794256,
-      "max": 0.07363999634981155
+      "final": 0.0654660016298294,
+      "min": 0.0008839999791234732,
+      "max": 0.0654660016298294
     },
     {
       "name": "EventCounter",
