@@ -42,6 +42,9 @@
       }
     },
     {
+      "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_twoTubePasses"
+    },
+    {
       "model": "TRANSFORM.HeatExchangers.Examples.WaterWater_STHX_wallR",
       "comparison": {
         "tolerance": 0.001
@@ -307,6 +310,17 @@
       "variables": [
         "kinetics.Cs[1]"
       ]
+    },
+    {
+      "model": "TRANSFORM.Nuclear.ReactorKinetics.Examples.DecayHeat_Comparison",
+      "variables": [
+        "y_trace",
+        "y_uranium",
+        "y_mixed"
+      ],
+      "comparison": {
+        "description": "regression lock; the record of the standard is checked by TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard"
+      }
     },
     {
       "model": "TRANSFORM.Examples.MoltenSaltReactor.Components.Examples.DRACS_Test",
@@ -2164,12 +2178,12 @@
         "description": "regression lock; the example holds no RELAP data. Before the 10 % flow step at 2000 s the temperatures agree within 1e-6 with inlet enthalpy plus heat minus g*dz (CoolProp's IF97) and the pressure drops (static head plus Colebrook) within 1e-4 by hand; The response in between is not verified. Scored from 1500 s, tolerance 1e-3 of the window range, because the film coefficient (half Chen's correlation, whose boiling part is zero here, with a wrong flow factor) is suspect; replacing it by Dittus-Boelter moves no scored variable by more than 7e-4. Wall temperature and wall heat flow are not tracked"
       },
       "simulation": {
-        "tolerance": 1e-06,
+        "tolerance": 5e-07,
         "timeout": 240
       },
       "backends": {
         "OpenModelica": {
-          "timeout": 900
+          "timeout": 1500
         }
       },
       "metrics": {
@@ -2602,6 +2616,12 @@
         "OpenModelica": {
           "timeout": 240
         }
+      }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Volumes.Examples.Tank_Test",
+      "comparison": {
+        "description": "regression-locked only: level, temperature and outflow of the raised outlet; the methods are validated in TRANSFORMTest.Fluid.Volumes.Tank_Shapes, Tank_PortHeights and Tank_RaisedOutlet"
       }
     }
   ]

@@ -37,6 +37,13 @@ volume, or the port, the material comes from:
 
 $$m_i \frac{du_i}{dt} = \sum \dot Q_i + \dot m\, (h_{i-1} - h_i) \qquad (w > 0)$$
 
+## Temperature along one direction
+
+`summary` of `Conduction_2D/3D` and `HMTransfer_2D/3D` has the temperature along each direction, averaged by mass over the
+other directions. In two directions:
+
+$$T_{1,i} = \frac{\sum_j m_{ij} T_{ij}}{\sum_j m_{ij}}, \qquad T_{2,j} = \frac{\sum_i m_{ij} T_{ij}}{\sum_i m_{ij}}$$
+
 ## Tests
 
 All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
@@ -47,5 +54,6 @@ All in `TRANSFORMTest.HeatAndMassTransfer.DiscritizedModels`.
 | `FixedMass_ChangingSize` | insulated cylinders heated with 1 MW each while the outer radius goes from 60 mm to 63, 57 and back to 60 mm: `Conduction_1D/2D/3D`, `HMTransfer_1D`, `UnitVolume_withMedia`, `UnitVolume`, `SimpleWall_Cylinder`, `SimpleWall_noMedia`, `Cylinder_FD` | temperatures and concentration by hand within 1e-4 |
 | `FixedMass_HeatBalance` | walls of steel (1-D), a zirconium alloy (2-D) and uranium carbide (3-D) heated from 300 to 900 K; steel strips that move at 2 mm/s through ten volumes, in both directions | heat taken is mass times rise of the enthalpy at any time, within 1e-4, and in all within 2e-4 of the values by hand; strip temperatures of a separate solution of the ten balances within 2e-4 |
 | `FixedMass_GivenPower` | insulated steel solids from 900 K whose volumes, of different sizes, get 1 kW per kg of the mass given by hand: `SimpleWall`, `SimpleWall_Cylinder`, `Conduction_2D/3D`, `Cylinder_FD`, the tube wall of `GenericDistributed_HX_withMass`, `ModelicaMethod.Conduction_1D/12D/123D` | the same temperature in every volume, 1226.4 K after 200 s (1300 K with a heat capacity of 500 J/(kg K)), within 5e-5 |
+| `Conduction_TemperatureProfiles` | insulated ring (2-D) and sector of a ring (3-D), volumes of unequal size and density, given start temperatures; a steady plate without mass | the temperatures along each direction are the averages by mass, plain averages without mass, calculated by hand, at the start and when the temperature has become the same everywhere, within 0.001 K |
 
 Only the reference density of materials is used, not a measured heat content: the tests check the balance, not the property fits.

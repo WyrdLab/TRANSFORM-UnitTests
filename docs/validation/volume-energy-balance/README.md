@@ -116,6 +116,14 @@ $\alpha_o$ is given; $\alpha_i$ is that of turbulent flow in a smooth pipe (VDI 
 - `BoilerDrum` starts with saturated liquid below and saturated vapor above the level, unless a liquid temperature below or a vapor
   temperature above the boiling point or the enthalpies are given. This holds for a free start too.
 
+## Tank with ports at heights
+
+`Tank` has the balances of the other tanks, with the volume of its shape (see [vessel shapes](../vessel-shapes/README.md)). A port at the height $z$ above the bottom has the pressure
+
+$$p = p_s + \rho g \max(L - z, 0) - \Delta p_o$$
+
+With `use_openings = true`, liquid that leaves with the velocity $v$ in the full opening loses $\Delta p_o = \tfrac{\rho}{2} v^2 (1/c^2 - 1)$, where $c$ is the share of the opening below the level, a segment of a circle. This is the velocity head in the covered part less that in the full opening. Liquid that flows in has no such loss. Without this option $\Delta p_o = 0$, and the run stops when liquid leaves through a port above the level.
+
 ## Separators
 
 The flow at `port_Liquid` is the fraction `eta_sep` of the liquid in all that flows in. With the quality $x_i$ of each inflow at the pressure of the volume:
@@ -131,6 +139,10 @@ $$\dot m_{liquid} = \eta_{sep} \sum (1 - x_i) \max(\dot m_i, 0)$$
 | --- | --- | --- |
 | `TRANSFORMTest.Fluid.Volumes.Tanks_SurfaceWork` | temperature and level of the three tanks, filled and emptied at constant pressure while heated: water at 100 bar, an ideal gas at 5 bar, a liquid with `singleState = true`; a table liquid with `enthalpyOfT = false` that fills the tanks and a growing `SimpleVolume` at 300 bar, and a `DumpTank` with `massDynamics = SteadyState` whose surface pressure rises to 300 bar | the balance above, solved outside Modelica: within 1e-5, for water within 4 mK; the table liquid stays at its 320 K within 0.01 K |
 | `TRANSFORMTest.Fluid.Volumes.GasVolume_Compression` | air above water in a closed vessel, water flows in and out; wet steam expanded and compressed; a liquid with `singleState = true` drawn in and pushed out | temperature, pressure and energy within 1e-5; steam within 2e-4 |
+| `TRANSFORMTest.Fluid.Volumes.Tank_PortHeights` | `Tank` of 1 x 5 m that is heated with 50 kW, gets 2 kg/s above its level and loses 0.5 kg/s below it; the level passes a port at 1.5 m | level, temperature and concentration of the balances solved outside Modelica, within 1e-4 and 0.01 K; pressure at three ports by hand within 5 Pa |
+| `TRANSFORMTest.Fluid.Volumes.Tank_RaisedOutlet` | three `Tank`s of 2 m diameter with an opening 1 m above the bottom: 0.4 m wide drained by gravity, 0.1 m wide drained to a lower pressure, 0.4 m wide fed from a higher pressure; the pressure at a dry opening without flow while the gas pressure rises | levels within 0.1 mm, outflow and covered share within 0.5 %, against the balance with the equations above solved outside Modelica |
+| `TRANSFORMTest.Fluid.Volumes.Tank_OutletPipe` | `Tank` of water that drains through a pipe of 10 m that falls 1 m, until the level reaches the opening 1 m above the bottom; head against Darcy friction (Colebrook) and the loss in the covered part of the opening | level within 1 mm, outflow within 1 % |
+| `TRANSFORMTest.Fluid.Volumes.Tank_Content` | `Tank` of water with internal heat under a pressure that rises from 1 to 101 bar (IAPWS-IF97), of humid air that is filled with moister air, and with a trace substance from a source, the port and a flow | temperature within 0.05 K, the rest within 1e-4 |
 | `TRANSFORMTest.Fluid.Volumes.DumpTank_SteadyBalances` | steady energy balance: water heated while the tank fills, molten salt whose inflow changes from the top to the bottom; steady mass balance at a rising pressure and level; both steady | the balance above, solved outside Modelica: within 1e-4, enthalpy within 5e-4 |
 | `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyEnergy` | `energyDynamics = SteadyState` with a dynamic mass balance: heated water, air that fills and then empties a volume, a pipe of air with two volumes, heated air in a vessel on `PartialVolume_wlevel`; `substanceDynamics = SteadyState` in `PartialTwoVolume_wlevel`, filled with moister air | the balances above, solved outside Modelica: temperatures and mass fraction within 1e-4, pressure of the water within 2e-3 |
 | `TRANSFORMTest.Fluid.Volumes.Volumes_SteadyBehindDynamic` | a volume and a heated pipe with steady mass and energy balances behind a volume that stores both; the water at the inlet becomes 20 K warmer | temperatures within 0.05 K of the balance of the first volume, integrated outside Modelica with CoolProp, and of the heat per kilogram in the pipe |
