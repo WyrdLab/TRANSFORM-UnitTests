@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.HeatAndMassTransfer.ClosureRelations.HeatTransfer.Functions.Examples.SinglePhase.ExternalFlow.check_Nu_Grimison_FlowAcrossTubeBanks",
   "status": "active",
   "date_added": "2026-04-29T20:03:14.745451+00:00",
-  "last_updated": "2026-10-13T12:40:32.458592+00:00",
+  "last_updated": "2026-12-31T03:05:11.747776+00:00",
   "simulation": {
     "stop_time": 2.0,
     "tolerance": 0.0001,
@@ -16,9 +16,20 @@
     "stored_points": 163,
     "precision": "single"
   },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.1",
+    "os": "linux",
+    "run_started": "2026-12-31T03:05:05+00:00"
+  },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.0159,
+      "cpu_time_integration": 0.00163,
       "result_points": 163,
       "accepted_steps": 34,
       "f_evaluations": 34,
@@ -32,12 +43,12 @@
       "scalar_unknowns": 17,
       "scalar_equations": 17,
       "original_components": 3,
-      "original_variables": 35,
+      "original_variables": 36,
       "original_unknowns_scalars": 17,
       "original_equations": 9,
       "nontrivial_equations": 8,
       "constants": 12,
-      "free_parameters": 16,
+      "free_parameters": 17,
       "parameter_depending": 4,
       "outputs": 2,
       "time_varying_variables": 6,
@@ -61,21 +72,19 @@
       "linear_after_manipulation_total": 0,
       "linear_after_manipulation_max": 0
     },
-    "CPUtime": 0.02342,
-    "EventCounter": 6.0,
     "timing": {
-      "translation_wall": 3.71,
-      "sim_wall": 0.18,
-      "other_wall": 0.25,
-      "total_wall": 4.13
+      "translation_wall": 2.88,
+      "sim_wall": 0.03,
+      "other_wall": 0.04,
+      "total_wall": 2.94
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.023420000448822975,
-      "min": 0.006868999917060137,
-      "max": 0.023420000448822975
+      "final": 0.0017750000115484,
+      "min": 0.00013800000306218863,
+      "max": 0.0017750000115484
     },
     {
       "name": "EventCounter",
@@ -256,7 +265,7 @@
       "name": "unitTests.x[1]",
       "expression": "y[1]",
       "values": [
-        0.0,
+        5.70553398,
         10.4862804,
         15.3954391,
         19.2728806,
@@ -417,8 +426,8 @@
         19.2728806,
         15.3954391,
         10.4862804,
-        0.0,
-        0.0
+        5.70553398,
+        5.70553398
       ]
     },
     {
@@ -426,7 +435,7 @@
       "name": "unitTests.x[2]",
       "expression": "y[2]",
       "values": [
-        0.0,
+        3.83779693,
         7.48465347,
         11.4076958,
         14.5969267,
@@ -587,8 +596,8 @@
         14.5969267,
         11.4076958,
         7.48465347,
-        0.0,
-        0.0
+        3.83779693,
+        3.83779693
       ]
     }
   ]
