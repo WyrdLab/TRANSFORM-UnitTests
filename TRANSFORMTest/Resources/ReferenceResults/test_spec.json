@@ -117231,7 +117231,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange",
-      "description": "Point kinetics with decayHeat_94_ANS: shares of the fissions that go from uranium to plutonium in 4e6 s, shutdown at 5e6 s; decay heat over the fission power (x[1]); the same for a reactor that starts at its shutdown after a power history of 3e7 s (x[2]), relative 1e-5. Status: validated (reference: exact solution of each group's balance, calculated outside Modelica).",
+      "description": "Point kinetics with decayHeat_94_ANS: shares of the fissions that go from uranium to plutonium in 4e6 s, shutdown at 5e6 s; decay heat over the fission power (x[1]); the same for a reactor that starts at its shutdown after a power history of 3e7 s (x[2]), and energy of a fission without the decay heat in the first (x[3]), relative 1e-5. Status: validated (reference: exact solution of each group's balance, calculated outside Modelica).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -117362,6 +117362,42 @@
               {
                 "time": 6000000.0,
                 "value": 0.0007204288831,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 100000.0,
+                "value": 189.20551,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 1000000.0,
+                "value": 190.696351,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2000000.0,
+                "value": 192.380638,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3000000.0,
+                "value": 194.094943,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5000000.0,
+                "value": 195.840075,
                 "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
