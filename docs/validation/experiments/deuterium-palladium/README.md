@@ -59,7 +59,7 @@ With a limited speed at the surface:
 | 25 µm, 865 K | 0.84 to 1.09 | 0.97 to 1.38 |
 
 - **The rise with the pressure comes out much better,** over more than two orders of magnitude above the points that were used, but a little too steep: above 0.1 Pa every calculated flow is too high, by 10 to 52 %.
-- **Most of it follows from the surface.** A flow in proportion to the pressure, drawn through the low points alone, would be up to 2.8 to 3.6 times too high at 3.4 Pa.
+- **At the lowest pressures the surface sets the flow; at 3.4 Pa surface and wall count about equally.** A flow in proportion to the pressure, drawn through the low points alone, would be up to 2.8 to 3.6 times too high at 3.4 Pa.
 - **The speed itself cannot be predicted.** The two foils at 825 K need speeds that differ by a factor of 2.3, although metal and temperature are the same. With the speed of the one foil, the flow through the other is 0.34 to 0.95 or 1.7 to 2.4 times the measured one. The
   thinner foil lets through about twice as much, which is also what diffusion alone would give. Whether the two foils had different surfaces is not known, so the
   cause stays open.
