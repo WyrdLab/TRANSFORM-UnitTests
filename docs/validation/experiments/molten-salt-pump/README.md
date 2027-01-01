@@ -26,7 +26,7 @@ so that the power stayed the same. The movement of the rod shows how much reacti
 | Salt | two pipes in a circle; the precursors are trace substances that flow along and decay |
 | Core, choice 1 | the graphite channels only |
 | Core, choice 2 | lower plenum (3 % of the fissions), channels (91 %), upper plenum (6 %). The source gives 88 % for the channels and 3 % for the downcomer; the two are added here |
-| Core, choice 3 | as choice 2, but a neutron counts as much as the flux where it is born (`importances`): the share of the fissions over the time in each part, 0.066, 1.09 and 0.14 of the mean |
+| Core, choice 3 | as choice 2, but a neutron counts as much as the flux where it is born (`SF_importance`): the share of the fissions over the time in each part, 0.066, 1.09 and 0.14 of the mean |
 | Flow | follows the measured speed of the pump |
 | Measured loss | from the position of the control rod: 0.212 % is the change from pump off to pump on, and every inch in between counts the same |
 
@@ -66,7 +66,7 @@ The exact calculation gives 0.290 %, 0.118 % and 0.256 % with the pump running, 
 
 ## What this means for a model
 
-- Give the kinetics model the whole vessel, with the worth of a neutron in each part (`importances`). Take the worth from the adjoint flux of a neutronics code. Weights from the fission shares gave a loss that is 21 to 37 % too high, not clearly better than the channels alone.
+- Give the kinetics model the whole vessel, with the worth of a neutron in each part (`SF_importance`). Take the worth from the adjoint flux of a neutronics code. Weights from the fission shares gave a loss that is 21 to 37 % too high, not clearly better than the channels alone.
 - Without an adjoint flux, give it the graphite region only. The loss is then about a third too high.
 - Do not add the plenums at full weight: that hides almost half of the loss.
 - When the flow stops, the change over time is good with either choice. When it starts, the calculated loss comes seconds too early. Setting the salt in motion slowly explains only part of that: a hand calculation

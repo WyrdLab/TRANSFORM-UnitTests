@@ -18,7 +18,7 @@ model PointKinetics_NeutronWorth
     energyDynamics=TRANSFORM.Types.Dynamics.FixedInitial,
     Vs=fill(1, 3),
     SF_Q_fission=SF,
-    importances={0.4,1.6,0.7},
+    SF_importance={0.4,1.6,0.7},
     rho_input=0.4*0.2*0.02/1.09 + 1.6*0.5*0.005/1.09 + 0.7*0.3*0.01/1.09,
     redeclare record Data_FP = RK.Data.FissionProducts.fissionProducts_TeIXe_U235,
     mCs_FP={{0,0,2.4*r_Xe[i]/2.6e-22} for i in 1:3},
@@ -30,7 +30,7 @@ model PointKinetics_NeutronWorth
     energyDynamics=TRANSFORM.Types.Dynamics.SteadyState,
     Vs=fill(1, 3),
     SF_Q_fission=SF,
-    importances={2,8,3.5},
+    SF_importance={2,8,3.5},
     N_external=1e11,
     rho_input=-0.01,
     mCs=n) "Steady balance of a core below critical, with the precursors of the first model and a neutron source";
@@ -41,7 +41,7 @@ model PointKinetics_NeutronWorth
     energyDynamics=TRANSFORM.Types.Dynamics.FixedInitial,
     rho_input=rho_list,
     SF_Q_fission=SF,
-    importances={3,8,2},
+    SF_importance={3,8,2},
     mCs_all={cat(1, n_l[i, :], n_i[i, :]) for i in 1:3},
     redeclare model Reactivity = RK.SparseMatrix.Reactivity.Isotopes.Distributed.Isotopes_external_sparseMatrix (
       redeclare record Data = RK.SparseMatrix.Data.Isotopes.Isotopes_TeIXeU (w_c=1.6022e-13*{0,0,60,20})));
@@ -51,7 +51,7 @@ model PointKinetics_NeutronWorth
   Real n_l[3,6](each nominal=1e10) "Precursors in each volume, model with a list of isotopes";
   Real n_l_loop[6](each start=0, each fixed=true, each nominal=1e10) "The same outside the core";
   Real n_i[3,4](start=n_i0, each fixed=true, each nominal=1e20) "Isotopes in each volume";
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={kinetics.Q_fission/Q0,kineticsList.Q_fission/Q0,kinetics.weights[1],kineticsList.weights[3],kineticsSource.Q_fission/Q0})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={kinetics.Q_fission/Q0,kineticsList.Q_fission/Q0,kinetics.weights_importance[1],kineticsList.weights_importance[3],kineticsSource.Q_fission/Q0})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 initial equation
   n = {kinetics.betas_start[:]*2.4/(200e6*1.6022e-19)*Q0*SF[i] ./ kinetics.lambdas_start for i in 1:3};
@@ -66,7 +66,7 @@ equation
   der(n_l_loop) = flowing*(n_l[3, :]/taus[3] - n_l_loop/tau_loop) - kineticsList.lambdas .* n_l_loop;
   annotation (experiment(StopTime=40, Interval=0.1, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
-<p>Validation test for <code>importances</code> of <code>PointKinetics_L1_atomBased_external</code> and
+<p>Validation test for <code>SF_importance</code> of <code>PointKinetics_L1_atomBased_external</code> and
 <code>PointKinetics_L1_atomBased_external_sparseMatrix</code>. Three mixed volumes in a row are the core, a fourth is the rest of the circuit. Until 5 s nothing flows:
 each volume keeps its own precursors, and the power stays where it is, whatever the neutrons are worth. Then the flow starts, the precursors move, and the power falls.
 The volumes hold xenon-135, and the reactivity from outside makes up for it.

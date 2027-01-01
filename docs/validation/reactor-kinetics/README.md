@@ -26,7 +26,7 @@ $$\rho = \beta + \omega \Lambda - \sum_j \frac{\beta_j \lambda_j}{\omega + \lamb
 | $\rho$ = +0.0025 | 1.978396 | 5.641593 |
 | $\rho$ = -0.005 | 0.494811 | 0.289385 |
 
-With fuel that flows, a delayed neutron from the volume $i$ counts with the weight $g_i$. It follows from the worth $I_i$ of a neutron born there (`importances`) and the fission neutrons $S_k$ of each volume, the power of the volume
+With fuel that flows, a delayed neutron from the volume $i$ counts with the weight $g_i$. It follows from the worth $I_i$ of a neutron born there (`SF_importance`) and the fission neutrons $S_k$ of each volume, the power of the volume
 over its energy per fission neutron:
 
 $$g_i = \frac{I_i \sum_k S_k}{\sum_k I_k S_k}$$
@@ -299,7 +299,7 @@ and over a gap or cladding $\frac{q'}{2\pi k}\ln\frac{r_2}{r_1}$ with the power 
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_Inhour` | power after steps of +0.0025 and -0.005 in `PointKinetics_L1_powerBased`, and in `PointKinetics_L1_atomBased_external` with precursors in four volumes of seven channels | the values of the first table within 1e-7 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_LongShutdown` | power through two days at a reactivity of -0.05 with a neutron source, then at +0.001 | matrix exponential, the logarithm within 0.001 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_ReactivityBalance` | power at which a core with three feedbacks settles after a loss of flow, a warmer inlet and added reactivity | the values above within 1e-4 |
-| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_NeutronWorth` | `importances` of both models for flowing fuel: power before and after the flow starts, with absorbers, the weights, and the steady balance with a source | the reference above within 1e-5 |
+| `TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_NeutronWorth` | `SF_importance` of both models for flowing fuel: power before and after the flow starts, with absorbers, the weights, and the steady balance with a source | the reference above within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_Standard` | decay heat of `decayHeat_94_ANS` after one fission of each isotope, and after operation of a mixture with U-239 and Np-239 | sums of the standard within 1e-5; ENDF/B-VIII.0 within 9 % (U-235), 11 % (U-238), 7 % (Pu-239) and 3 % (Pu-241) |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.DecayHeat_ShareChange` | decay heat in the kinetics while plutonium replaces uranium, then after a shutdown; decay heat after a power history; energy of a fission while the shares change | exact solution within 1e-5 |
 | `TRANSFORMTest.Nuclear.ReactorKinetics.Xenon_PowerChange` | iodine and xenon at steady power, after a fall to half power and after shutdown, in `FissionProducts`, and in `FissionProducts_externalBalance_withTritium` with two volumes of unequal flux | the values of the second table within 1e-6 |

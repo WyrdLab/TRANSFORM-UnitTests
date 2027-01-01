@@ -123442,7 +123442,7 @@
     },
     {
       "model": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_NeutronWorth",
-      "description": "Fuel with precursors and xenon in three volumes whose neutrons are worth different amounts (importances); it starts to flow at 5 s, and the reactivity from outside makes up for the xenon. x[1], x[2]: fission power over that at the start, PointKinetics_L1_atomBased_external and PointKinetics_L1_atomBased_external_sparseMatrix, the second with energy from captures; at 2.5 s, before the flow, it is still 1, in the second 0.03 % more because xenon decays. x[3], x[4]: weight of the neutrons of the first and of the third volume. x[5]: power of a steady balance below critical with a neutron source and the same precursors. Relative 1e-5. Status: validated (reference: the balances written separately and integrated with scipy).",
+      "description": "Fuel with precursors and xenon in three volumes whose neutrons are worth different amounts (SF_importance); it starts to flow at 5 s, and the reactivity from outside makes up for the xenon. x[1], x[2]: fission power over that at the start, PointKinetics_L1_atomBased_external and PointKinetics_L1_atomBased_external_sparseMatrix, the second with energy from captures; at 2.5 s, before the flow, it is still 1, in the second 0.03 % more because xenon decays. x[3], x[4]: weight of the neutrons of the first and of the third volume. x[5]: power of a steady balance below critical with a neutron source and the same precursors. Relative 1e-5. Status: validated (reference: the balances written separately and integrated with scipy).",
       "metrics": {
         "combinator": "and",
         "children": [

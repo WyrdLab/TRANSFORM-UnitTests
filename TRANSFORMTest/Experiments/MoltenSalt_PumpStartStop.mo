@@ -27,14 +27,14 @@ model MoltenSalt_PumpStartStop "Delayed neutrons drift out of the core when the 
     parameter Real Cs_start[nCore,6]={{kinetics.betas_start[j]/kinetics.lambdas_start[j]*kinetics.nu_bar_start*kinetics.Q_nominal/kinetics.w_f_start*shares[div(i - 1, nPart) + 1]
         /(V_flow*taus[div(i - 1, nPart) + 1]*Medium.density_pTX(1.5e5, T, Medium.X_default)) for j in 1:6} for i in 1:nCore} "Precursors per kg of salt at rest: as many decay as are made";
     input Real speed "Flow over full flow";
-    Real loss=kinetics.Beta - sum(kinetics.lambdas[j]*sum(kinetics.weights .* core.mCs[:, j]) for j in 1:6)*kinetics.w_f_start/(kinetics.nu_bar_start*kinetics.Q_nominal)
+    Real loss=kinetics.Beta - sum(kinetics.lambdas[j]*sum(kinetics.weights_importance .* core.mCs[:, j]) for j in 1:6)*kinetics.w_f_start/(kinetics.nu_bar_start*kinetics.Q_nominal)
       "Reactivity that the rod has to add to hold the power";
     Real Q_ratio=kinetics.Q_fission/kinetics.Q_nominal "Power over its start value; 1 while the rod holds the reactor critical";
     TRANSFORM.Nuclear.ReactorKinetics.PointKinetics_L1_atomBased_external kinetics(
       nV=nCore, Q_nominal=10, Lambda_start=2.6e-4,
       redeclare record Data = Precursors,
       SF_Q_fission={shares[div(i - 1, nPart) + 1]/nPart for i in 1:nCore},
-      importances={if use_worth then shares[div(i - 1, nPart) + 1]/taus[div(i - 1, nPart) + 1] else 1 for i in 1:nCore},
+      SF_importance={if use_worth then shares[div(i - 1, nPart) + 1]/taus[div(i - 1, nPart) + 1] else 1 for i in 1:nCore},
       energyDynamics=TRANSFORM.Types.Dynamics.FixedInitial,
       Vs=core.Vs, mCs=core.mCs, rho_input=loss) "Point kinetics with the precursors of the core volumes";
     TRANSFORM.Fluid.Pipes.GenericPipe_MultiTransferSurface core(
