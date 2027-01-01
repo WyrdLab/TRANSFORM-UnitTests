@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SolubilityInterface_Speed",
   "status": "active",
   "date_added": "2027-01-01T01:05:36.790918+00:00",
-  "last_updated": "2027-01-01T01:05:36.790918+00:00",
+  "last_updated": "2027-01-01T01:15:08.874861+00:00",
   "simulation": {
     "stop_time": 6.0,
     "tolerance": 1e-08,
@@ -25,21 +25,21 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2027-01-01T01:05:24+00:00"
+    "run_started": "2027-01-01T01:14:56+00:00"
   },
   "statistics": {
     "timing": {
-      "frontend": 0.0163432,
-      "backend": 0.0534633,
-      "simcode": 0.0080058,
-      "templates": 0.0148056,
-      "compile": 1.0083524,
-      "simulation": 0.0900746,
-      "total": 1.1918713,
-      "translation_wall": 1.1,
+      "frontend": 0.0115804,
+      "backend": 0.0659845,
+      "simcode": 0.0116758,
+      "templates": 0.014793,
+      "compile": 1.0710141,
+      "simulation": 0.0923363,
+      "total": 1.2682621,
+      "translation_wall": 1.18,
       "sim_wall": 0.09,
-      "other_wall": 0.04,
-      "total_wall": 1.23
+      "other_wall": 0.03,
+      "total_wall": 1.3
     },
     "translation": {
       "continuous_time_states": 4
@@ -344,7 +344,7 @@
         -6.328943092148368,
         -6.278717518611396,
         -6.228516574681506,
-        -6.178337561540099,
+        -6.1783375615401,
         -6.1281780780738435,
         -6.078035987627102,
         -6.027909388551274,
@@ -418,7 +418,7 @@
         -2.6268736483936164,
         -2.5768736035881017,
         -2.526873563655148,
-        -2.4768735280648686,
+        -2.476873528064868,
         -2.426873496345001,
         -2.376873468074642,
         -2.326873442878659,

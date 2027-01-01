@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium",
   "status": "active",
   "date_added": "2026-12-25T18:20:18.304901+00:00",
-  "last_updated": "2027-01-01T01:05:38.337397+00:00",
+  "last_updated": "2027-01-01T01:15:09.692365+00:00",
   "simulation": {
     "stop_time": 12.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2027-01-01T01:05:26+00:00"
+    "run_started": "2027-01-01T01:14:57+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00775,
+      "cpu_time_integration": 0.0121,
       "result_points": 253,
       "accepted_steps": 180,
       "f_evaluations": 180,
@@ -133,18 +133,18 @@
       "init_linear_after_manipulation_max": 4
     },
     "timing": {
-      "translation_wall": 4.96,
-      "sim_wall": 0.08,
+      "translation_wall": 5.14,
+      "sim_wall": 0.13,
       "other_wall": 0.05,
-      "total_wall": 5.09
+      "total_wall": 5.32
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.012032999657094479,
-      "min": 0.004282000008970499,
-      "max": 0.012032999657094479
+      "final": 0.018168000504374504,
+      "min": 0.006105000153183937,
+      "max": 0.018168000504374504
     },
     {
       "name": "EventCounter",

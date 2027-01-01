@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SolubilityInterface_Speed",
   "status": "active",
   "date_added": "2027-01-01T01:05:41.063571+00:00",
-  "last_updated": "2027-01-01T01:05:41.063571+00:00",
+  "last_updated": "2027-01-01T01:15:12.687076+00:00",
   "simulation": {
     "stop_time": 6.0,
     "tolerance": 1e-08,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2027-01-01T01:05:24+00:00"
+    "run_started": "2027-01-01T01:14:56+00:00"
   },
   "statistics": {
     "simulation": {
@@ -43,18 +43,18 @@
       "scalar_unknowns": 129,
       "scalar_equations": 129,
       "original_components": 13,
-      "original_variables": 175,
+      "original_variables": 176,
       "original_unknowns_scalars": 129,
       "differentiated_variables": 6,
       "original_equations": 79,
-      "nontrivial_equations": 54,
-      "constants": 69,
+      "nontrivial_equations": 52,
+      "constants": 72,
       "free_parameters": 40,
-      "parameter_depending": 19,
+      "parameter_depending": 20,
       "outputs": 2,
       "continuous_time_states": 4,
       "time_varying_variables": 24,
-      "alias_variables": 71,
+      "alias_variables": 69,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [
@@ -91,10 +91,10 @@
       ]
     },
     "timing": {
-      "translation_wall": 2.78,
+      "translation_wall": 2.73,
       "sim_wall": 0.09,
-      "other_wall": 0.05,
-      "total_wall": 2.92
+      "other_wall": 0.08,
+      "total_wall": 2.91
     }
   },
   "diagnostics": [

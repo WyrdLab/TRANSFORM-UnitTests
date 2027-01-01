@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SolubilityInterface_Speed",
   "status": "active",
   "date_added": "2027-01-01T01:05:38.340909+00:00",
-  "last_updated": "2027-01-01T01:05:38.340909+00:00",
+  "last_updated": "2027-01-01T01:15:09.696214+00:00",
   "simulation": {
     "stop_time": 6.0,
     "tolerance": 1e-08,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2027-01-01T01:05:26+00:00"
+    "run_started": "2027-01-01T01:14:57+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 0.00163,
+      "cpu_time_integration": 0.00158,
       "result_points": 122,
       "accepted_steps": 205,
       "f_evaluations": 397,
@@ -43,18 +43,18 @@
       "scalar_unknowns": 129,
       "scalar_equations": 129,
       "original_components": 13,
-      "original_variables": 175,
+      "original_variables": 176,
       "original_unknowns_scalars": 129,
       "differentiated_variables": 6,
       "original_equations": 79,
-      "nontrivial_equations": 54,
-      "constants": 69,
+      "nontrivial_equations": 52,
+      "constants": 72,
       "free_parameters": 40,
-      "parameter_depending": 19,
+      "parameter_depending": 20,
       "outputs": 2,
       "continuous_time_states": 4,
       "time_varying_variables": 24,
-      "alias_variables": 71,
+      "alias_variables": 69,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [
@@ -91,18 +91,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.06,
-      "sim_wall": 0.04,
-      "other_wall": 0.09,
-      "total_wall": 3.18
+      "translation_wall": 3.28,
+      "sim_wall": 0.03,
+      "other_wall": 0.13,
+      "total_wall": 3.44
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 0.0020389999262988567,
-      "min": 0.0004070000140927732,
-      "max": 0.0020389999262988567
+      "final": 0.0019399999873712659,
+      "min": 0.0003549999964889139,
+      "max": 0.0019399999873712659
     },
     {
       "name": "EventCounter",
