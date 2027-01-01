@@ -2188,6 +2188,125 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_HeldFluid",
+      "description": "Two Pump that hold 0.1 m3 of moist air with a trace substance, while flow, temperature, moisture and concentration entering rise. unitTests.x[1] to x[4]: mass, energy, moisture and trace substance held less what flowed in since the start, over a typical amount, within 1e-5; x[5], x[6]: temperatures; x[7], x[8]: moisture and concentration. Validated (reference: conservation; the start values given).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[3]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[4]",
+            "min_value": -1e-05,
+            "max_value": 1e-05
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.Machines.Pump_NoVolume_Joined",
+      "description": "Pumps without fluid (V = 0) in plain water, a Pump into a volume and a Pump_wShaft into a pipe, while the speed falls. unitTests.x[1], x[2]: enthalpy rise times flow over shaft power, less 1, within 1e-6; x[3], x[4]: flow through the pumps; x[5]: pressure in the volume. Validated (reference: the steady energy balance of each pump).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.TraceSubstances.Trace_PumpNoVolume_Joined",
+      "description": "A Pump without fluid (V = 0) into a volume and a Pump_wShaft without fluid into a pipe, while the concentration and the temperature entering ramp up; the shaft pump takes up more through its trace substance port. unitTests.x[1], x[2]: deviation of the concentration in each pump from the one entering plus what the port adds, within 1e-6; x[3], x[4]: concentration in the volume and in the last part of the pipe; x[5]: flow through the pump; x[6]: temperature in the shaft pump. Validated (reference: with no storage the concentration equals the one entering, plus what the port adds).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "range",
+            "variable": "unitTests.x[1]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "range",
+            "variable": "unitTests.x[2]",
+            "min_value": -1e-06,
+            "max_value": 1e-06
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.FittingsAndResistances.NominalLoss_Reversal",
       "description": "NominalLoss with from_dp = false through zero flow: the drop with the flow set (unitTests.x[1]) and the flow with the pressures set (x[2]) must follow the square law with the sign of the flow, within 1e-6 of the nominal values; x[3] (that drop), x[4] (the flow with the pressures set, from_dp = true) and x[5] (the drop with the flow set, from_dp = true) are compared with their baselines. Status: validated (reference: the square law of a loss with a fixed coefficient, dp = K*m_flow*|m_flow|/(2*rho*A^2), taken through the nominal point).",
       "metrics": {
