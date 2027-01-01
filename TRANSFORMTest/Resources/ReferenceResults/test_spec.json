@@ -39195,6 +39195,199 @@
       }
     },
     {
+      "model": "TRANSFORMTest.HeatAndMassTransfer.Resistances.SolubilityInterface_Speed",
+      "description": "SolubilityInterface_finiteRate: logarithm of the steady flow of two gases through a layer with a different speed at each face, from 10 to 1e7 Pa (x[1] Sieverts' law, x[2] law in proportion to the pressure, absolute 1e-6), concentration in a thin layer that fills (x[3]) and in one that empties (x[4]), relative 1e-5. Status: validated (reference: three flows in a row solved for the pressure, resistances in a row, hyperbolic tangent and fraction that solve the balance, calculated outside Modelica).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": -8.956397067,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.0,
+                "value": -7.825984144,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -6.847593908,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -5.934299117,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -5.118525776,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": -4.413332256,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": -3.793659552,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": -8.281775196,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 2.0,
+                "value": -7.140101502,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 3.0,
+                "value": -6.128178078,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 4.0,
+                "value": -5.127003544,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 5.0,
+                "value": -4.126886265,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 6.0,
+                "value": -3.126874539,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 7.0,
+                "value": -2.126873367,
+                "tolerance": 1e-06,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 1.5,
+                "value": 0.5545405887,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 0.9139129871,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 1.156833096,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 1.19919516,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 1.199985254,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1.5,
+                "value": 0.9230769231,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 2.0,
+                "value": 0.6666666667,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 3.0,
+                "value": 0.4285714286,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 0.25,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 0.1764705882,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.HeatAndMassTransfer.LumpedWall_GivenProperties",
       "description": "SimpleWall_noMedia between two temperatures with a heat source: temperature and heat flow rate at port_b (x[1], x[2]); port_a or port_b at the temperature of the wall (x[3], and x[4] with the heat flow rate x[5]); both, with a heat capacity that rises with the temperature (x[6]); steady energy balance (x[7]). UnitVolume_wTraceMass: concentrations of two substances in one of four parallel volumes with a supply through the mass port and a loss or release inside (x[8], x[9]). Relative 1e-5. Status: validated (reference: exponential solutions of the energy balance and the root of its integral, and mole balance, by hand).",
       "metrics": {
@@ -84791,7 +84984,7 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium",
-      "description": "Deuterium through three hot palladium foils at 11 to 13 pressures each (time 0, 1, 2 ... is one measured pressure). Flow with the fitted uptake law (J_fitted) against the measured flow at the 24 pressures up to 0.2 Pa, relative 30 %; above that the law is up to 2.1 times too high (see the validation page). Flow with textbook data for clean palladium (J_clean): locked. Status: validated (reference: measurements of Kizu et al., J. Nucl. Mater. 289 (2001) 291, read from its figures for TMAP8 case val-2e; the uptake law was chosen in earlier work for this same experiment, so the test checks the calculation and not the law).",
+      "description": "Deuterium through three hot palladium foils at 11 to 13 pressures each (time 0, 1, 2 ... is one measured pressure). Flow with the fitted uptake law (J_fitted) against the measured flow at the 24 pressures up to 0.2 Pa, relative 30 %; above that the law is up to 2.1 times too high (see the validation page). Flow with textbook data for clean palladium (J_clean): locked. Flow with that clean palladium and a limited speed at the surfaces (J_surface), the speed set from the pressures below 0.01 Pa: against the measured flow at the pressures from 0.01 to 3.4 Pa, relative 55 %. Status: validated (reference: measurements of Kizu et al., J. Nucl. Mater. 289 (2001) 291, read from its figures for TMAP8 case val-2e; the uptake law was chosen in earlier work for this same experiment, so the test checks the calculation and not the law).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -84980,6 +85173,180 @@
           {
             "metric": "nrmse",
             "variable": "thin_865.J_clean"
+          },
+          {
+            "metric": "points",
+            "variable": "thick_825.J_surface",
+            "points": [
+              {
+                "time": 5.0,
+                "value": 2.358e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 3.912e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 9.024e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 8.0,
+                "value": 1.511e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 3.059e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 6.729e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 0.0001094,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 12.0,
+                "value": 0.0001994,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thick_825.J_surface"
+          },
+          {
+            "metric": "points",
+            "variable": "thin_825.J_surface",
+            "points": [
+              {
+                "time": 4.0,
+                "value": 4.412e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 8.404e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 1.786e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 3.214e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 8.0,
+                "value": 5.57e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 0.0001185,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.0002082,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 11.0,
+                "value": 0.000364,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_825.J_surface"
+          },
+          {
+            "metric": "points",
+            "variable": "thin_865.J_surface",
+            "points": [
+              {
+                "time": 3.0,
+                "value": 5.201e-06,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 4.0,
+                "value": 1.104e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 5.0,
+                "value": 2.194e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 3.814e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 7.0,
+                "value": 6.694e-05,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 8.0,
+                "value": 0.0001555,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 9.0,
+                "value": 0.0002603,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.0004598,
+                "tolerance": 0.55,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "thin_865.J_surface"
           }
         ]
       }
