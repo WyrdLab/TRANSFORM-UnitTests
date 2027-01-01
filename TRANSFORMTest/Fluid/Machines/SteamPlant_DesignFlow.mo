@@ -1,6 +1,6 @@
 within TRANSFORMTest.Fluid.Machines;
 model SteamPlant_DesignFlow
-  "Steam cycle of the salt reactor at the design flow of its steam generators; regression-locked only"
+  "Steam cycle of the salt reactor at the design flow of its steam generators; validated (reference: Stodola's law and a constant isentropic efficiency, solved outside Modelica)"
   extends TRANSFORM.Icons.Example;
   package Medium = Modelica.Media.Water.StandardWater;
   TRANSFORM.Examples.MoltenSaltReactor.Components.BOP3 plant "Sized for 248 bar before the turbines"
