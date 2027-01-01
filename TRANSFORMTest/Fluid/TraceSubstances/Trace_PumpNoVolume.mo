@@ -3,8 +3,7 @@ model Trace_PumpNoVolume
   "Concentration of a pump that holds no fluid"
   extends TRANSFORM.Icons.Example;
   // A pump that holds no fluid (V = 0, the default) does not store the trace substance, so its concentration
-  // equals the one that enters, at any time. On its own, not next to steady volumes or pipes: OpenModelica 1.27
-  // does not find the states of that combination (a pump with V > 0 works).
+  // equals the one that enters, at any time. Joined to a volume or a pipe: Trace_PumpNoVolume_Joined.
   constant Real C_in=1e-6 "Highest concentration of the water entering, per kg";
   package Medium = Modelica.Media.Water.StandardWater (extraPropertiesNames={"Tritium"}, C_nominal={C_in});
   inner TRANSFORM.Fluid.SystemTF systemTF
