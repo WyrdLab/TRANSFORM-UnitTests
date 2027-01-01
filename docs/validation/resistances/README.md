@@ -29,6 +29,12 @@ center to the surface for a source that is the same everywhere inside.
 A coefficient, conductivity, emissivity or area of 0 passes nothing. The product with it is held above $2 \cdot 10^{-16}$ for heat and
 above $5 \cdot 10^{-32}$ for substances, whose diffusion coefficients in solids go down to about $10^{-20}$ m²/s.
 
+`Resistances.Mass.SolubilityInterface_finiteRate` is the surface between a gas or a liquid (a) and a metal (b) that takes up and releases a substance at a limited speed $k_s$:
+
+$$\dot n = A\, k_s \left(\frac{C_a}{K_a} - \left(\frac{C_b}{K_b}\right)^{n_b}\right)$$
+
+For hydrogen in a metal ($n_b = 2$) this is the law of dissociation and recombination, with the coefficients $k_s$ and $k_s/K_b^2$. A fast surface gives the equilibrium of `SolubilityInterface`.
+
 ## Tests
 
 All in `TRANSFORMTest.HeatAndMassTransfer.Resistances`.
@@ -37,4 +43,5 @@ All in `TRANSFORMTest.HeatAndMassTransfer.Resistances`.
 | --- | --- | --- |
 | `Resistances_NoResistance` | a joint of 0 K/W, a contact whose resistance falls to 0 during the run, a cylindrical layer without thickness and convection in a row; two substances, each with 0 in one of two resistances; layers whose radii are equal within rounding | the resistances in a row by hand within 1e-6 |
 | `Resistances_NoTransfer` | bodies of 100 J/K that cool through each of the seven heat resistances while its coefficient falls to 0, and two mass resistances whose second coefficient falls to 0 | exponential solutions, and for the radiation the integral of $1/(T^4 - T_b^4)$, calculated outside Modelica, within 1e-5; nothing changes once the coefficient is 0 |
+| `SolubilityInterface_Speed` | steady flow of two gases through a layer with a different speed at each face, from 10 to 10⁷ Pa, one with Sieverts' law and one in proportion to the pressure; a thin layer that fills from a gas and one that empties into a vacuum | the three flows in a row solved for the pressure outside Modelica, resistances in a row, $\tanh$ and the fraction $1/(1 + t/\tau)$ that solve the balance, within 1e-5 or better |
 | `Resistances_SolidAndZeroArea` | solid spheres and cylinders, and a fin without area | compared with its baseline; the formulas are written out in the model |

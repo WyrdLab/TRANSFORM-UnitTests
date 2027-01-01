@@ -10,7 +10,7 @@ model SolubilityInterface_Speed "Gas passes through a metal layer and fills or l
   parameter Real ks_in[2]={4e-9,2e-8} "Speed at the surface before the layer, mol/(m2.s.Pa)";
   parameter Real ks_out[2]={1e-9,5e-9} "Speed at the surface behind the layer, mol/(m2.s.Pa)";
   parameter Real nb[2]={2,1} "Exponents";
-  SI.Pressure p_in=10^time "Pressure of each gas before the layer";
+  SI.Pressure p_in=10^(1 + time) "Pressure of each gas before the layer";
   parameter SI.Pressure p_out=3 "Pressure of each gas behind the layer";
   // steady flow through a layer
   TRANSFORM.HeatAndMassTransfer.BoundaryConditions.Mass.Concentration before(nC=2, use_port=true);
@@ -38,7 +38,7 @@ equation
   connect(exit.port_a, behind.port);
   connect(gas.port, surface.port_a);
   connect(surface.port_b, thin.portM);
-  annotation (experiment(StartTime=1, StopTime=7, Interval=0.05, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
+  annotation (experiment(StopTime=6, Interval=0.05, Tolerance=1e-08, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Resistances.Mass.SolubilityInterface_finiteRate</code>.</p>
 <p>x[1], x[2]: logarithm of the steady flow of two gases through a layer with a different speed at each face, while the pressure before it rises from

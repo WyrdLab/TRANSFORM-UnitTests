@@ -2,8 +2,8 @@
 
 **In short:** TRANSFORM's parts for uptake and diffusion calculate the same as TMAP8, a code made for this purpose. With the uptake law fitted in earlier work,
 the flow is within 30 % of the measurement up to 0.2 Pa and up to 2.1 times too high at 3.4 Pa. **With textbook data for clean palladium it is 3 to 8
-times too high at the pressures for which the data were measured, and up to 90 times below them.** TRANSFORM assumes that gas and metal are always in equilibrium at the surface. For
-thin metal at low pressure that probably does not hold.
+times too high at the pressures for which the data were measured, and up to 90 times below them,** when gas and metal are always in equilibrium at the surface. **With
+a limited speed at the surface, set for each foil from the pressures below 0.01 Pa, the same textbook data give the flow up to 3.4 Pa within -3 to +52 %.**
 
 ![Deuterium flow over the pressure for three membranes, measured and calculated](figure.svg)
 
@@ -21,18 +21,23 @@ side; pumps took it away on the other. They measured the steady flow through the
 | Palladium | `HeatAndMassTransfer.DiscretizedModels.HMTransfer_1D`, 5 layers, steady, one temperature |
 | Chamber behind the foil | pumped at 0.1 m³/s |
 
-It is calculated twice, with two sets of data for the uptake:
+It is calculated three times:
 
 | Curve | Exponent $n$ | Data |
 | --- | --- | --- |
 | Fitted uptake | 0.9297 | the values that the validation of TMAP7 and TMAP8 uses for this experiment. They were chosen to match it, so this curve is no prediction |
 | Clean palladium | 0.5 (Sieverts' law) | permeability $2.20\cdot10^{-7}\,e^{-1885/T}$ mol/(m s Pa$^{0.5}$) for hydrogen, divided by $\sqrt 2$ for deuterium. It was measured between 300 and 709 K and at 0.04 to 7 Pa, so it is extrapolated here in temperature, and in pressure for the lowest points |
+| Limited speed | 0.5 | clean palladium as above, with `SolubilityInterface_finiteRate` at both surfaces |
 
-In a steady state only the product of diffusion coefficient and solubility counts, so the diffusion coefficient is the same for both.
+In a steady state only the product of diffusion coefficient and solubility counts, so the diffusion coefficient is the same for all.
+
+With a limited speed, the deuterium that enters a surface is $J = k_d\,(p - (C/K)^2)$: uptake in proportion to the pressure, release in proportion to the square of the
+amount in the metal. In equilibrium this is Sieverts' law. The speed $k_d$ has one value for each foil, the best fit to its three to five points below 0.01 Pa:
+3.49, 8.15 and 9.12 · 10⁻⁴ mol/(m² s Pa) for the foils in the order of the table below. The points above 0.01 Pa were not used.
 
 ## Results
 
-Calculated flow over measured flow:
+Calculated flow over measured flow, in equilibrium at the surface:
 
 | Foil | Fitted uptake, up to 0.2 Pa | Fitted uptake, at 3.4 Pa | Root mean square error: TRANSFORM (TMAP8, published) | Clean palladium |
 | --- | --- | --- | --- | --- |
@@ -44,21 +49,32 @@ Calculated flow over measured flow:
   agrees with that formula just as well.
 - **The assumption at the surface is not.** With equilibrium at clean surfaces the flow would rise with the square root of the pressure.
   Measured, it rises almost in proportion to the pressure at first. The usual explanation is that gas molecules split up or recombine too slowly at the surface.
-- **One observation does not fit that explanation:** the thinner foil lets through about twice as much, which is what diffusion alone would give. Whether the
-  two foils had different surfaces is not known, so the cause stays open.
+
+With a limited speed at the surface:
+
+| Foil | Up to 0.01 Pa, where the speed was set | 0.01 to 3.4 Pa, predicted |
+| --- | --- | --- |
+| 50 µm, 825 K | 0.93 to 1.04 | 0.98 to 1.32 |
+| 25 µm, 825 K | 0.79 to 1.16 | 1.11 to 1.52 |
+| 25 µm, 865 K | 0.84 to 1.09 | 0.97 to 1.38 |
+
+- **The rise with the pressure comes out right,** over more than two orders of magnitude above the points that were used.
+- **The speed itself cannot be predicted.** The two foils at 825 K need speeds that differ by a factor of 2.3, although metal and temperature are the same. The
+  thinner foil lets through about twice as much, which is also what diffusion alone would give. Whether the two foils had different surfaces is not known, so the
+  cause stays open.
 
 ## What this means for a model
 
 - Thick walls, high pressures (roughly atmospheric): equilibrium at the surface is the usual assumption, and `SolubilityInterface` is made for it. This
   experiment does not test that range.
 - Thin metal at low pressure: `SolubilityInterface` with textbook data gives a flow that is far too high. For tritium losses that is the safe side; for a
-  pump or a separator it is not. TRANSFORM has no model for the speed of splitting and recombination.
+  pump or a separator it is not. Use `SolubilityInterface_finiteRate` there, with a speed measured on a similar surface. One or two points at low pressure are enough to set it.
 
 ## Tests
 
 | Test | What it checks |
 | --- | --- |
-| `TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium` | the flow with the fitted uptake against the measurement at the 24 pressures up to 0.2 Pa, within 30 %; all six flows stay as calculated here |
+| `TRANSFORMTest.Experiments.PalladiumMembrane_Deuterium` | the flow with the fitted uptake against the measurement at the 24 pressures up to 0.2 Pa, within 30 %; the flow with a limited speed against the 24 pressures from 0.01 to 3.4 Pa, within 55 %; all nine flows stay as calculated here |
 
 ## References
 
