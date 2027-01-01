@@ -85131,7 +85131,7 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.MoltenSalt_PumpStartStop",
-      "description": "Delayed neutrons that drift out of the core of the Molten Salt Reactor Experiment when the fuel pump starts and stops, at zero power. Decay of the lost reactivity after the pump stops, as a share of its value before (share_channels), against the measured movement of the control rod from 5 to 70 s, absolute 0.05. The lost reactivity itself, with the core counted as the graphite channels (channels.loss) and with both plenums (vessel.loss): locked; the measured 0.212 % lies between the two. The loss with the pump running (channels.loss, vessel.loss at 450 s) against an exact calculation for salt that flows without mixing, relative 3 %. Status: validated (reference: ORNL-4233, Figure 24 and section 3.6).",
+      "description": "Delayed neutrons that drift out of the core of the Molten Salt Reactor Experiment when the fuel pump starts and stops, at zero power. Decay of the lost reactivity after the pump stops, as a share of its value before (share_channels), against the measured movement of the control rod from 5 to 70 s, absolute 0.05. The lost reactivity itself, with the core counted as the graphite channels (channels.loss) and with both plenums (vessel.loss): locked; the measured 0.212 % lies between the two. The loss with the pump running (channels.loss, vessel.loss at 450 s) against an exact calculation for salt that flows without mixing, relative 3 %. With the plenums and a neutron that counts as much as the flux where it is born (vesselWorth.loss), at 450 s: against the balances of the same mixed volumes solved separately, relative 0.1 %. Status: validated (reference: ORNL-4233, Figure 24 and section 3.6).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -85256,6 +85256,18 @@
             ]
           },
           {
+            "metric": "points",
+            "variable": "vesselWorth.loss",
+            "points": [
+              {
+                "time": 450.0,
+                "value": 0.00246748,
+                "tolerance": 0.001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
             "metric": "nrmse",
             "variable": "share_channels"
           },
@@ -85266,6 +85278,10 @@
           {
             "metric": "nrmse",
             "variable": "vessel.loss"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "vesselWorth.loss"
           }
         ]
       },
@@ -123417,6 +123433,147 @@
                 "time": 3000.0,
                 "value": 1.711111111,
                 "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "TRANSFORMTest.Nuclear.ReactorKinetics.PointKinetics_NeutronWorth",
+      "description": "Fuel with precursors and xenon in three volumes whose neutrons are worth different amounts (SF_importance); it starts to flow at 5 s, and the reactivity from outside makes up for the xenon. x[1], x[2]: fission power over that at the start, PointKinetics_L1_atomBased_external and PointKinetics_L1_atomBased_external_sparseMatrix, the second with energy from captures; at 2.5 s, before the flow, it is still 1, in the second 0.03 % more because xenon decays. x[3], x[4]: weight of the neutrons of the first and of the third volume. x[5]: power of a steady balance below critical with a neutron source and the same precursors. Relative 1e-5. Status: validated (reference: the balances written separately and integrated with scipy).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 2.5,
+                "value": 0.9999984,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 0.84977549,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.43489386,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.20973333,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.11260259,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[2]",
+            "points": [
+              {
+                "time": 2.5,
+                "value": 1.0003247,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 0.82849972,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.41133198,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.206631,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.11251945,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[3]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.36697248,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 10.0,
+                "value": 0.37828519,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 2.5,
+                "value": 0.47447575,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 6.0,
+                "value": 0.41353482,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 10.0,
+                "value": 0.25138395,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 20.0,
+                "value": 0.16340069,
+                "tolerance": 1e-05,
+                "tolerance_mode": "rel"
+              },
+              {
+                "time": 40.0,
+                "value": 0.12525248,
+                "tolerance": 1e-05,
                 "tolerance_mode": "rel"
               }
             ]
