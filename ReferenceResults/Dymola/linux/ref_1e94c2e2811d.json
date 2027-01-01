@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Examples.LightWaterSmallModularReactor.Examples.IRIS_Default_Teststandalone",
   "status": "active",
   "date_added": "2026-04-30T23:53:56.562080+00:00",
-  "last_updated": "2027-01-01T15:59:27.034016+00:00",
+  "last_updated": "2027-01-01T16:20:13.863557+00:00",
   "simulation": {
     "stop_time": 1100.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "linux",
-    "run_started": "2027-01-01T15:57:59+00:00"
+    "run_started": "2027-01-01T16:18:44+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 27.5419,
+      "cpu_time_integration": 26.4454,
       "result_points": 634,
       "accepted_steps": 1412,
       "f_evaluations": 27352,
@@ -464,18 +464,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 14.97,
-      "sim_wall": 28.02,
-      "other_wall": 0.05,
-      "total_wall": 43.03
+      "translation_wall": 14.22,
+      "sim_wall": 26.92,
+      "other_wall": 0.06,
+      "total_wall": 41.19
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 27.543659210205078,
-      "min": 0.00279300007969141,
-      "max": 27.543659210205078
+      "final": 26.447181701660156,
+      "min": 0.0027620000764727592,
+      "max": 26.447181701660156
     },
     {
       "name": "EventCounter",

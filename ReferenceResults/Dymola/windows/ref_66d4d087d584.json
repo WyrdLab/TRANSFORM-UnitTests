@@ -2,7 +2,7 @@
   "model_id": "TRANSFORM.Examples.SystemOfSubSystems.PHS.Examples.IRIS_Default_Test",
   "status": "active",
   "date_added": "2026-04-10T20:44:32.182736+00:00",
-  "last_updated": "2027-01-01T16:01:09.275437+00:00",
+  "last_updated": "2027-01-01T16:21:45.993891+00:00",
   "simulation": {
     "stop_time": 1100.0,
     "tolerance": 1e-06,
@@ -25,11 +25,11 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2027-01-01T15:58:09+00:00"
+    "run_started": "2027-01-01T16:18:47+00:00"
   },
   "statistics": {
     "simulation": {
-      "cpu_time_integration": 76.557,
+      "cpu_time_integration": 73.841,
       "result_points": 634,
       "accepted_steps": 1381,
       "f_evaluations": 26343,
@@ -464,18 +464,18 @@
       ]
     },
     "timing": {
-      "translation_wall": 7.16,
-      "sim_wall": 77.3,
-      "other_wall": 0.19,
-      "total_wall": 84.64
+      "translation_wall": 6.48,
+      "sim_wall": 74.55,
+      "other_wall": 0.12,
+      "total_wall": 81.16
     }
   },
   "diagnostics": [
     {
       "name": "CPUtime",
-      "final": 76.56400299072266,
-      "min": 0.012000000104308128,
-      "max": 76.56400299072266
+      "final": 73.84500122070312,
+      "min": 0.008999999612569809,
+      "max": 73.84500122070312
     },
     {
       "name": "EventCounter",
