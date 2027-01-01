@@ -125456,6 +125456,47 @@
           }
         ]
       }
+    },
+    {
+      "model": "TRANSFORMTest.Fluid.ClosureRelations.Friction_LaminarNearRest",
+      "description": "Laminar flow close to rest in level pipes whose ends differ a little in viscosity, by the functions with static head. x[1] to x[4]: flow from the pressure drop (LaminarTurbulent_MSLDetailed, LaminarAndQuadraticTurbulent_MSL, LaminarTurbulent_ReynoldsRelation, and LaminarTurbulent_MSLDetailed for two phases), x[5] to x[8]: pressure drop from the flow, the same order. Status: validated (reference: law of Hagen-Poiseuille at the edges of the smooth range and cubic polynomials between them, by hand).",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[1]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[4]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[5]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[6]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          }
+        ]
+      }
     }
   ]
 }
