@@ -2582,7 +2582,18 @@
         "condenser1.V_liquid",
         "powerSensor1.power",
         "SHX.tube.mediums[10].T",
-        "SHX.shell.mediums[10].T"
+        "SHX.shell.mediums[10].T",
+        "steamMixer.medium.p"
+      ]
+    },
+    {
+      "model": "TRANSFORM.Examples.MoltenSaltReactor.Components.BOP2",
+      "variables": [
+        "condenser1.V_liquid",
+        "powerSensor1.power",
+        "SHX.tube.mediums[10].T",
+        "SHX.shell.mediums[10].T",
+        "steamMixer.medium.p"
       ]
     },
     {
