@@ -79,7 +79,7 @@ model PalladiumMembrane_Deuterium "Deuterium passes through thin hot palladium: 
 <li><code>J_fitted</code>: the amount in the metal is proportional to the pressure to the power 0.9297, with the data that earlier calculations of this experiment used.</li>
 <li><code>J_clean</code>: Sieverts' law, power 0.5, with the permeability measured for clean palladium. Only the product of diffusion coefficient and solubility counts in a steady state, so the diffusion coefficient is the same.</li>
 <li><code>J_surface</code>: clean palladium as before, but the surfaces take up and release deuterium at a limited speed (<code>SolubilityInterface_finiteRate</code>). The speed was set for each
-membrane from the three to five pressures below 0.01 Pa; the flow at the higher pressures, up to 3.4 Pa, is a prediction.</li>
+membrane from the three to five pressures below 0.01 Pa; the flow at the higher pressures, up to 3.4 Pa, is a prediction for the same membrane. The two membranes at 825 K need speeds that differ by a factor of 2.3.</li>
 </ul>
 <h4>References</h4>
 <ul>

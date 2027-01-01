@@ -4,7 +4,7 @@ Eight published experiments, rebuilt with the library and compared with what was
 
 **The short version:** the flow of two oil loops driven by heat comes out within 9 %; a water loop agrees too, but its thermometers were too coarse for a close check. The pressure of a small pressurizer follows the measurement within a sixth of its rise while water flows, and within a third afterwards. Delayed neutrons that drift are off by a third to a half in size, because the kinetics model
 does not weight where a neutron is born, but the change over time after a pump stop is right. **Four things work only with the right choice** (steam at low flow in a rod bundle, rods after dryout, a pressurizer, bubbles in water that is
-still too cold to boil), and **one effect is probably missing**: slow uptake of gas at a metal surface.
+still too cold to boil), and **one needs a measured number**: the speed at which a thin metal wall takes up gas at low pressure.
 
 | Experiment | How close | Verdict |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ The rod bundle counts as one experiment with two kinds of test, so there are nin
 | steam that condenses in a tube | the boiling models do it by themselves at a wall colder than saturation. Expect the total heat flow within about 15 % and local values within about 30 %; pure steam only, and not above about 97 bar |
 | tubes or rods after dryout | use one of the boiling models `Alphas_TwoPhase_3Region`, `_4Region` or `_5Region`, and set `x_CHF` to the steam quality at dryout less `dx_CHF` |
 | boiling where the first bubbles matter | the library is not enough yet |
-| thin metal walls in hydrogen, deuterium or tritium at low pressure | expect a flow that is far too high |
+| thin metal walls in hydrogen, deuterium or tritium at low pressure | use `SolubilityInterface_finiteRate` with a speed measured on a similar surface; in equilibrium at the surface the flow comes out far too high |
 
 ## How the comparison was made
 
