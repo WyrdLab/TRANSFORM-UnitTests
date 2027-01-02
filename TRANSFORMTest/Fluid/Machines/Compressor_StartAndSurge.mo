@@ -13,7 +13,8 @@ model Compressor_StartAndSurge "Compressors with air, helium and carbon dioxide:
     final parameter SI.Torque tau_nominal=m_flow_nominal*(Medium.isentropicEnthalpy(p_out, Medium.setState_pTX(p_in, T_in,
         Medium.X_default)) - Medium.specificEnthalpy_pTX(p_in, T_in, Medium.X_default))/0.851/omega_nominal "Nominal torque";
     TRANSFORM.Fluid.Machines.Compressor compressor(redeclare package Medium = Medium, p_a_start=p_in, T_a_start=T_in,
-      p_outlet_nominal=p_out, m_flow_nominal=m_flow_nominal, N_nominal=Modelica.Units.Conversions.to_rpm(omega_nominal));
+      p_outlet_nominal=p_out, m_flow_nominal=m_flow_nominal, N_nominal=Modelica.Units.Conversions.to_rpm(omega_nominal),
+      eta_is_nominal=0.851);
     TRANSFORM.Fluid.BoundaryConditions.Boundary_pT boundary(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=2);
     TRANSFORM.Fluid.Volumes.SimpleVolume vessel(redeclare package Medium = Medium, p_start=p_in, T_start=T_in,
       redeclare model Geometry = TRANSFORM.Fluid.ClosureRelations.Geometry.Models.LumpedVolume.GenericVolume (V=5));

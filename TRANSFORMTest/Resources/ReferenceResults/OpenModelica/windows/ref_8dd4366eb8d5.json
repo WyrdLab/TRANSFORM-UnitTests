@@ -1,0 +1,189 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Machines.Compressor_OtherMachine",
+  "status": "active",
+  "date_added": "2027-01-02T14:03:22.005016+00:00",
+  "last_updated": "2027-01-02T14:11:47.214906+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.5
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 4,
+    "stored_points": 4,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica v1.27.1 (64-bit)",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.1",
+    "os": "windows",
+    "run_started": "2027-01-02T14:11:22+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.3564856,
+      "backend": 2.6745193,
+      "simcode": 0.5162378,
+      "templates": 0.4559106,
+      "compile": 1.9215508,
+      "simulation": 0.2240588,
+      "total": 6.1493403,
+      "translation_wall": 5.92,
+      "sim_wall": 0.22,
+      "other_wall": 0.04,
+      "total_wall": 6.19
+    },
+    "translation": {
+      "continuous_time_states": 6
+    }
+  },
+  "n_vars": 12,
+  "time": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[1]",
+      "values": [
+        17.38469010785436,
+        17.38469010785436,
+        17.38469010785436,
+        17.38469010785436
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[2]",
+      "values": [
+        24.060406573515692,
+        24.060406573515692,
+        24.060406573515692,
+        24.060406573515692
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[3]",
+      "values": [
+        33.10249906217426,
+        33.10249906217426,
+        33.10249906217426,
+        33.10249906217426
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[4]",
+      "values": [
+        0.37973609571120076,
+        0.37973609571120076,
+        0.37973609571120076,
+        0.37973609571120076
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[5]",
+      "values": [
+        0.5696066642765996,
+        0.5696066642765996,
+        0.5696066642765996,
+        0.5696066642765996
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[6]",
+      "values": [
+        0.6998380274379976,
+        0.6998380274379976,
+        0.6998380274379976,
+        0.6998380274379976
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[7]",
+      "values": [
+        0.7523873036727788,
+        0.7523873036727788,
+        0.7523873036727788,
+        0.7523873036727788
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[8]",
+      "values": [
+        0.7911436146765611,
+        0.7911436146765611,
+        0.7911436146765611,
+        0.7911436146765611
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[9]",
+      "values": [
+        0.7761489537997951,
+        0.7761489537997951,
+        0.7761489537997951,
+        0.7761489537997951
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[10]",
+      "values": [
+        0.7847002138614741,
+        0.7847002138614741,
+        0.7847002138614741,
+        0.7847002138614741
+      ]
+    },
+    {
+      "index": 11,
+      "name": "unitTests.x[11]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[11]",
+      "values": [
+        0.7403535037166287,
+        0.7403535037166287,
+        0.7403535037166287,
+        0.7403535037166287
+      ]
+    },
+    {
+      "index": 12,
+      "name": "unitTests.x[12]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[12]",
+      "values": [
+        0.7269307290980873,
+        0.7269307290980873,
+        0.7269307290980873,
+        0.7269307290980873
+      ]
+    }
+  ]
+}
