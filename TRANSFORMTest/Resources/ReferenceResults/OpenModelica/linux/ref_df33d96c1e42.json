@@ -1,0 +1,167 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Machines.Compressor_MapPoints",
+  "status": "active",
+  "date_added": "2027-01-02T03:23:34.610219+00:00",
+  "last_updated": "2027-01-02T03:23:34.610219+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.5
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 4,
+    "stored_points": 4,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.1",
+    "os": "linux",
+    "run_started": "2027-01-02T03:23:16+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.38249563499999994,
+      "backend": 3.016910376,
+      "simcode": 0.5701283070000001,
+      "templates": 2.8313696,
+      "compile": 1.308277,
+      "simulation": 0.11041816800000001,
+      "total": 8.219742,
+      "translation_wall": 8.11,
+      "sim_wall": 0.11,
+      "other_wall": 0.28,
+      "total_wall": 8.5
+    },
+    "translation": {
+      "continuous_time_states": 5
+    }
+  },
+  "n_vars": 10,
+  "time": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[1]",
+      "values": [
+        22.739717202667926,
+        22.739717202667926,
+        22.739717202667926,
+        22.739717202667926
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[2]",
+      "values": [
+        12.390014716945654,
+        12.390014716945654,
+        12.390014716945654,
+        12.390014716945654
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[3]",
+      "values": [
+        8.560189072711148,
+        8.560189072711148,
+        8.560189072711148,
+        8.560189072711148
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[4]",
+      "values": [
+        30.839892975303666,
+        30.839892975303666,
+        30.839892975303666,
+        30.839892975303666
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[5]",
+      "values": [
+        6.478204377107927,
+        6.478204377107927,
+        6.478204377107927,
+        6.478204377107927
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[6]",
+      "values": [
+        0.8444534316610758,
+        0.8444534316610758,
+        0.8444534316610758,
+        0.8444534316610758
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[7]",
+      "values": [
+        0.8018675727608583,
+        0.8018675727608583,
+        0.8018675727608583,
+        0.8018675727608583
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[8]",
+      "values": [
+        0.719872179413088,
+        0.719872179413088,
+        0.719872179413088,
+        0.719872179413088
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[9]",
+      "values": [
+        0.835264647380326,
+        0.835264647380326,
+        0.835264647380326,
+        0.835264647380326
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "cat(1, m_flow_corrected, compressor.eta_is)[10]",
+      "values": [
+        0.7207796451732641,
+        0.7207796451732641,
+        0.7207796451732641,
+        0.7207796451732641
+      ]
+    }
+  ]
+}
