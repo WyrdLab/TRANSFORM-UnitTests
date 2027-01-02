@@ -28,7 +28,7 @@ model Compressor_OtherMachine "Two measured machines, each estimated from the ma
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet_six[n](redeclare each package Medium = Argon, p=101325*p_ratio_six, each T=300,
     each nPorts=1);
   Modelica.Mechanics.Rotational.Sources.ConstantSpeed speed_six[n](w_fixed=Modelica.Units.Conversions.from_rpm(49213*speeds));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x=cat(1, three.m_flow, six.m_flow))
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=12, x=cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is))
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   for i in 1:n loop
@@ -44,7 +44,8 @@ equation
 <ul>
 <li>x[1] to x[3]: mass flow rates of the three stages, measured: <code>m_flow_three</code>.</li>
 <li>x[4] to x[6]: mass flow rates of the six stages, measured: <code>m_flow_six</code>.</li>
+<li>x[7] to x[9], x[10] to x[12]: isentropic efficiencies of the three and of the six stages.</li>
 </ul>
-<p>Status: validated (reference: NASA TP-2597, figure 18; NASA TM X-2194, figure 9).</p>
+<p>Status: x[1] to x[6] validated (reference: NASA TP-2597, figure 18; NASA TM X-2194, figure 9); x[7] to x[12] regression-locked only.</p>
 </html>"));
 end Compressor_OtherMachine;

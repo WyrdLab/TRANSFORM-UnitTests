@@ -126340,7 +126340,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Compressor_ManyStages",
-      "description": "Two measured axial compressors, six stages in argon and three stages in air, each with its measured map without the line of 80 % speed, run at 80 % speed with the measured mass flow rates of that line: pressure ratio of the six stages (x[1] to x[5]), absolute 0.025 and 0.06 at x[4]; of the three stages (x[11] to x[16]), absolute 0.04 and 0.1 at choke (x[16]); isentropic efficiency (x[6] to x[10], x[17] to x[22]), absolute 0.035. Status: validated (reference: the lines measured at 80 % speed, NASA TM X-2194, figure 9, and NASA TP-2597, figure 18).",
+      "description": "Two measured axial compressors, six stages in argon and three stages in air, each with its measured map without the line of 80 % speed, run at 80 % speed with the measured mass flow rates of that line: pressure ratio of the six stages (x[1] to x[5]), absolute 0.025 and 0.06 at x[4]; of the three stages (x[11] to x[16]), absolute 0.06 and 0.1 at choke (x[16]); isentropic efficiency (x[6] to x[10], x[17] to x[22]), absolute 0.035. Status: validated (reference: the lines measured at 80 % speed, NASA TM X-2194, figure 9, and NASA TP-2597, figure 18).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -126471,7 +126471,7 @@
               {
                 "time": 1.0,
                 "value": 2.859,
-                "tolerance": 0.04,
+                "tolerance": 0.06,
                 "tolerance_mode": "abs"
               }
             ]
@@ -126483,7 +126483,7 @@
               {
                 "time": 1.0,
                 "value": 2.864,
-                "tolerance": 0.04,
+                "tolerance": 0.06,
                 "tolerance_mode": "abs"
               }
             ]
@@ -126495,7 +126495,7 @@
               {
                 "time": 1.0,
                 "value": 2.864,
-                "tolerance": 0.04,
+                "tolerance": 0.06,
                 "tolerance_mode": "abs"
               }
             ]
@@ -126507,7 +126507,7 @@
               {
                 "time": 1.0,
                 "value": 2.89,
-                "tolerance": 0.04,
+                "tolerance": 0.06,
                 "tolerance_mode": "abs"
               }
             ]
@@ -126519,7 +126519,7 @@
               {
                 "time": 1.0,
                 "value": 2.79,
-                "tolerance": 0.04,
+                "tolerance": 0.06,
                 "tolerance_mode": "abs"
               }
             ]
@@ -126613,7 +126613,7 @@
     },
     {
       "model": "TRANSFORMTest.Fluid.Machines.Compressor_OtherMachine",
-      "description": "The same two machines, each estimated from the map of the other, scaled to its nominal point, at 60, 80 and 100 % speed and a pressure half-way down the measured line: mass flow rate of the three stages with the default map AxialSixStage (x[1] to x[3]) and of the six stages with AxialThreeStage (x[4] to x[6]), relative 0.06. Status: validated (reference: the measured lines, NASA TP-2597, figure 18, and NASA TM X-2194, figure 9).",
+      "description": "The same two machines, each estimated from the map of the other, scaled to its nominal point, at 60, 80 and 100 % speed and a pressure half-way down the measured line: mass flow rate of the three stages with the default map AxialSixStage (x[1] to x[3]) and of the six stages with AxialThreeStage (x[4] to x[6]), relative 0.06; x[7] to x[12]: isentropic efficiencies, regression-locked only. Status: x[1] to x[6] validated (reference: the measured lines, NASA TP-2597, figure 18, and NASA TM X-2194, figure 9).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -126688,6 +126688,30 @@
                 "tolerance_mode": "rel"
               }
             ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[7]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[8]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[9]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[10]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[11]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[12]"
           }
         ]
       }

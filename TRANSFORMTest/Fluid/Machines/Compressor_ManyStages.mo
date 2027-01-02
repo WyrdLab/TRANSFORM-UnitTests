@@ -4,25 +4,29 @@ model Compressor_ManyStages "Two measured machines with many stages: 80 % speed 
   import SI = Modelica.Units.SI;
   package Argon = Modelica.Media.IdealGases.SingleGases.Ar "Argon";
   package Air = Modelica.Media.Air.DryAirNasa "Air";
+  constant TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.AxialSixStage map_6 "Whole map, six stages";
+  constant TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.AxialThreeStage map_3 "Whole map, three stages";
+  constant Integer rows_map_6[5]={1,2,3,5,6} "Lines without that of 80 % speed";
+  constant Integer rows_map_3[6]={1,2,4,5,6,7} "Lines without that of 80 % speed";
   record SixWithout80 "Map AxialSixStage without the line of 80 % speed"
     extends TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.PartialMap(
-      N={0.5,0.6,0.7,0.9,1},
-      m_flow=[0.2308, 0.2628, 0.2951, 0.3168, 0.3304; 0.3084, 0.3505, 0.3663, 0.4001, 0.4179; 0.3853, 0.4044, 0.4398, 0.4683, 0.4921; 0.5121, 0.5652, 0.6305, 0.6609, 0.6738; 0.5874, 0.6659, 0.6990, 0.7328, 0.7516],
-      p_ratio=[1.387, 1.371, 1.327, 1.266, 1.216; 1.573, 1.526, 1.486, 1.373, 1.286; 1.822, 1.807, 1.722, 1.597, 1.459; 2.498, 2.463, 2.222, 1.925, 1.694; 2.891, 2.842, 2.742, 2.441, 1.891],
-      eta_is=[0.685, 0.733, 0.730, 0.690, 0.637; 0.729, 0.754, 0.742, 0.682, 0.596; 0.744, 0.761, 0.758, 0.724, 0.651; 0.706, 0.749, 0.755, 0.690, 0.605; 0.689, 0.743, 0.758, 0.730, 0.588],
+      N=map_6.N[rows_map_6],
+      m_flow=map_6.m_flow[rows_map_6, :],
+      p_ratio=map_6.p_ratio[rows_map_6, :],
+      eta_is=map_6.eta_is[rows_map_6, :],
       i_nominal=5,
-      j_nominal=3,
-      gamma=1.667);
+      j_nominal=map_6.j_nominal,
+      gamma=map_6.gamma);
   end SixWithout80;
   record ThreeWithout80 "Map AxialThreeStage without the line of 80 % speed"
     extends TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.PartialMap(
-      N={0.6,0.7,0.85,0.9,0.95,1},
-      m_flow=[15.070, 15.910, 16.691, 17.236, 17.496, 17.633, 17.690; 17.550, 18.390, 19.247, 20.301, 20.710, 21.052, 21.400; 23.730, 25.188, 26.750, 27.556, 28.046, 28.432, 28.600; 26.250, 27.706, 29.390, 30.301, 30.747, 30.782, 31.040; 29.120, 30.621, 31.638, 31.805, 31.826, 31.839, 31.860; 32.000, 32.402, 32.439, 32.458, 32.465, 32.470, 32.480],
-      p_ratio=[1.808, 1.838, 1.815, 1.771, 1.721, 1.671, 1.620; 2.143, 2.201, 2.240, 2.196, 2.126, 2.053, 1.980; 3.223, 3.273, 3.264, 3.154, 3.031, 2.905, 2.776; 3.661, 3.769, 3.777, 3.614, 3.439, 3.255, 3.073; 4.146, 4.233, 4.082, 3.861, 3.638, 3.416, 3.193; 4.672, 4.484, 4.283, 4.082, 3.881, 3.680, 3.479],
-      eta_is=[0.784, 0.824, 0.842, 0.832, 0.825, 0.801, 0.764; 0.751, 0.790, 0.828, 0.851, 0.843, 0.814, 0.782; 0.776, 0.814, 0.850, 0.860, 0.854, 0.843, 0.824; 0.765, 0.811, 0.840, 0.849, 0.844, 0.828, 0.808; 0.759, 0.801, 0.824, 0.821, 0.808, 0.794, 0.764; 0.765, 0.778, 0.779, 0.773, 0.764, 0.755, 0.745],
+      N=map_3.N[rows_map_3],
+      m_flow=map_3.m_flow[rows_map_3, :],
+      p_ratio=map_3.p_ratio[rows_map_3, :],
+      eta_is=map_3.eta_is[rows_map_3, :],
       i_nominal=6,
-      j_nominal=3,
-      gamma=1.4);
+      j_nominal=map_3.j_nominal,
+      gamma=map_3.gamma);
   end ThreeWithout80;
   constant Integer n6=5 "Number of measured points, six stages";
   constant Integer n3=6 "Number of measured points, three stages";
