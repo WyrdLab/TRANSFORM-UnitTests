@@ -84159,7 +84159,7 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.WaterLoop_HHHC",
-      "description": "Water driven by heat alone around a glass loop with horizontal heater and horizontal cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "description": "Water driven by heat alone around a glass loop with horizontal heater and horizontal cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked, within 0.1 % of its range (the solver alone moves it by 0.03 to 0.05 %). Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -84211,7 +84211,8 @@
           },
           {
             "metric": "nrmse",
-            "variable": "m_flow"
+            "variable": "m_flow",
+            "tolerance": 0.001
           }
         ]
       },
@@ -84221,7 +84222,7 @@
     },
     {
       "model": "TRANSFORMTest.Experiments.WaterLoop_HHVC",
-      "description": "Water driven by heat alone around a glass loop with horizontal heater and vertical cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked. Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
+      "description": "Water driven by heat alone around a glass loop with horizontal heater and vertical cooler: temperature rise over the heater (dT) in 6 steady states, each against the measured rise, absolute 1.2 K (the accuracy of one thermometer is 1.1 K). Flow rate (m_flow): locked, within 0.1 % of its range (the solver alone moves it by 0.03 to 0.05 %). Status: validated (reference: measurements, BARC/2001/E/034, Tables A-3.1 to A-3.4).",
       "metrics": {
         "combinator": "and",
         "children": [
@@ -84273,7 +84274,8 @@
           },
           {
             "metric": "nrmse",
-            "variable": "m_flow"
+            "variable": "m_flow",
+            "tolerance": 0.001
           }
         ]
       },
