@@ -2,7 +2,7 @@
   "model_id": "TRANSFORMTest.Fluid.Machines.Compressor_OtherMachine",
   "status": "active",
   "date_added": "2027-01-02T14:03:13.767299+00:00",
-  "last_updated": "2027-01-02T14:03:13.767299+00:00",
+  "last_updated": "2027-01-02T14:11:53.841707+00:00",
   "simulation": {
     "stop_time": 1.0,
     "tolerance": 1e-06,
@@ -25,7 +25,7 @@
     },
     "dstf_version": "1.8.1",
     "os": "windows",
-    "run_started": "2027-01-02T14:02:50+00:00"
+    "run_started": "2027-01-02T14:11:36+00:00"
   },
   "statistics": {
     "simulation": {
@@ -40,21 +40,21 @@
       "input_time_events": 0
     },
     "translation": {
-      "scalar_unknowns": 664,
-      "scalar_equations": 664,
+      "scalar_unknowns": 688,
+      "scalar_equations": 688,
       "original_components": 84,
       "original_variables": 1159,
-      "original_unknowns_scalars": 664,
+      "original_unknowns_scalars": 688,
       "differentiated_variables": 12,
       "original_equations": 594,
       "nontrivial_equations": 504,
-      "constants": 592,
+      "constants": 610,
       "free_parameters": 888,
       "parameter_depending": 2923,
       "outputs": 2,
       "continuous_time_states": 6,
       "time_varying_variables": 7,
-      "alias_variables": 192,
+      "alias_variables": 198,
       "mixed_systems": 0,
       "numerical_jacobians": 0,
       "nonlinear": [],
@@ -106,10 +106,10 @@
       ]
     },
     "timing": {
-      "translation_wall": 3.86,
+      "translation_wall": 3.08,
       "sim_wall": 0.16,
       "other_wall": 0.06,
-      "total_wall": 4.08
+      "total_wall": 3.3
     }
   },
   "diagnostics": [
@@ -126,7 +126,7 @@
       "max": 3.0
     }
   ],
-  "n_vars": 6,
+  "n_vars": 12,
   "time": [
     0.0,
     0.5,
@@ -137,7 +137,7 @@
     {
       "index": 1,
       "name": "unitTests.x[1]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[1]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[1]",
       "values": [
         17.3846893,
         17.3846893,
@@ -148,7 +148,7 @@
     {
       "index": 2,
       "name": "unitTests.x[2]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[2]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[2]",
       "values": [
         24.0604057,
         24.0604057,
@@ -159,7 +159,7 @@
     {
       "index": 3,
       "name": "unitTests.x[3]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[3]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[3]",
       "values": [
         33.1025009,
         33.1025009,
@@ -170,18 +170,18 @@
     {
       "index": 4,
       "name": "unitTests.x[4]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[4]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[4]",
       "values": [
-        0.379669636,
-        0.379669636,
-        0.379669636,
-        0.379669636
+        0.379736096,
+        0.379736096,
+        0.379736096,
+        0.379736096
       ]
     },
     {
       "index": 5,
       "name": "unitTests.x[5]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[5]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[5]",
       "values": [
         0.569606662,
         0.569606662,
@@ -192,12 +192,78 @@
     {
       "index": 6,
       "name": "unitTests.x[6]",
-      "expression": "cat(1, three.m_flow, six.m_flow)[6]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[6]",
       "values": [
         0.699838042,
         0.699838042,
         0.699838042,
         0.699838042
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[7]",
+      "values": [
+        0.752387285,
+        0.752387285,
+        0.752387285,
+        0.752387285
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[8]",
+      "values": [
+        0.791143596,
+        0.791143596,
+        0.791143596,
+        0.791143596
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[9]",
+      "values": [
+        0.776148975,
+        0.776148975,
+        0.776148975,
+        0.776148975
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[10]",
+      "values": [
+        0.784700215,
+        0.784700215,
+        0.784700215,
+        0.784700215
+      ]
+    },
+    {
+      "index": 11,
+      "name": "unitTests.x[11]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[11]",
+      "values": [
+        0.740353525,
+        0.740353525,
+        0.740353525,
+        0.740353525
+      ]
+    },
+    {
+      "index": 12,
+      "name": "unitTests.x[12]",
+      "expression": "cat(1, three.m_flow, six.m_flow, three.eta_is, six.eta_is)[12]",
+      "values": [
+        0.726930737,
+        0.726930737,
+        0.726930737,
+        0.726930737
       ]
     }
   ]
