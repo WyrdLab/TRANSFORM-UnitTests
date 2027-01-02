@@ -8,5 +8,5 @@ model WaterLoop_HHHC "Water loop with horizontal heater, horizontal cooler: 6 st
     Qs={55,105,208,257,302,308},
     Tms=273.15 .+ {29.76,30.88,34.7,41.4,39.44,42.1},
     dTs={0.57,1.8,2.08,2.8,2.91,1.87});
-  annotation (experiment(StopTime=24000, Interval=100, Tolerance=1e-6));
+  annotation (experiment(StopTime=24000, Interval=100, Tolerance=1e-7));
 end WaterLoop_HHHC;
