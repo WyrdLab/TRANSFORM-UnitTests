@@ -4,7 +4,7 @@ model RegFun3_PerformanceCurve "Monotonic curve between two points with given sl
   parameter SI.Time t_ref=1 "Unit of time";
   Real s=time/t_ref "Input, from 0 to 1";
   Real y_cubic "One cubic is enough";
-  Real c_cubic "Slope at its inflection point";
+  Real c_cubic "Slope of this cubic at one point, by the rule of the function";
   Real y_steep "Two cubics with a straight line between them";
   Real c_steep "Slope of the straight line, by the rule of the function";
   Real y_falling "Falling, flat at one end";
@@ -29,11 +29,11 @@ equation
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Validation test for <code>Math.regFun3</code> and for <code>Math.PerformanceCurve</code> with <code>PerformanceCurve_der</code>.</p>
-<p>x[1], x[2]: a curve between two points that is one cubic, whose upper end moves, and its slope at the inflection point. x[3], x[4], x[5]: a curve with slopes of 5 and 4 at its ends, between which the mean slope is only 0.5:
+<p>x[1], x[2]: a curve between two points that is one cubic, whose upper end moves, and its slope at one point: at the inflection point until this leaves the interval at 0.53 s, then at the point whose distance from the middle, times that of the inflection point, is the square of half the width. x[3], x[4], x[5]: a curve with slopes of 5 and 4 at its ends, between which the mean slope is only 0.5:
 two cubics with a straight line between them, the slope of this line, and the time derivative. x[6], x[7]: a falling curve that is flat at one end and steep at the other, and the slope of its line. x[8], x[9]: a pump curve of three points while the
 flow rises and the speed falls from 0.9 to -0.2 of the nominal one, and its time derivative.</p>
 <p>The slope of the straight line is a choice of the function, not a result of the conditions at the two points: a quarter of the smaller one of the mean slope and the slope of the single cubic at its inflection point, but at least
-a tenth of the mean slope, and at least the slope at which the cubics fill the interval. The reference takes this rule from the function. x[4] and x[7] therefore only lock the rule against change, and x[3], x[5] and x[6] check
+a tenth of the mean slope, and at least the slope at which the cubics fill the interval. The reference takes this rule from the function. x[4] and x[7] therefore only lock the rule against change, x[2] checks the slope of the cubic at the point that the rule names, and x[3], x[5] and x[6] check
 the curve that follows from it.</p>
 <p>Status: validated (reference: cubics from the values and slopes at their ends and the similarity laws, written out outside Modelica; derivatives from difference quotients of these), except x[4] and x[7], which follow the
 own rule of the function and are regression-locked only.</p>

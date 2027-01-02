@@ -43,6 +43,18 @@ pressures can have several; the simplified equations then decide which one the t
 `noHomotopyOnFirstTry` OpenModelica begins from the start values instead.
 `HighRiser_Start` and `Pump_FourQuadrant_NaturalCirculation` start from the simplified equations in OpenModelica.
 
+## Flow close to rest
+
+With upstream properties, the functions `dp_MFLOW_staticHead` and `dp_DP_staticHead` replace the friction law near rest by a smooth curve: where the pressure drop is within $\Delta p_s$ of the static
+heads of the two directions, or the flow within $\dot m_s$ of zero. $\Delta p_s$ is `dp_small` divided by the number of flow segments and $\dot m_s$ is `m_flow_small`. The curve has the values and slopes of the law at both
+edges and passes through $\dot m = 0$ at the mean of the two static heads $\Delta p_0$; its slope there is one that the cubic polynomial between the edges has in between. Each half of it is made by `regFun3`
+([Mathematical functions](../mathematical-functions/README.md)). In a level pipe with laminar flow and the same fluid at both ends the curve is the law of Hagen and Poiseuille:
+
+$$\dot m = \frac{\pi D^4 \rho}{128\,\mu L}\,\Delta p$$
+
+If the ends differ a little, it stays between the laminar laws of the two ends. Where the flow at the edges is turbulent, the curve follows neither the laminar nor the turbulent law in between; a
+smaller `dp_small` or `m_flow_small` narrows the range.
+
 ## Two-phase friction
 
 Both two-phase models use the homogeneous model: the friction of a single phase with the density and viscosity of the
@@ -136,6 +148,7 @@ turns around, as it can in a boiling pipe, choose the solver Esdirk45a in Dymola
 | `TRANSFORMTest.Fluid.Pipes.Condensing_BoilingLine` | a cooled vertical tube (steam at 70 bar and 700 K, 8 m of 10 mm, 10 volumes, 300 kg/(m²·s), up to 200 kW/m²) with `TwoPhase_Developed_2Region_NumStable`, `useUpstreamScheme = false` and the medium `StandardWater(smoothModel=true)`, at a tolerance of 1e-4. The volumes pass from steam to the mixture and to water. Tracks the enthalpy given up, the flow at both ends, two wall temperatures and the pressure drop | the run passes the boiling line; at the end the steam has given up $\dot Q/\dot m + gL$ (2133.41 kJ/kg) within 0.05 kJ/kg, as much flows out as in, and the wall is $q/\alpha$ = 100 K colder than the fluid (CoolProp) within 0.1 K |
 | `TRANSFORMTest.Fluid.Pipes.Boiling_BoilingLine_R134a` | the same tube, 4 m long and heated with up to 15 kW/m², with R134a of 8 bar that enters at 290 K and the medium `R134a_ph`. The volumes pass from liquid to the mixture. Tracks the same values | the run passes the boiling line at 1e-4 without events. In steady flow the enthalpy taken up is $\dot Q/\dot m - gL$ (79.961 kJ/kg) within 0.005 kJ/kg, as much flows out as in, and the wall is $q/\alpha$ = 7.5 K warmer than the saturation temperature of CoolProp within 0.05 K |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_StaticHead` | the functions with static head of `LaminarAndQuadraticTurbulent_MSL` (water in a rough pipe that rises by 3 m, laminar oil that falls by 2 m) and `LaminarTurbulent_ReynoldsRelation` (Blasius friction and a form loss); other density and viscosity at each end; pressure drop from the flow and flow from the pressure drop, forward and backward; the derivative of `Re_of_fLDplusK_Re2`, at rest too | the laws of Hagen-Poiseuille, of fully rough pipes and of Blasius plus the weight of the fluid that enters, by hand, within 1e-6; the derivatives within 1e-5 |
+| `TRANSFORMTest.Fluid.ClosureRelations.Friction_LaminarNearRest` | the functions with static head of four friction laws (`LaminarTurbulent_MSLDetailed` for one and two phases, `LaminarAndQuadraticTurbulent_MSL`, `LaminarTurbulent_ReynoldsRelation`) inside the smooth range, in level pipes whose ends differ by up to 1 % in viscosity: flow of a liquid at 2 to 18 % of `dp_small`, also where the edges pass the end of laminar flow, pressure drop of a gas at -90 to 90 % of `m_flow_small`, and both with ends that are equal up to rounding | the law of Hagen and Poiseuille at the edges, with the start of the transition for `LaminarAndQuadraticTurbulent_MSL`, and cubic polynomials between them, by hand, within 1e-4 |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_QuadraticSmoothPipe` | `LaminarAndQuadraticTurbulent_MSL` at a relative roughness of 1e-6 and 1e-3: loss from the flow and flow from the loss for Reynolds numbers from 1000 to 8000 | the laws of Hagen and Poiseuille and of fully rough pipes, and the lowest cubic polynomial between them that rises everywhere, outside Modelica, within 1e-6; the loss never falls |
 | `TRANSFORMTest.Fluid.Pipes.UpwardFlow_WarmBelow` | 0.05 kg/s of water up a pipe of 8 m with 6 volumes and `continuousFlowReversal`, the inlet temperature swinging by 5 K, so that the lighter water is below half of the time | the simulation finishes; pressure drop and temperatures match six stirred volumes solved outside Modelica, within 2 Pa and 0.03 K from 100 s on |
 | `TRANSFORMTest.Fluid.ClosureRelations.Friction_WarmBelow` | `Friction_ColdAndWarmEnd` with the warm water below, from 0.4 kg/s up to 0.35 kg/s down | as there; the pressure drop falls by the difference of the two heads, 1.3 kPa, within `m_flow_small` at rest |

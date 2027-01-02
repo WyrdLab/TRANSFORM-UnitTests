@@ -60,7 +60,7 @@ equation
   connect(heat.port, wall.port) annotation (Line(points={{-30,40},{0,40}}, color={191,0,0}));
   connect(wall.port, pipe.heatPorts[:, 1]) annotation (Line(points={{0,40},{0,5}}, color={191,0,0}));
   annotation (
-    experiment(StopTime=250, Interval=0.5, Tolerance=1e-06, __Dymola_Algorithm="Esdirk45a"),
+    experiment(StopTime=250, Interval=0.5, Tolerance=1e-07, __Dymola_Algorithm="Esdirk45a"),
     __OpenModelica_simulationFlags(noHomotopyOnFirstTry="()"),
     Documentation(info="<html>
 <p>Regression test of a boiling pipe whose flow passes through zero. Water at 70 bar and 540 K enters a vertical tube (10 mm, 8 m, 5 volumes, two-phase flow model) that takes up a constant 27 kW/m2 through its wall. The flow into the bottom falls from 1000 kg/(m2.s) upward to zero at 110 s and on to 500 kg/(m2.s) downward, which it keeps from 135 s.</p>
@@ -69,7 +69,7 @@ equation
 <li>x[2]: the same at the bottom. In steady downward flow it is Q_flow/m_flow + g*L.</li>
 <li>x[3], x[4], x[5]: flow into the middle volume, its wall temperature, pressure at the bottom.</li>
 </ul>
-<p>Near zero flow friction, density and enthalpy change within a very small pressure difference, and a solver can stall there. The test therefore uses the solver that the help of the pipe flow models recommends, Esdirk45a in Dymola, and a tolerance of 1e-6.</p>
+<p>Near zero flow friction, density and enthalpy change within a very small pressure difference, and a solver can stall there. The test therefore uses the solver that the help of the pipe flow models recommends, Esdirk45a in Dymola, and a tolerance of 1e-7.</p>
 <p>Status: validated for x[1] at 59 s and x[2] at 250 s (reference: that energy balance), regression-locked otherwise.</p>
 </html>"));
 end Boiling_FlowThroughRest;
