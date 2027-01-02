@@ -38,6 +38,50 @@ model StartValues_TableMaterial "Divided walls of a material whose energy comes 
       cp := 500;
     end specificHeatCapacityCp;
   end Mat;
+  package Own "Material made from the base class, without the function specificInternalEnergy"
+    extends TRANSFORM.Media.Interfaces.Solids.PartialAlloy(mediumName="Own");
+    redeclare record extends ThermodynamicState
+      Temperature T;
+    end ThermodynamicState;
+    redeclare model extends BaseProperties
+    equation
+      state.T = T;
+      d = density(state);
+      h = specificEnthalpy(state);
+      u = h;
+      MM = 0.1;
+    end BaseProperties;
+    redeclare function extends setState_T
+    algorithm
+      state := ThermodynamicState(T=T);
+      annotation (Inline=true, smoothOrder=2);
+    end setState_T;
+    redeclare function extends temperature
+    algorithm
+      T := state.T;
+      annotation (Inline=true, smoothOrder=2);
+    end temperature;
+    redeclare function extends density
+    algorithm
+      d := 8000;
+      annotation (Inline=true, smoothOrder=2);
+    end density;
+    redeclare function extends thermalConductivity
+    algorithm
+      lambda := 20;
+      annotation (Inline=true, smoothOrder=2);
+    end thermalConductivity;
+    redeclare function extends specificHeatCapacityCp
+    algorithm
+      cp := 500;
+      annotation (Inline=true, smoothOrder=2);
+    end specificHeatCapacityCp;
+    redeclare function extends specificEnthalpy
+    algorithm
+      h := 500*(state.T - 400);
+      annotation (Inline=true, smoothOrder=2);
+    end specificEnthalpy;
+  end Own;
   DM.Conduction_1D wall_1D(
     redeclare package Material = Mat,
     redeclare model Geometry = Geo.Plane_1D (nX=2, length_x=0.1),
@@ -65,13 +109,20 @@ model StartValues_TableMaterial "Divided walls of a material whose energy comes 
     exposeState_a3=false,
     exposeState_b3=false,
     Ts_start={{{640,600},{580,540}},{{540,500},{480,440}}}) annotation (Placement(transformation(extent={{40,-10},{60,10}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=3, x={wall_1D.materials[1].T,wall_2D.materials[1, 2].T,wall_3D.materials[2, 1, 2].T})
+  DM.Conduction_1D wall_own(
+    redeclare package Material = Own,
+    redeclare model Geometry = Geo.Plane_1D (nX=2, length_x=0.1),
+    energyDynamics=Dynamics.DynamicFreeInitial,
+    exposeState_a1=false,
+    exposeState_b1=false,
+    Ts_start={600,500}) annotation (Placement(transformation(extent={{-60,-50},{-40,-30}})));
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=4, x={wall_1D.materials[1].T,wall_2D.materials[1, 2].T,wall_3D.materials[2, 1, 2].T,wall_own.materials[1].T})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
   annotation (experiment(StopTime=500, Interval=5, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Insulated blocks of two, four and eight volumes that start at different temperatures (<code>DynamicFreeInitial</code>) and come to rest at the average. The energy of the material is found in a table by a
 search, a function without a derivative, so a tool takes the stored energy as state instead of the temperature. The start temperatures have to hold all the same.</p>
-<p>x[1] to x[3]: temperature of one volume of <code>Conduction_1D</code>, <code>Conduction_2D</code> and <code>Conduction_3D</code>.</p>
+<p>x[1] to x[3]: temperature of one volume of <code>Conduction_1D</code>, <code>Conduction_2D</code> and <code>Conduction_3D</code>. x[4]: the same as x[1] with a material made from the base class <code>PartialAlloy</code>.</p>
 <p>Status: validated (reference: heat conduction between two halves in each direction, the sum of one exponential function per direction, by hand).</p>
 </html>"));
 end StartValues_TableMaterial;

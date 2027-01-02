@@ -29,6 +29,7 @@ model FuelRod_AxialConduction "Short fuel rods whose power varies along the axis
     nR_2=3,
     redeclare package Material_1 = CS.Lambda_20_d_7990_cp_500,
     redeclare package Material_2 = CS.Lambda_10_d_7990_cp_500,
+    energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
     length=L,
     r_1_outer=r[1],
     r_2_outer=r[2],
@@ -55,8 +56,8 @@ model FuelRod_AxialConduction "Short fuel rods whose power varies along the axis
   Heat.Resistances.Heat.Convection convection[3,nZ](surfaceArea={{nP*2*pi*r[i]*L/nZ for j in 1:nZ} for i in 1:3}, each alpha=alpha)
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Heat.BoundaryConditions.Heat.Temperature fluid[3,nZ](each T=T_f) annotation (Placement(transformation(extent={{60,-10},{40,10}})));
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={rod_1.region_1.solutionMethod.Ts[1, 1],-rod_1.heatPorts_b[1].Q_flow,rod_2.region_1.solutionMethod.Ts[1, 1],
-        -rod_2.heatPorts_b[1].Q_flow,rod_3.region_1.solutionMethod.Ts[1, 1],-rod_3.heatPorts_b[1].Q_flow})
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=7, x={rod_1.region_1.solutionMethod.Ts[1, 1],-rod_1.heatPorts_b[1].Q_flow,rod_2.region_1.solutionMethod.Ts[1, 1],
+        -rod_2.heatPorts_b[1].Q_flow,rod_3.region_1.solutionMethod.Ts[1, 1],-rod_3.heatPorts_b[1].Q_flow,-rod_1.heatPorts_b[nZ].Q_flow})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(rod_1.heatPorts_b, convection[1, :].port_a);
@@ -66,7 +67,7 @@ equation
   annotation (experiment(StopTime=3000, Interval=30, Tolerance=1e-06, __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>Two parallel rods of 0.1 m with one, two and three regions. The power falls along the rod as a cosine, by a factor of nine from end to end, and the rods are heated from 600 K to the steady state.</p>
-<p>x[1], x[3], x[5]: temperature on the center line in the lowest volume. x[2], x[4], x[6]: heat flow of the lowest volume to the fluid, about 10 % below its power, because heat flows along the rod.</p>
+<p>x[1], x[3], x[5]: temperature on the center line in the lowest volume. x[2], x[4], x[6]: heat flow of the lowest volume to the fluid, 8 to 14 % below its power, because heat flows along the rod. x[7]: heat flow of the highest volume of the first rod, above its power. The second rod is calculated without heat storage.</p>
 <p>Status: validated (reference: exact solution of the steady heat conduction with Bessel functions, for each region).</p>
 </html>"));
 end FuelRod_AxialConduction;
