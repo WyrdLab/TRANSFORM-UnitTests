@@ -65,7 +65,7 @@ Each inner speed line predicted from the map of the other lines, in OpenModelica
 | highest pressure rise | within 2.5 % | within 3.0 % |
 | flow at the last measured pressure | within 0.5 % | within 2.8 % |
 | largest efficiency | within 0.006 | within 0.015 |
-| efficiency at each measured point, read at the nearest point of the calculated line | within 0.021 | within 0.033 |
+| efficiency at each point with a measured one, read at the nearest point of the calculated line | within 0.021 | within 0.032 |
 
 Where a line is flat or steep, one value at a fixed other one is further off: at 90 % speed the largest flow of the three stages is about 3 % too small, and at the measured flows there the pressure ratio is up to 0.95 and the efficiency up to 0.29 too low.
 
@@ -79,7 +79,7 @@ A machine of which only the nominal point is known, here the point of best effic
 | 70 % | -1 % | +1 % | reversed |
 | 60 % | -1 % | 0 % | reversed |
 
-With the map of the other machine, the surge flow is up to 17 % off and the largest efficiency up to 0.10. Near the highest pressure, where the lines are flat, the flow is further off: up to 20 % for the three stages at 90 and 95 % speed. For the six stages at 50 to 70 % speed the map of the three stages gives a highest pressure rise that is 9 to 10 % too low; at the measured pressures above it the calculated machine flows backward.
+With the map of the other machine, the surge flow is up to 17 % off and the largest efficiency up to 0.10. Nine tenths of the way up to the highest measured pressure, the flow is up to 20 % off at 80 to 100 % speed. At the highest measured pressure itself the scaled map can lie below the measured line; the calculated flow then falls to about 0 or reverses. This happens for the three stages at 90 and 95 % speed and for the six stages at 50 to 80 % speed, there at 50 to 70 % already nine tenths of the way up.
 
 The points are read from the figures of the reports; flows read from the pressure and from the efficiency plot agree within about 0.5 %. The efficiency plot of the three stages has no points at the surge line of 60 and 70 % speed; the map holds the nearest efficiency there. Two neighbouring measured points at 80 % speed are averaged, twice.
 
