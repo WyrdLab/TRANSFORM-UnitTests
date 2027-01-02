@@ -126339,6 +126339,83 @@
       }
     },
     {
+      "model": "TRANSFORMTest.Fluid.Machines.Compressor_BesideTheMap",
+      "description": "Compressors beside their map. x[1]: mass flow rate through a standing compressor, outlet pressure from 5 % below to 5 % above the inlet pressure, quadratic loss by hand, absolute 0.005 kg/s; x[2], x[3]: pressure ratio and efficiency at nominal speed while the flow falls far beyond the surge line, regression-locked only; x[4], x[5]: nominal flow and efficiency at a nominal point of 3 bar and 0.8, relative 1e-4. Status: validated (reference: quadratic loss by hand, the nominal point), x[2] and x[3] regression-locked only.",
+      "metrics": {
+        "combinator": "and",
+        "children": [
+          {
+            "metric": "points",
+            "variable": "unitTests.x[1]",
+            "points": [
+              {
+                "time": 0.0,
+                "value": 0.8978,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.2,
+                "value": 0.6929,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.5,
+                "value": 0.0,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 0.8,
+                "value": -0.6855,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              },
+              {
+                "time": 1.0,
+                "value": -0.8819,
+                "tolerance": 0.005,
+                "tolerance_mode": "abs"
+              }
+            ]
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[2]"
+          },
+          {
+            "metric": "nrmse",
+            "variable": "unitTests.x[3]"
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[4]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 35.0,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          },
+          {
+            "metric": "points",
+            "variable": "unitTests.x[5]",
+            "points": [
+              {
+                "time": 1.0,
+                "value": 0.8,
+                "tolerance": 0.0001,
+                "tolerance_mode": "rel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "model": "TRANSFORMTest.Fluid.Machines.Compressor_StartAndSurge",
       "description": "Compressors with air, helium and carbon dioxide, each with a vessel and a valve: started from rest by a motor, past the surge line when the valve closes, coasting down without the motor. x[1] to x[4]: speed, mass flow rate, surge margin and vessel temperature with air; x[5]: vessel pressure with helium; x[6]: mass flow rate of carbon dioxide. Status: regression-locked only.",
       "metrics": {
