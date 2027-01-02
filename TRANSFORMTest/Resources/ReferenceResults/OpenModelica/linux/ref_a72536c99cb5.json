@@ -1,0 +1,299 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Machines.Compressor_ManyStages",
+  "status": "active",
+  "date_added": "2027-01-02T14:03:10.567687+00:00",
+  "last_updated": "2027-01-02T14:03:10.567687+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.5
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 4,
+    "stored_points": 4,
+    "precision": "double"
+  },
+  "provenance": {
+    "backend": "OpenModelica",
+    "backend_name": "OpenModelica",
+    "tool_version": "OpenModelica 1.27.2",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.1",
+    "os": "linux",
+    "run_started": "2027-01-02T14:02:53+00:00"
+  },
+  "statistics": {
+    "timing": {
+      "frontend": 0.33536863699999997,
+      "backend": 3.086831691,
+      "simcode": 0.702586145,
+      "templates": 3.513806561,
+      "compile": 2.819874726,
+      "simulation": 0.111141315,
+      "total": 10.569750406,
+      "translation_wall": 10.46,
+      "sim_wall": 0.11,
+      "other_wall": 0.28,
+      "total_wall": 10.85
+    },
+    "translation": {
+      "continuous_time_states": 11
+    }
+  },
+  "n_vars": 22,
+  "time": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[1]",
+      "values": [
+        2.125476063243428,
+        2.125476063243428,
+        2.125476063243428,
+        2.125476063243428
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[2]",
+      "values": [
+        2.085145434734703,
+        2.085145434734703,
+        2.085145434734703,
+        2.085145434734703
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[3]",
+      "values": [
+        1.8888166106201771,
+        1.8888166106201771,
+        1.8888166106201771,
+        1.8888166106201771
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[4]",
+      "values": [
+        1.7152886269482246,
+        1.7152886269482246,
+        1.7152886269482246,
+        1.7152886269482246
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[5]",
+      "values": [
+        1.5153857741979777,
+        1.5153857741979777,
+        1.5153857741979777,
+        1.5153857741979777
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[6]",
+      "values": [
+        0.7250261078350915,
+        0.7250261078350915,
+        0.7250261078350915,
+        0.7250261078350915
+      ]
+    },
+    {
+      "index": 7,
+      "name": "unitTests.x[7]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[7]",
+      "values": [
+        0.7606217201585765,
+        0.7606217201585765,
+        0.7606217201585765,
+        0.7606217201585765
+      ]
+    },
+    {
+      "index": 8,
+      "name": "unitTests.x[8]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[8]",
+      "values": [
+        0.7453925953556614,
+        0.7453925953556614,
+        0.7453925953556614,
+        0.7453925953556614
+      ]
+    },
+    {
+      "index": 9,
+      "name": "unitTests.x[9]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[9]",
+      "values": [
+        0.6926791844403778,
+        0.6926791844403778,
+        0.6926791844403778,
+        0.6926791844403778
+      ]
+    },
+    {
+      "index": 10,
+      "name": "unitTests.x[10]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[10]",
+      "values": [
+        0.5708384785349981,
+        0.5708384785349981,
+        0.5708384785349981,
+        0.5708384785349981
+      ]
+    },
+    {
+      "index": 11,
+      "name": "unitTests.x[11]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[11]",
+      "values": [
+        2.870898103702253,
+        2.870898103702253,
+        2.870898103702253,
+        2.870898103702253
+      ]
+    },
+    {
+      "index": 12,
+      "name": "unitTests.x[12]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[12]",
+      "values": [
+        2.8666382468152727,
+        2.8666382468152727,
+        2.8666382468152727,
+        2.8666382468152727
+      ]
+    },
+    {
+      "index": 13,
+      "name": "unitTests.x[13]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[13]",
+      "values": [
+        2.865186123163614,
+        2.865186123163614,
+        2.865186123163614,
+        2.865186123163614
+      ]
+    },
+    {
+      "index": 14,
+      "name": "unitTests.x[14]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[14]",
+      "values": [
+        2.857310187268816,
+        2.857310187268816,
+        2.857310187268816,
+        2.857310187268816
+      ]
+    },
+    {
+      "index": 15,
+      "name": "unitTests.x[15]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[15]",
+      "values": [
+        2.755646217676813,
+        2.755646217676813,
+        2.755646217676813,
+        2.755646217676813
+      ]
+    },
+    {
+      "index": 16,
+      "name": "unitTests.x[16]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[16]",
+      "values": [
+        2.509895039205863,
+        2.509895039205863,
+        2.509895039205863,
+        2.509895039205863
+      ]
+    },
+    {
+      "index": 17,
+      "name": "unitTests.x[17]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[17]",
+      "values": [
+        0.77859306004747,
+        0.77859306004747,
+        0.77859306004747,
+        0.77859306004747
+      ]
+    },
+    {
+      "index": 18,
+      "name": "unitTests.x[18]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[18]",
+      "values": [
+        0.8114976278157253,
+        0.8114976278157253,
+        0.8114976278157253,
+        0.8114976278157253
+      ]
+    },
+    {
+      "index": 19,
+      "name": "unitTests.x[19]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[19]",
+      "values": [
+        0.8228962601634993,
+        0.8228962601634993,
+        0.8228962601634993,
+        0.8228962601634993
+      ]
+    },
+    {
+      "index": 20,
+      "name": "unitTests.x[20]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[20]",
+      "values": [
+        0.8469595727129682,
+        0.8469595727129682,
+        0.8469595727129682,
+        0.8469595727129682
+      ]
+    },
+    {
+      "index": 21,
+      "name": "unitTests.x[21]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[21]",
+      "values": [
+        0.8571684245773403,
+        0.8571684245773403,
+        0.8571684245773403,
+        0.8571684245773403
+      ]
+    },
+    {
+      "index": 22,
+      "name": "unitTests.x[22]",
+      "expression": "cat(1, six.p_ratio, six.eta_is, three.p_ratio, three.eta_is)[22]",
+      "values": [
+        0.8205839932367941,
+        0.8205839932367941,
+        0.8205839932367941,
+        0.8205839932367941
+      ]
+    }
+  ]
+}

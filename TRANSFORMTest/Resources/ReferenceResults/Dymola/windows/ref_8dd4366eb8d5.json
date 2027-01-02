@@ -1,0 +1,204 @@
+{
+  "model_id": "TRANSFORMTest.Fluid.Machines.Compressor_OtherMachine",
+  "status": "active",
+  "date_added": "2027-01-02T14:03:13.767299+00:00",
+  "last_updated": "2027-01-02T14:03:13.767299+00:00",
+  "simulation": {
+    "stop_time": 1.0,
+    "tolerance": 1e-06,
+    "method": "Dassl",
+    "number_of_intervals": null,
+    "output_interval": 0.5
+  },
+  "sampling": {
+    "setting": "all",
+    "source_points": 4,
+    "stored_points": 4,
+    "precision": "single"
+  },
+  "provenance": {
+    "backend": "Dymola",
+    "backend_name": "Dymola 2026x",
+    "tool_version": "Dymola Version 2026x, 2025-10-10",
+    "library_versions": {
+      "Modelica": "4.1.0"
+    },
+    "dstf_version": "1.8.1",
+    "os": "windows",
+    "run_started": "2027-01-02T14:02:50+00:00"
+  },
+  "statistics": {
+    "simulation": {
+      "cpu_time_integration": 0.0,
+      "result_points": 4,
+      "accepted_steps": 33,
+      "f_evaluations": 33,
+      "jacobian_evaluations": 31,
+      "state_events": 0,
+      "step_events": 0,
+      "model_time_events": 0,
+      "input_time_events": 0
+    },
+    "translation": {
+      "scalar_unknowns": 664,
+      "scalar_equations": 664,
+      "original_components": 84,
+      "original_variables": 1159,
+      "original_unknowns_scalars": 664,
+      "differentiated_variables": 12,
+      "original_equations": 594,
+      "nontrivial_equations": 504,
+      "constants": 592,
+      "free_parameters": 888,
+      "parameter_depending": 2923,
+      "outputs": 2,
+      "continuous_time_states": 6,
+      "time_varying_variables": 7,
+      "alias_variables": 192,
+      "mixed_systems": 0,
+      "numerical_jacobians": 0,
+      "nonlinear": [],
+      "nonlinear_count": 0,
+      "nonlinear_total": 0,
+      "nonlinear_max": 0,
+      "nonlinear_after_manipulation": [],
+      "nonlinear_after_manipulation_count": 0,
+      "nonlinear_after_manipulation_total": 0,
+      "nonlinear_after_manipulation_max": 0,
+      "linear": [],
+      "linear_count": 0,
+      "linear_total": 0,
+      "linear_max": 0,
+      "linear_after_manipulation": [],
+      "linear_after_manipulation_count": 0,
+      "linear_after_manipulation_total": 0,
+      "linear_after_manipulation_max": 0,
+      "init_numerical_jacobians": 0,
+      "init_nonlinear": [
+        17,
+        17,
+        17,
+        19,
+        19,
+        19
+      ],
+      "init_nonlinear_count": 6,
+      "init_nonlinear_total": 108,
+      "init_nonlinear_max": 19,
+      "init_nonlinear_after_manipulation": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "init_nonlinear_after_manipulation_count": 6,
+      "init_nonlinear_after_manipulation_total": 6,
+      "init_nonlinear_after_manipulation_max": 1,
+      "state_names": [
+        "six[1].phi",
+        "six[2].phi",
+        "six[3].phi",
+        "three[1].phi",
+        "three[2].phi",
+        "three[3].phi"
+      ]
+    },
+    "timing": {
+      "translation_wall": 3.86,
+      "sim_wall": 0.16,
+      "other_wall": 0.06,
+      "total_wall": 4.08
+    }
+  },
+  "diagnostics": [
+    {
+      "name": "CPUtime",
+      "final": 0.006000000052154064,
+      "min": 0.004999999888241291,
+      "max": 0.006000000052154064
+    },
+    {
+      "name": "EventCounter",
+      "final": 3.0,
+      "min": 2.0,
+      "max": 3.0
+    }
+  ],
+  "n_vars": 6,
+  "time": [
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "name": "unitTests.x[1]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[1]",
+      "values": [
+        17.3846893,
+        17.3846893,
+        17.3846893,
+        17.3846893
+      ]
+    },
+    {
+      "index": 2,
+      "name": "unitTests.x[2]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[2]",
+      "values": [
+        24.0604057,
+        24.0604057,
+        24.0604057,
+        24.0604057
+      ]
+    },
+    {
+      "index": 3,
+      "name": "unitTests.x[3]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[3]",
+      "values": [
+        33.1025009,
+        33.1025009,
+        33.1025009,
+        33.1025009
+      ]
+    },
+    {
+      "index": 4,
+      "name": "unitTests.x[4]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[4]",
+      "values": [
+        0.379669636,
+        0.379669636,
+        0.379669636,
+        0.379669636
+      ]
+    },
+    {
+      "index": 5,
+      "name": "unitTests.x[5]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[5]",
+      "values": [
+        0.569606662,
+        0.569606662,
+        0.569606662,
+        0.569606662
+      ]
+    },
+    {
+      "index": 6,
+      "name": "unitTests.x[6]",
+      "expression": "cat(1, three.m_flow, six.m_flow)[6]",
+      "values": [
+        0.699838042,
+        0.699838042,
+        0.699838042,
+        0.699838042
+      ]
+    }
+  ]
+}
