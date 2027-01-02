@@ -34,8 +34,19 @@ model Compressor_BesideTheMap "Compressors at rest, beyond the surge line, and a
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_scaled(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet_scaled(redeclare package Medium = Medium, p=3e5, T=400, nPorts=1);
   Modelica.Mechanics.Rotational.Sources.ConstantSpeed speed_scaled(w_fixed=omega_nominal);
-  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=5, x={standing.m_flow,surge.p_ratio,surge.eta_is,scaled.m_flow,
-        scaled.eta_is})
+
+  // Nominal point to the left of the highest pressure of its speed line
+  record FallingLine "One speed line whose pressure falls toward surge"
+    extends TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.PartialMap(N={1}, m_flow=[27.76, 29.40, 30.85],
+      p_ratio=[1.196, 1.203, 1.205], eta_is=[0.805, 0.842, 0.852], i_nominal=1, j_nominal=1);
+  end FallingLine;
+  TRANSFORM.Fluid.Machines.Compressor left(redeclare package Medium = Medium, redeclare record Map = FallingLine,
+    p_a_start=p_in, T_a_start=T_in, m_flow_nominal=20, N_nominal=9000, m_flow_start=20);
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_left(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=1);
+  TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet_left(redeclare package Medium = Medium, p=1.196*p_in, T=310, nPorts=1);
+  Modelica.Mechanics.Rotational.Sources.ConstantSpeed speed_left(w_fixed=omega_nominal);
+  TRANSFORM.Utilities.ErrorAnalysis.UnitTests unitTests(n=6, x={standing.m_flow,surge.p_ratio,surge.eta_is,scaled.m_flow,
+        scaled.eta_is,left.m_flow})
     annotation (Placement(transformation(extent={{80,80},{100,100}})));
 equation
   connect(inlet_standing.ports[1], standing.port_a);
@@ -49,12 +60,16 @@ equation
   connect(inlet_scaled.ports[1], scaled.port_a);
   connect(scaled.port_b, outlet_scaled.ports[1]);
   connect(speed_scaled.flange, scaled.shaft_a);
+  connect(inlet_left.ports[1], left.port_a);
+  connect(left.port_b, outlet_left.ports[1]);
+  connect(speed_left.flange, left.shaft_a);
   annotation (experiment(StopTime=1, Interval=0.01, Tolerance=1e-06, __Dymola_Algorithm="Dassl"), Documentation(info="<html>
 <ul>
 <li>x[1]: mass flow rate through a standing compressor while its outlet pressure rises from 5 % below to 5 % above that of the inlet, <code>m_flow_hand</code> by hand: 0 at equal pressures.</li>
 <li>x[2], x[3]: pressure ratio and isentropic efficiency at nominal speed while the flow falls far beyond the surge line: the pressure rises by about 2 %, and the efficiency stays far below 1.</li>
 <li>x[4], x[5]: at a nominal point of 3 bar and an efficiency of 0.8 the compressor gives its nominal flow, 35 kg/s, and efficiency.</li>
+<li>x[6]: nominal flow, 20 kg/s, at the nominal pressures of a map whose nominal point lies where the pressure falls toward surge.</li>
 </ul>
-<p>Status: x[1], x[4] and x[5] validated (reference: quadratic loss by hand, the nominal point); x[2] and x[3] regression-locked only.</p>
+<p>Status: x[1] and x[4] to x[6] validated (reference: quadratic loss by hand, the nominal point); x[2] and x[3] regression-locked only.</p>
 </html>"));
 end Compressor_BesideTheMap;

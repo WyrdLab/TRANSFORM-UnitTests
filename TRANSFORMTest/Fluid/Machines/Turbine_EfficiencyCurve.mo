@@ -22,7 +22,7 @@ model Turbine_EfficiencyCurve "Turbines whose efficiency follows the speed"
   parameter Real N_map[n]={0.7,0.9,0.9,1.1} "Relative speeds";
   parameter Real p_ratio[n]={6,4,8,3.5} "Inlet to outlet pressure ratios";
   TRANSFORM.Fluid.Machines.Turbine_SinglePhase_Stodola turbine_map[n](redeclare each package Medium = Medium,
-    each p_a_start=p_in, each p_b_start=p_in/6, each T_a_start=T_in, each m_flow_nominal=10, omega_small={1,1,1,omega_nominal}, each eta_is=0.9276,
+    each p_a_start=p_in, each p_b_start=p_in/6, each T_a_start=T_in, each m_flow_nominal=10, omega_small={omega_nominal,1,1,1}, each eta_is=0.9276,
     each use_etaCurve=true, each N_nominal=N_nominal, each table_eta=[0, 0; 0.5666, 0.8080; 0.6262, 0.8491; 0.7346,
         0.9043; 0.8349, 0.9564; 1, 1; 1.2244, 1.0184; 1.2524, 1.0272; 1.4693, 1.0020]);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_map[n](redeclare each package Medium = Medium, each p=p_in,
@@ -45,7 +45,7 @@ equation
   annotation (experiment(StopTime=9, Interval=0.05, Tolerance=1e-06, __Dymola_Algorithm="Dassl"), Documentation(info="<html>
 <ul>
 <li>x[1]: torque over its value at nominal speed, at the nominal pressures, for the default curve: an ideal impulse stage gives <code>2 - N/N_nominal</code>, twice the nominal torque at rest.</li>
-<li>x[2] to x[5]: isentropic efficiency at 70, 90, 90 and 110 % speed and pressure ratios of 6, 4, 8 and 3.5. The curve comes from other speeds of the same published map. The last one has a large <code>omega_small</code>, which has no effect with the curve.</li>
+<li>x[2] to x[5]: isentropic efficiency at 70, 90, 90 and 110 % speed and pressure ratios of 6, 4, 8 and 3.5. The curve comes from other speeds of the same published map. The first one has a large <code>omega_small</code>, which has no effect with the curve.</li>
 </ul>
 <p>Status: validated (reference: an ideal impulse stage, by hand; turbine map lpt2269 of NPSS, from pyCycle).</p>
 </html>"));
