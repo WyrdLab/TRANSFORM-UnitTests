@@ -2662,6 +2662,12 @@
       "comparison": {
         "description": "regression-locked only: level, temperature and outflow of the raised outlet; the methods are validated in TRANSFORMTest.Fluid.Volumes.Tank_Shapes, Tank_PortHeights and Tank_RaisedOutlet"
       }
+    },
+    {
+      "model": "TRANSFORM.Fluid.Machines.Examples.GasTurbine_Test",
+      "comparison": {
+        "description": "regression-locked only: speed, air flow, pressure ratio, surge margin, temperature before the turbine and its power; compressor and turbine are validated in TRANSFORMTest.Fluid.Machines.Compressor_MeasuredStage, Compressor_MapPoints and Turbine_EfficiencyCurve"
+      }
     }
   ]
 }

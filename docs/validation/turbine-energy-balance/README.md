@@ -45,6 +45,10 @@ at `h_a_start` with `use_T_start = false`, unless `T_nominal` or `d_nominal` is 
 
 $$\dot m = \dot m_{nom} \frac{a}{a_{nom}} \frac{p_{in}}{p_{in,nom}}$$
 
+With `use_etaCurve = true` the isentropic efficiency of `Turbine_SinglePhase_Stodola` is `eta_is` times a curve $c$ over the speed and the ideal enthalpy drop $\Delta h_{ideal} = h_{in} - h_{is}$:
+
+$$\eta_{is} = \eta_{nom}\,c(\nu), \qquad \nu = \frac{N}{N_{nom}}\sqrt{\frac{\Delta h_{ideal,nom}}{\Delta h_{ideal}}}, \qquad c = 2\nu - \nu^2 \text{ by default}$$
+
 The isentropic efficiency of `SteamTurbine` comes from one of three models in `BaseClasses.WetSteamEfficiency`: `eta_Constant`,
 `eta_Variable` (`eta_nominal` times an input) or Baumann's rule with the factor $\alpha$ and the steam quality $x$ at both ends,
 held between 0 and 1:
@@ -64,6 +68,7 @@ $$\eta_{is} = \eta_{nom} \left(1 - \alpha \left(1 - \frac{x_{in} + x_{out}}{2}\r
 | `TRANSFORMTest.Fluid.Machines.WetSteam_Efficiencies` | the three efficiency models in `SteamTurbine` from 60 to 8 bar, the inlet steam from 37 % of moisture to superheated | with $\eta_{nom}$ = 0.88 and $\alpha$ = 0.8 the efficiency rises from 0.6248 to 0.8596; efficiency and outlet enthalpy by hand with the steam properties of CoolProp within 2e-4 |
 | `TRANSFORMTest.Fluid.Machines.MultiStageTurbine_OffDesign` | `MultiStageTurbine` with two stages sized for 60, 15 and 1 bar, run from 45 bar and 680 K to 1.5 bar, with 8 and then 3 kg/s of steam taken between the stages | flows, pressure and temperature of the tap, outlet enthalpy and shaft power (20.0 and 21.1 MW) by the law above for both stages, solved outside Modelica with IAPWS-IF97, within 1e-4 |
 | `TRANSFORMTest.Fluid.Machines.SteamPlant_DesignFlow` | two `SteamTurbine` in series in `Examples.MoltenSaltReactor.Components.BOP3`, sized for 248, 79 and 34.5 bar and 1353 kg/s, $\eta_{is}$ = 0.85; the steam between them is colder than the temperature the second one is sized for | 245.5 and 69.1 bar before the two turbines and 614.3 MW at the shaft, by the law above solved outside Modelica with IAPWS-IF97, within 1e-4 |
+| `TRANSFORMTest.Fluid.Machines.Turbine_EfficiencyCurve` | `Turbine_SinglePhase_Stodola` with the default curve from rest to 1.8 times the nominal speed; and with a curve from the lines of 60, 80, 100 and 120 % speed of the turbine map lpt2269 of NPSS, run at 70, 90 and 110 % | torque over that at nominal speed $2 - N/N_{nom}$ within 1e-3; efficiency of the map at the other speeds within 1 % |
 
 Not covered by a test: reverse flow, a medium whose $c_p$ varies, `Turbine_SinglePhase` and
 `Turbine_SinglePhase_Mechanical` (obsolete).
