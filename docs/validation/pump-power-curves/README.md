@@ -58,6 +58,7 @@ A pump warns where its power characteristic gives an efficiency above 1.01 in no
 | `TRANSFORMTest.Fluid.Machines.Pump_DefaultPower` | `Pump` and `Pump_Controlled` with their default head and power curves at 0.8 of nominal speed, flow from 0.1 to 1.4 of the flow similar to the nominal one | shaft power equal to the two lines; efficiency 1 at the nominal flow and below 1 at the others, equal to the values calculated outside the library |
 | `TRANSFORMTest.Fluid.Machines.Pump_SpeedAffinity` | `Pump_Controlled` at half speed and the similar flow | power ratio $r_N^3$ within 1e-3 |
 | `TRANSFORMTest.Fluid.Machines.Pump_DiameterAffinity` | `Pump` with a 1.2 times larger impeller at the similar flow | power ratio $r_D^5$ within 1e-4 |
+| `TRANSFORMTest.Fluid.Machines.Pump_ImpellerTrim_Curves` | pumps with an impeller trimmed to 0.9 of the diameter at 0.9 of the flow: `Pump` with `Head.Quadratic` or a check valve, `Pump_Controlled` with `Efficiency.QuadraticCurve` or with `Flow.Quadratic` and a check valve | head ratio $r_D^2$, power ratio $r_D^3$ and equal efficiency within 1e-4 |
 
 Also run with a power curve, against their baselines: `Pump_ImpellerTrim`, `Pump_SpeedToZero`,
 `Pump_ZeroFlow`, `Pump_Controlled_NoNominal`, `Pump_Controlled_ZeroFlow`.
