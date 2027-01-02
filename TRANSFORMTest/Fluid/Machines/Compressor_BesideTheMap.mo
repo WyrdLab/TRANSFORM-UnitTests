@@ -7,10 +7,12 @@ model Compressor_BesideTheMap "Compressors at rest, beyond the surge line, and a
   parameter SI.Temperature T_in=288.15 "Inlet temperature";
   final parameter SI.AngularVelocity omega_nominal=Modelica.Units.Conversions.from_rpm(9000) "Nominal speed";
 
+  record FiveStages = TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.AxialFiveStage "Map";
+
   // At rest: the outlet pressure rises from 5 % below to 5 % above that of the inlet
   parameter Real K_rest=12 "Loss at rest";
-  TRANSFORM.Fluid.Machines.Compressor standing(redeclare package Medium = Medium, p_a_start=p_in, T_a_start=T_in,
-    m_flow_nominal=20, N_nominal=9000, K_rest=K_rest);
+  TRANSFORM.Fluid.Machines.Compressor standing(redeclare package Medium = Medium, redeclare record Map = FiveStages,
+    p_a_start=p_in, T_a_start=T_in, m_flow_nominal=20, N_nominal=9000, K_rest=K_rest);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_standing(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet_standing(redeclare package Medium = Medium, use_p_in=true, T=T_in, nPorts=1);
   Modelica.Blocks.Sources.Ramp p_out(height=0.1*p_in, duration=1, offset=0.95*p_in) "Outlet pressure";
@@ -20,8 +22,8 @@ model Compressor_BesideTheMap "Compressors at rest, beyond the surge line, and a
   SI.MassFlowRate m_flow_hand=-20*noEvent(sign(rise)*sqrt(abs(rise)/K_rest)) "Mass flow rate at rest by hand";
 
   // Beyond surge: the flow falls from the nominal one to 5 % of it
-  TRANSFORM.Fluid.Machines.Compressor surge(redeclare package Medium = Medium, p_a_start=p_in, T_a_start=T_in,
-    m_flow_nominal=20, N_nominal=9000, m_flow_start=20);
+  TRANSFORM.Fluid.Machines.Compressor surge(redeclare package Medium = Medium, redeclare record Map = FiveStages,
+    p_a_start=p_in, T_a_start=T_in, m_flow_nominal=20, N_nominal=9000, m_flow_start=20);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_surge(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.MassFlowSource_T outlet_surge(redeclare package Medium = Medium, use_m_flow_in=true,
     T=500, nPorts=1);
@@ -29,8 +31,8 @@ model Compressor_BesideTheMap "Compressors at rest, beyond the surge line, and a
   Modelica.Mechanics.Rotational.Sources.ConstantSpeed speed_surge(w_fixed=omega_nominal);
 
   // Nominal point with another pressure ratio and efficiency than the map
-  TRANSFORM.Fluid.Machines.Compressor scaled(redeclare package Medium = Medium, p_a_start=p_in, T_a_start=T_in,
-    p_outlet_nominal=3e5, eta_is_nominal=0.8, m_flow_nominal=35, N_nominal=9000, m_flow_start=35);
+  TRANSFORM.Fluid.Machines.Compressor scaled(redeclare package Medium = Medium, redeclare record Map = FiveStages,
+    p_a_start=p_in, T_a_start=T_in, p_outlet_nominal=3e5, eta_is_nominal=0.8, m_flow_nominal=35, N_nominal=9000, m_flow_start=35);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet_scaled(redeclare package Medium = Medium, p=p_in, T=T_in, nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet_scaled(redeclare package Medium = Medium, p=3e5, T=400, nPorts=1);
   Modelica.Mechanics.Rotational.Sources.ConstantSpeed speed_scaled(w_fixed=omega_nominal);

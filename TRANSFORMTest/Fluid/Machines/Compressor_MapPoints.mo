@@ -10,8 +10,9 @@ model Compressor_MapPoints "Compressors at points of their map, with other press
   constant Integer column[n]={4,5,7,3,6};
   parameter SI.Temperature T_in[n]={310,260,288.15,300,275} "Inlet temperatures";
   parameter SI.Pressure p_in[n]={2e5,0.8e5,1.01325e5,1.5e5,3e5} "Inlet pressures";
-  TRANSFORM.Fluid.Machines.Compressor compressor[n](redeclare each package Medium = Medium, each p_a_start=101325,
-    each T_a_start=288.15, each m_flow_nominal=30, each N_nominal=9000, each m_flow_start=20);
+  TRANSFORM.Fluid.Machines.Compressor compressor[n](redeclare each package Medium = Medium,
+    redeclare each record Map = TRANSFORM.Fluid.Machines.BaseClasses.CompressorCharacteristics.AxialFiveStage,
+    each p_a_start=101325, each T_a_start=288.15, each m_flow_nominal=30, each N_nominal=9000, each m_flow_start=20);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT inlet[n](redeclare each package Medium = Medium, p=p_in, T=T_in,
     each nPorts=1);
   TRANSFORM.Fluid.BoundaryConditions.Boundary_pT outlet[n](redeclare each package Medium = Medium, p={p_in[i]*

@@ -49,11 +49,45 @@ Outside the map the enthalpy rise $\Delta h$ over $n^2$ keeps the value at the e
 | `TRANSFORMTest.Fluid.Machines.Compressor_StartFromRest` | three such compressors with 3 kg/s from 1 to 2.2 bar, $\eta_{mech} = 0.9$ and `omega_small` = 400 rad/s, each with a rotor: driven from rest by 1500 N·m and by 500 N·m, and turning backward without a drive | speeds by the equation of motion integrated in Python within 0.05 rad/s: 895 rad/s after 6 s, a stop at 103 rad/s, and a slowing from -500 to -9 rad/s; the outlet temperature from 290 K at rest to 381.5 K |
 | `TRANSFORMTest.Fluid.Machines.Compressor_MapPoints` | `Compressor` with air at five points of the map `AxialFiveStage`, inlets from 0.8 to 3 bar and 260 to 310 K | corrected mass flow rate and isentropic efficiency of the map within 0.1 % |
 | `TRANSFORMTest.Fluid.Machines.Compressor_MeasuredStage` | `Compressor` with the measured lines of a fan stage at 80 and 100 % speed as map, run at 90 % speed with the five measured flows (NASA TM X-3342, table VI) | pressure ratio within 0.0032 of the measured 1.153 to 1.163; 1.146 for 1.129 near choke, where the line is steep; isentropic efficiency within 0.035 |
+| `TRANSFORMTest.Fluid.Machines.Compressor_ManyStages` | the maps `AxialSixStage` (argon, NASA TM X-2194, figure 9) and `AxialThreeStage` (air, NASA TP-2597, figure 18) without their lines of 80 % speed, run at 80 % speed with the measured flows | six stages: pressure ratio within 0.048 of the measured 1.53 to 2.12, efficiency within 0.026; three stages: within 0.08 of 2.59 to 2.89 and within 0.021 |
+| `TRANSFORMTest.Fluid.Machines.Compressor_OtherMachine` | each of these two machines from the map of the other, scaled to its nominal point, at 60, 80 and 100 % speed and a pressure half-way between the highest and the last measured one | mass flow rate within 5.2 % |
 | `TRANSFORMTest.Fluid.Machines.Compressor_BesideTheMap` | `Compressor` at rest with an outlet pressure from 5 % below to 5 % above the inlet pressure; at nominal speed while the flow falls from the nominal one to 5 % of it; at a nominal point of 3 bar and an efficiency of 0.8; with a map whose nominal point lies left of the highest pressure of its line | flow at rest by the loss above within 0.001 kg/s of 0.9 kg/s, 0 at equal pressures; the nominal flow and efficiency within 1e-5. The values beyond the surge line have no outside reference |
 
 `TRANSFORMTest.Fluid.Machines.Compressor_StartAndSurge` locks the results of a start from rest, a closing valve and coasting down with air, helium and carbon dioxide; it has no outside reference.
 
-Not covered by a test: reverse flow, a measured map of a compressor with many stages or with another gas than air.
+### Two machines with many stages
+
+Each inner speed line predicted from the map of the other lines, in OpenModelica. Values against the measured ones:
+
+| | six stages, argon | three stages, air |
+| --- | --- | --- |
+| speeds | 60, 70, 80, 90 % | 70, 80, 85, 90, 95 % |
+| highest pressure rise | within 2.5 % | within 3.0 % |
+| flow at the last measured pressure | within 0.5 % | within 2.8 % |
+| largest efficiency | within 0.006 | within 0.015 |
+| efficiency, all points | within 0.021 | within 0.032 |
+
+Where a line is flat or steep, one value at a fixed other one is further off: at 90 % speed the largest flow of the three stages is about 3 % too small, and at the measured flows there the pressure ratio is up to 0.95 too low.
+
+A machine of which only the nominal point is known, here the point of best efficiency at 100 % speed, from a map of the library. Flow half-way down each line:
+
+| Speed | six stages from `AxialThreeStage` | three stages from `AxialSixStage` | both from `AxialFiveStage` |
+| --- | --- | --- | --- |
+| 100 % | -5 % | +2 % | -4 and 0 % |
+| 90 % | +5 % | -9 % | -13 and -19 % |
+| 80 % | +3 % | -5 % | -32 % and reversed |
+| 70 % | -1 % | +1 % | reversed |
+| 60 % | -1 % | 0 % | reversed |
+
+With the map of the other machine, the surge flow is up to 22 % off and the largest efficiency up to 0.09. `AxialFiveStage` belongs to guide vanes held at one angle.
+
+The points are read from the figures of the reports; flows read from the pressure and from the efficiency plot agree within about 0.3 %.
+
+Not covered by a test: reverse flow; the measured machines with carbon dioxide near its critical point.
+
+![Measured and calculated pressure ratio and efficiency of the two machines, each line predicted from the others](many-stages.svg)
+
+![Measured lines of the two machines and two maps scaled to their nominal points](other-machine.svg)
 
 ![Measured and calculated pressure ratio and efficiency of the fan stage at 90 % speed](stage55.svg)
 
